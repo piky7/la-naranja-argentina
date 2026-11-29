@@ -60,7 +60,10 @@ const pending = [
 
 function Shield({ name, color }) {
   const logo = teamLogos[name];
-  if (logo) return <span className={"federal-logo-crop " + (name.startsWith("Tokio") ? "is-tokio" : "is-capri")}><img className="federal-team-logo" src={logo} alt={"Escudo de " + name} loading="lazy" decoding="async"/></span>
+  if (logo && (name === "Tokio de Posadas" || name === "CAPRI de Posadas")) {
+    return <span className={"federal-logo-crop " + (name === "Tokio de Posadas" ? "is-tokio" : "is-capri")}><img className="federal-team-logo" src={logo} alt={"Escudo de " + name} loading="lazy" decoding="async"/></span>;
+  }
+  if (logo) return <span className="federal-logo-frame"><img className="federal-team-logo" src={logo} alt={"Escudo de " + name} loading="lazy" decoding="async"/></span>;
   const initials = name.split(/\s+/).filter(Boolean).slice(0,3).map(word => word[0]).join("").toUpperCase();
   return <svg className="federal-team-shield" viewBox="0 0 56 64" role="img" aria-label={"Identificador provisorio de " + name}>
     <path d="M5 4H51V36Q49 50 28 60Q7 50 5 36Z" fill="#0d1b29" stroke={color} strokeWidth="2.5"/>
