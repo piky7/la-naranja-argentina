@@ -7,6 +7,7 @@ const zones = [
   { name: "Santa Fe", short: "SF", color: "#3c82bd", teams: ["Sanjustino","Almagro de Esperanza","Gimnasia de Santa Fe","Rivadavia Juniors de Santa Fe"] },
   { name: "Córdoba", short: "CBA", color: "#7b6bc5", teams: ["Complejo Deportivo de Justiniano Posse","Banda Norte de Río Cuarto","Sportivo 9 de Julio de Río Tercero","Sparta de Villa María","Matienzo de Córdoba","Unión Central de Villa María"] },
   { name: "Neuquén / Río Negro", short: "PAT", color: "#2b9fa4", teams: ["Deportivo Roca","Centro Español de Plottier","Pérfora (Plaza Huincul)","Pacífico (Neuquén)"] },
+  { name: "Misiones", short: "MIS", color: "#38a5a0", teams: ["Tokio de Posadas","CAPRI de Posadas"] },
 ];
 
 const teamLogos = {
@@ -42,6 +43,9 @@ const teamLogos = {
   "Sparta de Villa María": "/federal-team-logos/sparta-villa-maria.webp",
   "Matienzo de Córdoba": "/federal-team-logos/matienzo-cordoba.webp",
   "Unión Central de Villa María": "/federal-team-logos/union-central-villa-maria.webp",
+  "Tokio de Posadas": "",
+  "CAPRI de Posadas": "",
+  "Unión de San Guillermo": "",
   "Deportivo Roca": "/federal-team-logos/deportivo-roca.webp",
   "Centro Español de Plottier": "/federal-team-logos/centro-espanol-plottier.webp",
   "Pérfora (Plaza Huincul)": "/federal-team-logos/perfora.webp",
@@ -49,8 +53,7 @@ const teamLogos = {
 };
 
 const pending = [
-  { name: "Córdoba", detail: "Quedan dos plazas por definir entre cuatro equipos.", teams: [] },
-  { name: "Misiones", detail: "Semifinales provinciales: CAPRI, Mitre, Tokio y Oberá.", teams: ["CAPRI","Mitre","Tokio","Oberá"] },
+  { name: "Córdoba", detail: "Una plaza restante: El Tala y 9 de Julio de Morteros definen el último boleto en un tercer partido el 29/11.", teams: ["El Tala","9 de Julio de Morteros"] },
   { name: "Neuquén", detail: "Playoffs de la zona ascenso.", teams: ["Biguá","Del Progreso","Unión de Allen","Centenario"] },
   { name: "Buenos Aires", detail: "Quedan plazas de repechaje por definir.", teams: [] },
 ];
@@ -77,8 +80,8 @@ export default function LigaFederal() {
       <p>El camino al básquet nacional. Equipos clasificados y plazas en disputa.</p>
       <div className="federal-hero-stats">
         <div><strong>{total}</strong><span>CLASIFICADOS</span></div>
-        <div><strong>{pending.length}</strong><span>ZONAS CON PLAZAS PENDIENTES</span></div>
-        <div><strong>23 NOV</strong><span>ÚLTIMO RELEVAMIENTO</span></div>
+        <div><strong>{pending.length}</strong><span>REGIONES CON PLAZAS PENDIENTES</span></div>
+        <div><strong>29 NOV</strong><span>ÚLTIMO RELEVAMIENTO</span></div>
       </div>
     </section>
 
@@ -126,13 +129,20 @@ export default function LigaFederal() {
             <strong className="federal-calendar-label">RESULTADOS · JUEGO 1</strong>
             <ul>
               <li><b>Independiente de Tandil 70-64</b> Unión y Progreso</li>
-              <li><b>Kimberley 89-64</b> Alumni de Orense</li>
+              <li><b>Kimberley 80-64</b> Alumni de Orense</li>
               <li><b>Riberas del Paraná 85-69</b> Los Indios de Junín</li>
               <li><b>Defensores de Belgrano 66-60</b> Sacachispas</li>
               <li><b>Argentino de Pergamino 66-65</b> Náutico de San Pedro</li>
               <li><b>Porteño de Chacabuco 82-64</b> Náutico de Zárate</li>
             </ul>
-            <p><b>29/11:</b> terceros partidos, si hacen falta.</p>
+            <strong className="federal-calendar-label">RESULTADOS · JUEGO 2</strong>
+            <ul>
+              <li><b>Independiente 92-82</b> Unión y Progreso · serie 2-0</li>
+              <li><b>Porteño 79-63</b> Náutico de Zárate · serie 2-0</li>
+              <li><b>Riberas 88-81</b> Los Indios · serie 2-0</li>
+              <li><b>Kimberley 90-87</b> Alumni · serie 2-0</li>
+            </ul>
+            <p><b>29/11:</b> Sacachispas–Defensores y Argentino–Náutico SP definen sus series; horarios según organización.</p>
             <div className="federal-calendar-divider"/>
             <strong className="federal-calendar-label">R8 · DEFINICIÓN DE LAS 4 PLAZAS</strong>
             <p><b>4/12:</b> primeros partidos · <b>11/12:</b> segundos · <b>12/12:</b> terceros, si hacen falta.</p>
@@ -145,16 +155,16 @@ export default function LigaFederal() {
           <div className="federal-calendar-body">
             <div className="federal-series">
               <strong>Unión de San Guillermo vs. Almafuerte</strong>
-              <span className="federal-series-status">Unión de San Guillermo lidera 1-0 · marcador no consignado</span>
-              <p><b>27/11:</b> Juego 2 en Las Varillas</p>
-              <p><b>29/11:</b> Juego 3 en San Guillermo, si hace falta</p>
+              <span className="federal-series-status">Unión de San Guillermo clasificado · serie 2-0</span>
+              <p>Juego 2: Unión 76-56 Almafuerte, en Las Varillas (28/11)</p>
             </div>
             <div className="federal-calendar-divider"/>
             <div className="federal-series">
               <strong>El Tala vs. 9 de Julio de Morteros</strong>
-              <span className="federal-series-status">El Tala lidera 1-0 · ganó 79-75</span>
-              <p><b>27/11:</b> Juego 2 en Morteros</p>
-              <p><b>29/11:</b> Juego 3 en San Francisco, si hace falta</p>
+              <span className="federal-series-status">Serie igualada 1-1</span>
+              <p>Juego 1: El Tala 79-75</p>
+              <p>Juego 2: 9 de Julio de Morteros 70-57 (28/11)</p>
+              <p><b>29/11 · 20:00:</b> Juego 3 en San Francisco. El ganador clasifica.</p>
             </div>
             <small>El ganador de cada serie obtiene una plaza para la Liga Federal 2027.</small>
           </div>
@@ -165,16 +175,16 @@ export default function LigaFederal() {
           <div className="federal-calendar-body">
             <div className="federal-series">
               <strong>CAPRI vs. Bartolomé Mitre</strong>
-              <span className="federal-series-status">CAPRI lidera 1-0 · ganó 85-39</span>
-              <p><b>27/11:</b> Juego 2 en cancha de Mitre</p>
+              <span className="federal-series-status">CAPRI clasificado · serie 2-0</span>
+              <p>Juego 1: CAPRI 85-39 Mitre · Juego 2: CAPRI 74-71 Mitre (28/11)</p>
             </div>
             <div className="federal-calendar-divider"/>
             <div className="federal-series">
               <strong>Tokio vs. Oberá Tenis Club</strong>
-              <span className="federal-series-status">Tokio lidera 1-0 · ganó 80-58</span>
-              <p><b>27/11:</b> Juego 2 en Oberá</p>
+              <span className="federal-series-status">Tokio clasificado · serie 2-0</span>
+              <p>Juego 1: Tokio 80-58 Oberá · Juego 2: Tokio 94-75 Oberá (28/11)</p>
             </div>
-            <p><b>29/11:</b> terceros partidos, si hacen falta. Horarios a confirmar.</p>
+            <p>Tokio y CAPRI disputarán la final del Pre Federal misionero; ambos ya tienen asegurada su plaza en la Liga Federal 2027.</p>
             <small>Los ganadores de ambas semifinales consiguen las plazas misioneras para la Liga Federal 2027.</small>
           </div>
         </article>
@@ -199,12 +209,12 @@ export default function LigaFederal() {
           </div>
         </article>
       </div>
-      <p className="federal-calendar-footnote">Información relevada al 23/11/2026. Este calendario es estático y no se actualiza automáticamente. Resultados y fechas podrán corregirse cuando LNA realice un nuevo relevamiento manual.</p>
+      <p className="federal-calendar-footnote">Información relevada al 29/11/2026. Calendario y resultados sujetos a confirmación de las federaciones provinciales.</p>
     </section>
 
     <section className="federal-info">
       <div><span>FORMATO DE CLASIFICACIÓN</span><h2>EL TORNEO FEDERAL</h2><p>Las plazas provinciales se calculan sobre el 40% de los participantes de los respectivos Prefederales. La competencia nacional está prevista para febrero-junio de 2027.</p></div>
-      <div className="federal-info-note"><strong>RELEVAMIENTO PRELIMINAR · 23/11/2026</strong><p>Este listado no es una nómina oficial definitiva de la CAB. Se actualizará a medida que las federaciones provinciales confirmen plazas, repechajes y resultados.</p><small>Organismo: Confederación Argentina de Básquet (CAB).</small></div>
+      <div className="federal-info-note"><strong>RELEVAMIENTO PRELIMINAR · 29/11/2026</strong><p>Este listado no es una nómina oficial definitiva de la CAB. Se actualizará a medida que las federaciones provinciales confirmen plazas, repechajes y resultados.</p><small>Organismo: Confederación Argentina de Básquet (CAB).</small></div>
     </section>
     <footer className="federal-disclaimer">Los escudos oficiales se muestran en los equipos cuyos archivos fueron incorporados; los demás identificadores son provisorios.</footer>
   </main>;
