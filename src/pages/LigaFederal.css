@@ -62,3 +62,13 @@
 .federal-scoreline b{font-size:22px;color:#fff;font-variant-numeric:tabular-nums}
 .federal-scoreline span{font-size:8px;color:#9eb0c0;font-weight:900;letter-spacing:.7px}
 @media(max-width:700px){.federal-match-list{grid-template-columns:1fr}.federal-match-card{padding:11px}.federal-match-teams{font-size:11px}}
+
+
+/* Escudos completos: el recorte se reserva exclusivamente al sprite compartido de Misiones */
+.federal-logo-frame{width:42px;height:42px;flex:0 0 42px;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:2px;border-radius:9px;background:#fff}
+.federal-logo-frame .federal-team-logo{display:block;width:100%;height:100%;max-width:100%;object-fit:contain;object-position:center;transform:none}
+.federal-logo-crop{width:42px;height:42px;flex:0 0 42px;display:block;overflow:hidden;position:relative;background:#fff;border-radius:9px}
+.federal-logo-crop .federal-team-logo{width:200%;height:100%;max-width:none;object-fit:cover}
+.federal-logo-crop.is-tokio .federal-team-logo{object-position:left center;transform:translateX(0)}
+.federal-logo-crop.is-capri .federal-team-logo{object-position:right center;transform:translateX(-50%)}
+.federal-team-row{gap:12px}
