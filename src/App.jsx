@@ -130,10 +130,19 @@ function AnimatedRoutes({ selectedTournament, onTournamentChange }) {
   );
 }
 
+function isDocumentReload() {
+  try {
+    return performance.getEntriesByType("navigation")[0]?.type === "reload";
+  } catch {
+    return false;
+  }
+}
+
 function readSelectedTournament() {
+  // En un inicio nuevo, la app siempre arranca en LNB.
+  // En una recarga (F5 / reload de la PWA), conserva la competencia elegida.
+  if (!isDocumentReload()) return "lnb";
   const valid = value => ["lnb", "lab", "federal"].includes(value);
-  // localStorage conserva la competencia entre recargas y nuevas pestañas.
-  // sessionStorage queda como respaldo para navegadores con restricciones.
   try {
     const saved = localStorage.getItem("lna-selected-tournament");
     if (valid(saved)) return saved;
@@ -144,7 +153,7 @@ function readSelectedTournament() {
     const saved = sessionStorage.getItem("lna-selected-tournament");
     if (valid(saved)) return saved;
   } catch {
-    // Si ambos almacenamientos están bloqueados, se usa LNB como valor inicial.
+    // Se usa LNB como valor inicial seguro.
   }
   return "lnb";
 }
@@ -155,29 +164,25 @@ function AppContent() {
   const location = useLocation();
   const routeRestoreAttempted = useRef(false);
 
-  // Recordar también la sección visitada, no solamente el torneo seleccionado.
+  // Inicio nuevo: abrir siempre la portada LNB. Las recargas conservan
+  // la URL actual, por lo que F5 no altera la sección en la que estaba el usuario.
   useEffect(() => {
-    if (!routeRestoreAttempted.current) {
-      routeRestoreAttempted.current = true;
-      if (location.pathname === "/" && selectedTournament !== "federal") {
-        try {
-          const savedRoute = localStorage.getItem("lna-last-route");
-          if (savedRoute && savedRoute.startsWith("/") && !savedRoute.startsWith("/invitacion")) {
-            navigate(savedRoute, { replace: true });
-            return;
-          }
-        } catch {
-          // Si el almacenamiento está bloqueado, se conserva la portada.
-        }
-      }
-    }
+    if (routeRestoreAttempted.current) return;
+    routeRestoreAttempted.current = true;
 
-    try {
-      localStorage.setItem("lna-last-route", location.pathname + location.search);
-    } catch {
-      // La navegación sigue funcionando aunque no se pueda recordar la sección.
+    const isInvitation = location.pathname.startsWith("/invitacion");
+    if (!isDocumentReload() && !isInvitation) {
+      try {
+        localStorage.setItem("lna-selected-tournament", "lnb");
+        sessionStorage.setItem("lna-selected-tournament", "lnb");
+        localStorage.removeItem("lna-last-route");
+      } catch {
+        // La navegación inicial no depende del almacenamiento.
+      }
+      if (location.pathname !== "/") navigate("/", { replace: true });
+      if (selectedTournament !== "lnb") setSelectedTournament("lnb");
     }
-  }, [location.pathname, location.search, selectedTournament, navigate]);
+  }, [location.pathname, selectedTournament, navigate]);
 
   const changeTournament = (tournament) => {
     const nextTournament = ["lnb", "lab", "federal"].includes(tournament) ? tournament : "lnb";
