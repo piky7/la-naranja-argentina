@@ -3,7 +3,7 @@
   "season": "2026-2027",
   "source": "Liga Nacional oficial",
   "sourceUrl": "https://www.laliganacional.com.ar/laligaargentina/fixture?handler=ProximosPartidos&fechaInicio=2026-09-01&fechaFin=2027-06-30",
-  "importedAt": "2026-11-29T00:10:11.555Z",
+  "importedAt": "2026-11-29T02:19:10.898Z",
   "range": {
     "start": "2026-09-01",
     "end": "2027-06-30"
@@ -4553,12 +4553,13 @@
         "url": "https://www.laliganacional.com.ar/laligaargentina/equipo/2371/112530/villa-mitre-bb/inicio",
         "crestUrl": "https://www.laliganacional.com.ar/escudos/2371/112530"
       },
-      "homeScore": 4,
-      "awayScore": 10,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "homeScore": 81,
+      "awayScore": 79,
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2mdLuGFS55iAn_0eOwjVTkYmEOWyXuVOQCVGCUIRGuzwUcMLEjz0npw==/centenario-vt-vs-villa-mitre-bb",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-11-29T02:19:09.598Z"
     },
     {
       "id": "v2pik2nIeuSUY_bp8sl4F8NsP4NzLn3gzop4euEumKqciTP07CqpXbjg==",
@@ -16591,6 +16592,6 @@
       "source": "Liga Nacional oficial"
     }
   ],
-  "finished": 136,
-  "pending": 403
+  "finished": 137,
+  "pending": 402
 }
