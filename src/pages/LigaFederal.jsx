@@ -43,8 +43,8 @@ const teamLogos = {
   "Sparta de Villa María": "/federal-team-logos/sparta-villa-maria.webp",
   "Matienzo de Córdoba": "/federal-team-logos/matienzo-cordoba.webp",
   "Unión Central de Villa María": "/federal-team-logos/union-central-villa-maria.webp",
-  "Tokio de Posadas": "",
-  "CAPRI de Posadas": "",
+  "Tokio de Posadas": "https://metagoles.net/wp-content/uploads/2025/04/9599-TOK-x-CAP.png",
+  "CAPRI de Posadas": "https://metagoles.net/wp-content/uploads/2025/04/9599-TOK-x-CAP.png",
   "Unión de San Guillermo": "",
   "Deportivo Roca": "/federal-team-logos/deportivo-roca.webp",
   "Centro Español de Plottier": "/federal-team-logos/centro-espanol-plottier.webp",
@@ -60,7 +60,7 @@ const pending = [
 
 function Shield({ name, color }) {
   const logo = teamLogos[name];
-  if (logo) return <img className="federal-team-logo" src={logo} alt={"Escudo de " + name} loading="lazy" decoding="async"/>
+  if (logo) return <span className={"federal-logo-crop " + (name.startsWith("Tokio") ? "is-tokio" : "is-capri")}><img className="federal-team-logo" src={logo} alt={"Escudo de " + name} loading="lazy" decoding="async"/></span>
   const initials = name.split(/\s+/).filter(Boolean).slice(0,3).map(word => word[0]).join("").toUpperCase();
   return <svg className="federal-team-shield" viewBox="0 0 56 64" role="img" aria-label={"Identificador provisorio de " + name}>
     <path d="M5 4H51V36Q49 50 28 60Q7 50 5 36Z" fill="#0d1b29" stroke={color} strokeWidth="2.5"/>
@@ -126,23 +126,22 @@ export default function LigaFederal() {
           <div className="federal-calendar-body">
             <strong className="federal-calendar-label">R16 · SEGUNDOS PARTIDOS</strong>
             <p>Viernes 28 de noviembre</p>
-            <strong className="federal-calendar-label">RESULTADOS · JUEGO 1</strong>
-            <ul>
-              <li><b>Independiente de Tandil 70-64</b> Unión y Progreso</li>
-              <li><b>Kimberley 80-64</b> Alumni de Orense</li>
-              <li><b>Riberas del Paraná 85-69</b> Los Indios de Junín</li>
-              <li><b>Defensores de Belgrano 66-60</b> Sacachispas</li>
-              <li><b>Argentino de Pergamino 66-65</b> Náutico de San Pedro</li>
-              <li><b>Porteño de Chacabuco 82-64</b> Náutico de Zárate</li>
-            </ul>
-            <strong className="federal-calendar-label">RESULTADOS · JUEGO 2</strong>
-            <ul>
-              <li><b>Independiente 92-82</b> Unión y Progreso · serie 2-0</li>
-              <li><b>Porteño 79-63</b> Náutico de Zárate · serie 2-0</li>
-              <li><b>Riberas 88-81</b> Los Indios · serie 2-0</li>
-              <li><b>Kimberley 90-87</b> Alumni · serie 2-0</li>
-            </ul>
-            <p><b>29/11:</b> Sacachispas–Defensores y Argentino–Náutico SP definen sus series; horarios según organización.</p>
+            <strong className="federal-calendar-label">SERIES · RESULTADOS Y ESTADO</strong>
+            <div className="federal-match-list">
+              {[
+                {a:"Independiente",b:"Unión y Progreso",s1:"70–64",s2:"92–82",series:"2–0",state:"Clasificó a R8"},
+                {a:"Kimberley",b:"Alumni",s1:"80–64",s2:"90–87",series:"2–0",state:"Clasificó a R8"},
+                {a:"Riberas del Paraná",b:"Los Indios",s1:"85–69",s2:"88–81",series:"2–0",state:"Clasificó a R8"},
+                {a:"Porteño",b:"Náutico de Zárate",s1:"82–64",s2:"79–63",series:"2–0",state:"Clasificó a R8"},
+                {a:"Defensores de Belgrano",b:"Sacachispas",s1:"66–60",s2:"—",series:"1–0",state:"Juego 2 pendiente"},
+                {a:"Argentino de Pergamino",b:"Náutico de San Pedro",s1:"66–65",s2:"—",series:"1–0",state:"Juego 2 pendiente"}
+              ].map(match=><div className="federal-match-card" key={match.a}>
+                <div className="federal-match-teams"><b>{match.a}</b><b>{match.b}</b></div>
+                <div className="federal-match-scores"><span>{match.s1}</span><span>{match.s2}</span></div>
+                <div className="federal-match-meta"><strong>Serie {match.series}</strong><span>{match.state}</span></div>
+              </div>)}
+            </div>
+            <div className="federal-next-game"><span>PRÓXIMA DEFINICIÓN</span><b>Defensores–Sacachispas · Argentino–Náutico SP</b><small>29/11 · horarios a confirmar por la organización</small></div>
             <div className="federal-calendar-divider"/>
             <strong className="federal-calendar-label">R8 · DEFINICIÓN DE LAS 4 PLAZAS</strong>
             <p><b>4/12:</b> primeros partidos · <b>11/12:</b> segundos · <b>12/12:</b> terceros, si hacen falta.</p>
@@ -156,7 +155,7 @@ export default function LigaFederal() {
             <div className="federal-series">
               <strong>Unión de San Guillermo vs. Almafuerte</strong>
               <span className="federal-series-status">Unión de San Guillermo clasificado · serie 2-0</span>
-              <p>Juego 2: Unión 76-56 Almafuerte, en Las Varillas (28/11)</p>
+              <p className="federal-scoreline"><b>76</b><span>FINAL · JUEGO 2</span><b>56</b></p><p>Unión cerró la serie 2-0 en Las Varillas (28/11).</p>
             </div>
             <div className="federal-calendar-divider"/>
             <div className="federal-series">
@@ -176,13 +175,13 @@ export default function LigaFederal() {
             <div className="federal-series">
               <strong>CAPRI vs. Bartolomé Mitre</strong>
               <span className="federal-series-status">CAPRI clasificado · serie 2-0</span>
-              <p>Juego 1: CAPRI 85-39 Mitre · Juego 2: CAPRI 74-71 Mitre (28/11)</p>
+              <div className="federal-game-result"><span>J1</span><b>CAPRI 85–39 Mitre</b></div><div className="federal-game-result"><span>J2 · 28/11</span><b>CAPRI 74–71 Mitre</b></div><div className="federal-series-progress"><b>2 – 0</b><span>CAPRI CLASIFICADO</span></div>
             </div>
             <div className="federal-calendar-divider"/>
             <div className="federal-series">
               <strong>Tokio vs. Oberá Tenis Club</strong>
               <span className="federal-series-status">Tokio clasificado · serie 2-0</span>
-              <p>Juego 1: Tokio 80-58 Oberá · Juego 2: Tokio 94-75 Oberá (28/11)</p>
+              <div className="federal-game-result"><span>J1</span><b>Tokio 80–58 Oberá</b></div><div className="federal-game-result"><span>J2 · 28/11</span><b>Tokio 94–75 Oberá</b></div><div className="federal-series-progress"><b>2 – 0</b><span>TOKIO CLASIFICADO</span></div>
             </div>
             <p>Tokio y CAPRI disputarán la final del Pre Federal misionero; ambos ya tienen asegurada su plaza en la Liga Federal 2027.</p>
             <small>Los ganadores de ambas semifinales consiguen las plazas misioneras para la Liga Federal 2027.</small>
