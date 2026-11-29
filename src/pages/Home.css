@@ -11470,3 +11470,81 @@
     radial-gradient(ellipse at 88% 0%, rgba(255, 145, 44, .09), transparent 54%),
     linear-gradient(110deg, rgba(17, 43, 62, .97), rgba(10, 23, 36, .94));
 }
+
+
+/* =========================================
+   PROFUNDIDAD PREMIUM LNA — HOME
+   Mantiene estructura, dimensiones y contenido.
+   ========================================= */
+.home-panel {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 4% 0%, rgba(28, 91, 132, 0.16), transparent 43%),
+    linear-gradient(145deg, rgba(16, 39, 58, 0.98) 0%, rgba(7, 20, 32, 0.99) 58%, rgba(8, 17, 28, 1) 100%);
+  border: 1px solid rgba(242, 138, 36, 0.58);
+  box-shadow:
+    0 2px 0 rgba(255, 255, 255, 0.035) inset,
+    0 0 0 1px rgba(72, 139, 183, 0.08),
+    0 10px 26px rgba(0, 0, 0, 0.38),
+    0 22px 46px rgba(0, 0, 0, 0.24),
+    0 0 20px rgba(19, 91, 145, 0.10);
+}
+
+.home-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(90deg,
+    rgba(255, 166, 73, 0.72),
+    rgba(255, 255, 255, 0.18) 32%,
+    rgba(93, 164, 218, 0.32) 72%,
+    rgba(255, 166, 73, 0.42));
+}
+
+.home-panel-header {
+  position: relative;
+  background:
+    linear-gradient(112deg, rgba(25, 63, 88, 0.72), rgba(10, 27, 43, 0.88) 70%),
+    var(--sports-panel-header);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.035) inset;
+}
+
+.standings-panel,
+.fixture-panel {
+  box-shadow:
+    0 2px 0 rgba(255, 255, 255, 0.04) inset,
+    0 0 0 1px rgba(242, 138, 36, 0.07),
+    0 12px 30px rgba(0, 0, 0, 0.42),
+    0 24px 52px rgba(0, 0, 0, 0.24),
+    0 0 22px rgba(17, 91, 146, 0.12);
+}
+
+.fixture-date-navigation {
+  background:
+    linear-gradient(105deg, rgba(20, 49, 70, 0.88), rgba(8, 23, 37, 0.96));
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.035) inset;
+}
+
+.standings-table-header {
+  background: linear-gradient(90deg, rgba(4, 13, 22, 0.96), rgba(13, 28, 42, 0.96));
+}
+
+.home-no-games {
+  background:
+    radial-gradient(ellipse at 50% 42%, rgba(24, 77, 113, 0.12), transparent 62%);
+}
+
+@media (max-width: 700px) {
+  .home-panel {
+    box-shadow:
+      0 2px 0 rgba(255, 255, 255, 0.035) inset,
+      0 0 0 1px rgba(72, 139, 183, 0.08),
+      0 9px 22px rgba(0, 0, 0, 0.42),
+      0 18px 36px rgba(0, 0, 0, 0.22),
+      0 0 16px rgba(19, 91, 145, 0.10);
+  }
+}
