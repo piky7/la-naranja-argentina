@@ -141,7 +141,7 @@ export default function LigaFederal() {
                 <div className="federal-match-meta"><strong>Serie {match.series}</strong><span>{match.state}</span></div>
               </div>)}
             </div>
-            <div className="federal-next-game"><span>PRÓXIMA DEFINICIÓN</span><b>Defensores–Sacachispas · Argentino–Náutico SP</b><small>29/11 · horarios a confirmar por la organización</small></div>
+            <div className="federal-next-game"><span>PRÓXIMA DEFINICIÓN</span><b>Defensores–Sacachispas · Argentino–Náutico SP</b><small>29/11 · partidos de definición · resultados pendientes de publicación</small></div>
             <div className="federal-calendar-divider"/>
             <strong className="federal-calendar-label">R8 · DEFINICIÓN DE LAS 4 PLAZAS</strong>
             <p><b>4/12:</b> primeros partidos · <b>11/12:</b> segundos · <b>12/12:</b> terceros, si hacen falta.</p>
