@@ -3,7 +3,7 @@
   "season": "2026-2027",
   "source": "Liga Nacional oficial",
   "sourceUrl": "https://www.laliganacional.com.ar/laligaargentina/fixture?handler=ProximosPartidos&fechaInicio=2026-09-01&fechaFin=2027-06-30",
-  "importedAt": "2026-11-29T02:19:10.898Z",
+  "importedAt": "2026-11-29T02:39:07.072Z",
   "range": {
     "start": "2026-09-01",
     "end": "2027-06-30"
@@ -4584,12 +4584,13 @@
         "url": "https://www.laliganacional.com.ar/laligaargentina/equipo/2173/114689/dep-viedma/inicio",
         "crestUrl": "https://www.laliganacional.com.ar/escudos/2173/114689"
       },
-      "homeScore": 0,
-      "awayScore": 0,
-      "status": "scheduled",
-      "statusSource": "score_presence_only",
+      "homeScore": 96,
+      "awayScore": 102,
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2pik2nIeuSUY_bp8sl4F8NsP4NzLn3gzop4euEumKqciTP07CqpXbjg==/union-mdp-vs-dep-viedma",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-11-29T02:39:05.285Z"
     },
     {
       "id": "v2jDlpsk8axJfcqjaruW_Mu9P-KQpqxC7hAXnd8Gh9arY7i8e91PCi1w==",
@@ -16592,6 +16593,6 @@
       "source": "Liga Nacional oficial"
     }
   ],
-  "finished": 137,
-  "pending": 402
+  "finished": 138,
+  "pending": 401
 }
