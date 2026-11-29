@@ -36,3 +36,29 @@
 .federal-series-status{display:inline-block;margin:5px 0;color:#54cb97;font-size:9px;font-weight:800}
 .federal-calendar-footnote{margin:13px 2px 0;color:#74899c;font-size:9px;line-height:1.5}
 @media(max-width:700px){.federal-calendar-grid{grid-template-columns:1fr;gap:10px}.federal-calendar-card>header{padding:12px 13px}.federal-calendar-body{padding:12px 13px}.federal-calendar-card>header h3{font-size:15px}}
+
+/* Fichas de resultados y series */
+.federal-logo-crop{width:36px;height:36px;flex:0 0 36px;display:block;overflow:hidden;position:relative;background:#fff;border-radius:8px}
+.federal-logo-crop .federal-team-logo{width:200%;height:100%;max-width:none;object-fit:cover}
+.federal-logo-crop.is-tokio .federal-team-logo{object-position:left center;transform:translateX(0)}
+.federal-logo-crop.is-capri .federal-team-logo{object-position:right center;transform:translateX(-50%)}
+.federal-match-list{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}
+.federal-match-card{padding:10px;border:1px solid #2a4053;border-radius:9px;background:#0a1723}
+.federal-match-teams{display:flex;flex-direction:column;gap:5px;color:#e7eef5;font-size:10px}
+.federal-match-scores{display:flex;gap:7px;margin:9px 0}
+.federal-match-scores span{flex:1;padding:6px 4px;border-radius:6px;background:#172a3b;color:#fff;text-align:center;font-size:15px;font-weight:950;font-variant-numeric:tabular-nums}
+.federal-match-meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:5px;padding-top:7px;border-top:1px solid #ffffff14}
+.federal-match-meta strong{color:#eeb45c;font-size:9px}.federal-match-meta span{color:#8fa5b8;font-size:8px}
+.federal-next-game{display:flex;flex-direction:column;gap:4px;margin-top:10px;padding:10px 11px;border:1px solid #d58b3544;border-radius:8px;background:#2a2118}
+.federal-next-game span{color:#eeb45c;font-size:8px;font-weight:950;letter-spacing:.9px}
+.federal-next-game b{color:#fff;font-size:12px}.federal-next-game small{color:#aeb9c4;font-size:9px}
+.federal-game-result{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid #ffffff12}
+.federal-game-result span{color:#8299ac;font-size:9px;font-weight:800}
+.federal-game-result b{color:#f0f5f9;font-size:11px;font-variant-numeric:tabular-nums}
+.federal-series-progress{display:flex;align-items:center;gap:10px;margin-top:8px;padding:8px 10px;border-radius:7px;background:#102a27}
+.federal-series-progress b{color:#51d39c;font-size:20px;font-weight:950;font-variant-numeric:tabular-nums}
+.federal-series-progress span{color:#9dd9c1;font-size:8px;font-weight:900;letter-spacing:.7px}
+.federal-scoreline{display:flex;align-items:center;justify-content:center;gap:18px;margin:10px 0!important;padding:10px;border-radius:8px;background:#14283a}
+.federal-scoreline b{font-size:22px;color:#fff;font-variant-numeric:tabular-nums}
+.federal-scoreline span{font-size:8px;color:#9eb0c0;font-weight:900;letter-spacing:.7px}
+@media(max-width:700px){.federal-match-list{grid-template-columns:1fr}.federal-match-card{padding:11px}.federal-match-teams{font-size:11px}}
