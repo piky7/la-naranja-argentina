@@ -18,6 +18,7 @@ import "./Home.css";
 import { getOfficialValuation } from "../utils/getOfficialValuation";
 import { teams, getMatchColorStyle } from "../data/teams";
 import { teamTitles } from "../data/teamTitles";
+import { teamTitleHistory } from "../data/teamTitleHistory";
 import { players } from "../data/players";
 import { matches } from "../data/matches";
 import { playerStats } from "../data/stats";
@@ -595,6 +596,7 @@ const navigate = useNavigate();
 
   const [selectedPlayer, setSelectedPlayer] =
     useState(null);
+  const [showHonoursModal, setShowHonoursModal] = useState(false);
 
   const [selectedMatch, setSelectedMatch] =
     useState(null);
@@ -897,7 +899,14 @@ const selectedUpcomingAwayTeam = selectedUpcomingMatch
 
           </div>
 
-          <div className="team-honours" aria-label={`Palmarés histórico de ${team.name}`}>
+          <div
+            className="team-honours"
+            role="button"
+            tabIndex={0}
+            aria-label={`Ver todos los títulos de ${team.name}`}
+            onClick={() => setShowHonoursModal(true)}
+            onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); setShowHonoursModal(true); } }}
+          >
             <div className="team-honours-heading">
               <span>🏆</span>
               <strong>PALMARÉS HISTÓRICO</strong>
@@ -1527,6 +1536,54 @@ const awayTeam = getTeam(match.awayTeam);
           POP-UP DEL JUGADOR
           MISMA ESTRUCTURA QUE ESTADÍSTICAS
           ========================================= */}
+
+      {showHonoursModal && createPortal(
+        <div className="team-honours-modal-overlay" onClick={() => setShowHonoursModal(false)}>
+          <section className="team-honours-modal" role="dialog" aria-modal="true" aria-labelledby="team-honours-modal-title" onClick={(event) => event.stopPropagation()}>
+            <header className="team-honours-modal-header">
+              <div>
+                <span>🏆 HISTORIA DEL CLUB</span>
+                <h2 id="team-honours-modal-title">Palmarés de {team.name}</h2>
+                <small>Conquistas oficiales registradas · hasta 2025/26</small>
+              </div>
+              <button type="button" className="team-honours-modal-close" aria-label="Cerrar" onClick={() => setShowHonoursModal(false)}>×</button>
+            </header>
+            <div className="team-honours-modal-body">
+              {[
+                ["ligaNacional", "Liga Nacional", "PRIMERA CATEGORÍA"],
+                ["segunda", "Segunda categoría", "LIGA B · TNA · LIGA ARGENTINA"],
+                ["tercera", "Tercera categoría", "LIGA B · TORNEO FEDERAL · LIGA FEDERAL"],
+                ["internacional", "Títulos internacionales", "COMPETENCIAS OFICIALES"],
+              ].map(([key, label, sublabel]) => {
+                const records = teamTitleHistory[teamId]?.[key] || [];
+                return (
+                  <section className="team-honours-history-group" key={key}>
+                    <div className="team-honours-history-heading">
+                      <div><span>{sublabel}</span><h3>{label}</h3></div>
+                      <strong>{records.length}</strong>
+                    </div>
+                    {records.length ? (
+                      <div className="team-honours-history-list">
+                        {records.map((record, index) => (
+                          <article className="team-honours-history-entry" key={key + "-" + record.season + "-" + index}>
+                            <strong>{record.season}</strong>
+                            <div><b>{record.tournament}</b>{record.detail && <p>{record.detail}</p>}</div>
+                            <span>🏆</span>
+                          </article>
+                        ))}
+                      </div>
+                    ) : (
+                      <p className="team-honours-history-empty">No registra títulos en esta categoría dentro del criterio histórico utilizado.</p>
+                    )}
+                  </section>
+                );
+              })}
+              <p className="team-honours-history-note">Se contabilizan títulos oficiales de primera, segunda y tercera categoría e internacionales. No se incluyen copas nacionales, amistosos ni torneos formativos.</p>
+            </div>
+          </section>
+        </div>,
+        document.body
+      )}
 
       {selectedPlayer && (
         <PlayerModal
