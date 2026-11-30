@@ -904,14 +904,7 @@ const selectedUpcomingAwayTeam = selectedUpcomingMatch
 
           </div>
 
-          <div
-            className="team-honours"
-            role="button"
-            tabIndex={0}
-            aria-label={`Ver todos los títulos de ${team.name}`}
-            onClick={() => setShowHonoursModal(true)}
-            onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); setShowHonoursModal(true); } }}
-          >
+          <div className="team-honours">
             <div className="team-honours-heading">
               <span>🏆</span>
               <strong>PALMARÉS HISTÓRICO</strong>
@@ -933,7 +926,7 @@ const selectedUpcomingAwayTeam = selectedUpcomingMatch
                 <span>🏆 TOTAL DE TÍTULOS</span>
                 <strong>{totalHonours}<i aria-hidden="true">›</i></strong>
               </button>
-              <button type="button" className="team-honours-item team-honours-relegations" title="Ver el detalle histórico de descensos" onClick={() => setShowRelegationsModal(true)}>
+              <button type="button" className="team-honours-item team-honours-relegations" title="Ver el detalle histórico de descensos" onClick={(event) => { event.stopPropagation(); setShowRelegationsModal(true); }}>
                 <span>↓↓ TOTAL DE DESCENSOS</span>
                 <strong>{totalRelegations == null ? "—" : totalRelegations}<i aria-hidden="true">›</i></strong>
               </button>
