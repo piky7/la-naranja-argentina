@@ -3327,3 +3327,87 @@
     background: #1b344a;
   }
 }
+
+
+/* Ajuste fino del plantel móvil: lista compacta, sin aspecto de tarjetas grandes. */
+@media (max-width: 600px) {
+  .team-page .team-roster-table {
+    border: 1px solid #2d4357;
+    border-radius: 13px;
+    background: #0c1926;
+    box-shadow: 0 8px 22px rgba(0,0,0,.12);
+  }
+  .team-page .team-roster-row {
+    grid-template-columns: repeat(6, minmax(0,1fr));
+    align-content: center;
+    padding: 9px 9px 8px;
+    row-gap: 0;
+    min-height: 0;
+    background: #0e1d2b;
+  }
+  .team-page .team-roster-row:nth-child(even) {
+    background: #102131;
+  }
+  .team-page .team-roster-row .team-roster-name {
+    grid-column: 1 / 5;
+    align-items: center;
+    min-height: 30px;
+    padding: 0 0 7px;
+    gap: 7px;
+  }
+  .team-page .team-roster-row .team-roster-crest {
+    flex: 0 0 23px;
+    width: 23px;
+    height: 23px;
+    filter: drop-shadow(0 1px 2px rgba(0,0,0,.35));
+  }
+  .team-page .team-roster-row .team-roster-name > span {
+    font-size: 11px;
+    line-height: 1.15;
+    letter-spacing: -.1px;
+  }
+  .team-page .team-roster-row .team-roster-pos {
+    grid-column: 5 / 7;
+    align-self: center;
+    margin-bottom: 7px;
+    padding: 4px 7px;
+    border-color: #30465b;
+    background: #172b3d;
+    color: #a9bacb;
+    font-size: 8px;
+    font-weight: 700;
+  }
+  .team-page .team-roster-row > span:nth-child(n+3) {
+    gap: 3px;
+    padding: 3px 0 1px;
+    font-size: 10px;
+    line-height: 1.1;
+    font-weight: 650;
+  }
+  .team-page .team-roster-row > span:nth-child(n+3)::before {
+    font-size: 7px;
+    line-height: 1;
+    letter-spacing: .35px;
+  }
+  .team-page .team-roster-row .team-roster-min,
+  .team-page .team-roster-row .team-roster-val {
+    color: #f59a43;
+  }
+  .team-page .team-roster-row:focus-visible {
+    outline: 2px solid #f58220;
+    outline-offset: -3px;
+  }
+}
+
+@media (max-width: 380px) {
+  .team-page .team-roster-row {
+    padding-right: 6px;
+    padding-left: 6px;
+  }
+  .team-page .team-roster-row .team-roster-name > span {
+    font-size: 10px;
+  }
+  .team-page .team-roster-row > span:nth-child(n+3) {
+    font-size: 9px;
+  }
+}
