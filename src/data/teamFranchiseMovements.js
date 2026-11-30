@@ -10,6 +10,9 @@ export const teamFranchiseMovements = {
     ],
   },
   ferro: {
+    purchases: [
+      { season: "2015/16", category: "Liga Nacional", from: "Ciclista Juninense", detail: "Compró la plaza para regresar a la máxima categoría después de 11 temporadas; el acuerdo se concretó en julio de 2015." },
+    ],
     sales: [
       { season: "2006", category: "TNA", to: "Olímpico de La Banda", detail: "Vendió su plaza luego de dos temporadas en el TNA, por dificultades económicas." },
     ],
