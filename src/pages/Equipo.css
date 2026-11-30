@@ -3411,3 +3411,113 @@
     font-size: 9px;
   }
 }
+
+
+/* Restaurar presentación original de la tabla del plantel.
+   Se revierte únicamente el rediseño móvil de filas tipo ficha. */
+.team-page .team-roster-table {
+  overflow: hidden;
+  background: linear-gradient(135deg, #0c1a29, #0b1520);
+  border: 1px solid #ed7e1a;
+  border-radius: 12px;
+}
+.team-page .team-roster-head {
+  display: grid;
+  background: #201b1a;
+  border-bottom: 1px solid #ef851f;
+}
+.team-page .team-roster-row {
+  display: grid;
+  min-height: 54px;
+  border: 0;
+  border-bottom: 1px solid #2b3c4c;
+  border-radius: 0;
+  text-align: left;
+}
+.team-page .team-roster-row:nth-child(even) { background: #ffffff05; }
+.team-page .team-roster-name {
+  display: flex;
+  grid-column: auto;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 0;
+  text-align: left;
+}
+.team-page .team-roster-name > span {
+  overflow: hidden;
+  color: #fff;
+  font-size: inherit;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.team-page .team-roster-crest {
+  flex: none;
+  width: 25px;
+  height: 25px;
+  object-fit: contain;
+}
+.team-page .team-roster-pos {
+  grid-column: auto;
+  justify-self: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--sports-text-soft);
+  font-size: 10px;
+}
+.team-page .team-roster-row > span:nth-child(n+3)::before {
+  content: none;
+  display: none;
+}
+.team-page .team-roster-row > span:nth-child(n+3) {
+  display: block;
+  padding: 0;
+  text-align: center;
+  font-size: inherit;
+  line-height: normal;
+  font-weight: inherit;
+}
+.team-page .team-roster-val {
+  color: #ff9a32;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.team-page .team-roster-min {
+  color: #ff9a32;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 600px) {
+  .team-page .team-roster-head,
+  .team-page .team-roster-row {
+    display: grid;
+    grid-template-columns: minmax(0,2.6fr) minmax(0,.7fr) 19px 26px 26px 26px 36px 27px;
+    align-items: center;
+    gap: 2px;
+    padding: 9px 4px;
+  }
+  .team-page .team-roster-head {
+    font-size: 8px;
+  }
+  .team-page .team-roster-row {
+    min-height: 46px;
+    font-size: 9px;
+  }
+  .team-page .team-roster-name { gap: 4px; }
+  .team-page .team-roster-crest { width: 19px; height: 19px; }
+  .team-page .team-roster-pos { font-size: 8px; }
+  .team-page .team-roster-row > span:nth-child(n+3) {
+    display: block;
+    padding: 0;
+    font-size: 9px;
+  }
+  .team-page .team-roster-row > span:nth-child(n+3)::before {
+    content: none;
+    display: none;
+  }
+}
