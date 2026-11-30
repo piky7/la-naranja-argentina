@@ -20,6 +20,7 @@ import { teams, getMatchColorStyle } from "../data/teams";
 import { teamTitles } from "../data/teamTitles";
 import { teamTitleHistory } from "../data/teamTitleHistory";
 import { teamBestPerformances } from "../data/teamBestPerformances";
+import { teamBestPerformances } from "../data/teamBestPerformances";
 import { players } from "../data/players";
 import { matches } from "../data/matches";
 import { playerStats } from "../data/stats";
@@ -1557,12 +1558,12 @@ const awayTeam = getTeam(match.awayTeam);
                 ["internacional", "Competiciones internacionales", "TORNEOS CONTINENTALES OFICIALES"],
               ].map(([key, label, sublabel]) => {
                 const records = teamTitleHistory[teamId]?.[key] || [];
-                const best = records.length ? null : (teamBestPerformances[teamId]?.[key] || []);
+                const best = records.length ? [] : (teamBestPerformances[teamId]?.[key] || []);
                 return (
                   <section className="team-honours-history-group" key={key}>
                     <div className="team-honours-history-heading">
                       <div><span>{sublabel}</span><h3>{label}</h3></div>
-                      <strong>{records.length ? records.length : (best.length ? "—" : "0")}</strong>
+                      <strong>{records.length || (best.length ? "—" : "0")}</strong>
                     </div>
                     {records.length ? (
                       <div className="team-honours-history-list">
@@ -1579,10 +1580,7 @@ const awayTeam = getTeam(match.awayTeam);
                         {best.map((record, index) => (
                           <article className="team-honours-history-entry team-honours-best-entry" key={key + "-best-" + index}>
                             <strong>{record.season}</strong>
-                            <div>
-                              <b>{record.tournament}</b>
-                              <p><span className="team-honours-best-result">{record.result}</span>{record.detail ? " · " + record.detail : ""}</p>
-                            </div>
+                            <div><b>{record.tournament}</b><p><span className="team-honours-best-result">{record.result}</span>{record.detail ? " · " + record.detail : ""}</p></div>
                             <span aria-label="Mejor participación">★</span>
                           </article>
                         ))}
