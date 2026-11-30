@@ -4041,3 +4041,74 @@
   .team-page .team-shooting-detail { grid-template-columns: minmax(25px,1fr) 35px; gap: 4px; }
   .team-page .team-shooting-detail > small { font-size: 8px; }
 }
+
+
+/* Palmarés estático del club: los valores vienen del módulo local teamTitles.js. */
+.team-page .team-honours {
+  position: relative;
+  z-index: 1;
+  margin: 20px 0 0 0;
+  padding: 12px 14px 13px;
+  border: 1px solid rgba(111,139,164,.32);
+  border-radius: 14px;
+  background: linear-gradient(110deg,rgba(13,29,43,.88),rgba(12,23,34,.78));
+  box-shadow: inset 0 1px rgba(255,255,255,.035);
+}
+.team-page .team-honours-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.team-page .team-honours-heading > span { font-size: 15px; }
+.team-page .team-honours-heading > strong {
+  color: #f58220;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+.team-page .team-honours-heading > small {
+  margin-left: auto;
+  color: #8194a7;
+  font-size: 9px;
+}
+.team-page .team-honours-grid {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 8px;
+}
+.team-page .team-honours-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+  padding: 9px 11px;
+  border: 1px solid rgba(75,102,126,.5);
+  border-radius: 10px;
+  background: rgba(22,43,61,.78);
+}
+.team-page .team-honours-item > span {
+  color: #bdcad7;
+  font-size: 9px;
+  font-weight: 850;
+  letter-spacing: .45px;
+  white-space: nowrap;
+}
+.team-page .team-honours-item > strong {
+  color: #ff963b;
+  font-size: 20px;
+  line-height: 1;
+  font-weight: 950;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 700px) {
+  .team-page .team-honours { margin-top: 14px; padding: 10px; border-radius: 12px; }
+  .team-page .team-honours-heading { margin-bottom: 8px; }
+  .team-page .team-honours-heading > strong { font-size: 10px; }
+  .team-page .team-honours-heading > small { font-size: 8px; }
+  .team-page .team-honours-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; }
+  .team-page .team-honours-item { padding: 8px 10px; }
+  .team-page .team-honours-item > span { font-size: 9px; }
+  .team-page .team-honours-item > strong { font-size: 19px; }
+}
