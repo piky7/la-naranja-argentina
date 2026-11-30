@@ -164,6 +164,16 @@ function AppContent() {
   const location = useLocation();
   const routeRestoreAttempted = useRef(false);
 
+  // GA4: enviar una vista por cada navegación interna de React Router.
+  useEffect(() => {
+    if (typeof window.gtag !== "function") return;
+    window.gtag("event", "page_view", {
+      page_path: location.pathname + location.search + location.hash,
+      page_location: window.location.href,
+      page_title: document.title,
+    });
+  }, [location.pathname, location.search, location.hash]);
+
   // Inicio nuevo: abrir siempre la portada LNB. Las recargas conservan
   // la URL actual, por lo que F5 no altera la sección en la que estaba el usuario.
   useEffect(() => {
