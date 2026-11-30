@@ -119,7 +119,7 @@
 @media(max-width:600px){
   .match-modal-overlay:has(> .match-modal-upcoming){
     display:flex!important;
-    align-items:flex-start!important;
+    align-items:center!important;
     justify-content:center!important;
     height:100dvh!important;
     min-height:100dvh!important;
@@ -133,7 +133,7 @@
     width:100%!important;
     max-width:520px!important;
     max-height:calc(100dvh - max(18px, env(safe-area-inset-top)) - max(20px, env(safe-area-inset-bottom)))!important;
-    margin:0 auto 12px!important;
+    margin:auto!important;
     overflow-y:auto!important;
     overscroll-behavior:contain;
   }
