@@ -20,6 +20,7 @@ import { teams, getMatchColorStyle } from "../data/teams";
 import { teamTitles } from "../data/teamTitles";
 import { teamTitleHistory } from "../data/teamTitleHistory";
 import { teamBestPerformances } from "../data/teamBestPerformances";
+import { teamNationalCups } from "../data/teamNationalCups";
 import { teamRelegations } from "../data/teamRelegations";
 import { teamFranchiseMovements } from "../data/teamFranchiseMovements";
 import { players } from "../data/players";
@@ -686,6 +687,7 @@ const goToTeam = (targetTeamId) => {
 
   const seasonCollective = getOfficialTeamSeasonStats(teamId);
   const honours = teamTitles[teamId] || { ligaNacional: 0, segunda: 0, tercera: 0, internacional: 0 };
+  const nationalCups = teamNationalCups[teamId] || { titles: [], best: [] };
   const totalHonours = honours.ligaNacional + honours.segunda + honours.tercera + honours.internacional;
   const relegations = teamRelegations[teamId];
   const franchiseMovements = teamFranchiseMovements[teamId] || {};
@@ -918,6 +920,7 @@ const selectedUpcomingAwayTeam = selectedUpcomingMatch
                 ["2.ª CAT.", honours.segunda, "Liga Argentina / TNA"],
                 ["3.ª CAT.", honours.tercera, "Liga Federal"],
                 ["INTERNAC.", honours.internacional, "Títulos internacionales"],
+                ["COPAS NAC.", nationalCups.titles.length, "Copas nacionales oficiales"],
               ].map(([label, count, description]) => (
                 <div className="team-honours-item" key={label} title={description}>
                   <span>{label}</span>
@@ -1593,6 +1596,35 @@ const awayTeam = getTeam(match.awayTeam);
                   </section>
                 );
               })}
+              <section className="team-honours-history-group" key="national-cups">
+                <div className="team-honours-history-heading">
+                  <div><span>TORNEOS OFICIALES DE LA ADC</span><h3>Copas nacionales</h3></div>
+                  <strong>{nationalCups.titles.length || "—"}</strong>
+                </div>
+                {nationalCups.titles.length ? (
+                  <div className="team-honours-history-list">
+                    {nationalCups.titles.map((record, index) => (
+                      <article className="team-honours-history-entry" key={"national-cup-" + record.season + "-" + index}>
+                        <strong>{record.season}</strong>
+                        <div><b>{record.tournament}</b>{record.detail && <p>{record.detail}</p>}</div>
+                        <span aria-label="Copa nacional obtenida">🏆</span>
+                      </article>
+                    ))}
+                  </div>
+                ) : nationalCups.best.length ? (
+                  <div className="team-honours-history-list">
+                    {nationalCups.best.map((record, index) => (
+                      <article className="team-honours-history-entry team-honours-best-entry" key={"national-cup-best-" + index}>
+                        <strong>{record.season}</strong>
+                        <div><b>{record.tournament}</b><p><span className="team-honours-best-result">{record.result}</span>{record.detail ? " · " + record.detail : ""}</p></div>
+                        <span aria-label="Mejor posición">★</span>
+                      </article>
+                    ))}
+                  </div>
+                ) : (
+                  <p className="team-honours-history-empty">Sin títulos ni una mejor posición histórica verificada para mostrar.</p>
+                )}
+              </section>
               {franchiseMovements.purchases?.length > 0 && (
                 <section className="team-franchise-history">
                   <div className="team-franchise-heading"><span>⇧</span><div><strong>PLAZAS ADQUIRIDAS</strong><small>Movimientos institucionales · no son títulos</small></div></div>
@@ -1607,7 +1639,7 @@ const awayTeam = getTeam(match.awayTeam);
                   </div>
                 </section>
               )}
-              <p className="team-honours-history-note">Los trofeos 🏆 representan campeonatos y son los únicos que cuentan en el total. Las estrellas ★ identifican mejores participaciones sin título. Las plazas adquiridas se informan por separado y no suman títulos. No se incluyen amistosos ni torneos formativos.</p>
+              <p className="team-honours-history-note">Los trofeos 🏆 representan campeonatos y son los únicos que cuentan en el total. Las estrellas ★ identifican mejores participaciones sin título. Las copas nacionales se detallan por separado y no se suman al total de títulos de liga. Las plazas adquiridas se informan por separado y no suman títulos. No se incluyen amistosos ni torneos formativos.</p>
             </div>
           </section>
         </div>,
