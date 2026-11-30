@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 
 const weekdays = ["L", "M", "M", "J", "V", "S", "D"];
 const toISO = (year, month, day) => `${year}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
@@ -7,6 +8,7 @@ export default function FixtureCalendar({ selectedDate, onSelect }) {
   const [open, setOpen] = useState(false);
   const [visibleMonth, setVisibleMonth] = useState(selectedDate.slice(0, 7));
   const rootRef = useRef(null);
+  const popoverRef = useRef(null);
 
   useEffect(() => {
     if (open) setVisibleMonth(selectedDate.slice(0, 7));
@@ -15,7 +17,9 @@ export default function FixtureCalendar({ selectedDate, onSelect }) {
   useEffect(() => {
     if (!open) return;
     const onPointerDown = (event) => {
-      if (!rootRef.current?.contains(event.target)) setOpen(false);
+      if (!rootRef.current?.contains(event.target) && !popoverRef.current?.contains(event.target)) {
+        setOpen(false);
+      }
     };
     const onKeyDown = (event) => {
       if (event.key === "Escape") setOpen(false);
@@ -60,35 +64,45 @@ export default function FixtureCalendar({ selectedDate, onSelect }) {
       >
         <strong>{label}</strong>
       </button>
-      {open && (
-        <div className="fixture-calendar-popover" role="dialog" aria-label="Calendario del fixture">
-          <div className="fixture-calendar-header">
-            <button type="button" onClick={() => changeMonth(-1)} aria-label="Mes anterior">‹</button>
-            <span>{monthLabel}</span>
-            <button type="button" onClick={() => changeMonth(1)} aria-label="Mes siguiente">›</button>
+      {open && createPortal(
+        <div className="fixture-calendar-portal" onClick={() => setOpen(false)}>
+          <div
+            className="fixture-calendar-popover"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Calendario del fixture"
+            ref={popoverRef}
+            onClick={(event) => event.stopPropagation()}
+          >
+            <div className="fixture-calendar-header">
+              <button type="button" onClick={() => changeMonth(-1)} aria-label="Mes anterior">‹</button>
+              <span>{monthLabel}</span>
+              <button type="button" onClick={() => changeMonth(1)} aria-label="Mes siguiente">›</button>
+            </div>
+            <div className="fixture-calendar-grid">
+              {weekdays.map((day, index) => <span className="fixture-calendar-weekday" key={index}>{day}</span>)}
+              {cells.map((day, index) => day === null
+                ? <span key={`empty-${index}`} />
+                : <button
+                    type="button"
+                    key={day}
+                    className={toISO(year, month - 1, day) === selectedDate ? "is-selected" : ""}
+                    onClick={() => {
+                      onSelect(toISO(year, month - 1, day));
+                      setOpen(false);
+                    }}
+                    aria-label={`${day} de ${monthLabel}`}
+                  >{day}</button>
+              )}
+            </div>
+            <button type="button" className="fixture-calendar-today" onClick={() => {
+              const now = new Date();
+              onSelect(toISO(now.getFullYear(), now.getMonth(), now.getDate()));
+              setOpen(false);
+            }}>Ir a hoy</button>
           </div>
-          <div className="fixture-calendar-grid">
-            {weekdays.map((day, index) => <span className="fixture-calendar-weekday" key={index}>{day}</span>)}
-            {cells.map((day, index) => day === null
-              ? <span key={`empty-${index}`} />
-              : <button
-                  type="button"
-                  key={day}
-                  className={toISO(year, month - 1, day) === selectedDate ? "is-selected" : ""}
-                  onClick={() => {
-                    onSelect(toISO(year, month - 1, day));
-                    setOpen(false);
-                  }}
-                  aria-label={`${day} de ${monthLabel}`}
-                >{day}</button>
-            )}
-          </div>
-          <button type="button" className="fixture-calendar-today" onClick={() => {
-            const now = new Date();
-            onSelect(toISO(now.getFullYear(), now.getMonth(), now.getDate()));
-            setOpen(false);
-          }}>Ir a hoy</button>
-        </div>
+        </div>,
+        document.body
       )}
     </div>
   );
