@@ -3591,3 +3591,280 @@
     display: none !important;
   }
 }
+
+
+/* Dashboard de estadísticas LNA: ataque, eficacia y juego colectivo. */
+.team-page .team-header-content {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+.team-page .team-header-info { flex: 1 1 auto; min-width: 0; }
+.team-page .team-header-info h1 { max-width: 100%; }
+.team-page .team-record-panel {
+  flex: 0 0 150px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 14px 12px;
+  border: 1px solid rgba(245,130,32,.62);
+  border-radius: 18px;
+  background: linear-gradient(145deg,rgba(17,34,49,.94),rgba(9,19,29,.96));
+  box-shadow: 0 8px 24px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.04);
+  text-align: center;
+}
+.team-page .team-record-panel > span {
+  color: #b9c5d1;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.1px;
+}
+.team-page .team-record-panel > strong {
+  margin-top: 3px;
+  color: #f5f7fa;
+  font-size: 31px;
+  line-height: 1.1;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+.team-page .team-record-divider {
+  width: 100%;
+  height: 1px;
+  margin: 8px 0 6px;
+  background: linear-gradient(90deg,transparent,rgba(245,130,32,.75),transparent);
+}
+.team-page .team-record-panel > b {
+  color: #ff963b;
+  font-size: 18px;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+.team-page .team-record-panel > small {
+  margin-top: 2px;
+  color: #b9c5d1;
+  font-size: 10px;
+}
+.team-page .team-season-stats-sport {
+  padding: 20px;
+  border: 1px solid #f58220;
+  border-radius: 20px;
+  background:
+    radial-gradient(ellipse at 100% 0%,rgba(23,58,86,.28),transparent 42%),
+    linear-gradient(145deg,#0c1c2a,#07131e);
+}
+.team-page .team-season-stats-sport .team-season-stats-heading {
+  margin-bottom: 15px;
+}
+.team-page .team-season-stats-sport .team-season-stats-eyebrow {
+  color: #f58220;
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: .7px;
+}
+.team-page .team-season-stats-sport .team-season-stats-games {
+  flex: 0 0 auto;
+  border: 1px solid #52687d;
+  border-radius: 20px;
+  padding: 7px 12px;
+  background: #0d1b29;
+  color: #c7d2df;
+  font-size: 11px;
+}
+.team-page .team-scoring-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 12px;
+}
+.team-page .team-scoring-card {
+  position: relative;
+  min-height: 132px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  padding: 17px 20px;
+  border: 1px solid #3b5a74;
+  border-radius: 18px;
+  background: linear-gradient(140deg,#17334a,#102438);
+}
+.team-page .team-scoring-card > span:first-child {
+  color: #c1cfdd;
+  font-size: 12px;
+  font-weight: 850;
+  letter-spacing: .6px;
+}
+.team-page .team-scoring-card > strong {
+  color: #f58220;
+  font-size: clamp(38px,4.2vw,52px);
+  font-weight: 950;
+  line-height: 1.08;
+  font-variant-numeric: tabular-nums;
+}
+.team-page .team-scoring-against > strong { color: #f4f7fa; }
+.team-page .team-scoring-card > small {
+  color: #c1cfdd;
+  font-size: 12px;
+}
+.team-page .team-scoring-mark {
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: rgba(190,210,228,.38);
+  font-size: 48px;
+  font-weight: 300;
+}
+.team-page .team-shooting-block,
+.team-page .team-collective-block {
+  margin-top: 17px;
+  padding-top: 15px;
+  border-top: 1px solid #385064;
+}
+.team-page .team-season-stats-sport .team-season-shooting-heading,
+.team-page .team-collective-block h3 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 13px;
+  color: #f1f4f8;
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: .35px;
+}
+.team-page .team-season-stats-sport .team-season-shooting-heading > span,
+.team-page .team-collective-block h3 > span {
+  color: #f58220;
+  font-size: 23px;
+  line-height: 1;
+}
+.team-page .team-shooting-bars {
+  display: grid;
+  gap: 11px;
+  padding: 0 3px;
+}
+.team-page .team-shooting-row {
+  display: grid;
+  grid-template-columns: minmax(125px,190px) minmax(80px,1fr) 65px;
+  align-items: center;
+  gap: 12px;
+}
+.team-page .team-shooting-label {
+  color: #e1e8ef;
+  font-size: 12px;
+}
+.team-page .team-shooting-track {
+  height: 12px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #263e53;
+  box-shadow: inset 0 1px 3px rgba(0,0,0,.3);
+}
+.team-page .team-shooting-track > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg,#f58220,#ffad43);
+  box-shadow: 0 0 12px rgba(245,130,32,.18);
+}
+.team-page .team-shooting-row > strong {
+  color: #ff922d;
+  font-size: 17px;
+  font-weight: 900;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.team-page .team-collective-block h3 { margin-bottom: 12px; }
+.team-page .team-collective-block h3 small {
+  color: #b5c3d1;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.team-page .team-collective-grid {
+  display: grid;
+  grid-template-columns: repeat(6,minmax(0,1fr));
+  gap: 9px;
+}
+.team-page .team-collective-stat {
+  min-width: 0;
+  min-height: 112px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 10px 5px;
+  border: 1px solid #45627b;
+  border-radius: 13px;
+  background: linear-gradient(145deg,#122b40,#0c1d2c);
+  text-align: center;
+}
+.team-page .team-collective-stat > span {
+  color: #d9e3ed;
+  font-size: 24px;
+  line-height: 1;
+}
+.team-page .team-collective-stat > strong {
+  color: #ff922d;
+  font-size: 25px;
+  font-weight: 950;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+.team-page .team-collective-stat > small {
+  color: #c5d0dc;
+  font-size: 10px;
+  line-height: 1.2;
+}
+@media (max-width: 700px) {
+  .team-page .team-header-content { gap: 12px; }
+  .team-page .team-record-panel {
+    flex-basis: 112px;
+    padding: 10px 9px;
+    border-radius: 15px;
+  }
+  .team-page .team-record-panel > strong { font-size: 25px; }
+  .team-page .team-record-panel > b { font-size: 15px; }
+  .team-page .team-season-stats-sport { padding: 15px 12px; }
+  .team-page .team-season-stats-sport .team-season-stats-eyebrow { font-size: 12px; }
+  .team-page .team-season-stats-sport .team-season-stats-games { padding: 6px 8px; font-size: 9px; }
+  .team-page .team-scoring-grid { gap: 8px; }
+  .team-page .team-scoring-card {
+    min-height: 106px;
+    padding: 12px 13px;
+    border-radius: 14px;
+  }
+  .team-page .team-scoring-card > span:first-child { font-size: 10px; }
+  .team-page .team-scoring-card > strong { font-size: 36px; }
+  .team-page .team-scoring-card > small { font-size: 10px; }
+  .team-page .team-scoring-mark { right: 9px; font-size: 32px; opacity: .7; }
+  .team-page .team-shooting-block,
+  .team-page .team-collective-block { margin-top: 14px; padding-top: 12px; }
+  .team-page .team-season-stats-sport .team-season-shooting-heading,
+  .team-page .team-collective-block h3 { font-size: 11px; gap: 6px; }
+  .team-page .team-shooting-bars { gap: 12px; }
+  .team-page .team-shooting-row {
+    grid-template-columns: minmax(88px,112px) minmax(40px,1fr) 49px;
+    gap: 7px;
+  }
+  .team-page .team-shooting-label { font-size: 10px; }
+  .team-page .team-shooting-track { height: 9px; }
+  .team-page .team-shooting-row > strong { font-size: 13px; }
+  .team-page .team-collective-grid { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 7px; }
+  .team-page .team-collective-stat { min-height: 86px; border-radius: 11px; }
+  .team-page .team-collective-stat > span { font-size: 19px; }
+  .team-page .team-collective-stat > strong { font-size: 22px; }
+  .team-page .team-collective-stat > small { font-size: 9px; }
+  .team-page .team-season-stats-note { font-size: 9px; }
+}
+@media (max-width: 390px) {
+  .team-page .team-header-content { gap: 9px; }
+  .team-page .team-main-logo { width: 62px; height: 62px; }
+  .team-page .team-main-logo img { width: 52px; height: 52px; }
+  .team-page .team-header-info h1 { font-size: 21px; }
+  .team-page .team-record-panel { flex-basis: 96px; }
+  .team-page .team-scoring-card > strong { font-size: 31px; }
+  .team-page .team-shooting-row { grid-template-columns: 83px minmax(35px,1fr) 46px; gap: 6px; }
+  .team-page .team-shooting-label { font-size: 9px; }
+}
