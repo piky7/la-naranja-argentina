@@ -3521,3 +3521,73 @@
     display: none;
   }
 }
+
+
+/* FIX: mantener las 8 columnas del plantel en una sola fila en móvil.
+   El ajuste anterior permitía que la grilla excediera el ancho disponible. */
+@media (max-width: 600px) {
+  .team-page .team-roster-head,
+  .team-page .team-roster-row {
+    display: grid !important;
+    width: 100%;
+    box-sizing: border-box;
+    grid-template-columns: minmax(0, 1fr) 58px 24px 34px 34px 34px 42px 30px !important;
+    grid-auto-flow: row;
+    align-items: center;
+    column-gap: 2px;
+    padding: 9px 5px;
+  }
+  .team-page .team-roster-head > span,
+  .team-page .team-roster-row > span {
+    grid-column: auto;
+    min-width: 0;
+    white-space: nowrap;
+  }
+  .team-page .team-roster-row {
+    min-height: 54px;
+    height: 54px;
+    font-size: 9px;
+  }
+  .team-page .team-roster-row .team-roster-name {
+    display: flex;
+    grid-column: 1;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+  .team-page .team-roster-row .team-roster-name > span {
+    display: block;
+    min-width: 0;
+    overflow: hidden;
+    font-size: 9px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .team-page .team-roster-row .team-roster-crest {
+    flex: 0 0 19px;
+    width: 19px;
+    height: 19px;
+  }
+  .team-page .team-roster-row .team-roster-pos {
+    grid-column: 2;
+    justify-self: center;
+    margin: 0;
+    padding: 4px 5px;
+    font-size: 8px;
+  }
+  .team-page .team-roster-row > span:nth-child(n+3) {
+    display: block;
+    grid-column: auto;
+    padding: 0;
+    font-size: 9px;
+    line-height: 1;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .team-page .team-roster-row > span:nth-child(n+3)::before {
+    content: none !important;
+    display: none !important;
+  }
+}
