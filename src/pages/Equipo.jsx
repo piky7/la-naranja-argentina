@@ -19,6 +19,7 @@ import { getOfficialValuation } from "../utils/getOfficialValuation";
 import { teams, getMatchColorStyle } from "../data/teams";
 import { teamTitles } from "../data/teamTitles";
 import { teamTitleHistory } from "../data/teamTitleHistory";
+import { teamBestPerformances } from "../data/teamBestPerformances";
 import { players } from "../data/players";
 import { matches } from "../data/matches";
 import { playerStats } from "../data/stats";
@@ -1553,14 +1554,15 @@ const awayTeam = getTeam(match.awayTeam);
                 ["ligaNacional", "Liga Nacional", "PRIMERA CATEGORÍA"],
                 ["segunda", "Segunda categoría", "LIGA B · TNA · LIGA ARGENTINA"],
                 ["tercera", "Tercera categoría", "LIGA B · TORNEO FEDERAL · LIGA FEDERAL"],
-                ["internacional", "Títulos internacionales", "COMPETENCIAS OFICIALES"],
+                ["internacional", "Competiciones internacionales", "TORNEOS CONTINENTALES OFICIALES"],
               ].map(([key, label, sublabel]) => {
                 const records = teamTitleHistory[teamId]?.[key] || [];
+                const best = records.length ? null : (teamBestPerformances[teamId]?.[key] || []);
                 return (
                   <section className="team-honours-history-group" key={key}>
                     <div className="team-honours-history-heading">
                       <div><span>{sublabel}</span><h3>{label}</h3></div>
-                      <strong>{records.length}</strong>
+                      <strong>{records.length ? records.length : (best.length ? "—" : "0")}</strong>
                     </div>
                     {records.length ? (
                       <div className="team-honours-history-list">
@@ -1568,17 +1570,30 @@ const awayTeam = getTeam(match.awayTeam);
                           <article className="team-honours-history-entry" key={key + "-" + record.season + "-" + index}>
                             <strong>{record.season}</strong>
                             <div><b>{record.tournament}</b>{record.detail && <p>{record.detail}</p>}</div>
-                            <span>🏆</span>
+                            <span aria-label="Título">🏆</span>
+                          </article>
+                        ))}
+                      </div>
+                    ) : best.length ? (
+                      <div className="team-honours-history-list">
+                        {best.map((record, index) => (
+                          <article className="team-honours-history-entry team-honours-best-entry" key={key + "-best-" + index}>
+                            <strong>{record.season}</strong>
+                            <div>
+                              <b>{record.tournament}</b>
+                              <p><span className="team-honours-best-result">{record.result}</span>{record.detail ? " · " + record.detail : ""}</p>
+                            </div>
+                            <span aria-label="Mejor participación">★</span>
                           </article>
                         ))}
                       </div>
                     ) : (
-                      <p className="team-honours-history-empty">No registra títulos en esta categoría dentro del criterio histórico utilizado.</p>
+                      <p className="team-honours-history-empty">Sin títulos ni una mejor participación histórica verificada para mostrar en esta categoría.</p>
                     )}
                   </section>
                 );
               })}
-              <p className="team-honours-history-note">Se contabilizan títulos oficiales de primera, segunda y tercera categoría e internacionales. No se incluyen copas nacionales, amistosos ni torneos formativos.</p>
+              <p className="team-honours-history-note">Los trofeos 🏆 representan campeonatos y son los únicos que cuentan en el total. Las estrellas ★ identifican mejores participaciones sin título. No se incluyen amistosos ni torneos formativos.</p>
             </div>
           </section>
         </div>,
