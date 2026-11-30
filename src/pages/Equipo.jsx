@@ -21,6 +21,7 @@ import { teamTitles } from "../data/teamTitles";
 import { teamTitleHistory } from "../data/teamTitleHistory";
 import { teamBestPerformances } from "../data/teamBestPerformances";
 import { teamRelegations } from "../data/teamRelegations";
+import { teamFranchiseMovements } from "../data/teamFranchiseMovements";
 import { players } from "../data/players";
 import { matches } from "../data/matches";
 import { playerStats } from "../data/stats";
@@ -687,6 +688,7 @@ const goToTeam = (targetTeamId) => {
   const honours = teamTitles[teamId] || { ligaNacional: 0, segunda: 0, tercera: 0, internacional: 0 };
   const totalHonours = honours.ligaNacional + honours.segunda + honours.tercera + honours.internacional;
   const relegations = teamRelegations[teamId];
+  const franchiseMovements = teamFranchiseMovements[teamId] || {};
   const totalRelegations = relegations?.length;
 
 
@@ -1591,7 +1593,21 @@ const awayTeam = getTeam(match.awayTeam);
                   </section>
                 );
               })}
-              <p className="team-honours-history-note">Los trofeos 🏆 representan campeonatos y son los únicos que cuentan en el total. Las estrellas ★ identifican mejores participaciones sin título. No se incluyen amistosos ni torneos formativos.</p>
+              {franchiseMovements.purchases?.length > 0 && (
+                <section className="team-franchise-history">
+                  <div className="team-franchise-heading"><span>⇧</span><div><strong>PLAZAS ADQUIRIDAS</strong><small>Movimientos institucionales · no son títulos</small></div></div>
+                  <div className="team-honours-history-list">
+                    {franchiseMovements.purchases.map((record, index) => (
+                      <article className="team-honours-history-entry team-franchise-purchase" key={"purchase-" + index}>
+                        <strong>{record.season}</strong>
+                        <div><b>{record.category}</b><p>Origen: {record.from}</p>{record.detail && <p>{record.detail}</p>}</div>
+                        <span aria-label="Plaza adquirida">⇧</span>
+                      </article>
+                    ))}
+                  </div>
+                </section>
+              )}
+              <p className="team-honours-history-note">Los trofeos 🏆 representan campeonatos y son los únicos que cuentan en el total. Las estrellas ★ identifican mejores participaciones sin título. Las plazas adquiridas se informan por separado y no suman títulos. No se incluyen amistosos ni torneos formativos.</p>
             </div>
           </section>
         </div>,
@@ -1624,7 +1640,21 @@ const awayTeam = getTeam(match.awayTeam);
               ) : (
                 <p className="team-honours-history-empty">{totalRelegations === 0 ? "No registra descensos en el historial verificado." : "Todavía no tenemos un historial de descensos completo y verificado para este club."}</p>
               )}
-              <p className="team-honours-history-note">Se contabilizan únicamente descensos deportivos del equipo superior entre primera, segunda y tercera categoría. Los ascensos no se cuentan como descensos y no se incluyen descensos administrativos ni de categorías formativas.</p>
+              {franchiseMovements.sales?.length > 0 && (
+                <section className="team-franchise-history">
+                  <div className="team-franchise-heading team-franchise-sale-heading"><span>⇩</span><div><strong>PLAZAS VENDIDAS O CEDIDAS</strong><small>Movimientos institucionales · no son descensos</small></div></div>
+                  <div className="team-honours-history-list">
+                    {franchiseMovements.sales.map((record, index) => (
+                      <article className="team-honours-history-entry team-franchise-sale" key={"sale-" + index}>
+                        <strong>{record.season}</strong>
+                        <div><b>{record.category}</b><p>Destino: {record.to}</p>{record.detail && <p>{record.detail}</p>}</div>
+                        <span aria-label="Plaza vendida">⇩</span>
+                      </article>
+                    ))}
+                  </div>
+                </section>
+              )}
+              <p className="team-honours-history-note">Se contabilizan únicamente descensos deportivos del equipo superior entre primera, segunda y tercera categoría. Las ventas o cesiones de plazas se informan por separado y no suman descensos. Los ascensos no se cuentan como descensos y no se incluyen descensos administrativos ni de categorías formativas.</p>
             </div>
           </section>
         </div>,
