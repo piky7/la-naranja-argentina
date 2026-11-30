@@ -1767,7 +1767,7 @@
 @media (max-width: 700px) {
 
    .match-modal-overlay {
-    align-items: flex-start;
+    align-items: center;
     justify-content: center;
     padding: 10px;
     overflow-y: auto;
@@ -2066,8 +2066,8 @@
      ===================================== */
 
   .player-modal-overlay {
-    align-items: flex-end;
-
+    align-items: center;
+    justify-content: center;
     padding: 10px;
   }
 
@@ -4194,8 +4194,8 @@
 .team-honours-history-empty { margin: 0; padding: 9px 11px; border-radius: 9px; background: rgba(255,255,255,.035); color: #9aabba; font-size: 11px; }
 .team-honours-history-note { margin: 4px 0 0; padding-top: 12px; border-top: 1px solid rgba(119,148,174,.22); color: #8fa1b2; font-size: 10px; line-height: 1.45; }
 @media (max-width: 600px) {
-  .team-honours-modal-overlay { align-items: flex-end; padding: 8px; }
-  .team-honours-modal { width: 100%; max-height: 86dvh; border-radius: 18px 18px 14px 14px; }
+  .team-honours-modal-overlay { align-items: center; justify-content: center; padding: 12px; }
+  .team-honours-modal { width: 100%; max-height: 86dvh; border-radius: 18px; }
   .team-honours-modal-header { padding: 16px 16px 13px; }
   .team-honours-modal-header h2 { font-size: 20px; }
   .team-honours-modal-body { padding: 13px 13px 17px; }
@@ -4323,8 +4323,7 @@
 .team-franchise-history .team-honours-history-entry p { margin: 3px 0 0; color: #aab9c8; font-size: 10px; line-height: 1.4; }
 
 
-/* El popup de descensos conserva el centrado del modal histórico también en móvil.
-   La alineación inferior queda reservada a otros modales tipo bottom-sheet. */
+/* El popup de descensos conserva el centrado del modal histórico también en móvil. */
 @media (max-width: 600px) {
   .team-relegations-overlay {
     align-items: center;
