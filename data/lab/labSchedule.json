@@ -3,7 +3,7 @@
   "season": "2026-2027",
   "source": "Liga Nacional oficial",
   "sourceUrl": "https://www.laliganacional.com.ar/laligaargentina/fixture?handler=ProximosPartidos&fechaInicio=2026-09-01&fechaFin=2027-06-30",
-  "importedAt": "2026-11-30T00:34:21.813Z",
+  "importedAt": "2026-11-30T01:15:00.587Z",
   "range": {
     "start": "2026-09-01",
     "end": "2027-06-30"
@@ -4646,12 +4646,13 @@
         "url": "https://www.laliganacional.com.ar/laligaargentina/equipo/1654/112679/sp-suardi/inicio",
         "crestUrl": "https://www.laliganacional.com.ar/escudos/1654/112679"
       },
-      "homeScore": 34,
-      "awayScore": 29,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "homeScore": 98,
+      "awayScore": 69,
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2MEY8zRtRbu-D2Btdi39OWVpzEdpdAWsLwx2zVI0JyXphDIhnVW6PJg==/salta-basket-vs-sp-suardi",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-11-30T01:14:58.646Z"
     },
     {
       "id": "v2k0URVfekJa-wFAZzXfcsV9vkHGSD9qycZWaKT7lISJpdMvu2zWgRxg==",
@@ -16594,6 +16595,6 @@
       "source": "Liga Nacional oficial"
     }
   ],
-  "finished": 139,
-  "pending": 400
+  "finished": 140,
+  "pending": 399
 }
