@@ -43,7 +43,9 @@ export const teamRelegations = {
     { season: "1986/87", from: "Liga Nacional", to: "Liga Nacional B", detail: "Descenso deportivo desde la máxima categoría." },
     { season: "1998/99", from: "TNA", to: "Liga B", detail: "Descenso desde la segunda categoría." },
   ],
-  "la-union": [],
+  "la-union": [
+    { season: "2005/06", from: "Liga Nacional", to: "TNA", detail: "Descenso deportivo al finalizar la temporada 2005/06." },
+  ],
   lanus: [
     { season: "2001/02", from: "TNA", to: "Liga B", detail: "Descenso desde la segunda categoría." },
     { season: "2007/08", from: "Liga Nacional", to: "TNA", detail: "Descenso deportivo desde la máxima categoría." },
