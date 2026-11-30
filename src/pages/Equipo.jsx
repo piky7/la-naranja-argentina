@@ -688,7 +688,7 @@ const goToTeam = (targetTeamId) => {
   const seasonCollective = getOfficialTeamSeasonStats(teamId);
   const honours = teamTitles[teamId] || { ligaNacional: 0, segunda: 0, tercera: 0, internacional: 0 };
   const nationalCups = teamNationalCups[teamId] || { titles: [], best: [] };
-  const totalHonours = honours.ligaNacional + honours.segunda + honours.tercera + honours.internacional;
+  const totalHonours = honours.ligaNacional + honours.segunda + honours.tercera + honours.internacional + nationalCups.titles.length;
   const relegations = teamRelegations[teamId];
   const franchiseMovements = teamFranchiseMovements[teamId] || {};
   const totalRelegations = relegations?.length;
@@ -1639,7 +1639,7 @@ const awayTeam = getTeam(match.awayTeam);
                   </div>
                 </section>
               )}
-              <p className="team-honours-history-note">Los trofeos 🏆 representan campeonatos y son los únicos que cuentan en el total. Las estrellas ★ identifican mejores participaciones sin título. Las copas nacionales se detallan por separado y no se suman al total de títulos de liga. Las plazas adquiridas se informan por separado y no suman títulos. No se incluyen amistosos ni torneos formativos.</p>
+              <p className="team-honours-history-note">Los trofeos 🏆 representan campeonatos y son los únicos que cuentan en el total. Las estrellas ★ identifican mejores participaciones sin título. Las copas nacionales también se contabilizan en el total de títulos. Las plazas adquiridas se informan por separado y no suman títulos. No se incluyen amistosos ni torneos formativos.</p>
             </div>
           </section>
         </div>,
