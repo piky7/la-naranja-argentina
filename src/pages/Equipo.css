@@ -4290,3 +4290,34 @@
   .team-page .team-honours-grid .team-honours-total > strong,
   .team-page .team-honours-grid .team-honours-relegations > strong { font-size: 18px; }
 }
+
+
+/* Historial de movimientos de plazas: independiente de títulos y descensos. */
+.team-franchise-history {
+  margin: 15px 0 12px;
+  padding: 12px;
+  border: 1px solid rgba(126,151,177,.32);
+  border-radius: 12px;
+  background: rgba(10,25,38,.58);
+}
+.team-franchise-heading {
+  display: flex; align-items: center; gap: 9px; margin-bottom: 9px;
+}
+.team-franchise-heading > span {
+  display: grid; place-items: center; width: 29px; height: 29px; flex: 0 0 29px;
+  border: 1px solid rgba(77,190,143,.48); border-radius: 50%;
+  color: #76d9ae; font-size: 19px; font-weight: 900;
+}
+.team-franchise-heading strong { display: block; color: #a5e6c8; font-size: 10px; font-weight: 900; letter-spacing: .8px; }
+.team-franchise-heading small { display: block; margin-top: 2px; color: #9aabba; font-size: 9px; }
+.team-franchise-purchase { border-color: rgba(77,190,143,.28); }
+.team-franchise-purchase > strong, .team-franchise-purchase > span { color: #83ddb5; }
+.team-franchise-purchase > span { font-size: 18px; font-weight: 900; }
+.team-franchise-sale-heading > span {
+  border-color: rgba(238,112,121,.48); color: #ff969d;
+}
+.team-franchise-sale-heading strong { color: #ffc0c4; }
+.team-franchise-sale { border-color: rgba(238,112,121,.3); }
+.team-franchise-sale > strong, .team-franchise-sale > span { color: #ff9ba2; }
+.team-franchise-sale > span { font-size: 18px; font-weight: 900; }
+.team-franchise-history .team-honours-history-entry p { margin: 3px 0 0; color: #aab9c8; font-size: 10px; line-height: 1.4; }
