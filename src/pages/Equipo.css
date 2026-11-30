@@ -4226,3 +4226,67 @@
 .team-honours-best-entry > div p { color: #bdcbd8; }
 .team-honours-best-result { color: #ffbd70; font-weight: 850; }
 .team-honours-best-entry > span { color: #ffbd70; }
+
+
+/* Totales históricos en dos mitades: títulos y descensos. */
+.team-page .team-honours-grid .team-honours-total,
+.team-page .team-honours-grid .team-honours-relegations {
+  grid-column: span 2;
+  min-width: 0;
+  min-height: 42px;
+  flex-direction: row;
+  justify-content: space-between;
+  padding: 7px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+}
+.team-page .team-honours-grid .team-honours-total > strong,
+.team-page .team-honours-grid .team-honours-relegations > strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 21px;
+}
+.team-page .team-honours-grid .team-honours-total > strong i,
+.team-page .team-honours-grid .team-honours-relegations > strong i {
+  font-size: 27px;
+  font-style: normal;
+  line-height: .7;
+  opacity: .8;
+}
+.team-page .team-honours-grid .team-honours-relegations {
+  border: 1px solid rgba(238,83,96,.78);
+  background: linear-gradient(115deg,rgba(112,35,46,.48),rgba(65,25,34,.66));
+  box-shadow: inset 0 1px rgba(255,190,195,.1),0 0 12px rgba(220,55,70,.07);
+}
+.team-page .team-honours-grid .team-honours-relegations > span { color: #ffc1c7; font-size: 9px; letter-spacing: .45px; }
+.team-page .team-honours-grid .team-honours-relegations > strong { color: #ff777f; }
+.team-page .team-honours-grid .team-honours-relegations:hover { border-color: #ff7780; filter: brightness(1.12); }
+.team-page .team-honours-grid .team-honours-total:hover { filter: brightness(1.12); }
+.team-relegations-modal { border-color: rgba(238,83,96,.8); }
+.team-relegations-modal-header { background: linear-gradient(110deg,rgba(220,55,70,.13),transparent 75%); }
+.team-relegations-modal-header > div > span { color: #ff777f; }
+.team-relegations-total {
+  margin-bottom: 13px; padding: 10px 12px; border: 1px solid rgba(238,83,96,.7); border-radius: 10px;
+  background: rgba(125,39,50,.35); color: #ffd8dc; text-align: center; font-size: 15px; font-weight: 850;
+}
+.team-relegations-entry { border-color: rgba(238,83,96,.32); }
+.team-relegations-entry > strong { color: #ff9ba2; }
+.team-relegations-entry > div b span { color: #ff777f; padding: 0 4px; }
+.team-relegations-entry > span { color: #ff777f; font-weight: 900; }
+@media (max-width: 700px) {
+  .team-page .team-honours-grid .team-honours-total,
+  .team-page .team-honours-grid .team-honours-relegations {
+    grid-column: span 2;
+    min-height: 36px;
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 5px 8px;
+  }
+  .team-page .team-honours-grid .team-honours-total > span,
+  .team-page .team-honours-grid .team-honours-relegations > span { font-size: 7px; letter-spacing: 0; }
+  .team-page .team-honours-grid .team-honours-total > strong,
+  .team-page .team-honours-grid .team-honours-relegations > strong { font-size: 18px; }
+}
