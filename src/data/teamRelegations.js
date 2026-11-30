@@ -19,5 +19,11 @@ export const teamRelegations = {
       to: "TNA",
       detail: "Descenso deportivo desde la máxima categoría.",
     },
+    {
+      season: "2010/11",
+      from: "Liga Nacional",
+      to: "TNA",
+      detail: "Volvió a descender tras una temporada en primera división.",
+    },
   ],
 };
