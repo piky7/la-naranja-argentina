@@ -19,7 +19,7 @@ export const teamTitles = {
   argentino: { ligaNacional: 0, segunda: 1, tercera: 0, internacional: 0 },
   atenas: { ligaNacional: 9, segunda: 1, tercera: 0, internacional: 6 },
   boca: { ligaNacional: 5, segunda: 1, tercera: 0, internacional: 4 },
-  ferro: { ligaNacional: 3, segunda: 0, tercera: 0, internacional: 4 },
+  ferro: { ligaNacional: 3, segunda: 0, tercera: 0, internacional: 3 },
   gimnasia: { ligaNacional: 2, segunda: 1, tercera: 0, internacional: 0 },
   "independiente-oliva": { ligaNacional: 0, segunda: 1, tercera: 0, internacional: 0 },
   instituto: { ligaNacional: 1, segunda: 1, tercera: 0, internacional: 1 },
@@ -31,7 +31,7 @@ export const teamTitles = {
   platense: { ligaNacional: 0, segunda: 1, tercera: 0, internacional: 0 },
   quimsa: { ligaNacional: 2, segunda: 0, tercera: 0, internacional: 3 },
   "racing-chivilcoy": { ligaNacional: 0, segunda: 1, tercera: 1, internacional: 0 },
-  regatas: { ligaNacional: 1, segunda: 0, tercera: 0, internacional: 4 },
+  regatas: { ligaNacional: 1, segunda: 0, tercera: 0, internacional: 3 },
   "san-lorenzo": { ligaNacional: 5, segunda: 0, tercera: 0, internacional: 2 },
   "san-martin": { ligaNacional: 0, segunda: 0, tercera: 0, internacional: 0 },
 };
