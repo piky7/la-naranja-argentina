@@ -680,6 +680,7 @@ const goToTeam = (targetTeamId) => {
 
   const seasonCollective = getOfficialTeamSeasonStats(teamId);
   const honours = teamTitles[teamId] || { ligaNacional: 0, segunda: 0, tercera: 0, internacional: 0 };
+  const totalHonours = honours.ligaNacional + honours.segunda + honours.tercera + honours.internacional;
 
 
   /* =========================================
@@ -914,6 +915,10 @@ const selectedUpcomingAwayTeam = selectedUpcomingMatch
                   <strong>{count}</strong>
                 </div>
               ))}
+              <div className="team-honours-item team-honours-total" title="Total de títulos en las cuatro categorías contabilizadas">
+                <span>🏆 TOTAL DE TÍTULOS</span>
+                <strong>{totalHonours}</strong>
+              </div>
             </div>
           </div>
 
