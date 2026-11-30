@@ -4215,3 +4215,14 @@
   font-weight: 850;
 }
 .team-honours-best-entry > span { color: #ffbd70; }
+
+
+/* Mejores participaciones sin título: tratamiento distinto al de los campeonatos. */
+.team-honours-best-entry {
+  border-color: rgba(110,151,190,.42);
+  background: linear-gradient(110deg,rgba(25,52,75,.72),rgba(17,36,53,.72));
+}
+.team-honours-best-entry > strong { color: #a9c9e8; }
+.team-honours-best-entry > div p { color: #bdcbd8; }
+.team-honours-best-result { color: #ffbd70; font-weight: 850; }
+.team-honours-best-entry > span { color: #ffbd70; }
