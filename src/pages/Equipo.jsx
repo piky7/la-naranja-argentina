@@ -20,7 +20,6 @@ import { teams, getMatchColorStyle } from "../data/teams";
 import { teamTitles } from "../data/teamTitles";
 import { teamTitleHistory } from "../data/teamTitleHistory";
 import { teamBestPerformances } from "../data/teamBestPerformances";
-import { teamBestPerformances } from "../data/teamBestPerformances";
 import { players } from "../data/players";
 import { matches } from "../data/matches";
 import { playerStats } from "../data/stats";
