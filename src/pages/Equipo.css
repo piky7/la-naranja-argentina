@@ -3868,3 +3868,176 @@
   .team-page .team-shooting-row { grid-template-columns: 83px minmax(35px,1fr) 46px; gap: 6px; }
   .team-page .team-shooting-label { font-size: 9px; }
 }
+
+
+/* Récord de temporada: balance visual de victorias y derrotas. */
+.team-page .team-record-panel {
+  flex: 0 0 196px;
+  padding: 14px 16px 13px;
+  border: 1px solid rgba(245,130,32,.58);
+  border-radius: 17px;
+  background:
+    linear-gradient(135deg,rgba(22,43,60,.92),rgba(9,19,29,.94));
+  box-shadow: 0 9px 25px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.055);
+  backdrop-filter: blur(5px);
+}
+.team-page .team-record-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.team-page .team-record-topline > span {
+  color: #b9c7d5;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 1.05px;
+}
+.team-page .team-record-topline > b {
+  color: #8fa3b7;
+  font-size: 9px;
+  font-weight: 750;
+}
+.team-page .team-record-split {
+  display: grid;
+  grid-template-columns: 1fr 1px 1fr;
+  align-items: center;
+  gap: 10px;
+  margin: 11px 0 10px;
+}
+.team-page .team-record-split > i {
+  width: 1px;
+  height: 34px;
+  background: linear-gradient(transparent,rgba(245,130,32,.6),transparent);
+}
+.team-page .team-record-result {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+}
+.team-page .team-record-result > strong {
+  color: #f5f7fa;
+  font-size: 30px;
+  line-height: 1;
+  font-weight: 950;
+  font-variant-numeric: tabular-nums;
+}
+.team-page .team-record-wins > strong { color: #ff963b; }
+.team-page .team-record-result > span {
+  color: #aebdcb;
+  font-size: 8px;
+  font-weight: 900;
+  letter-spacing: .75px;
+}
+.team-page .team-record-bottom {
+  display: grid;
+  grid-template-columns: minmax(35px,1fr) auto;
+  align-items: center;
+  gap: 9px;
+  padding-top: 9px;
+  border-top: 1px solid rgba(125,151,174,.22);
+}
+.team-page .team-record-progress {
+  height: 6px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #304356;
+}
+.team-page .team-record-progress > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg,#e87518,#ffb04d);
+}
+.team-page .team-record-bottom > strong {
+  color: #ff9a43;
+  font-size: 13px;
+  font-weight: 950;
+  white-space: nowrap;
+}
+.team-page .team-record-bottom > strong small {
+  color: #aebdcb;
+  font-size: 9px;
+  font-weight: 600;
+}
+/* Escudo de fondo con mayor escala y degradado de salida para integrarlo al header. */
+.team-page .team-header-watermark {
+  width: 340px;
+  height: 340px;
+  right: -72px;
+  top: 56%;
+  opacity: .19;
+  filter: grayscale(.18) saturate(.72) contrast(1.08);
+  transform: translateY(-50%) rotate(-7deg);
+  -webkit-mask-image: radial-gradient(ellipse at 52% 48%,#000 28%,rgba(0,0,0,.78) 55%,transparent 78%);
+  mask-image: radial-gradient(ellipse at 52% 48%,#000 28%,rgba(0,0,0,.78) 55%,transparent 78%);
+}
+.team-page .team-header::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg,rgba(10,17,24,.12) 0%,rgba(10,17,24,.02) 48%,rgba(10,17,24,.2) 100%);
+}
+.team-page .team-header > .page-container { z-index: 1; }
+/* Intentos y conversiones debajo de la barra de eficacia. */
+.team-page .team-shooting-detail {
+  display: grid;
+  grid-template-columns: minmax(45px,1fr) 48px;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.team-page .team-shooting-detail > small {
+  color: #b8c7d6;
+  font-size: 11px;
+  font-weight: 750;
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.team-page .team-shooting-row {
+  grid-template-columns: minmax(125px,190px) minmax(100px,1fr) 65px;
+}
+@media (max-width: 700px) {
+  .team-page .team-record-panel {
+    flex-basis: 150px;
+    padding: 11px 10px 10px;
+    border-radius: 15px;
+  }
+  .team-page .team-record-topline > span { font-size: 8px; letter-spacing: .65px; }
+  .team-page .team-record-split { gap: 7px; margin: 9px 0 8px; }
+  .team-page .team-record-result > strong { font-size: 25px; }
+  .team-page .team-record-result > span { font-size: 7px; }
+  .team-page .team-record-bottom { gap: 6px; padding-top: 7px; }
+  .team-page .team-record-bottom > strong { font-size: 11px; }
+  .team-page .team-record-bottom > strong small { display: none; }
+  .team-page .team-header-watermark {
+    width: 275px;
+    height: 275px;
+    right: -82px;
+    top: 58%;
+    opacity: .2;
+  }
+  .team-page .team-shooting-row {
+    grid-template-columns: minmax(88px,112px) minmax(80px,1fr) 48px;
+    gap: 7px;
+  }
+  .team-page .team-shooting-detail {
+    grid-template-columns: minmax(30px,1fr) 39px;
+    gap: 5px;
+  }
+  .team-page .team-shooting-detail > small { font-size: 9px; }
+}
+@media (max-width: 390px) {
+  .team-page .team-record-panel { flex-basis: 132px; padding: 9px 8px; }
+  .team-page .team-record-topline > span { font-size: 7px; }
+  .team-page .team-record-result > strong { font-size: 22px; }
+  .team-page .team-record-bottom > strong { font-size: 10px; }
+  .team-page .team-header-watermark { width: 245px; height: 245px; right: -88px; }
+  .team-page .team-shooting-row { grid-template-columns: 76px minmax(65px,1fr) 44px; gap: 5px; }
+  .team-page .team-shooting-detail { grid-template-columns: minmax(25px,1fr) 35px; gap: 4px; }
+  .team-page .team-shooting-detail > small { font-size: 8px; }
+}
