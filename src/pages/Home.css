@@ -11582,3 +11582,121 @@
   opacity: 1;
   isolation: isolate;
 }
+
+
+/* FIX DEFINITIVO: estilos completos del calendario dentro del portal.
+   Ya no depende de .fixture-panel porque vive directamente en document.body. */
+.fixture-calendar-portal .fixture-calendar-popover {
+  display: block;
+  font-family: inherit;
+  line-height: normal;
+}
+.fixture-calendar-portal .fixture-calendar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 0 12px;
+  color: #f7f7f7;
+  font-size: 16px;
+  font-weight: 800;
+  text-transform: capitalize;
+}
+.fixture-calendar-portal .fixture-calendar-header button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 36px;
+  width: 36px;
+  min-width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid #444a55;
+  border-radius: 8px;
+  background: #242832;
+  color: #fff;
+  font-family: inherit;
+  font-size: 25px;
+  line-height: 1;
+  box-shadow: none;
+  cursor: pointer;
+}
+.fixture-calendar-portal .fixture-calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  width: 100%;
+  text-align: center;
+}
+.fixture-calendar-portal .fixture-calendar-weekday {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 28px;
+  padding: 2px 0;
+  color: #aeb4bf;
+  font-size: 11px;
+  font-weight: 800;
+}
+.fixture-calendar-portal .fixture-calendar-grid button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+  height: 36px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: #f2f3f5;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  box-shadow: none;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.fixture-calendar-portal .fixture-calendar-grid button.is-selected {
+  border-color: #ff8c00;
+  background: #ff8c00;
+  color: #11151b;
+  font-weight: 900;
+}
+.fixture-calendar-portal .fixture-calendar-grid button:active,
+.fixture-calendar-portal .fixture-calendar-header button:active {
+  background: #b85d08;
+  color: #fff;
+}
+.fixture-calendar-portal .fixture-calendar-today {
+  display: block;
+  width: 100%;
+  min-height: 38px;
+  margin: 12px 0 0;
+  padding: 8px 12px;
+  border: 1px solid #ff8c00;
+  border-radius: 8px;
+  background: transparent;
+  color: #ffad4d;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.2;
+  box-shadow: none;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+@media (hover: hover) {
+  .fixture-calendar-portal .fixture-calendar-grid button:hover:not(.is-selected),
+  .fixture-calendar-portal .fixture-calendar-header button:hover {
+    background: #303641;
+  }
+  .fixture-calendar-portal .fixture-calendar-today:hover {
+    background: rgba(255, 140, 0, .12);
+  }
+}
