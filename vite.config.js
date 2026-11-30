@@ -55,6 +55,7 @@ export default defineConfig({
       },
 
       workbox: {
+        cleanupOutdatedCaches: true,
         // El historial completo de boxscores LAB puede superar el límite de precaché.
         // Se descarga bajo demanda al abrir funciones que necesitan estadísticas y luego
         // queda disponible en caché runtime, sin bloquear la instalación/actualización de la PWA.
@@ -66,7 +67,7 @@ export default defineConfig({
             urlPattern: ({ request }) => request.mode === "navigate",
             handler: "NetworkFirst",
             options: {
-              cacheName: "lna-navigation-v1",
+              cacheName: "lna-navigation-v2",
               networkTimeoutSeconds: 4,
               expiration: { maxEntries: 10, maxAgeSeconds: 86400 },
             },
