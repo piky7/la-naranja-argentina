@@ -4365,3 +4365,85 @@
     grid-column: span 5;
   }
 }
+
+
+/* Ajuste móvil: reservar una columna fija para el récord y evitar que invada
+   el nombre de equipos largos como Independiente de Oliva. */
+@media (max-width: 600px) {
+  .team-page .team-header-content {
+    display: grid;
+    grid-template-columns: 62px minmax(0, 1fr) 104px;
+    align-items: center;
+    gap: 10px;
+  }
+  .team-page .team-header-info {
+    min-width: 0;
+    width: 100%;
+  }
+  .team-page .team-header-info h1 {
+    display: block;
+    overflow-wrap: anywhere;
+    font-size: clamp(19px, 5.3vw, 23px);
+    line-height: 1.08;
+  }
+  .team-page .team-record-panel {
+    box-sizing: border-box;
+    width: 104px;
+    min-width: 0;
+    flex: none;
+    padding: 8px 6px;
+  }
+  .team-page .team-record-topline {
+    gap: 3px;
+  }
+  .team-page .team-record-topline > span {
+    font-size: 6.5px;
+    letter-spacing: .35px;
+  }
+  .team-page .team-record-topline > b {
+    font-size: 8px;
+  }
+  .team-page .team-record-split {
+    gap: 5px;
+    margin: 7px 0 6px;
+  }
+  .team-page .team-record-result > strong {
+    font-size: 21px;
+  }
+  .team-page .team-record-result > span {
+    font-size: 6px;
+    letter-spacing: .25px;
+  }
+  .team-page .team-record-bottom {
+    gap: 5px;
+    padding-top: 6px;
+  }
+  .team-page .team-record-bottom > strong {
+    font-size: 9px;
+  }
+}
+@media (max-width: 390px) {
+  .team-page .team-header-content {
+    grid-template-columns: 56px minmax(0, 1fr) 96px;
+    gap: 8px;
+  }
+  .team-page .team-main-logo {
+    width: 56px;
+    height: 56px;
+  }
+  .team-page .team-main-logo img {
+    width: 47px;
+    height: 47px;
+  }
+  .team-page .team-header-info h1 {
+    font-size: 19px;
+    letter-spacing: -.45px;
+  }
+  .team-page .team-record-panel {
+    width: 96px;
+    padding: 7px 5px;
+  }
+  .team-page .team-record-result > strong {
+    font-size: 19px;
+  }
+}
