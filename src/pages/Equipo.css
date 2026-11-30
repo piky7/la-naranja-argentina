@@ -2976,3 +2976,354 @@
 @media (prefers-reduced-motion: reduce) {
   .match-modal-loading-spinner, .match-modal-loading-skeleton i { animation: none; }
 }
+
+
+/* =========================================================
+   REDISEÑO VISUAL FICHA DE EQUIPO · LNA 2026/27
+   Solo presentación: no modifica datos, eventos ni pop-ups.
+   ========================================================= */
+
+/* Encabezado: identidad del club y récord con jerarquía clara. */
+.team-page .team-header {
+  position: relative;
+  overflow: hidden;
+  padding-top: 28px;
+  padding-bottom: 34px;
+  background:
+    radial-gradient(ellipse at 88% 45%, rgba(18, 48, 73, .34), transparent 48%),
+    linear-gradient(115deg, #15191e 0%, #111820 58%, #10151c 100%);
+  border-bottom: 1px solid rgba(245, 130, 32, .7);
+}
+.team-page .team-header-watermark {
+  opacity: .13;
+  filter: saturate(.82);
+  transform: scale(1.04);
+}
+.team-page .team-header-content {
+  position: relative;
+  z-index: 1;
+  gap: 20px;
+  align-items: center;
+}
+.team-page .team-main-logo {
+  flex: 0 0 auto;
+  width: 92px;
+  height: 92px;
+  border: 1px solid rgba(245, 130, 32, .82);
+  border-radius: 20px;
+  background: linear-gradient(145deg, #172536, #0b1420);
+  box-shadow: 0 8px 24px rgba(0,0,0,.28), inset 0 1px rgba(255,255,255,.06);
+}
+.team-page .team-main-logo img {
+  width: 76px;
+  height: 76px;
+  object-fit: contain;
+}
+.team-page .team-header-info .page-label {
+  color: #f58220;
+  letter-spacing: 1.8px;
+  font-size: 11px;
+  font-weight: 850;
+}
+.team-page .team-header-info h1 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  margin: 7px 0 6px;
+  font-size: clamp(25px, 3vw, 36px);
+  line-height: 1.08;
+  letter-spacing: -.65px;
+}
+.team-page .team-record {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 9px;
+  border: 1px solid rgba(245,130,32,.42);
+  border-radius: 8px;
+  background: rgba(245,130,32,.11);
+  color: #ff9b43;
+  font-size: 14px;
+  font-weight: 850;
+  line-height: 1;
+  white-space: nowrap;
+}
+.team-page .team-header-info > p:not(.team-head-coach) {
+  margin-top: 5px;
+  color: #b7c1ce;
+  font-size: 13px;
+}
+.team-page .team-head-coach {
+  margin-top: 8px !important;
+  font-size: 12px;
+}
+
+/* Estadísticas: dos indicadores principales y métricas secundarias. */
+.team-page .team-season-stats-sport {
+  padding: 20px;
+  border: 1px solid rgba(245,130,32,.72);
+  border-radius: 18px;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(19,51,77,.24), transparent 42%),
+    linear-gradient(145deg, #0d1b2a 0%, #091521 100%);
+  box-shadow: 0 12px 28px rgba(0,0,0,.14);
+}
+.team-page .team-season-stats-sport .team-season-stats-heading {
+  align-items: center;
+  margin-bottom: 16px;
+}
+.team-page .team-season-stats-sport .team-season-stats-eyebrow {
+  font-size: 10px;
+  letter-spacing: 1.7px;
+}
+.team-page .team-season-stats-sport .team-season-stats-heading h2 {
+  margin-top: 5px;
+  font-size: clamp(18px, 2.4vw, 23px);
+  letter-spacing: -.25px;
+}
+.team-page .team-season-stats-sport .team-season-stats-games {
+  padding: 7px 10px;
+  border-color: #3b4b5d;
+  border-radius: 10px;
+  background: rgba(6,15,25,.42);
+  color: #c5d0dc;
+  font-size: 10px;
+}
+.team-page .team-season-stats-sport .team-season-stats-grid {
+  grid-template-columns: repeat(6, minmax(0,1fr));
+  gap: 8px;
+}
+.team-page .team-season-stats-sport .team-season-stats-grid:not(.team-season-shooting-grid) .team-season-stat {
+  grid-column: span 2;
+  min-height: 76px;
+  padding: 11px 7px;
+  border: 1px solid #304357;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #122638, #0d1d2c);
+  box-shadow: inset 0 1px rgba(255,255,255,.035);
+}
+.team-page .team-season-stats-sport .team-season-stats-grid:not(.team-season-shooting-grid) .team-season-stat:nth-child(-n+2) {
+  grid-column: span 3;
+  min-height: 88px;
+  background: linear-gradient(145deg, #173149, #102337);
+  border-color: #3b536a;
+}
+.team-page .team-season-stats-sport .team-season-stat-info strong {
+  color: #ff9238;
+  font-size: 22px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.team-page .team-season-stats-sport .team-season-stats-grid:not(.team-season-shooting-grid) .team-season-stat:nth-child(-n+2) strong {
+  font-size: 29px;
+}
+.team-page .team-season-stats-sport .team-season-stat-info span {
+  color: #b9c6d4;
+  font-size: 10px;
+  line-height: 1.2;
+}
+.team-page .team-season-stats-sport .team-season-shooting-heading {
+  margin: 18px 0 10px;
+  font-size: 10px;
+  letter-spacing: 1.6px;
+}
+.team-page .team-season-stats-sport .team-season-shooting-grid {
+  grid-template-columns: repeat(4, minmax(0,1fr));
+  gap: 8px;
+}
+.team-page .team-season-stats-sport .team-season-shooting-grid .team-season-stat {
+  min-height: 70px;
+  padding: 9px 5px;
+  border-color: #304357;
+  border-radius: 11px;
+  background: #102234;
+}
+.team-page .team-season-stats-sport .team-season-shooting-grid .team-season-stat-info strong {
+  font-size: 21px;
+}
+.team-page .team-season-stats-sport .team-season-stats-note {
+  margin-top: 13px;
+  color: #9eafc0;
+  font-size: 10px;
+  line-height: 1.45;
+}
+
+/* Plantel: en móvil cada botón pasa a ser una ficha compacta.
+   Se conserva el mismo botón y su onClick al PlayerModal. */
+@media (max-width: 600px) {
+  .team-page .team-header {
+    padding: 20px 0 25px;
+  }
+  .team-page .team-header-content {
+    gap: 13px;
+  }
+  .team-page .team-main-logo {
+    width: 70px;
+    height: 70px;
+    border-radius: 16px;
+  }
+  .team-page .team-main-logo img {
+    width: 58px;
+    height: 58px;
+  }
+  .team-page .team-header-info h1 {
+    gap: 6px;
+    margin-top: 6px;
+    font-size: clamp(22px, 6vw, 28px);
+  }
+  .team-page .team-record {
+    padding: 4px 7px;
+    font-size: 12px;
+  }
+  .team-page .team-header-info > p:not(.team-head-coach) {
+    font-size: 11px;
+  }
+  .team-page .team-head-coach {
+    font-size: 11px;
+  }
+  .team-page .team-content {
+    padding-top: 18px;
+  }
+  .team-page .team-season-stats-sport {
+    padding: 14px 12px;
+    margin-bottom: 22px;
+    border-radius: 15px;
+  }
+  .team-page .team-season-stats-sport .team-season-stats-heading {
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .team-page .team-season-stats-sport .team-season-stats-heading h2 {
+    font-size: 17px;
+  }
+  .team-page .team-season-stats-sport .team-season-stats-games {
+    padding: 5px 7px;
+    font-size: 9px;
+  }
+  .team-page .team-season-stats-sport .team-season-stats-grid {
+    gap: 6px;
+  }
+  .team-page .team-season-stats-sport .team-season-stats-grid:not(.team-season-shooting-grid) .team-season-stat {
+    min-height: 66px;
+    padding: 9px 3px;
+    border-radius: 10px;
+  }
+  .team-page .team-season-stats-sport .team-season-stats-grid:not(.team-season-shooting-grid) .team-season-stat:nth-child(-n+2) {
+    min-height: 76px;
+  }
+  .team-page .team-season-stats-sport .team-season-stat-info strong {
+    font-size: 18px;
+  }
+  .team-page .team-season-stats-sport .team-season-stats-grid:not(.team-season-shooting-grid) .team-season-stat:nth-child(-n+2) strong {
+    font-size: 25px;
+  }
+  .team-page .team-season-stats-sport .team-season-stat-info span {
+    font-size: 9px;
+  }
+  .team-page .team-season-stats-sport .team-season-shooting-heading {
+    margin: 14px 0 8px;
+  }
+  .team-page .team-season-stats-sport .team-season-shooting-grid {
+    grid-template-columns: repeat(4, minmax(0,1fr));
+    gap: 5px;
+  }
+  .team-page .team-season-stats-sport .team-season-shooting-grid .team-season-stat {
+    min-height: 64px;
+    padding: 8px 2px;
+  }
+  .team-page .team-season-stats-sport .team-season-shooting-grid .team-season-stat-info strong {
+    font-size: 17px;
+  }
+  .team-page .team-season-stats-sport .team-season-stats-note {
+    margin-top: 10px;
+    font-size: 9px;
+  }
+
+  .team-page .team-roster-table {
+    overflow: hidden;
+    border: 1px solid rgba(245,130,32,.62);
+    border-radius: 14px;
+    background: #0b1723;
+  }
+  .team-page .team-roster-head {
+    display: none;
+  }
+  .team-page .team-roster-row {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0,1fr));
+    gap: 0;
+    align-items: center;
+    min-height: 0;
+    padding: 11px 10px 9px;
+    border: 0;
+    border-bottom: 1px solid #293b4c;
+    border-radius: 0;
+    background: linear-gradient(110deg, #102234, #0c1a28);
+    color: #eef3f8;
+    text-align: center;
+  }
+  .team-page .team-roster-row:last-child {
+    border-bottom: 0;
+  }
+  .team-page .team-roster-row:nth-child(even) {
+    background: linear-gradient(110deg, #13283a, #0e1d2b);
+  }
+  .team-page .team-roster-row .team-roster-name {
+    grid-column: 1 / 5;
+    justify-self: stretch;
+    gap: 8px;
+    padding-bottom: 9px;
+    text-align: left;
+  }
+  .team-page .team-roster-row .team-roster-crest {
+    width: 27px;
+    height: 27px;
+  }
+  .team-page .team-roster-row .team-roster-name > span {
+    color: #f4f6f9;
+    font-size: 12px;
+    font-weight: 800;
+  }
+  .team-page .team-roster-row .team-roster-pos {
+    grid-column: 5 / 7;
+    justify-self: end;
+    padding: 4px 7px;
+    border: 1px solid #35495d;
+    border-radius: 20px;
+    background: #172b3d;
+    color: #aebdcb;
+    font-size: 9px;
+    line-height: 1;
+  }
+  .team-page .team-roster-row > span:nth-child(n+3) {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+    padding: 7px 1px 1px;
+    color: #e0e7ef;
+    font-size: 10px;
+    font-variant-numeric: tabular-nums;
+  }
+  .team-page .team-roster-row > span:nth-child(n+3)::before {
+    color: #8396a9;
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: .45px;
+  }
+  .team-page .team-roster-row > span:nth-child(3)::before { content: "PJ"; }
+  .team-page .team-roster-row > span:nth-child(4)::before { content: "PTS"; }
+  .team-page .team-roster-row > span:nth-child(5)::before { content: "REB"; }
+  .team-page .team-roster-row > span:nth-child(6)::before { content: "AST"; }
+  .team-page .team-roster-row > span:nth-child(7)::before { content: "MIN"; }
+  .team-page .team-roster-row > span:nth-child(8)::before { content: "VAL"; }
+  .team-page .team-roster-row .team-roster-min,
+  .team-page .team-roster-row .team-roster-val {
+    color: #ff9a32;
+    font-weight: 800;
+  }
+  .team-page .team-roster-row:active {
+    background: #1b344a;
+  }
+}
