@@ -17,6 +17,7 @@ import "./Equipo.css";
 import "./Home.css";
 import { getOfficialValuation } from "../utils/getOfficialValuation";
 import { teams, getMatchColorStyle } from "../data/teams";
+import { teamTitles } from "../data/teamTitles";
 import { players } from "../data/players";
 import { matches } from "../data/matches";
 import { playerStats } from "../data/stats";
@@ -678,6 +679,7 @@ const goToTeam = (targetTeamId) => {
     getTeamRecord(teamId);
 
   const seasonCollective = getOfficialTeamSeasonStats(teamId);
+  const honours = teamTitles[teamId] || { ligaNacional: 0, segunda: 0, tercera: 0, internacional: 0 };
 
 
   /* =========================================
@@ -892,6 +894,27 @@ const selectedUpcomingAwayTeam = selectedUpcomingMatch
               </div>
             </aside>
 
+          </div>
+
+          <div className="team-honours" aria-label={`Palmarés histórico de ${team.name}`}>
+            <div className="team-honours-heading">
+              <span>🏆</span>
+              <strong>PALMARÉS HISTÓRICO</strong>
+              <small>Hasta 2025/26</small>
+            </div>
+            <div className="team-honours-grid">
+              {[
+                ["LNB", honours.ligaNacional, "Primera categoría"],
+                ["2.ª CAT.", honours.segunda, "Liga Argentina / TNA"],
+                ["3.ª CAT.", honours.tercera, "Liga Federal"],
+                ["INTERNAC.", honours.internacional, "Títulos internacionales"],
+              ].map(([label, count, description]) => (
+                <div className="team-honours-item" key={label} title={description}>
+                  <span>{label}</span>
+                  <strong>{count}</strong>
+                </div>
+              ))}
+            </div>
           </div>
 
         </div>
