@@ -45,8 +45,8 @@ export const teamRelegations = {
   ],
   "la-union": [],
   lanus: [
-    { season: "2007/08", from: "Liga Nacional", to: "TNA", detail: "Descenso deportivo desde la máxima categoría." },
     { season: "2001/02", from: "TNA", to: "Liga B", detail: "Descenso desde la segunda categoría." },
+    { season: "2007/08", from: "Liga Nacional", to: "TNA", detail: "Descenso deportivo desde la máxima categoría." },
   ],
   obera: [],
   olimpico: [
