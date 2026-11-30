@@ -4336,3 +4336,32 @@
     border-radius: 18px;
   }
 }
+
+
+/* Palmarés: cinco categorías en la primera fila y los dos totales debajo. */
+.team-page .team-honours-grid {
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+}
+.team-page .team-honours-grid > .team-honours-item:not(.team-honours-total):not(.team-honours-relegations) {
+  grid-column: span 2;
+}
+.team-page .team-honours-grid > .team-honours-total,
+.team-page .team-honours-grid > .team-honours-relegations {
+  grid-column: span 5;
+}
+@media (max-width: 600px) {
+  .team-page .team-honours-grid {
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+    gap: 5px;
+  }
+  .team-page .team-honours-grid > .team-honours-item:not(.team-honours-total):not(.team-honours-relegations) {
+    grid-column: span 2;
+    min-width: 0;
+    padding-left: 1px;
+    padding-right: 1px;
+  }
+  .team-page .team-honours-grid > .team-honours-total,
+  .team-page .team-honours-grid > .team-honours-relegations {
+    grid-column: span 5;
+  }
+}
