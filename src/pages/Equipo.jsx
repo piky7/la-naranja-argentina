@@ -20,6 +20,7 @@ import { teams, getMatchColorStyle } from "../data/teams";
 import { teamTitles } from "../data/teamTitles";
 import { teamTitleHistory } from "../data/teamTitleHistory";
 import { teamBestPerformances } from "../data/teamBestPerformances";
+import { teamRelegations } from "../data/teamRelegations";
 import { players } from "../data/players";
 import { matches } from "../data/matches";
 import { playerStats } from "../data/stats";
@@ -598,6 +599,7 @@ const navigate = useNavigate();
   const [selectedPlayer, setSelectedPlayer] =
     useState(null);
   const [showHonoursModal, setShowHonoursModal] = useState(false);
+  const [showRelegationsModal, setShowRelegationsModal] = useState(false);
 
   const [selectedMatch, setSelectedMatch] =
     useState(null);
@@ -684,6 +686,8 @@ const goToTeam = (targetTeamId) => {
   const seasonCollective = getOfficialTeamSeasonStats(teamId);
   const honours = teamTitles[teamId] || { ligaNacional: 0, segunda: 0, tercera: 0, internacional: 0 };
   const totalHonours = honours.ligaNacional + honours.segunda + honours.tercera + honours.internacional;
+  const relegations = teamRelegations[teamId];
+  const totalRelegations = relegations?.length;
 
 
   /* =========================================
@@ -925,10 +929,14 @@ const selectedUpcomingAwayTeam = selectedUpcomingMatch
                   <strong>{count}</strong>
                 </div>
               ))}
-              <div className="team-honours-item team-honours-total" title="Total de títulos en las cuatro categorías contabilizadas">
+              <button type="button" className="team-honours-item team-honours-total" title="Ver el detalle histórico de títulos" onClick={() => setShowHonoursModal(true)}>
                 <span>🏆 TOTAL DE TÍTULOS</span>
-                <strong>{totalHonours}</strong>
-              </div>
+                <strong>{totalHonours}<i aria-hidden="true">›</i></strong>
+              </button>
+              <button type="button" className="team-honours-item team-honours-relegations" title="Ver el detalle histórico de descensos" onClick={() => setShowRelegationsModal(true)}>
+                <span>↓↓ TOTAL DE DESCENSOS</span>
+                <strong>{totalRelegations == null ? "—" : totalRelegations}<i aria-hidden="true">›</i></strong>
+              </button>
             </div>
           </div>
 
@@ -1591,6 +1599,39 @@ const awayTeam = getTeam(match.awayTeam);
                 );
               })}
               <p className="team-honours-history-note">Los trofeos 🏆 representan campeonatos y son los únicos que cuentan en el total. Las estrellas ★ identifican mejores participaciones sin título. No se incluyen amistosos ni torneos formativos.</p>
+            </div>
+          </section>
+        </div>,
+        document.body
+      )}
+
+      {showRelegationsModal && createPortal(
+        <div className="team-honours-modal-overlay team-relegations-overlay" onClick={() => setShowRelegationsModal(false)}>
+          <section className="team-honours-modal team-relegations-modal" role="dialog" aria-modal="true" aria-labelledby="team-relegations-modal-title" onClick={(event) => event.stopPropagation()}>
+            <header className="team-honours-modal-header team-relegations-modal-header">
+              <div>
+                <span>↓↓ HISTORIA DEL CLUB</span>
+                <h2 id="team-relegations-modal-title">Descensos de {team.name}</h2>
+                <small>Descensos entre categorías nacionales · hasta 2025/26</small>
+              </div>
+              <button type="button" className="team-honours-modal-close" aria-label="Cerrar" onClick={() => setShowRelegationsModal(false)}>×</button>
+            </header>
+            <div className="team-honours-modal-body">
+              <div className="team-relegations-total">Total de descensos: {totalRelegations == null ? "Sin verificar" : totalRelegations}</div>
+              {relegations?.length ? (
+                <div className="team-honours-history-list">
+                  {relegations.map((record, index) => (
+                    <article className="team-honours-history-entry team-relegations-entry" key={record.season + "-" + index}>
+                      <strong>{record.season}</strong>
+                      <div><b>{record.from} <span aria-hidden="true">→</span> {record.to}</b>{record.detail && <p>{record.detail}</p>}</div>
+                      <span aria-label="Descenso">↓↓</span>
+                    </article>
+                  ))}
+                </div>
+              ) : (
+                <p className="team-honours-history-empty">{totalRelegations === 0 ? "No registra descensos en el historial verificado." : "Todavía no tenemos un historial de descensos completo y verificado para este club."}</p>
+              )}
+              <p className="team-honours-history-note">Se contabilizan únicamente descensos deportivos del equipo superior entre primera, segunda y tercera categoría. Los ascensos no se cuentan como descensos y no se incluyen descensos administrativos ni de categorías formativas.</p>
             </div>
           </section>
         </div>,
