@@ -853,16 +853,7 @@ const selectedUpcomingAwayTeam = selectedUpcomingMatch
                 LIGA NACIONAL 2026/27
               </span>
 
-              <h1>
-
-                {team.name}
-
-                <span className="team-record">
-                  ({teamRecord.wins}-
-                  {teamRecord.losses})
-                </span>
-
-              </h1>
+              <h1>{team.name}</h1>
 
               <p>
                 {team.city},{" "}
@@ -871,6 +862,14 @@ const selectedUpcomingAwayTeam = selectedUpcomingMatch
               {team.coach && <p className="team-head-coach">Director técnico: <strong>{team.coach}</strong></p>}
 
             </div>
+
+            <aside className="team-record-panel" aria-label="Récord de temporada">
+              <span>RÉCORD</span>
+              <strong>{teamRecord.wins} - {teamRecord.losses}</strong>
+              <div className="team-record-divider" />
+              <b>{teamRecord.wins + teamRecord.losses > 0 ? ((teamRecord.wins / (teamRecord.wins + teamRecord.losses)) * 100).toFixed(1) : "0.0"}%</b>
+              <small>Victorias</small>
+            </aside>
 
           </div>
 
@@ -895,8 +894,7 @@ const selectedUpcomingAwayTeam = selectedUpcomingMatch
           <section className="team-season-stats team-season-stats-sport" aria-label="Promedios colectivos 2026/27">
             <div className="team-season-stats-heading">
               <div>
-                <span className="team-season-stats-eyebrow">ESTADÍSTICAS DEL EQUIPO</span>
-                <h2>Promedios del equipo <em>2026/27</em></h2>
+                <span className="team-season-stats-eyebrow">▮▮▮ &nbsp; ESTADÍSTICAS DEL EQUIPO</span>
               </div>
               <strong className="team-season-stats-games">{seasonCollective.games} PJ con datos</strong>
             </div>
@@ -904,40 +902,63 @@ const selectedUpcomingAwayTeam = selectedUpcomingMatch
               <p className="team-season-stats-empty">Todavía no hay partidos finalizados con estadísticas colectivas completas para este equipo.</p>
             ) : (
               <>
-                <div className="team-season-stats-grid">
-                  {[
-                    ["points", "Puntos / partido"],
-                    ["pointsAgainst", "Pts recibidos / partido"],
-                    ["rebounds", "Rebotes / partido"],
-                    ["assists", "Asistencias / partido"],
-                    ["steals", "Recuperaciones / partido"],
-                    ["blocks", "Tapones / partido"],
-                    ["turnovers", "Pérdidas / partido"],
-                    ["fouls", "Faltas / partido"],
-                  ].map(([key, label]) => (
-                    <div className="team-season-stat" key={key}>
-                      <div className="team-season-stat-info">
-                        <strong>{seasonCollective.values[key]}</strong>
-                        <span>{label}</span>
-                      </div>
-                    </div>
-                  ))}
+                <div className="team-scoring-grid">
+                  <article className="team-scoring-card team-scoring-for">
+                    <span>PUNTOS A FAVOR</span>
+                    <strong>{seasonCollective.values.points}</strong>
+                    <small>Por partido</small>
+                    <span className="team-scoring-mark" aria-hidden="true">◉</span>
+                  </article>
+                  <article className="team-scoring-card team-scoring-against">
+                    <span>PUNTOS EN CONTRA</span>
+                    <strong>{seasonCollective.values.pointsAgainst}</strong>
+                    <small>Por partido</small>
+                    <span className="team-scoring-mark" aria-hidden="true">◇</span>
+                  </article>
                 </div>
-                <h3 className="team-season-shooting-heading">PORCENTAJES DE TIRO</h3>
-                <div className="team-season-stats-grid team-season-shooting-grid">
-                  {[
-                    ["fieldGoals", "Tiros de campo"],
-                    ["twoPointers", "Tiros de 2"],
-                    ["threePointers", "Triples"],
-                    ["freeThrows", "Tiros libres"],
-                  ].map(([key, label]) => (
-                    <div className="team-season-stat" key={key}>
-                      <div className="team-season-stat-info">
+
+                <div className="team-shooting-block">
+                  <h3 className="team-season-shooting-heading"><span>◎</span> EFICACIA DE LANZAMIENTO</h3>
+                  <div className="team-shooting-bars">
+                    {[
+                      ["fieldGoals", "Tiros de campo"],
+                      ["twoPointers", "Tiros de 2"],
+                      ["threePointers", "Triples"],
+                      ["freeThrows", "Tiros libres"],
+                    ].map(([key, label]) => {
+                      const rawValue = seasonCollective.values[key];
+                      const numericValue = Number.parseFloat(rawValue);
+                      return (
+                        <div className="team-shooting-row" key={key}>
+                          <span className="team-shooting-label">{label}</span>
+                          <div className="team-shooting-track" aria-label={`${label}: ${rawValue}`}>
+                            <span style={{ width: `${Number.isFinite(numericValue) ? Math.max(0, Math.min(100, numericValue)) : 0}%` }} />
+                          </div>
+                          <strong>{rawValue}</strong>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                <div className="team-collective-block">
+                  <h3><span>♟</span> JUEGO COLECTIVO <small>(promedios por partido)</small></h3>
+                  <div className="team-collective-grid">
+                    {[
+                      ["rebounds", "Rebotes", "◉"],
+                      ["assists", "Asistencias", "⇄"],
+                      ["steals", "Recuperos", "↗"],
+                      ["blocks", "Tapones", "⌑"],
+                      ["turnovers", "Pérdidas", "↔"],
+                      ["fouls", "Faltas", "◌"],
+                    ].map(([key, label, symbol]) => (
+                      <article className="team-collective-stat" key={key}>
+                        <span aria-hidden="true">{symbol}</span>
                         <strong>{seasonCollective.values[key]}</strong>
-                        <span>{label}</span>
-                      </div>
-                    </div>
-                  ))}
+                        <small>{label}</small>
+                      </article>
+                    ))}
+                  </div>
                 </div>
               </>
             )}
