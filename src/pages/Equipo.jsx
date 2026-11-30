@@ -446,10 +446,17 @@ function getOfficialTeamSeasonStats(teamId) {
   if (!games) return { games: 0, values: {} };
   const values = { points: (points / games).toFixed(1), pointsAgainst: (pointsAgainst / games).toFixed(1) };
   keys.forEach(k => { values[k] = (totals[k] / games).toFixed(1); });
+  const shootingTotals = {};
   shooting.forEach(k => {
-    values[k] = shots[k].attempted ? (100 * shots[k].made / shots[k].attempted).toFixed(1) + "%" : "—";
+    const { made, attempted } = shots[k];
+    values[k] = attempted ? (100 * made / attempted).toFixed(1) + "%" : "—";
+    shootingTotals[k] = {
+      made,
+      attempted,
+      percentage: attempted ? (100 * made / attempted).toFixed(1) : null,
+    };
   });
-  return { games, values };
+  return { games, values, shootingTotals };
 }
 
 function getHighlightedPlayers(teamId, stat) {
@@ -864,11 +871,25 @@ const selectedUpcomingAwayTeam = selectedUpcomingMatch
             </div>
 
             <aside className="team-record-panel" aria-label="Récord de temporada">
-              <span>RÉCORD</span>
-              <strong>{teamRecord.wins} - {teamRecord.losses}</strong>
-              <div className="team-record-divider" />
-              <b>{teamRecord.wins + teamRecord.losses > 0 ? ((teamRecord.wins / (teamRecord.wins + teamRecord.losses)) * 100).toFixed(1) : "0.0"}%</b>
-              <small>Victorias</small>
+              <div className="team-record-topline">
+                <span>RÉCORD DE TEMPORADA</span>
+                <b>{teamRecord.wins + teamRecord.losses} PJ</b>
+              </div>
+              <div className="team-record-split">
+                <div className="team-record-result team-record-wins">
+                  <strong>{teamRecord.wins}</strong>
+                  <span>VICTORIAS</span>
+                </div>
+                <i />
+                <div className="team-record-result team-record-losses">
+                  <strong>{teamRecord.losses}</strong>
+                  <span>DERROTAS</span>
+                </div>
+              </div>
+              <div className="team-record-bottom">
+                <div className="team-record-progress"><span style={{ width: `${teamRecord.wins + teamRecord.losses ? 100 * teamRecord.wins / (teamRecord.wins + teamRecord.losses) : 0}%` }} /></div>
+                <strong>{teamRecord.wins + teamRecord.losses > 0 ? ((teamRecord.wins / (teamRecord.wins + teamRecord.losses)) * 100).toFixed(1) : "0.0"}% <small>de victorias</small></strong>
+              </div>
             </aside>
 
           </div>
@@ -931,8 +952,11 @@ const selectedUpcomingAwayTeam = selectedUpcomingMatch
                       return (
                         <div className="team-shooting-row" key={key}>
                           <span className="team-shooting-label">{label}</span>
-                          <div className="team-shooting-track" aria-label={`${label}: ${rawValue}`}>
-                            <span style={{ width: `${Number.isFinite(numericValue) ? Math.max(0, Math.min(100, numericValue)) : 0}%` }} />
+                          <div className="team-shooting-detail">
+                            <div className="team-shooting-track" aria-label={`${label}: ${rawValue}`}>
+                              <span style={{ width: `${Number.isFinite(numericValue) ? Math.max(0, Math.min(100, numericValue)) : 0}%` }} />
+                            </div>
+                            <small>{seasonCollective.shootingTotals?.[key]?.made ?? 0}/{seasonCollective.shootingTotals?.[key]?.attempted ?? 0}</small>
                           </div>
                           <strong>{rawValue}</strong>
                         </div>
