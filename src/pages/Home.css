@@ -4247,7 +4247,7 @@
   max-height: none !important;
   height: auto !important;
   overflow: visible !important;
-  margin: 0 auto 20px;
+  margin: auto;
 }
 
 .match-modal-finished-scroll .match-modal-content {
@@ -4285,6 +4285,7 @@
     margin: 0 auto 12px;
     max-height: none !important;
     overflow: visible !important;
+    margin: auto;
   }
 
   .match-modal-finished-scroll .match-modal-content {
