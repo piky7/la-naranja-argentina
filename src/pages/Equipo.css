@@ -4321,3 +4321,19 @@
 .team-franchise-sale > strong, .team-franchise-sale > span { color: #ff9ba2; }
 .team-franchise-sale > span { font-size: 18px; font-weight: 900; }
 .team-franchise-history .team-honours-history-entry p { margin: 3px 0 0; color: #aab9c8; font-size: 10px; line-height: 1.4; }
+
+
+/* El popup de descensos conserva el centrado del modal histórico también en móvil.
+   La alineación inferior queda reservada a otros modales tipo bottom-sheet. */
+@media (max-width: 600px) {
+  .team-relegations-overlay {
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+  }
+  .team-relegations-modal {
+    width: 100%;
+    max-height: 86dvh;
+    border-radius: 18px;
+  }
+}
