@@ -908,9 +908,12 @@ async function generarLiveLab(fecha, anteriores, env) {
         results.push({ ...anterior, isStale: true });
         continue;
       }
-      if (score.status === "unknown") {
+      if (score.status === "unknown" || (anterior?.status === "live" && score.status === "scheduled")) {
+        // Una lectura oficial incompleta o una etiqueta temporal de "programado"
+        // no puede borrar un LIVE ya confirmado. Mantener el último estado conocido
+        // hasta recibir un estado LIVE actualizado o un FINAL explícito.
         if (anterior) results.push({ ...anterior, isStale: true });
-        console.warn("LAB: estado oficial no reconocido", id);
+        console.warn("LAB: se conserva estado anterior ante lectura no concluyente", id, score.status);
         continue;
       }
       results.push({
