@@ -3,7 +3,7 @@
   "season": "2026-2027",
   "source": "Liga Nacional oficial",
   "sourceUrl": "https://www.laliganacional.com.ar/laligaargentina/fixture?handler=ProximosPartidos&fechaInicio=2026-09-01&fechaFin=2027-06-30",
-  "importedAt": "2026-12-01T00:10:58.913Z",
+  "importedAt": "2026-12-01T01:47:08.084Z",
   "range": {
     "start": "2026-09-01",
     "end": "2027-06-30"
@@ -4708,12 +4708,13 @@
         "url": "https://www.laliganacional.com.ar/laligaargentina/equipo/1836/112840/villa-san-martin/inicio",
         "crestUrl": "https://www.laliganacional.com.ar/escudos/1836/112840"
       },
-      "homeScore": 5,
-      "awayScore": 6,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "homeScore": 91,
+      "awayScore": 68,
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2_kxcdm3PDv0esMp2_0Y0iarFzYfMJQAdoet_Q6jiAC5kxOuqdNHinQ==/union-sf-vs-villa-san-martin",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-01T01:47:05.654Z"
     },
     {
       "id": "v2xdJ_UIMk47Xv9j0UneoYZ150EgFhcWC5p3M6gogWTUabHcPAIMG9eA==",
@@ -16596,6 +16597,6 @@
       "source": "Liga Nacional oficial"
     }
   ],
-  "finished": 141,
-  "pending": 398
+  "finished": 142,
+  "pending": 397
 }
