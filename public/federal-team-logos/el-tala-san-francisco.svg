@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 140">
+  <path d="M12 8h96v70c0 27-21 44-48 56C33 122 12 105 12 78Z" fill="#15191f" stroke="#c73536" stroke-width="7"/>
+  <path d="M22 18h76v58c0 21-16 35-38 46-22-11-38-25-38-46Z" fill="#f4f1ec" stroke="#fff" stroke-width="2"/>
+  <path d="M22 47h76v29c0 21-16 35-38 46-22-11-38-25-38-46Z" fill="#c73536"/>
+  <text x="60" y="43" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="900" fill="#17191d">EL TALA</text>
+  <text x="60" y="83" text-anchor="middle" font-family="Arial,sans-serif" font-size="27" font-weight="900" fill="#fff">ET</text>
+  <text x="60" y="105" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" font-weight="700" fill="#fff">SAN FRANCISCO</text>
+</svg>
