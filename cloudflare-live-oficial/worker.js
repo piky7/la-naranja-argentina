@@ -731,11 +731,12 @@ function extraerTextoElementoPorId(html, id) {
 }
 
 function interpretarMarcadorLab(html) {
-  // El sitio oficial puede envolver estado y puntos en spans/iconos internos.
-  // Extraemos el contenido completo del elemento y toleramos comillas simples,
-  // atributos en distinto orden y espacios alrededor del signo igual.
-  const statusText = extraerTextoElementoPorId(html, "status-partido");
-  const estado = html.match(/data-estado\s*=\s*['"]([^'"]+)['"]/i)?.[1] || "";
+  // Leer el estado desde el elemento específico. No buscar palabras como
+  // "periodo" o "live" en todo el HTML: pueden aparecer en scripts o metadatos.
+  const statusText = extraerTextoElementoPorId(html, "status-partido")
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+  const estado = (html.match(/data-estado\s*=\s*['"]([^'"]+)['"]/i)?.[1] || "")
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
   const finalizada = /data-finalizada\s*=\s*['"]true['"]/i.test(html);
   const readScore = id => {
     const value = extraerTextoElementoPorId(html, id);
@@ -743,33 +744,42 @@ function interpretarMarcadorLab(html) {
   };
   const homeScore = readScore("score-local");
   const awayScore = readScore("score-visitante");
-  const normalized = statusText.normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase();
-  // La fuente oficial puede informar el estado solo en data-estado y con
-  // valores distintos de COMENZADO. Normalizar ambos canales evita perder LIVE.
-  const normalizedEstado = estado.normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase().trim();
-  const estadoFinal = /^(final|finalizado|finalizada|terminado|terminada|finished)$/.test(normalizedEstado);
-  // No usar "activo" como coincidencia parcial: también aparece dentro
-  // de "inactivo" y puede marcar como LIVE un partido aún programado.
-  const estadoEnJuego = /(^|[^a-z])(comenzado|iniciado|en juego|en curso|jugando|descanso|entretiempo|cuarto|periodo|live)([^a-z]|$)/.test(normalizedEstado);
-  const textoFinal = /^(final|finalizado|finalizada|terminado|terminada)/.test(normalized);
-  const textoEnJuego = /(en juego|en curso|jugando|descanso|entretiempo|cuarto|periodo|comenzado|iniciado|live)/.test(normalized);
-  const textoProgramado = /(programado|proximo|a jugar|pendiente)/.test(normalized) || /(programado|proximo|a jugar|pendiente|scheduled)/.test(normalizedEstado);
-  let status = "unknown";
-  if (finalizada || textoFinal || estadoFinal) status = "finished";
-  else if (textoEnJuego || estadoEnJuego) status = "live";
-  else if (textoProgramado) status = "scheduled";
   const accion = html.match(/Cuarto\s+(\d+)\s*-\s*(\d{2}:\d{2}:\d{2})/i);
   const quarter = accion ? Number(accion[1]) : null;
   const lastActionTime = accion?.[2] || null;
+  const estadoFinal = /^(final|finalizado|finalizada|terminado|terminada|finished)$/.test(estado);
+  const textoFinal = /^(final|finalizado|finalizada|terminado|terminada|finished)$/.test(statusText);
+  const estadoEnJuego = /^(comenzado|iniciado|en juego|en curso|jugando|descanso|entretiempo|cuarto [1-9]|periodo [1-9]|live)$/.test(estado);
+  const textoEnJuego = /^(en juego|en curso|jugando|descanso|entretiempo|comenzado|iniciado|live)$/.test(statusText);
+  const estadoProgramado = /^(programado|proximo|a jugar|pendiente|scheduled)$/.test(estado) ||
+    /^(programado|proximo|a jugar|pendiente|scheduled)$/.test(statusText);
+  let status = "unknown";
+  if (finalizada || estadoFinal || textoFinal) status = "finished";
+  else if (estadoProgramado) status = "scheduled";
+  else if (estadoEnJuego || textoEnJuego) {
+    // Un LIVE sin tanteador, cuarto ni reloj es una lectura incompleta,
+    // no una confirmación suficiente para mostrar el partido en juego.
+    const tieneMarcador = Number.isInteger(homeScore) && Number.isInteger(awayScore);
+    const tieneActividad = Number.isInteger(quarter) && quarter > 0 && !!lastActionTime;
+    const tienePuntos = tieneMarcador && (homeScore > 0 || awayScore > 0);
+    status = tieneActividad || tienePuntos ? "live" : "unknown";
+  } else if (Number.isInteger(homeScore) && Number.isInteger(awayScore) &&
+             (homeScore > 0 || awayScore > 0) && Number.isInteger(quarter) && quarter > 0) {
+    // Respaldo cuando el marcador ya se actualizó pero la etiqueta no.
+    status = "live";
+  } else if (Number.isInteger(homeScore) && Number.isInteger(awayScore) &&
+             homeScore === 0 && awayScore === 0) {
+    status = "scheduled";
+  }
   let minutesRemaining = null;
   if (lastActionTime) {
-    const [h,m,s] = lastActionTime.split(":").map(Number);
-    const elapsed = h * 3600 + m * 60 + s;
+    const [h,m,sec] = lastActionTime.split(":").map(Number);
+    const elapsed = h * 3600 + m * 60 + sec;
     if (elapsed >= 0 && elapsed <= 600) minutesRemaining = Math.floor(elapsed / 60);
   }
-  return { status, homeScore, awayScore, quarter, lastActionTime, minutesRemaining, isHalftime: /entretiempo|descanso/i.test(normalized) };
+  return { status, homeScore, awayScore, quarter, lastActionTime, minutesRemaining,
+    isHalftime: /^(entretiempo|descanso)$/.test(statusText) || /^(entretiempo|descanso)$/.test(estado) };
 }
-
 
 function extraerQuintetosLab(html) {
   const tables = [...html.matchAll(/<table\b[^>]*class=["'][^"']*tabla-estadisticas[^"']*["'][^>]*>[\s\S]*?<\/table>/gi)];
@@ -884,13 +894,26 @@ function obtenerComparativaLab(html) {
 
 async function generarLiveLab(fecha, anteriores, env) {
   const fixture = await obtenerFixtureLab(fecha, env);
-  const previous = new Map((anteriores?.liveMatches || []).filter(match => match.competition === "LAB").map(match => [match.matchId, match]));
+  const previousMatches = (anteriores?.date === fecha ? anteriores.liveMatches || [] : [])
+    .filter(match => match.competition === "LAB");
+  const byId = new Map(previousMatches.map(match => [String(match.matchId || match.eventId || "").replace(/^LAB:/, ""), match]));
+  const byTeams = new Map(previousMatches.map(match => [String(match.homeTeam) + "|" + String(match.awayTeam), match]));
   const now = Date.now();
   const results = [];
+  const seen = new Set();
+
   for (const match of fixture) {
     const id = String(match.id);
-    const anterior = previous.get(id);
-    if (anterior?.status === "finished") { results.push(anterior); continue; }
+    const teamKey = String(match.homeTeam.slug) + "|" + String(match.awayTeam.slug);
+    // El ID oficial puede cambiar entre publicaciones del fixture. La identidad
+    // estable del partido es la fecha + los dos equipos, y nunca se duplica.
+    if (seen.has(teamKey)) continue;
+    seen.add(teamKey);
+    const anterior = byId.get(id) || byTeams.get(teamKey);
+    if (anterior?.status === "finished") {
+      results.push({ ...anterior, eventId: "LAB:" + id, matchId: id, officialUrl: match.officialUrl });
+      continue;
+    }
     const start = Date.parse(match.date + "T" + (match.time || "20:00") + ":00-03:00");
     const tracked = anterior?.status === "live" || anterior?.isLive === true;
     if (!tracked && (!Number.isFinite(start) || now < start - 30 * 60 * 1000 || now > start + 240 * 60 * 1000)) continue;
@@ -900,21 +923,15 @@ async function generarLiveLab(fecha, anteriores, env) {
       const quintetos = extraerQuintetosLab(html);
       const quarterScores = obtenerParcialesOficiales(html, score, score);
       const teamComparison = obtenerComparativaLab(html);
-      if (anterior?.status === "finished" && score.status !== "finished") {
-        results.push(anterior);
-        continue;
-      }
+
       if (Number.isFinite(anterior?.homeScore) && Number.isFinite(anterior?.awayScore) &&
           ((score.homeScore == null || score.awayScore == null) ||
            (score.homeScore === 0 && score.awayScore === 0 && anterior.homeScore + anterior.awayScore > 0))) {
-        results.push({ ...anterior, isStale: true });
+        results.push({ ...anterior, eventId: "LAB:" + id, matchId: id, officialUrl: match.officialUrl, isStale: true });
         continue;
       }
       if (score.status === "unknown" || (anterior?.status === "live" && score.status === "scheduled")) {
-        // Una lectura oficial incompleta o una etiqueta temporal de "programado"
-        // no puede borrar un LIVE ya confirmado. Mantener el último estado conocido
-        // hasta recibir un estado LIVE actualizado o un FINAL explícito.
-        if (anterior) results.push({ ...anterior, isStale: true });
+        if (anterior) results.push({ ...anterior, eventId: "LAB:" + id, matchId: id, officialUrl: match.officialUrl, isStale: true });
         console.warn("LAB: se conserva estado anterior ante lectura no concluyente", id, score.status);
         continue;
       }
@@ -930,16 +947,16 @@ async function generarLiveLab(fecha, anteriores, env) {
         quintetos: quintetos || anterior?.quintetos || null,
         teamComparison: teamComparison || anterior?.teamComparison || null,
         timestamp: Number.isFinite(start) ? Math.floor(start / 1000) : null,
-        status: score.status, isLive: score.status === "live", officialUrl: match.officialUrl
+        status: score.status, isLive: score.status === "live", officialUrl: match.officialUrl,
+        isStale: false
       });
     } catch (error) {
       console.error("LAB LIVE error", id, error.message);
-      if (anterior) results.push({ ...anterior, isStale: true });
+      if (anterior) results.push({ ...anterior, eventId: "LAB:" + id, matchId: id, officialUrl: match.officialUrl, isStale: true });
     }
   }
   return results;
 }
-
 
 const CLAVE_KV = "live-matches";
 
