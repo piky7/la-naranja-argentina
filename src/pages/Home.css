@@ -11811,3 +11811,39 @@
   color: #9aa6b5 !important;
 }
 
+/* RESTAURAR LAB: el selector minimalista es exclusivo de LNB.
+   LAB conserva sus pestañas celestes rellenas, tanto POSICIONES como NORTE/SUR. */
+.home-page.lab-home-page .standings-panel .home-stats-tabs {
+  background: rgba(5, 19, 31, .76) !important;
+  border-bottom: 1px solid rgba(58, 197, 221, .25) !important;
+  padding: 0 !important;
+}
+
+.home-page.lab-home-page .standings-panel .home-stats-tab,
+.home-page.lab-home-page .standings-panel .home-stats-tab:hover {
+  min-height: 49px;
+  padding: 12px 8px;
+  border: 1px solid transparent !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: #aebdca !important;
+  box-shadow: none !important;
+}
+
+.home-page.lab-home-page .standings-panel .home-stats-tab.active,
+.home-page.lab-home-page .standings-panel .home-stats-tab.active:hover {
+  border: 1px solid rgba(77, 232, 247, .9) !important;
+  background: linear-gradient(160deg, #12c9df 0%, #078eae 48%, #07506f 100%) !important;
+  color: #f2fdff !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.34), inset 0 -5px 12px rgba(0,35,57,.28), 0 0 12px rgba(27,190,216,.3) !important;
+}
+
+.home-page.lab-home-page .standings-panel .home-stats-tab.active::after {
+  content: none !important;
+  display: none !important;
+}
+
+.home-page.lab-home-page .standings-panel .lab-conference-tabs {
+  background: rgba(5, 19, 31, .76) !important;
+}
+
