@@ -86,7 +86,7 @@ export default function LigaFederal() {
       <div className="federal-hero-stats">
         <div><strong>{total}</strong><span>CLASIFICADOS</span></div>
         <div><strong>{pending.length}</strong><span>REGIONES CON PLAZAS PENDIENTES</span></div>
-        <div><strong>29 NOV</strong><span>ÚLTIMO RELEVAMIENTO</span></div>
+        <div><strong>01 DIC</strong><span>ÚLTIMO RELEVAMIENTO</span></div>
       </div>
     </section>
 
@@ -109,6 +109,12 @@ export default function LigaFederal() {
           </div>
         </article>)}
       </div>
+      <article className="federal-zone-card" style={{"--zone-color":"#8b72c8"}}>
+        <header><div className="federal-zone-mark">FEB</div><div><h3>FeBAMBA · Reclasificación</h3><span>8 NUEVOS CLASIFICADOS · 24 PLAZAS COMPLETAS</span></div><b>✓</b></header>
+        <div className="federal-team-list">
+          {["Atlético Pilar","Náutico Hacoaj","San Fernando","Unión Vecinal de Munro","Argentino de Castelar","Defensores de Hurlingham","Cepa","Club Morón"].map((team,index)=><div className="federal-team-row" key={team}><Shield name={team} color="#8b72c8"/><span>{team}</span><small>{String(index+1).padStart(2,"0")}</small></div>)}
+        </div>
+      </article>
     </section>
 
     <section className="federal-section federal-pending-section">
@@ -123,8 +129,8 @@ export default function LigaFederal() {
     </section>
 
     <section className="federal-section federal-calendar-section">
-      <div className="federal-section-title"><div><span>CAMINO A LA LIGA FEDERAL 2027</span><h2>PRÓXIMOS PARTIDOS</h2></div><strong>CALENDARIO MANUAL</strong></div>
-      <p className="federal-calendar-intro">Fechas de las series que todavía pueden modificar la lista de clasificados. Los horarios que no fueron confirmados por las organizaciones se muestran sin hora.</p>
+      <div className="federal-section-title"><div><span>CAMINO A LA LIGA FEDERAL 2027</span><h2>RESULTADOS Y DEFINICIONES</h2></div><strong>CALENDARIO MANUAL</strong></div>
+      <p className="federal-calendar-intro">Resultados recientes y series que todavía pueden modificar la lista de clasificados.</p>
       <div className="federal-calendar-grid">
         <article className="federal-calendar-card">
           <header><div><span>RECLASIFICACIÓN · 8 PLAZAS</span><h3>FeBAMBA</h3></div><b>COMPLETADO</b></header>
