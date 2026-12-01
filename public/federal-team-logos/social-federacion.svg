@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 140">
+  <path d="M12 8h96v70c0 27-21 44-48 56C33 122 12 105 12 78Z" fill="#55b8d2" stroke="#d9f5fb" stroke-width="7"/>
+  <path d="M22 18h76v58c0 21-16 35-38 46-22-11-38-25-38-46Z" fill="#e9faff" stroke="#2585a2" stroke-width="2"/>
+  <path d="M22 49h76v27c0 21-16 35-38 46-22-11-38-25-38-46Z" fill="#55b8d2"/>
+  <text x="60" y="42" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="900" fill="#174e61">SOCIAL</text>
+  <text x="60" y="83" text-anchor="middle" font-family="Arial,sans-serif" font-size="27" font-weight="900" fill="#fff">SF</text>
+  <text x="60" y="105" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" font-weight="700" fill="#fff">FEDERACIÓN</text>
+</svg>
