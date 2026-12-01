@@ -11,6 +11,24 @@ const zones = [
 ];
 
 const teamLogos = {
+  // Escudos verificados en fuentes de los clubes, CAB y medios especializados.
+  "Sportivo Escobar": "https://images.seeklogo.com/logo-png/43/1/club-sportivo-escobar-basquet-logo-png_seeklogo-431926.png",
+  "Presidente Derqui": "https://ligaescobarense.ar/wp-content/uploads/2024/09/36.png",
+  "Pinocho": "https://seeklogo.com/images/C/club-social-y-deportivo-pinocho-logo-F6A9E56920-seeklogo.com.png",
+  "Caza y Pesca": "https://www.logotypes101.com/logos/391/F773904EDFD7D2EF74AC8D7AE3DF9C5E/Club_Atletico_Caza_y_Pesca_de_Don_Torcuato.png",
+  "APV": "https://clubapv.com.ar/media/299b0b29ef640e4826a4a78b7ce39c4c.png",
+  "Sportivo Pilar": "https://www.argentina.basketball/themes/ee/site/default/asset/img/competiciones/Sportivo_Pilar_1.png",
+  "El Talar": "https://pbs.twimg.com/profile_images/1242478406538653697/19DkLknE_400x400.jpg",
+  "Los Indios de Moreno": "https://pbs.twimg.com/profile_images/960645890724847617/iwahYzgl_400x400.jpg",
+  "Estudiantil Porteño": "https://databasquet.com.ar/wp-content/uploads/2025/05/Estudiantil_Porteno_1.png",
+  "Club GEI": "https://www.argentina.basketball/themes/ee/site/default/asset/img/competiciones/Gimnasia_Ituzaingo.png",
+  "CASA de Padua": "https://casadepadua.com.ar/wp-content/uploads/2022/02/cropped-Escudo-Nuevo-PNG.png",
+  "Alejandro Korn": "https://www.argentina.basketball/themes/ee/site/default/asset/img/competiciones/LOGO_Club_Social_Alejandro_Korn.png",
+  "Náutico Hacoaj": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Nautico_Hacoaj.svg/500px-Nautico_Hacoaj.svg.png",
+  "San Fernando": "https://www.argentina.basketball/themes/ee/site/default/asset/img/competiciones/San_Fernando.png",
+  "Unión Vecinal de Munro": "https://www.argentina.basketball/themes/ee/site/default/asset/img/competiciones/Uni%C3%B3n_Vecinal_de_Munro.png",
+  "Defensores de Hurlingham": "https://www.argentina.basketball/themes/ee/site/default/asset/img/competiciones/Def._Hurlingham_.png",
+
   "Don Bosco de Resistencia": "/federal-team-logos/don-bosco-resistencia.webp",
   "Asociación Italiana de Charata": "/federal-team-logos/italiana-charata.webp",
   "Hércules de Charata": "/federal-team-logos/hercules-charata.webp",
