@@ -413,12 +413,11 @@ async function obtenerMarcadorConRecuperacion(
 
     // Actualizar el fixture almacenado solo después
     // de comprobar que la URL nueva funciona.
-    await env.LNA_LIVE_OFICIAL.put(
+    await guardarKV(
+      env,
       `fixture-oficial:${fecha}`,
-      JSON.stringify({
-        guardadoEn: Date.now(),
-        datos: fixtureNuevo,
-      })
+      JSON.stringify({ guardadoEn: Date.now(), datos: fixtureNuevo }),
+      "recuperación de URL oficial del fixture"
     );
 
     console.log(
