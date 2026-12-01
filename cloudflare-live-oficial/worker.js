@@ -699,7 +699,7 @@ if (anterior?.status === "finished") {
 
 // ---------------- LIVE LIGA ARGENTINA ----------------
 async function obtenerFixtureLab(fecha, env) {
-  const clave = "fixture-lab:" + fecha;
+  const clave = "fixture-lab-v2:" + fecha;
   const cache = await env.LNA_LIVE_OFICIAL.get(clave, "json");
   if (cache && Array.isArray(cache.matches) && Date.now() - cache.guardadoEn < 30 * 60 * 1000) return cache.matches;
   const source = await descargar("https://raw.githubusercontent.com/piky7/la-naranja-argentina/main/data/lab/labSchedule.json");
