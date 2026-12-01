@@ -1149,7 +1149,7 @@ const standingsMatches = useMemo(() => {
     }`}
     onClick={() => setHomeStatsTab("anotadores")}
   >
-    MÁXIMOS ANOTADORES
+    ANOTADORES
   </button>
 </div>
 {homeStatsTab === "posiciones" && (
