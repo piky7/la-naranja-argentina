@@ -533,7 +533,7 @@ async function generarLive(fecha, anteriores = null, env) {
   }
   if (cacheReferencia.modificada) {
     delete cacheReferencia.modificada;
-    await env.LNA_LIVE_OFICIAL.put("live-reference-data", JSON.stringify(cacheReferencia));
+    await guardarKV(env, "live-reference-data", JSON.stringify(cacheReferencia), "actualización de caché de referencias");
   }
   const oficiales = [...proximos];
   const conocidos = new Set(proximos.map(item => item.localLNA + "|" + item.visitanteLNA));
@@ -706,7 +706,7 @@ async function obtenerFixtureLab(fecha, env) {
   const data = JSON.parse(source);
   if (!Array.isArray(data.matches)) throw new Error("Fixture LAB inválido");
   const matches = data.matches.filter(match => match.date === fecha && match.officialUrl && match.homeTeam?.teamId && match.awayTeam?.teamId);
-  await env.LNA_LIVE_OFICIAL.put(clave, JSON.stringify({ guardadoEn: Date.now(), matches }));
+  await guardarKV(env, clave, JSON.stringify({ guardadoEn: Date.now(), matches }), "actualización de caché de fixture LAB");
   return matches;
 }
 
@@ -999,6 +999,20 @@ async function dispararSincronizacionDeEstadisticas(env, partidosFinalizados) {
   }
 }
 
+// Instrumentación centralizada de escrituras KV.
+async function guardarKV(env, clave, valor, motivo) {
+  const bytes = new TextEncoder().encode(valor).length;
+  console.log("[KV_WRITE]", JSON.stringify({ key: clave, reason: motivo, bytes, at: new Date().toISOString() }));
+  await env.LNA_LIVE_OFICIAL.put(clave, valor);
+}
+
+// Ignorar campos que avanzan con cada polling aunque no cambie el estado deportivo.
+function estadoMaterialLive(partidos) {
+  return partidos.map(partido => {
+    const { lastSuccessfulUpdate, lastActionTime, minutesRemaining, ...estado } = partido;
+    return estado;
+  });
+}
 async function actualizarMarcadores(env) {
   const ahoraArgentina = fechaHoraArgentina(new Date());
   const hoy = ahoraArgentina.fecha;
@@ -1168,34 +1182,28 @@ if (!nuevo) {
   });
   await dispararSincronizacionDeEstadisticas(env, finalesNuevos);
 
-  // Comparar los datos de los partidos sin incluir updatedAt.
-  const partidosAnteriores =
-    anteriores?.date === fecha
-      ? anteriores.liveMatches || []
-      : [];
-
+  // Persistir inmediatamente cambios deportivos. Si solo cambia el reloj,
+  // agrupar las escrituras en un heartbeat cada 2 minutos.
+  const partidosAnteriores = anteriores?.date === fecha ? anteriores.liveMatches || [] : [];
   const partidosNuevos = resultado.liveMatches;
+  const mismoEstadoDeportivo = anteriores?.date === fecha &&
+    JSON.stringify(estadoMaterialLive(partidosAnteriores)) ===
+    JSON.stringify(estadoMaterialLive(partidosNuevos));
+  const ultimaEscritura = Date.parse(anteriores?.updatedAt || "");
+  const edadSnapshot = Number.isFinite(ultimaEscritura) ? Date.now() - ultimaEscritura : Infinity;
+  const intervaloHeartbeat = 2 * 60 * 1000;
+  const soloCambiosDeReloj = mismoEstadoDeportivo && edadSnapshot < intervaloHeartbeat;
 
-  const sinCambios =
-    JSON.stringify(partidosAnteriores) ===
-    JSON.stringify(partidosNuevos);
-
-  if (sinCambios) {
-    console.log(
-      "Sin cambios en marcadores: escritura KV evitada"
-    );
+  if (soloCambiosDeReloj) {
+    console.log("[KV_SKIP]", JSON.stringify({ key: CLAVE_KV, reason: "solo cambió reloj/última consulta; snapshot reciente", snapshotAgeSeconds: Math.round(edadSnapshot / 1000), nextWriteInSeconds: Math.max(0, Math.ceil((intervaloHeartbeat - edadSnapshot) / 1000)) }));
     return anteriores;
   }
 
-  await env.LNA_LIVE_OFICIAL.put(
-    CLAVE_KV,
-    JSON.stringify(resultado)
-  );
-
-  console.log(
-    "Marcadores oficiales guardados:",
-    resultado.liveMatches.length
-  );
+  const motivo = !anteriores || anteriores.date !== fecha
+    ? "nuevo snapshot diario"
+    : mismoEstadoDeportivo ? "heartbeat de reloj cada 2 minutos" : "cambio deportivo o de estado";
+  await guardarKV(env, CLAVE_KV, JSON.stringify(resultado), motivo);
+  console.log("[LIVE_SNAPSHOT_SAVED]", JSON.stringify({ matches: resultado.liveMatches.length, reason: motivo }));
 
   return resultado;
 }
