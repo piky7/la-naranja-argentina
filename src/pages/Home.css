@@ -12011,3 +12011,54 @@
   transform: translateX(-50%) !important;
 }
 
+
+
+/* Identidad visual propia de Liga Argentina: celeste en la ficha de equipo LAB.
+   Se aplica sobre la clase del modal porque createPortal lo monta directamente en body. */
+.lab-team-modal {
+  border-color: #19b9d2 !important;
+  box-shadow: 0 0 0 1px rgba(25,185,210,.16), 0 18px 60px rgba(0,0,0,.55);
+}
+.lab-team-modal .team-v2-hero {
+  border-bottom-color: rgba(25,185,210,.72) !important;
+}
+.lab-team-modal .team-v2-identity > div > span,
+.lab-team-modal .team-v2-section h3 {
+  color: #55d5e8 !important;
+}
+.lab-team-modal .team-v2-section {
+  border-color: rgba(25,185,210,.38) !important;
+}
+.lab-team-modal .team-v2-section-head h3 {
+  border-left-color: #19b9d2 !important;
+}
+.lab-team-modal .team-v2-section-head a,
+.lab-team-modal .team-v2-full-link {
+  color: #65dced !important;
+}
+.lab-team-modal .team-v2-collective-item strong,
+.lab-team-modal .team-v2-next-center strong,
+.lab-team-modal .team-v2-player-category button strong {
+  color: #65dced !important;
+}
+.lab-team-modal .team-v2-collective-item {
+  border-color: rgba(61,174,197,.38) !important;
+  background: linear-gradient(145deg,#102a39,#0a1b28) !important;
+}
+.lab-team-modal .team-v2-collective-shooting .team-v2-collective-item {
+  border-color: rgba(61,174,197,.3) !important;
+  background: #0a1b28 !important;
+}
+.lab-team-modal .team-v2-next {
+  border-color: rgba(61,174,197,.55) !important;
+  background: radial-gradient(ellipse at 50% 100%,rgba(25,185,210,.14),transparent 62%),linear-gradient(115deg,#102a39,#0b1723 52%,#102a39) !important;
+}
+.lab-team-modal .team-v2-player-category {
+  border-color: rgba(61,174,197,.35) !important;
+}
+.lab-team-modal .team-v2-player-category button {
+  border-bottom-color: rgba(61,174,197,.22) !important;
+}
+.lab-team-modal .lab-match-opening-spinner {
+  border-top-color: #19b9d2 !important;
+}
