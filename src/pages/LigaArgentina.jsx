@@ -90,14 +90,53 @@ export default function LigaArgentina(){
  const currentResultsPage=Math.min(Math.max(resultsPage??Math.max(totalResultsPages-1,0),0),Math.max(totalResultsPages-1,0));
  const results=allResults.slice((totalResultsPages-1-currentResultsPage)*resultsPerPage,(totalResultsPages-currentResultsPage)*resultsPerPage);
  const standings=useMemo(()=>{
+  // Mismo criterio de desempate que Liga Nacional: porcentaje, duelo directo,
+  // diferencia directa, partidos jugados, diferencia general y nombre.
   const rows=new Map(fixture.teams.map(t=>[t.teamId,{...t,played:0,wins:0,losses:0,pf:0,pc:0}]));
-  fixture.matches.filter(isLabMatchFinished).forEach(m=>{
-   const h=rows.get(m.homeTeam.teamId),a=rows.get(m.awayTeam.teamId);if(!h||!a)return;
-   h.played++;a.played++;h.pf+=Number(m.homeScore);h.pc+=Number(m.awayScore);a.pf+=Number(m.awayScore);a.pc+=Number(m.homeScore);
-   if(Number(m.homeScore)>Number(m.awayScore)){h.wins++;a.losses++;}else{a.wins++;h.losses++;}
+  const directMatchesByPair=new Map();
+  classified.filter(m=>m.status==="finished"&&m.homeScore!=null&&m.awayScore!=null&&
+   Number.isFinite(Number(m.homeScore))&&Number.isFinite(Number(m.awayScore))&&Number(m.homeScore)!==Number(m.awayScore)
+  ).forEach(m=>{
+   const homeId=m.homeTeam.teamId,awayId=m.awayTeam.teamId;
+   const h=rows.get(homeId),a=rows.get(awayId);if(!h||!a)return;
+   const homeScore=Number(m.homeScore),awayScore=Number(m.awayScore);
+   h.played++;a.played++;h.pf+=homeScore;h.pc+=awayScore;a.pf+=awayScore;a.pc+=homeScore;
+   if(homeScore>awayScore){h.wins++;a.losses++;}else{a.wins++;h.losses++;}
+   const pair=[homeId,awayId].sort().join("|");
+   if(!directMatchesByPair.has(pair))directMatchesByPair.set(pair,[]);
+   directMatchesByPair.get(pair).push({homeId,awayId,homeScore,awayScore});
   });
-  return [...rows.values()].map(team=>({...team,diff:team.pf-team.pc})).sort((a,b)=>b.wins-a.wins||b.diff-a.diff||b.pf-a.pf);
- },[classified]);
+  return [...rows.values()].map(team=>({...team,diff:team.pf-team.pc})).sort((a,b)=>{
+   const percentageA=a.played>0?a.wins/a.played:0;
+   const percentageB=b.played>0?b.wins/b.played:0;
+   // 1. Mayor porcentaje de victorias.
+   if(Math.abs(percentageB-percentageA)>0.000001)return percentageB-percentageA;
+
+   // 2. Mayor cantidad de victorias en los enfrentamientos directos.
+   const directMatches=directMatchesByPair.get([a.teamId,b.teamId].sort().join("|"))||[];
+   let directWinsA=0,directWinsB=0,directPointsA=0,directPointsB=0;
+   directMatches.forEach(match=>{
+    const scoreA=match.homeId===a.teamId?match.homeScore:match.awayScore;
+    const scoreB=match.homeId===b.teamId?match.homeScore:match.awayScore;
+    if(scoreA>scoreB)directWinsA++;
+    if(scoreB>scoreA)directWinsB++;
+    directPointsA+=scoreA;directPointsB+=scoreB;
+   });
+   if(directWinsA!==directWinsB)return directWinsB-directWinsA;
+
+   // 3. Diferencia de puntos en los enfrentamientos directos.
+   if(directMatches.length>0&&directPointsA!==directPointsB)return directPointsB-directPointsA;
+
+   // 4. Mayor cantidad de partidos jugados.
+   if(b.played!==a.played)return b.played-a.played;
+
+   // 5. Mejor diferencia general de puntos.
+   if(b.diff!==a.diff)return b.diff-a.diff;
+
+   // 6. Orden alfabético.
+   return a.name.localeCompare(b.name,"es");
+  });
+ },[fixture.teams,classified]);
  const conferenceTeams=useMemo(()=>{
   const allowed=new Set(LAB_CONFERENCES[conference]);
   return standings.filter(team=>allowed.has(team.slug));
