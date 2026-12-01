@@ -69,7 +69,10 @@ export function useLabBoxscores(enabled = true, matchIds = null) {
     const ids = idsKey === "*" ? null : idsKey ? idsKey.split("|") : [];
     loadLabBoxscores(ids)
       .then(data => { if (active) setBoxscores(data); })
-      .catch(error => console.error("No se pudieron cargar las planillas LAB:", error));
+      .catch(error => {
+        console.error("No se pudieron cargar las planillas LAB:", error);
+        if (active) setBoxscores({});
+      });
     return () => { active = false; };
   }, [enabled, idsKey]);
   return boxscores;
