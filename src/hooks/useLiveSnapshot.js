@@ -83,8 +83,10 @@ function subscribe(listener) {
     }, POLL_MS);
     staleTimer = setInterval(markSnapshotStale, 15_000);
   }
-  // No esperar al primer intervalo: cargar el estado actual al suscribirse.
-  void refreshLiveSnapshot({ force: true });
+  // Solo la primera suscripción inicia una lectura forzada.
+  // Los popups que también consumen el snapshot compartido no deben disparar
+  // una segunda consulta que pueda reemplazar el LIVE visible en la pantalla.
+  if (listeners.size === 1) void refreshLiveSnapshot({ force: true });
   return () => {
     listeners.delete(listener);
     if (listeners.size !== 0) return;
