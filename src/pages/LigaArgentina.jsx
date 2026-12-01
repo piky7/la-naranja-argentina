@@ -138,7 +138,7 @@ export default function LigaArgentina(){
    let winsA=0,winsB=0,pointsA=0,pointsB=0;
    direct.forEach(match=>{
     const scoreA=match.homeId===a.teamId?match.homeScore:match.awayScore;
-    const scoreB=match.homeId===b.teamId?match.awayScore:match.homeScore;
+    const scoreB=match.homeId===b.teamId?match.homeScore:match.awayScore;
     if(scoreA>scoreB)winsA++;
     if(scoreB>scoreA)winsB++;
     pointsA+=scoreA;pointsB+=scoreB;
