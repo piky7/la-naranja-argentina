@@ -235,16 +235,18 @@ function AppContent() {
   };
 
   return (
-    <>
-      <PreloadSections />
-      <SeoMeta />
-      <SwipeNavigation />
-      <Header selectedTournament={selectedTournament} onTournamentChange={changeTournament} />
-      {selectedTournament === "federal"
-        ? <LigaFederal />
-        : <RouteErrorBoundary key={selectedTournament}><AnimatedRoutes selectedTournament={selectedTournament} onTournamentChange={changeTournament} /></RouteErrorBoundary>}
-      <Footer />
-    </>
+    <RouteErrorBoundary key={selectedTournament}>
+      <>
+        <PreloadSections />
+        <SeoMeta />
+        <SwipeNavigation />
+        <Header selectedTournament={selectedTournament} onTournamentChange={changeTournament} />
+        {selectedTournament === "federal"
+          ? <Suspense fallback={<RouteLoading />}><LigaFederal /></Suspense>
+          : <AnimatedRoutes selectedTournament={selectedTournament} onTournamentChange={changeTournament} />}
+        <Footer />
+      </>
+    </RouteErrorBoundary>
   );
 }
 
