@@ -3,7 +3,7 @@
   "season": "2026-2027",
   "source": "Liga Nacional oficial",
   "sourceUrl": "https://www.laliganacional.com.ar/laligaargentina/fixture?handler=ProximosPartidos&fechaInicio=2026-09-01&fechaFin=2027-06-30",
-  "importedAt": "2026-12-01T01:52:01.960Z",
+  "importedAt": "2026-12-01T02:06:14.856Z",
   "range": {
     "start": "2026-09-01",
     "end": "2027-06-30"
@@ -4800,12 +4800,13 @@
         "url": "https://www.laliganacional.com.ar/laligaargentina/equipo/2371/112530/villa-mitre-bb/inicio",
         "crestUrl": "https://www.laliganacional.com.ar/escudos/2371/112530"
       },
-      "homeScore": 0,
-      "awayScore": 0,
-      "status": "scheduled",
-      "statusSource": "score_presence_only",
+      "homeScore": 82,
+      "awayScore": 57,
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2lUc-eaRhrtQfjnVdhVIokGG0qog6PxEd0_KJs0XbSYTOYufmjmZ4iQ==/provincial-r-vs-villa-mitre-bb",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-01T02:06:13.219Z"
     },
     {
       "id": "v26fZv2hCWszqKuz8vMqk739Kn1xzH-w45roY6ZTuCunbvuiVFI2W-EQ==",
@@ -16598,6 +16599,6 @@
       "source": "Liga Nacional oficial"
     }
   ],
-  "finished": 143,
-  "pending": 396
+  "finished": 144,
+  "pending": 395
 }
