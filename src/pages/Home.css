@@ -11700,3 +11700,73 @@
     background: rgba(255, 140, 0, .12);
   }
 }
+
+/* LNA HOME — selector minimalista de posiciones y anotadores */
+.standings-panel .home-stats-tabs {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+  padding: 0 14px;
+  background: transparent;
+  border-bottom: 1px solid var(--sports-border);
+}
+
+.standings-panel .home-stats-tab {
+  position: relative;
+  min-width: 0;
+  min-height: 49px;
+  padding: 12px 5px 13px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--sports-text-muted);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .55px;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition: color .18s ease;
+}
+
+.standings-panel .home-stats-tab:hover {
+  background: transparent;
+  color: var(--sports-text);
+}
+
+.standings-panel .home-stats-tab.active {
+  background: transparent;
+  border: 0;
+  color: #fff;
+}
+
+.standings-panel .home-stats-tab.active::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -1px;
+  width: min(76%, 150px);
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background: var(--color-primary, #ff7900);
+  transform: translateX(-50%);
+}
+
+.standings-panel .home-stats-tab:focus-visible {
+  outline: 2px solid var(--color-primary, #ff7900);
+  outline-offset: -4px;
+}
+
+@media (max-width: 768px) {
+  .standings-panel .home-stats-tabs {
+    padding: 0 10px;
+  }
+
+  .standings-panel .home-stats-tab {
+    min-height: 47px;
+    padding: 12px 3px 13px;
+    font-size: 10px;
+    letter-spacing: .35px;
+  }
+}
+
