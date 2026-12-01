@@ -11882,3 +11882,36 @@
   }
 }
 
+/* LNB — selector de estadísticas: tipografía más protagonista, sin halo luminoso. */
+.home-page:not(.lab-home-page) .standings-panel .home-stats-tab,
+.home-page:not(.lab-home-page) .standings-panel .home-stats-tab:hover {
+  min-height: 64px !important;
+  padding: 16px 5px 17px !important;
+  font-size: 17px !important;
+  font-weight: 900 !important;
+  letter-spacing: .55px !important;
+  line-height: 1.15 !important;
+  text-shadow: none !important;
+}
+
+.home-page:not(.lab-home-page) .standings-panel .home-stats-tab.active,
+.home-page:not(.lab-home-page) .standings-panel .home-stats-tab.active:hover {
+  text-shadow: none !important;
+}
+
+.home-page:not(.lab-home-page) .standings-panel .home-stats-tab.active::after {
+  height: 4px;
+  box-shadow: none !important;
+}
+
+@media (max-width: 768px) {
+  .home-page:not(.lab-home-page) .standings-panel .home-stats-tab,
+  .home-page:not(.lab-home-page) .standings-panel .home-stats-tab:hover {
+    min-height: 64px !important;
+    padding: 16px 3px 17px !important;
+    font-size: 16px !important;
+    letter-spacing: .4px !important;
+    text-shadow: none !important;
+  }
+}
+
