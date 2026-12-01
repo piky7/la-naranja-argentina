@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { Component, lazy, Suspense, useEffect, useRef, useState } from "react";
 import { BrowserRouter, Routes, Route, Navigate, useLocation, useNavigate } from "react-router-dom";
 
 import Header from "./components/Header";
@@ -61,6 +61,29 @@ function PreloadSections() {
   }, [location.pathname]);
   return null;
 }
+class RouteErrorBoundary extends Component {
+  state = { error: null };
+
+  static getDerivedStateFromError(error) {
+    return { error };
+  }
+
+  componentDidCatch(error, info) {
+    console.error("Error al cargar la sección de LNA:", error, info);
+  }
+
+  render() {
+    if (this.state.error) {
+      return <main role="alert" style={{ minHeight: "45vh", display: "grid", placeContent: "center", gap: "12px", padding: "24px", color: "#e9f0f5", textAlign: "center" }}>
+        <strong style={{ fontSize: "18px" }}>No se pudo cargar esta sección</strong>
+        <span style={{ maxWidth: "520px", color: "#aebdca", fontSize: "13px", overflowWrap: "anywhere" }}>{String(this.state.error?.message || this.state.error)}</span>
+        <button type="button" onClick={() => window.location.reload()} style={{ justifySelf: "center", padding: "10px 16px", border: "1px solid #35b8d0", borderRadius: "8px", background: "#102532", color: "#fff", fontWeight: 800 }}>Reintentar</button>
+      </main>;
+    }
+    return this.props.children;
+  }
+}
+
 function RouteLoading() {
   return <div role="status" aria-live="polite" style={{ minHeight: "45vh", display: "grid", placeItems: "center", color: "#e9f0f5", fontSize: "14px", fontWeight: 700 }}>
     Cargando sección…
@@ -219,7 +242,7 @@ function AppContent() {
       <Header selectedTournament={selectedTournament} onTournamentChange={changeTournament} />
       {selectedTournament === "federal"
         ? <LigaFederal />
-        : <AnimatedRoutes selectedTournament={selectedTournament} onTournamentChange={changeTournament} />}
+        : <RouteErrorBoundary key={selectedTournament}><AnimatedRoutes selectedTournament={selectedTournament} onTournamentChange={changeTournament} /></RouteErrorBoundary>}
       <Footer />
     </>
   );
