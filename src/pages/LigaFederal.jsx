@@ -161,6 +161,15 @@ export default function LigaFederal() {
           </div>
         </article>
         <article className="federal-calendar-card">
+          <header><div><span>SEMIFINALES · 2 PLAZAS</span><h3>MISIONES</h3></div><b>CLASIFICADOS</b></header>
+          <div className="federal-calendar-body">
+            <div className="federal-series"><strong>Tokio vs. Oberá Tenis Club</strong><span className="federal-series-status">Tokio clasificado · serie 2-0</span><p>Juego 1: Tokio 80–58 OTC</p><p>Juego 2: Tokio 97–74 OTC (28/11)</p></div>
+            <div className="federal-calendar-divider"/>
+            <div className="federal-series"><strong>CAPRI vs. Bartolomé Mitre</strong><span className="federal-series-status">CAPRI clasificado · serie 2-0</span><p>Juego 1: CAPRI 85–39 Mitre</p><p>Juego 2: CAPRI 74–71 Mitre (28/11)</p></div>
+            <small>Tokio y CAPRI aseguraron sus plazas para la Liga Federal 2027 y jugarán la final provincial.</small>
+          </div>
+        </article>
+        <article className="federal-calendar-card">
           <header><div><span>ASCENSO · FINAL</span><h3>NEUQUÉN / RÍO NEGRO</h3></div><b>FINALISTAS</b></header>
           <div className="federal-calendar-body">
             <div className="federal-series"><strong>Biguá vs. Unión Alem Progresista</strong><span className="federal-series-status">Final por el ascenso directo</span><p>Biguá 98–61 Centenario · tercer partido</p><p>Unión Alem Progresista 78–74 Del Progreso · tercer partido</p></div>
