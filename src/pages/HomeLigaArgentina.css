@@ -1313,3 +1313,36 @@
     animation: none;
   }
 }
+
+
+/* Estado de carga de promedios en la ficha de equipo LAB. */
+.lab-home-page .lab-team-stats-loading-section {
+  min-height: 170px;
+  display: grid;
+  place-items: center;
+}
+.lab-home-page .lab-team-stats-loading {
+  min-height: 150px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #dce7f5;
+  text-align: center;
+}
+.lab-home-page .lab-team-stats-loading .lab-match-opening-spinner {
+  width: 34px;
+  height: 34px;
+  border-width: 3px;
+}
+.lab-home-page .lab-team-stats-loading strong {
+  color: #f58a21;
+  font-size: 11px;
+  letter-spacing: 1.2px;
+}
+.lab-home-page .lab-team-stats-loading small {
+  color: #9eafc3;
+  font-size: 11px;
+}
