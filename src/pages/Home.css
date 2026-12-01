@@ -11907,8 +11907,8 @@
 @media (max-width: 768px) {
   .home-page:not(.lab-home-page) .standings-panel .home-stats-tab,
   .home-page:not(.lab-home-page) .standings-panel .home-stats-tab:hover {
-    min-height: 64px !important;
-    padding: 16px 3px 17px !important;
+    min-height: 50px !important;
+    padding: 10px 3px 11px !important;
     font-size: 16px !important;
     letter-spacing: .4px !important;
     text-shadow: none !important;
