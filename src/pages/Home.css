@@ -12084,3 +12084,89 @@
 }
 .lab-team-modal .lab-team-recent-section .team-v2-section-head h3 { white-space:nowrap; font-size:11px; }
 .lab-team-modal .lab-team-recent-section .team-v2-section-head > span { white-space:nowrap; font-size:12px; }
+
+
+/* LAB: mismo popup de equipo que LNB; solo cambia la identidad cromática.
+   Mantener exactamente la geometría, tipografía y espaciados compartidos. */
+.home-team-modal-v2.lab-team-modal {
+  border-color: #27bdd5 !important;
+}
+.home-team-modal-v2.lab-team-modal .team-v2-hero {
+  border-bottom-color: rgba(39,189,213,.72) !important;
+}
+.home-team-modal-v2.lab-team-modal .team-v2-identity > div > span {
+  color: #65dced !important;
+}
+.home-team-modal-v2.lab-team-modal .team-v2-section {
+  border-color: rgba(39,189,213,.34) !important;
+}
+.home-team-modal-v2.lab-team-modal .team-v2-section-head h3 {
+  color: #eaf8fb !important;
+  border-left-color: #27bdd5 !important;
+  white-space: nowrap;
+  font-size: clamp(10px, 2.8vw, 12px);
+}
+.home-team-modal-v2.lab-team-modal .team-v2-section-head a,
+.home-team-modal-v2.lab-team-modal .team-v2-full-link {
+  color: #65dced !important;
+}
+.home-team-modal-v2.lab-team-modal .team-v2-full-link {
+  border-color: #27bdd5 !important;
+}
+.home-team-modal-v2.lab-team-modal .team-v2-collective-item strong,
+.home-team-modal-v2.lab-team-modal .team-v2-next-center strong,
+.home-team-modal-v2.lab-team-modal .team-v2-result strong,
+.home-team-modal-v2.lab-team-modal .team-v2-player-category button strong,
+.home-team-modal-v2.lab-team-modal .team-v2-player-entry strong {
+  color: #65dced !important;
+}
+.home-team-modal-v2.lab-team-modal .team-v2-collective-item {
+  border-color: rgba(39,189,213,.34) !important;
+  background: linear-gradient(145deg,#102735,#0b1925) !important;
+}
+.home-team-modal-v2.lab-team-modal .team-v2-collective-shooting .team-v2-collective-item {
+  border-color: rgba(39,189,213,.28) !important;
+  background: #0b1925 !important;
+}
+.home-team-modal-v2.lab-team-modal .team-v2-next {
+  border-color: rgba(39,189,213,.55) !important;
+  background: radial-gradient(ellipse at 50% 100%,rgba(39,189,213,.14),transparent 62%),linear-gradient(115deg,#102735,#0b1723 52%,#102735) !important;
+}
+.home-team-modal-v2.lab-team-modal .team-v2-next-center span {
+  color: #a9dce5 !important;
+}
+.home-team-modal-v2.lab-team-modal .team-v2-recent button {
+  border-color: rgba(73,139,158,.38) !important;
+  background: linear-gradient(145deg,#102131,#0b1927) !important;
+}
+.home-team-modal-v2.lab-team-modal .team-v2-player-category {
+  border-color: rgba(39,189,213,.3) !important;
+  background: linear-gradient(155deg,#102735,#0a1925) !important;
+}
+.home-team-modal-v2.lab-team-modal .team-v2-player-category h4 {
+  color: #65dced !important;
+  background: rgba(39,189,213,.1) !important;
+  border-color: rgba(39,189,213,.22) !important;
+}
+.home-team-modal-v2.lab-team-modal .team-v2-player-category button {
+  border-bottom-color: rgba(39,189,213,.18) !important;
+}
+.home-team-modal-v2.lab-team-modal .team-v2-player-entry {
+  border-bottom-color: rgba(39,189,213,.18) !important;
+}
+.home-team-modal-v2.lab-team-modal .lab-team-stats-loading strong {
+  color: #65dced !important;
+}
+.home-team-modal-v2.lab-team-modal .lab-team-stats-loading .lab-match-opening-spinner {
+  border-top-color: #27bdd5 !important;
+}
+@media(max-width:600px) {
+  .home-team-modal-v2.lab-team-modal .team-v2-section-head {
+    gap: 6px;
+  }
+  .home-team-modal-v2.lab-team-modal .lab-team-recent-section .team-v2-section-head > span {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    font-size: 10px;
+  }
+}
