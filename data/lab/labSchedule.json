@@ -3,7 +3,7 @@
   "season": "2026-2027",
   "source": "Liga Nacional oficial",
   "sourceUrl": "https://www.laliganacional.com.ar/laligaargentina/fixture?handler=ProximosPartidos&fechaInicio=2026-09-01&fechaFin=2027-06-30",
-  "importedAt": "2026-12-01T01:47:08.084Z",
+  "importedAt": "2026-12-01T01:52:01.960Z",
   "range": {
     "start": "2026-09-01",
     "end": "2027-06-30"
@@ -4739,12 +4739,13 @@
         "url": "https://www.laliganacional.com.ar/laligaargentina/equipo/2173/114689/dep-viedma/inicio",
         "crestUrl": "https://www.laliganacional.com.ar/escudos/2173/114689"
       },
-      "homeScore": 6,
-      "awayScore": 6,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "homeScore": 73,
+      "awayScore": 85,
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2xdJ_UIMk47Xv9j0UneoYZ150EgFhcWC5p3M6gogWTUabHcPAIMG9eA==/rocamora-vs-dep-viedma",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-01T01:51:59.901Z"
     },
     {
       "id": "v2zCR6smGs1zeZhAL7qzztEt_VnofN5rXJdmVhqOc1plg4Pd3Rn_jEGw==",
@@ -16597,6 +16598,6 @@
       "source": "Liga Nacional oficial"
     }
   ],
-  "finished": 142,
-  "pending": 397
+  "finished": 143,
+  "pending": 396
 }
