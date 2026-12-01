@@ -11,6 +11,11 @@ const zones = [
 ];
 
 const teamLogos = {
+  "Atlético Pilar": "https://pbs.twimg.com/profile_images/1994004636/ESCUDOCAP_400x400.png",
+  "Cañuelas FC": "https://logowik.com/content/uploads/images/cfc-canuelas-futbol-club3653.logowik.com.webp",
+  "Independiente": "https://storage.yandexcloud.net/roz-wiki/thumb/Escudo_del_Club_Atl%C3%A9tico_Independiente_de_Avellaneda.svg/1974px-Escudo_del_Club_Atl%C3%A9tico_Independiente_de_Avellaneda.svg.png",
+  "Argentino de Castelar": "https://www.cercanooeste.com/fotosComercios/25157921_1534296603284864_3174219654488289157_n.png",
+  "Club Morón": "https://www.cercanooeste.com/fotosComercios/302025735_5590227771016364_4217383173545294995_n.jpg",
   // Escudos verificados en fuentes de los clubes, CAB y medios especializados.
   "Sportivo Escobar": "https://images.seeklogo.com/logo-png/43/1/club-sportivo-escobar-basquet-logo-png_seeklogo-431926.png",
   "Presidente Derqui": "https://ligaescobarense.ar/wp-content/uploads/2024/09/36.png",
