@@ -77,7 +77,7 @@ function Shield({ name, color }) {
 }
 
 export default function LigaFederal() {
-  const total = zones.reduce((sum, zone) => sum + zone.teams.length, 0);
+  const total = zones.reduce((sum, zone) => sum + zone.teams.length, 0) + 8;
   return <main className="federal-page">
     <section className="federal-hero">
       <div className="federal-hero-kicker"><span>LA NARANJA ARGENTINA</span><i/> TEMPORADA 2027</div>
