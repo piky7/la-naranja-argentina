@@ -11847,3 +11847,38 @@
   background: rgba(5, 19, 31, .76) !important;
 }
 
+/* LNB — pestañas minimalistas con mayor jerarquía y legibilidad en móvil. */
+.home-page:not(.lab-home-page) .standings-panel .home-stats-tab,
+.home-page:not(.lab-home-page) .standings-panel .home-stats-tab:hover {
+  min-height: 58px !important;
+  padding: 15px 5px 16px !important;
+  font-size: 14px !important;
+  font-weight: 900 !important;
+  letter-spacing: .65px !important;
+  line-height: 1.15 !important;
+  color: #c5ced8 !important;
+  text-shadow: 0 1px 5px rgba(0,0,0,.55);
+}
+
+.home-page:not(.lab-home-page) .standings-panel .home-stats-tab.active,
+.home-page:not(.lab-home-page) .standings-panel .home-stats-tab.active:hover {
+  color: #fff !important;
+  text-shadow: 0 0 10px rgba(255,255,255,.22), 0 1px 4px rgba(0,0,0,.5);
+}
+
+.home-page:not(.lab-home-page) .standings-panel .home-stats-tab.active::after {
+  width: min(72%, 170px);
+  height: 4px;
+  box-shadow: 0 0 12px rgba(255,121,0,.38);
+}
+
+@media (max-width: 768px) {
+  .home-page:not(.lab-home-page) .standings-panel .home-stats-tab,
+  .home-page:not(.lab-home-page) .standings-panel .home-stats-tab:hover {
+    min-height: 58px !important;
+    padding: 15px 3px 16px !important;
+    font-size: 13px !important;
+    letter-spacing: .45px !important;
+  }
+}
+
