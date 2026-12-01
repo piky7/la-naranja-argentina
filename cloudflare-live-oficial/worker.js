@@ -743,11 +743,19 @@ function interpretarMarcadorLab(html) {
   };
   const homeScore = readScore("score-local");
   const awayScore = readScore("score-visitante");
-  const normalized = statusText.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  const normalized = statusText.normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase();
+  // La fuente oficial puede informar el estado solo en data-estado y con
+  // valores distintos de COMENZADO. Normalizar ambos canales evita perder LIVE.
+  const normalizedEstado = estado.normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase().trim();
+  const estadoFinal = /^(final|finalizado|finalizada|terminado|terminada|finished)$/.test(normalizedEstado);
+  const estadoEnJuego = /(comenzado|iniciado|en juego|en curso|jugando|descanso|entretiempo|cuarto|periodo|live|activo)/.test(normalizedEstado);
+  const textoFinal = /^(final|finalizado|finalizada|terminado|terminada)/.test(normalized);
+  const textoEnJuego = /(en juego|en curso|jugando|descanso|entretiempo|cuarto|periodo|comenzado|iniciado|live)/.test(normalized);
+  const textoProgramado = /(programado|proximo|a jugar|pendiente)/.test(normalized) || /(programado|proximo|a jugar|pendiente|scheduled)/.test(normalizedEstado);
   let status = "unknown";
-  if (finalizada || /^(final|finalizado|finalizada|terminado|terminada)/.test(normalized) || estado.toUpperCase() === "FINALIZADO") status = "finished";
-  else if (/en juego|en curso|jugando|descanso|entretiempo|cuarto|periodo/.test(normalized) || estado.toUpperCase() === "COMENZADO") status = "live";
-  else if (/programado|proximo|a jugar|pendiente/.test(normalized)) status = "scheduled";
+  if (finalizada || textoFinal || estadoFinal) status = "finished";
+  else if (textoEnJuego || estadoEnJuego) status = "live";
+  else if (textoProgramado) status = "scheduled";
   const accion = html.match(/Cuarto\s+(\d+)\s*-\s*(\d{2}:\d{2}:\d{2})/i);
   const quarter = accion ? Number(accion[1]) : null;
   const lastActionTime = accion?.[2] || null;
