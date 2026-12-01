@@ -11770,3 +11770,44 @@
   }
 }
 
+/* FIX LNB: neutralizar el estilo global de botón activo que pisaba el selector minimalista.
+   Mayor especificidad que .home-page .standings-panel .home-stats-tab.active. */
+.home-page:not(.lab-home-page) .standings-panel .home-stats-tabs {
+  background: transparent !important;
+  border-bottom: 1px solid var(--sports-border);
+}
+
+.home-page:not(.lab-home-page) .standings-panel .home-stats-tab,
+.home-page:not(.lab-home-page) .standings-panel .home-stats-tab:hover {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+.home-page:not(.lab-home-page) .standings-panel .home-stats-tab.active,
+.home-page:not(.lab-home-page) .standings-panel .home-stats-tab.active:hover {
+  background: transparent !important;
+  border: 0 !important;
+  color: #fff !important;
+  box-shadow: none !important;
+}
+
+.home-page:not(.lab-home-page) .standings-panel .home-stats-tab.active::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -1px;
+  width: min(76%, 150px);
+  height: 3px;
+  border: 0;
+  border-radius: 3px 3px 0 0;
+  background: #ff7900;
+  box-shadow: 0 0 9px rgba(255, 121, 0, .24);
+  transform: translateX(-50%);
+}
+
+.home-page:not(.lab-home-page) .standings-panel .home-stats-tab:not(.active) {
+  color: #9aa6b5 !important;
+}
+
