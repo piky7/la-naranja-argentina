@@ -748,7 +748,9 @@ function interpretarMarcadorLab(html) {
   // valores distintos de COMENZADO. Normalizar ambos canales evita perder LIVE.
   const normalizedEstado = estado.normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase().trim();
   const estadoFinal = /^(final|finalizado|finalizada|terminado|terminada|finished)$/.test(normalizedEstado);
-  const estadoEnJuego = /(comenzado|iniciado|en juego|en curso|jugando|descanso|entretiempo|cuarto|periodo|live|activo)/.test(normalizedEstado);
+  // No usar "activo" como coincidencia parcial: también aparece dentro
+  // de "inactivo" y puede marcar como LIVE un partido aún programado.
+  const estadoEnJuego = /(^|[^a-z])(comenzado|iniciado|en juego|en curso|jugando|descanso|entretiempo|cuarto|periodo|live)([^a-z]|$)/.test(normalizedEstado);
   const textoFinal = /^(final|finalizado|finalizada|terminado|terminada)/.test(normalized);
   const textoEnJuego = /(en juego|en curso|jugando|descanso|entretiempo|cuarto|periodo|comenzado|iniciado|live)/.test(normalized);
   const textoProgramado = /(programado|proximo|a jugar|pendiente)/.test(normalized) || /(programado|proximo|a jugar|pendiente|scheduled)/.test(normalizedEstado);
