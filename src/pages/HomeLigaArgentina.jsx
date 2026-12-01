@@ -476,30 +476,67 @@ function HomeLigaArgentina() {
     const table = new Map(fixture.teams.map(team => [team.teamId, {
       ...team, played: 0, wins: 0, losses: 0, pointsFor: 0, pointsAgainst: 0, diff: 0
     }]));
-    const finished = fixture.matches.filter(match =>
-      match.date <= today && isLabMatchFinished(match) && match.homeScore != null && match.awayScore != null &&
+    const finished = fixture.matches.map(match => {
+      const live = labLiveById.get(String(match.id));
+      const homeScore = live?.homeScore ?? match.homeScore;
+      const awayScore = live?.awayScore ?? match.awayScore;
+      const isLiveFinished = live?.status === "finished" &&
+        hasValidLabFinalScore(homeScore, awayScore);
+      return { ...match, homeScore, awayScore,
+        status: isLabMatchFinished(match) || isLiveFinished ? "finished" : "other" };
+    }).filter(match =>
+      match.date <= today && match.status === "finished" &&
+      match.homeScore != null && match.awayScore != null &&
       !(Number(match.homeScore) === 0 && Number(match.awayScore) === 0) &&
-      Number.isFinite(Number(match.homeScore)) && Number.isFinite(Number(match.awayScore))
+      Number.isFinite(Number(match.homeScore)) && Number.isFinite(Number(match.awayScore)) &&
+      Number(match.homeScore) !== Number(match.awayScore)
     );
+    const directMatchesByPair = new Map();
     finished.forEach(match => {
-      const home = table.get(match.homeTeam.teamId), away = table.get(match.awayTeam.teamId);
+      const homeId=match.homeTeam.teamId, awayId=match.awayTeam.teamId;
+      const home = table.get(homeId), away = table.get(awayId);
       if (!home || !away) return;
       const hs = Number(match.homeScore), as = Number(match.awayScore);
       home.played++; away.played++;
       home.pointsFor += hs; home.pointsAgainst += as;
       away.pointsFor += as; away.pointsAgainst += hs;
       if (hs > as) { home.wins++; away.losses++; }
-      else if (as > hs) { away.wins++; home.losses++; }
+      else { away.wins++; home.losses++; }
+      const pair=[homeId,awayId].sort().join("|");
+      if(!directMatchesByPair.has(pair))directMatchesByPair.set(pair,[]);
+      directMatchesByPair.get(pair).push({homeId,awayId,homeScore:hs,awayScore:as});
     });
     const standings = [...table.values()].map(team => ({
       ...team, diff: team.pointsFor - team.pointsAgainst
-    })).sort((a,b) => b.wins-a.wins || b.diff-a.diff || b.pointsFor-a.pointsFor);
-    // La Liga Argentina tiene dos tablas independientes de 17 equipos.
+    })).sort((a,b) => {
+      const percentageA=a.played>0?a.wins/a.played:0;
+      const percentageB=b.played>0?b.wins/b.played:0;
+      // 1. Mayor porcentaje de victorias.
+      if(Math.abs(percentageB-percentageA)>0.000001)return percentageB-percentageA;
+      // 2. Victorias en enfrentamientos directos.
+      const direct=directMatchesByPair.get([a.teamId,b.teamId].sort().join("|"))||[];
+      let winsA=0,winsB=0,pointsA=0,pointsB=0;
+      direct.forEach(match=>{
+        const scoreA=match.homeId===a.teamId?match.homeScore:match.awayScore;
+        const scoreB=match.homeId===b.teamId?match.awayScore:match.homeScore;
+        if(scoreA>scoreB)winsA++;
+        if(scoreB>scoreA)winsB++;
+        pointsA+=scoreA;pointsB+=scoreB;
+      });
+      if(winsA!==winsB)return winsB-winsA;
+      // 3. Diferencia de puntos en enfrentamientos directos.
+      if(direct.length&&pointsA!==pointsB)return pointsB-pointsA;
+      // 4. Mayor cantidad de partidos jugados.
+      if(b.played!==a.played)return b.played-a.played;
+      // 5. Mejor diferencia general de puntos.
+      if(b.diff!==a.diff)return b.diff-a.diff;
+      // 6. Orden alfabético.
+      return a.name.localeCompare(b.name,"es");
+    });
     const conferenceStandings = {
       norte: standings.filter(team => LAB_CONFERENCES.norte.includes(team.slug)),
       sur: standings.filter(team => LAB_CONFERENCES.sur.includes(team.slug))
     };
-
     const todayGames = fixture.matches.filter(match => match.date === selectedDate)
       .sort((a,b) => (a.time || "").localeCompare(b.time || ""));
     const allDates = [...new Set(fixture.matches.map(match => match.date).filter(Boolean))].sort();
@@ -509,7 +546,7 @@ function HomeLigaArgentina() {
       .sort((a,b) => (b.averages?.points || 0) - (a.averages?.points || 0) || a.name.localeCompare(b.name, "es"))
       .slice(0,10);
     return { standings, conferenceStandings, todayGames, allDates, scorers, finishedCount: finished.length };
-  }, [today, selectedDate]);
+  }, [today, selectedDate, labLiveById]);
 
   const classified = useMemo(() => fixture.matches.map(match => ({
     ...match,
