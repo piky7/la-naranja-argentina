@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 const BASE_URL = import.meta.env.BASE_URL || "/";
 const loadedBoxscores = new Map();
 const pendingBoxscores = new Map();
+const BOXSCORE_BATCH_SIZE = 8;
 
 const publicFilename = id => String(id).split("+").join("-").split("/").join("_").replace(/=+$/g, "") + ".json";
 let publishedMatchIdsPromise = null;
@@ -29,7 +30,7 @@ async function loadOne(matchId) {
   if (pendingBoxscores.has(id)) return pendingBoxscores.get(id);
 
   const filename = publicFilename(id);
-  const request = fetch(`${BASE_URL}lab-boxscores/${filename}`, { cache: "no-store" })
+  const request = fetch(`${BASE_URL}lab-boxscores/${filename}`)
     .then(async response => {
       if (response.status === 404) return null;
       if (!response.ok) throw new Error("No se pudo cargar la planilla LAB " + id + " (HTTP " + response.status + ").");
@@ -53,7 +54,12 @@ export async function loadLabBoxscores(matchIds = null) {
   const ids = matchIds == null
     ? await getPublishedMatchIds()
     : [...new Set(matchIds.map(String))];
-  const entries = await Promise.all(ids.map(async id => [id, await loadOne(id)]));
+  const entries = [];
+  for (let start = 0; start < ids.length; start += BOXSCORE_BATCH_SIZE) {
+    const batch = ids.slice(start, start + BOXSCORE_BATCH_SIZE);
+    const loaded = await Promise.all(batch.map(async id => [id, await loadOne(id)]));
+    entries.push(...loaded);
+  }
   return Object.fromEntries(entries.filter(([, box]) => box));
 }
 
