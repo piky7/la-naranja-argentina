@@ -1078,3 +1078,33 @@
     box-shadow: 0 0 9px rgba(125,232,61,.6);
   }
 }
+
+
+/* Indicador LIVE discreto en el selector de competencias. No modifica los escudos. */
+.tournament-option { position: relative; }
+.tournament-live-dot {
+  position: absolute;
+  top: 2px;
+  right: 5px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ff354b;
+  box-shadow: 0 0 0 2px rgba(12, 19, 29, .92), 0 0 8px rgba(255, 53, 75, .55);
+  pointer-events: none;
+}
+.tournament-live-dot::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border: 1px solid rgba(255, 53, 75, .55);
+  border-radius: 50%;
+  animation: tournament-live-pulse 1.8s ease-out infinite;
+}
+@keyframes tournament-live-pulse {
+  0% { transform: scale(.65); opacity: .85; }
+  100% { transform: scale(1.8); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tournament-live-dot::after { animation: none; }
+}
