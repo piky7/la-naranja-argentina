@@ -64,12 +64,13 @@ function TeamMatchRow({match,teamId,finished,onClick}) {
 }
 
 function TeamDetail({team}) {
- const boxscores=useLabBoxscores(true) || {};
  const roster=rosters.teams[String(team.teamId)]||{players:[],playersCount:0};
  const [selectedMatch,setSelectedMatch]=useState(null);
  const [selectedPlayer,setSelectedPlayer]=useState(null);
  const teamMatches=fixture.matches.filter(m=>Number(m.homeTeam.teamId)===Number(team.teamId)||Number(m.awayTeam.teamId)===Number(team.teamId));
  const played=teamMatches.filter(isLabMatchFinished);
+ const teamMatchIds=played.map(game=>String(game.id));
+ const boxscores=useLabBoxscores(true,teamMatchIds) || {};
  const upcoming=teamMatches.filter(m=>!isLabMatchFinished(m)&&m.date>=today()).sort((a,b)=>a.date.localeCompare(b.date)||(a.time||"").localeCompare(b.time||"")).slice(0,4);
  const results=[...played].sort((a,b)=>b.date.localeCompare(a.date)||(b.time||"").localeCompare(a.time||"")).slice(0,9);
  let wins=0,losses=0;
