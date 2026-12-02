@@ -1,5 +1,5 @@
 {
   "matchId": null,
-  "reason": "Ejecutar nuevamente la reconstrucción LAB con el generador de planteles corregido y regeneración incondicional de labRosters.json; verificar los PJ recalculados.",
+  "reason": "Compactar la base histórica LAB por debajo del límite de GitHub y verificar la publicación sin perder boxscores.",
   "allFinished": true
 }
