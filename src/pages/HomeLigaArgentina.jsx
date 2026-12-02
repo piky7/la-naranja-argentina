@@ -76,19 +76,17 @@ function LabTeamComparison({comparison, homeTeam, awayTeam}) {
 
 export function LabPlayerModal({player, match, team, onClose, initialTab = "match"}) {
   const [tab,setTab]=useState(initialTab);
-  // Solo se descargan las planillas de la temporada del partido que abrió la ficha.
-  const seasonMatchIds = fixture.matches
-    .filter(game => String(game.season || "") === String(match.season || ""))
-    .map(game => String(game.id));
-  const seasonMatchIdSet = new Set(seasonMatchIds);
-  const boxscores = useLabBoxscores(tab === "season", seasonMatchIds);
-  const appearances=Object.entries(boxscores||{})
-    .filter(([matchId]) => seasonMatchIdSet.has(String(matchId)))
+  // Los promedios oficiales ya están agregados en labRosters.json.
+  // Solo descargamos las últimas planillas individuales para mostrar el historial reciente.
+  const rosterPlayer=Object.values(rosters.teams||{}).flatMap(entry=>entry.players||[])
+    .find(p=>String(p.id)===String(player.id)&&String(p.teamId)===String(player.teamId))||{};
+  const recentMatchIds=(rosterPlayer.games||[]).slice(-5).map(game=>String(game.matchId));
+  const boxscores = useLabBoxscores(tab === "season", recentMatchIds);
+  const recentAppearances=Object.entries(boxscores||{})
     .flatMap(([matchId,box])=>(Array.isArray(box?.players)?box.players:[])
       .filter(p=>String(p.id)===String(player.id)&&String(p.teamId)===String(player.teamId))
       .map(p=>({...p,__matchId:matchId})));
-  const games=[...new Map(appearances.map(p=>[p.__matchId,p])).values()];
-  const recentGames = games.map(game => {
+  const recentGames = recentAppearances.map(game => {
     const gameMatch = fixture.matches.find(item => String(item.id) === String(game.__matchId));
     if (!gameMatch) return null;
     const isHome = String(gameMatch.homeTeam.teamId) === String(player.teamId);
@@ -99,12 +97,15 @@ export function LabPlayerModal({player, match, team, onClose, initialTab = "matc
       result: Number(isHome ? gameMatch.homeScore : gameMatch.awayScore) > Number(isHome ? gameMatch.awayScore : gameMatch.homeScore) ? "VICTORIA" : "DERROTA",
     };
   }).filter(Boolean).sort((a,b) => String(b.date).localeCompare(String(a.date))).slice(0,5);
-  const rosterPlayer=Object.values(rosters.teams||{}).flatMap(entry=>entry.players||[])
-    .find(p=>String(p.id)===String(player.id)&&String(p.teamId)===String(player.teamId))||{};
-  const mean=key=>games.length?(games.reduce((sum,p)=>sum+(Number(p[key])||0),0)/games.length).toFixed(1):"—";
-  const shot=key=>{const values=games.map(p=>p[key]).filter(v=>v&&typeof v==="object"&&v.made!=null&&v.attempted!=null);const made=values.reduce((n,v)=>n+Number(v.made||0),0),attempted=values.reduce((n,v)=>n+Number(v.attempted||0),0);return {made,attempted,pct:attempted?made/attempted*100:null};};
-  const minutes=games.map(p=>{const v=String(p.minutes||"");const m=v.match(/^(\d+):(\d{2})$/);return m?Number(m[1])+Number(m[2])/60:Number(v)||0;});
-  const avgMinutes=minutes.length?minutes.reduce((a,b)=>a+b,0)/minutes.length:0;
+  const mean=key=>rosterPlayer.averages?.[key]!=null?Number(rosterPlayer.averages[key]).toFixed(1):"—";
+  const shot=key=>{
+    const values=rosterPlayer[key]||{};
+    const made=Number(values.made)||0,attempted=Number(values.attempted)||0;
+    const pct=attempted?made/attempted*100:null;
+    return {made,attempted,pct};
+  };
+  const gamesPlayed=Number(rosterPlayer.gamesPlayed??rosterPlayer.appearances)||0;
+  const avgMinutes=(()=>{const v=String(rosterPlayer.minutesAverage||"");const m=v.match(/^(\d+):(\d{2})$/);return m?Number(m[1])+Number(m[2])/60:Number(v)||0;})();
   const formatMinutes=v=>{if(v==null||!Number.isFinite(v))return "—";const n=Math.round(v*60);return Math.floor(n/60)+":"+String(n%60).padStart(2,"0");};
   const matchDate=new Intl.DateTimeFormat("es-AR",{day:"2-digit",month:"2-digit",year:"numeric",timeZone:"UTC"}).format(new Date(match.date+"T12:00:00Z"));
   const teamLogo=team.logo||labCrest(team);
@@ -139,7 +140,7 @@ export function LabPlayerModal({player, match, team, onClose, initialTab = "matc
         <small>Estamos reuniendo las planillas oficiales de la temporada…</small>
       </section>:<>
         <div className="home-player-modal-details"><div><span>POSICIÓN</span><strong>{player.position||rosterPlayer.position||"—"}</strong></div><div><span>NACIONALIDAD</span><strong>{player.nationality||rosterPlayer.nationality||"—"}</strong></div><div><span>NÚMERO</span><strong>{player.number??rosterPlayer.number??"—"}</strong></div></div>
-        <div className="home-player-modal-season"><span className="home-player-modal-label">ESTADÍSTICAS DE LA TEMPORADA</span><div className="home-player-modal-stats">{[["PJ",games.length],["PTS",mean("points")],["REB",mean("rebounds")],["AST",mean("assists")],["VAL",mean("valuation")],["MIN",formatMinutes(avgMinutes)]].map(([label,value])=><div key={label}><strong>{value}</strong><span>{label}</span></div>)}</div></div>
+        <div className="home-player-modal-season"><span className="home-player-modal-label">ESTADÍSTICAS DE LA TEMPORADA</span><div className="home-player-modal-stats">{[["PJ",gamesPlayed],["PTS",mean("points")],["REB",mean("rebounds")],["AST",mean("assists")],["VAL",mean("valuation")],["MIN",formatMinutes(avgMinutes)]].map(([label,value])=><div key={label}><strong>{value}</strong><span>{label}</span></div>)}</div></div>
         <section className="lna-player-radar-section"><span className="home-player-modal-label">PERFIL ESTADÍSTICO</span><div className="lna-player-radar-content">
           <svg className="lna-player-radar-graphic" viewBox="0 45 220 175" role="img" aria-label="Perfil de puntos, rebotes, asistencias y robos">
             {[.25,.5,.75,1].map(level=><polygon key={level} points={radarPoints(level)} fill="none" stroke="#446178" strokeWidth="1"/>)}{radar.map((_,i)=>{const [x,y]=xy(i,1);return <line key={i} x1="110" y1="132" x2={x} y2={y} stroke="#446178"/>;})}
