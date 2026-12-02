@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import "./Header.css";
 import ProdeProfileAccess from "./ProdeProfileAccess";
+import { useLiveSnapshot } from "../hooks/useLiveSnapshot";
 import { House, Trophy, ChartNoAxesColumn, Download, Share2, PlusSquare, X, Target, UsersRound } from "lucide-react";
 
 function Header({ selectedTournament = "lnb", onTournamentChange = () => {} }) {
@@ -12,6 +13,10 @@ function Header({ selectedTournament = "lnb", onTournamentChange = () => {} }) {
   const [installOpen, setInstallOpen] = useState(false);
   const [installPrompt, setInstallPrompt] = useState(null);
   const [installDismissed, setInstallDismissed] = useState(true);
+
+  const { liveMatches = [] } = useLiveSnapshot();
+  const hasLnbLive = liveMatches.some(match => match.competition === "LNB" && match.status === "live" && match.isStale !== true);
+  const hasLabLive = liveMatches.some(match => match.competition === "LAB" && match.status === "live" && match.isStale !== true);
 
   useEffect(() => {
     const standalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
@@ -104,12 +109,14 @@ function Header({ selectedTournament = "lnb", onTournamentChange = () => {} }) {
           {selectedTournament !== "federal" && <ProdeProfileAccess />}
 
           <div className="tournament-selector" role="group" aria-label="Seleccionar torneo">
-            <button type="button" className={selectedTournament === "lnb" ? "tournament-option active" : "tournament-option"} aria-pressed={selectedTournament === "lnb"} onClick={() => onTournamentChange("lnb")}>
+            <button type="button" className={selectedTournament === "lnb" ? "tournament-option active" : "tournament-option"} aria-pressed={selectedTournament === "lnb"} aria-label={hasLnbLive ? "Liga Nacional, hay un partido en vivo" : "Liga Nacional"} onClick={() => onTournamentChange("lnb")}>
               <img src="/tournament-logos/lnb.svg" alt="" />
+              {hasLnbLive && <span className="tournament-live-dot" aria-hidden="true" />}
               <span className="sr-only">Liga Nacional</span>
             </button>
-            <button type="button" className={selectedTournament === "lab" ? "tournament-option active" : "tournament-option"} aria-pressed={selectedTournament === "lab"} onClick={() => onTournamentChange("lab")}>
+            <button type="button" className={selectedTournament === "lab" ? "tournament-option active" : "tournament-option"} aria-pressed={selectedTournament === "lab"} aria-label={hasLabLive ? "Liga Argentina, hay un partido en vivo" : "Liga Argentina"} onClick={() => onTournamentChange("lab")}>
               <img src="/tournament-logos/lab-selector.svg" alt="" />
+              {hasLabLive && <span className="tournament-live-dot" aria-hidden="true" />}
               <span className="sr-only">Liga Argentina</span>
             </button>
             <button type="button" className={selectedTournament === "federal" ? "tournament-option active" : "tournament-option"} aria-pressed={selectedTournament === "federal"} onClick={() => onTournamentChange("federal")}>
