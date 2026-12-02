@@ -19,7 +19,11 @@ const manualBroadcasts = {
   "2026-12-03-ferro-racing-chivilcoy": "TyC Sports",
   "2026-12-05-platense-racing-chivilcoy": "DSports",
   "2026-12-09-regatas-atenas": "TyC Sports",
+  "2026-12-11-instituto-argentino": "DSports",
   "2026-12-16-penarol-boca": "TyC Sports",
+  "2026-12-18-instituto-platense": "DSports",
+  "2026-12-19-olimpico-gimnasia": "TyC Sports",
+  "2026-12-21-boca-ferro": "DSports",
 };
 
 // La única fuente de fechas, horarios y encuentros es la Liga Nacional.
