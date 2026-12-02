@@ -14,9 +14,13 @@ test("LAB boxscores are loaded in bounded batches and use browser HTTP caching",
 });
 
 test("LAB screens request only the matches needed for each view", () => {
-  assert.match(home, /useLabBoxscores\(tab === "season", seasonMatchIds\)/);
+  assert.match(home, /rosterPlayer\.averages\?\.\[key\]/);
+  assert.match(home, /rosterPlayer\.games\|\|\[\]\)\.slice\(-5\)/);
+  assert.match(home, /useLabBoxscores\(tab === "season", recentMatchIds\)/);
   assert.match(home, /useLabBoxscores\(true, relevantMatchIds\)/);
   assert.match(home, /useLabBoxscores\(tab === "comparativa", \[match\?\.id\]\.filter\(Boolean\)\)/);
   assert.match(home, /useLabBoxscores\(Boolean\(selectedTeam\), teamMatchIds\)/);
-  assert.doesNotMatch(home, /useLabBoxscores\(\s*\)/);
+  assert.match(league, /useLabBoxscores\(Boolean\(selectedTeam\),selectedTeamMatchIds\)/);
+  assert.match(teams, /useLabBoxscores\(true,teamMatchIds\)/);
+  assert.doesNotMatch(home + league + teams, /useLabBoxscores\(\s*\)/);
 });
