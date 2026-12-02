@@ -76,14 +76,14 @@ function LabTeamComparison({comparison, homeTeam, awayTeam}) {
 
 export function LabPlayerModal({player, match, team, onClose, initialTab = "match"}) {
   const [tab,setTab]=useState(initialTab);
-  const boxscores = useLabBoxscores(tab === "season");
-  // Los promedios deben calcularse solo con partidos de la temporada del encuentro
-  // desde el que se abrió la ficha. El archivo también conserva boxscores históricos.
-  const seasonMatchIds = new Set(fixture.matches
+  // Solo se descargan las planillas de la temporada del partido que abrió la ficha.
+  const seasonMatchIds = fixture.matches
     .filter(game => String(game.season || "") === String(match.season || ""))
-    .map(game => String(game.id)));
+    .map(game => String(game.id));
+  const seasonMatchIdSet = new Set(seasonMatchIds);
+  const boxscores = useLabBoxscores(tab === "season", seasonMatchIds);
   const appearances=Object.entries(boxscores||{})
-    .filter(([matchId]) => seasonMatchIds.has(String(matchId)))
+    .filter(([matchId]) => seasonMatchIdSet.has(String(matchId)))
     .flatMap(([matchId,box])=>(Array.isArray(box?.players)?box.players:[])
       .filter(p=>String(p.id)===String(player.id)&&String(p.teamId)===String(player.teamId))
       .map(p=>({...p,__matchId:matchId})));
@@ -276,12 +276,20 @@ export function LabHomeBoxscore({match, onClose}) {
 
 export function LabUpcomingMatchModal({match,onClose,onNavigateTeam}) {
   const [selectedPlayer,setSelectedPlayer]=useState(null);
-  const boxscores = useLabBoxscores();
   const [tab,setTab]=useState("comparativa");
+  const completed=fixture.matches.filter(game =>
+    String(game.season || fixture.season) === String(fixture.season) && isLabMatchFinished(game)
+  );
+  const relevantMatchIds=completed
+    .filter(game => {
+      const homeId=Number(game.homeTeam.teamId), awayId=Number(game.awayTeam.teamId);
+      return [Number(match.homeTeam.teamId),Number(match.awayTeam.teamId)].some(id => homeId===id || awayId===id);
+    })
+    .map(game => String(game.id));
+  const boxscores = useLabBoxscores(true, relevantMatchIds);
   const home={...match.homeTeam,name:displayName(match.homeTeam.name),shortName:displayName(match.homeTeam.name),logo:labCrest(match.homeTeam)};
   const away={...match.awayTeam,name:displayName(match.awayTeam.name),shortName:displayName(match.awayTeam.name),logo:labCrest(match.awayTeam)};
   const date=(()=>{const [y,m,d]=String(match.date).split("-").map(Number);return new Intl.DateTimeFormat("es-AR",{weekday:"short",day:"2-digit",month:"2-digit",timeZone:"UTC"}).format(new Date(Date.UTC(y,m-1,d,12))).replace(/\./g,"").toUpperCase()})();
-  const completed=fixture.matches.filter(isLabMatchFinished);
   const metrics=[["Puntos","points"],["Puntos recibidos","pointsAgainst"],["Rebotes","rebounds"],["Asistencias","assists"],["Recuperaciones","steals"],["Tapones","blocks"],["Pérdidas","turnovers"],["Faltas","fouls"],["Dobles","twoPointersPct"],["Triples","threePointersPct"],["Libres","freeThrowsPct"]];
   const aggregate=teamId=>{
     const totals={games:0,points:0,pointsAgainst:0,rebounds:0,assists:0,steals:0,blocks:0,turnovers:0,fouls:0,twoPointersMade:0,twoPointersAttempted:0,threePointersMade:0,threePointersAttempted:0,freeThrowsMade:0,freeThrowsAttempted:0};
@@ -387,7 +395,7 @@ export function LabUpcomingMatchModal({match,onClose,onNavigateTeam}) {
 
 export function LabLiveMatchModal({match, live, onClose}) {
   const [tab,setTab]=useState("quintetos");
-  const boxscores = useLabBoxscores(tab === "comparativa");
+  const boxscores = useLabBoxscores(tab === "comparativa", [match?.id].filter(Boolean));
   const {liveMatches:latestLiveMatches=[]}=useLiveSnapshot();
   const currentLive=latestLiveMatches.find(item=>item.competition==="LAB"&&String(item.matchId)===String(match?.id))||live;
   const [selectedPlayer,setSelectedPlayer]=useState(null);
@@ -470,7 +478,15 @@ function HomeLigaArgentina() {
   const [selectedUpcomingMatch, setSelectedUpcomingMatch] = useState(null);
   const [selectedLiveMatch, setSelectedLiveMatch] = useState(null);
   const [selectedTeam, setSelectedTeam] = useState(null);
-  const boxscores = useLabBoxscores(Boolean(selectedTeam));
+  const teamMatchIds = selectedTeam ? fixture.matches
+    .filter(game =>
+      String(game.season || fixture.season) === String(fixture.season) &&
+      isLabMatchFinished(game) &&
+      (Number(game.homeTeam.teamId) === Number(selectedTeam.teamId) ||
+       Number(game.awayTeam.teamId) === Number(selectedTeam.teamId))
+    )
+    .map(game => String(game.id)) : [];
+  const boxscores = useLabBoxscores(Boolean(selectedTeam), teamMatchIds);
 
   const data = useMemo(() => {
     const table = new Map(fixture.teams.map(team => [team.teamId, {
