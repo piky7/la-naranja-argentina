@@ -175,6 +175,8 @@ async function fetchOfficialPage(match) {
 async function main() {
   const importedAtStart = fs.existsSync(OUTPUT) && fs.readFileSync(OUTPUT, "utf8").trim()
     ? JSON.parse(fs.readFileSync(OUTPUT, "utf8")) : {};
+// Normalizar el histórico a JSON compacto en cada ejecución, incluso si no hay partidos nuevos.
+fs.writeFileSync(OUTPUT, JSON.stringify(importedAtStart) + "\n");
   const now = new Date();
   const today = new Intl.DateTimeFormat("en-CA", {timeZone:"America/Argentina/Buenos_Aires",year:"numeric",month:"2-digit",day:"2-digit"}).format(now);
   const yesterday = new Intl.DateTimeFormat("en-CA", {timeZone:"America/Argentina/Buenos_Aires",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(now.getTime()-86400000));
@@ -215,15 +217,13 @@ async function main() {
           importedAt: new Date().toISOString(), players: result.players,
           teamComparison: result.teamComparison
         };
-        // Mantener compacta la base histórica: el formato indentado supera el límite de 100 MB de GitHub.
-  fs.writeFileSync(OUTPUT, JSON.stringify(output) + "\n");
         imported++;
         console.log("LAB BOX SCORE PUBLICABLE", match.homeTeam.name, result.homeScore, "-", result.awayScore, match.awayTeam.name, "jugadores:", result.players.length);
       }
     } catch (error) { errors++; console.log("ERROR LAB", match.id, error.message); }
     if (index < matches.length - 1) await new Promise(resolve => setTimeout(resolve, PAUSE_MS));
   }
-  // Mantener compacta la base histórica: el formato indentado supera el límite de 100 MB de GitHub.
+  // Guardar una sola vez al finalizar: evita reescribir decenas de MB por cada boxscore.
   fs.writeFileSync(OUTPUT, JSON.stringify(output) + "\n");
   console.log("RESUMEN LAB", JSON.stringify({consultados:matches.length,importados:imported,noFinal:notFinal,planillaPendiente:incomplete,errores:errors,totalBase:Object.keys(output).length}));
 }
