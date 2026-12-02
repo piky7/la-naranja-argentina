@@ -4,6 +4,8 @@ import { readFile } from "node:fs/promises";
 
 const loader = await readFile(new URL("../src/utils/labData.js", import.meta.url), "utf8");
 const home = await readFile(new URL("../src/pages/HomeLigaArgentina.jsx", import.meta.url), "utf8");
+const league = await readFile(new URL("../src/pages/LigaArgentina.jsx", import.meta.url), "utf8");
+const teams = await readFile(new URL("../src/pages/LigaArgentinaEquipos.jsx", import.meta.url), "utf8");
 
 test("LAB boxscores are loaded in bounded batches and use browser HTTP caching", () => {
   assert.match(loader, /const BOXSCORE_BATCH_SIZE = 8/);
