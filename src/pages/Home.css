@@ -12082,8 +12082,6 @@
 .lab-team-modal .lab-team-stats-loading small {
   display:block; color:#9eafc3; font-size:11px; line-height:1.4;
 }
-.lab-team-modal .lab-team-recent-section .team-v2-section-head h3 { white-space:nowrap; font-size:11px; }
-.lab-team-modal .lab-team-recent-section .team-v2-section-head > span { white-space:nowrap; font-size:12px; }
 
 
 /* LAB: mismo popup de equipo que LNB; solo cambia la identidad cromática.
@@ -12103,8 +12101,6 @@
 .home-team-modal-v2.lab-team-modal .team-v2-section-head h3 {
   color: #eaf8fb !important;
   border-left-color: #27bdd5 !important;
-  white-space: nowrap;
-  font-size: clamp(10px, 2.8vw, 12px);
 }
 .home-team-modal-v2.lab-team-modal .team-v2-section-head a,
 .home-team-modal-v2.lab-team-modal .team-v2-full-link {
@@ -12159,14 +12155,4 @@
 }
 .home-team-modal-v2.lab-team-modal .lab-team-stats-loading .lab-match-opening-spinner {
   border-top-color: #27bdd5 !important;
-}
-@media(max-width:600px) {
-  .home-team-modal-v2.lab-team-modal .team-v2-section-head {
-    gap: 6px;
-  }
-  .home-team-modal-v2.lab-team-modal .lab-team-recent-section .team-v2-section-head > span {
-    flex: 0 0 auto;
-    white-space: nowrap;
-    font-size: 10px;
-  }
 }
