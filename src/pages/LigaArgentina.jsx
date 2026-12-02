@@ -70,7 +70,6 @@ export default function LigaArgentina(){
  const [section,setSection]=useState("fixture"),[filter,setFilter]=useState("all"),[search,setSearch]=useState("");
  const [selectedMatch,setSelectedMatch]=useState(null),[selectedUpcomingMatch,setSelectedUpcomingMatch]=useState(null),[selectedLiveMatch,setSelectedLiveMatch]=useState(null),[resultsPage,setResultsPage]=useState(null),[conference,setConference]=useState("norte");
  const [selectedTeam,setSelectedTeam]=useState(null);
- const boxscores=useLabBoxscores(Boolean(selectedTeam));
  const today=todayArgentina();
  const {liveMatches=[]}=useLiveSnapshot();
  const labLiveById=new Map(liveMatches.filter(item=>item.competition==="LAB"&&item.matchId).map(item=>[String(item.matchId),item]));
@@ -80,6 +79,12 @@ export default function LigaArgentina(){
   const live=labLiveById.get(String(m.id));
   return {...m,liveData:live||null,homeScore:live?.homeScore??m.homeScore,awayScore:live?.awayScore??m.awayScore,status:isLabMatchFinished(m)||(live?.status==="finished"&&hasValidLabFinalScore(live?.homeScore??m.homeScore,live?.awayScore??m.awayScore))?"finished":live?.status==="live"?"live":future?"scheduled":"needs_review"};
  }),[today,liveMatches]);
+ const selectedTeamMatchIds=selectedTeam ? classified
+  .filter(match=>match.status==="finished"&&
+   (Number(match.homeTeam.teamId)===Number(selectedTeam.teamId)||
+    Number(match.awayTeam.teamId)===Number(selectedTeam.teamId)))
+  .map(match=>String(match.id)) : [];
+ const boxscores=useLabBoxscores(Boolean(selectedTeam),selectedTeamMatchIds);
  const counts={results:classified.filter(m=>m.status==="finished").length,upcoming:classified.filter(m=>m.status==="scheduled").length,review:classified.filter(m=>m.status==="needs_review").length};
  const {todayMatches,allResults,upcomingMatches}=useMemo(()=>({
   todayMatches:classified.filter(m=>m.date===today&&(m.status==="scheduled"||m.status==="live")).sort((a,b)=>(a.time||"").localeCompare(b.time||"")),
