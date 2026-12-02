@@ -3,7 +3,7 @@
   "season": "2026-2027",
   "source": "Liga Nacional oficial",
   "sourceUrl": "https://www.laliganacional.com.ar/laligaargentina/fixture?handler=ProximosPartidos&fechaInicio=2026-09-01&fechaFin=2027-06-30",
-  "importedAt": "2026-12-02T02:19:07.745Z",
+  "importedAt": "2026-12-02T03:35:02.618Z",
   "range": {
     "start": "2026-09-01",
     "end": "2027-06-30"
@@ -4894,12 +4894,13 @@
         "url": "https://www.laliganacional.com.ar/laligaargentina/equipo/1670/113655/barrio-parque/inicio",
         "crestUrl": "https://www.laliganacional.com.ar/escudos/1670/113655"
       },
-      "homeScore": 0,
-      "awayScore": 0,
-      "status": "scheduled",
-      "statusSource": "score_presence_only",
+      "homeScore": 97,
+      "awayScore": 92,
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2dxbBhuBET8X6XyeRscifWaJK31ztHGYcdzNDXqEH8-R9XzcKLZWUJQ==/barrio-jardin-t-vs-barrio-parque",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-02T03:35:00.003Z"
     },
     {
       "id": "v2bgKqcN1W6H5d_yPxk8qgMbwZy_ALqyH1qm0CGPyxad1zIm6UZFFyuA==",
@@ -16602,6 +16603,6 @@
       "source": "Liga Nacional oficial"
     }
   ],
-  "finished": 147,
-  "pending": 392
+  "finished": 148,
+  "pending": 391
 }
