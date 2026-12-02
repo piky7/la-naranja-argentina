@@ -12084,6 +12084,24 @@
 }
 
 
+/* LAB: corregir el inset excesivo entre el borde del modal y su contenido.
+   El hero ocupa todo el ancho; el cuerpo conserva un margen interno compacto. */
+.home-team-modal-v2.lab-team-modal {
+  box-sizing: border-box !important;
+  padding: 0 !important;
+}
+.home-team-modal-v2.lab-team-modal > .team-v2-hero,
+.home-team-modal-v2.lab-team-modal > .team-v2-body {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+}
+@media (max-width: 600px) {
+  .home-team-modal-v2.lab-team-modal > .team-v2-body {
+    padding: 10px 12px;
+  }
+}
+
 /* LAB: mismo popup de equipo que LNB; solo cambia la identidad cromática.
    Mantener exactamente la geometría, tipografía y espaciados compartidos. */
 .home-team-modal-v2.lab-team-modal {
