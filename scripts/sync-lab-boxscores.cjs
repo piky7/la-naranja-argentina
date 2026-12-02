@@ -215,14 +215,16 @@ async function main() {
           importedAt: new Date().toISOString(), players: result.players,
           teamComparison: result.teamComparison
         };
-        // Mantener compacta la base histórica: el formato indentado supera el límite de 100 MB de GitHub.\n  fs.writeFileSync(OUTPUT, JSON.stringify(output) + "\n");
+        // Mantener compacta la base histórica: el formato indentado supera el límite de 100 MB de GitHub.
+  fs.writeFileSync(OUTPUT, JSON.stringify(output) + "\n");
         imported++;
         console.log("LAB BOX SCORE PUBLICABLE", match.homeTeam.name, result.homeScore, "-", result.awayScore, match.awayTeam.name, "jugadores:", result.players.length);
       }
     } catch (error) { errors++; console.log("ERROR LAB", match.id, error.message); }
     if (index < matches.length - 1) await new Promise(resolve => setTimeout(resolve, PAUSE_MS));
   }
-  // Mantener compacta la base histórica: el formato indentado supera el límite de 100 MB de GitHub.\n  fs.writeFileSync(OUTPUT, JSON.stringify(output) + "\n");
+  // Mantener compacta la base histórica: el formato indentado supera el límite de 100 MB de GitHub.
+  fs.writeFileSync(OUTPUT, JSON.stringify(output) + "\n");
   console.log("RESUMEN LAB", JSON.stringify({consultados:matches.length,importados:imported,noFinal:notFinal,planillaPendiente:incomplete,errores:errors,totalBase:Object.keys(output).length}));
 }
 if (require.main === module) main().catch(error => { console.error(error); process.exitCode = 1; });
