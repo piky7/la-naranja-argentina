@@ -3,7 +3,7 @@
   "season": "2026-2027",
   "source": "Liga Nacional oficial",
   "sourceUrl": "https://www.laliganacional.com.ar/laligaargentina/fixture?handler=ProximosPartidos&fechaInicio=2026-09-01&fechaFin=2027-06-30",
-  "importedAt": "2026-12-01T18:10:29.341Z",
+  "importedAt": "2026-12-02T01:51:09.042Z",
   "range": {
     "start": "2026-09-01",
     "end": "2027-06-30"
@@ -4832,12 +4832,13 @@
         "url": "https://www.laliganacional.com.ar/laligaargentina/equipo/2371/112530/villa-mitre-bb/inicio",
         "crestUrl": "https://www.laliganacional.com.ar/escudos/2371/112530"
       },
-      "homeScore": 0,
-      "awayScore": 0,
-      "status": "scheduled",
-      "statusSource": "score_presence_only",
+      "homeScore": 71,
+      "awayScore": 60,
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2-ya0rfwnkFHFLuW_ulemY8f1IRFNfJuPObayDJ9pFbpaiWuevq7JYg==/dep-norte-vs-villa-mitre-bb",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-02T01:51:06.017Z"
     },
     {
       "id": "v2_ulPYUbNqdTUvXh09N5DgFL-0dGb_uXZT20l-DkAlNet4pkRf_WFpg==",
@@ -16600,6 +16601,6 @@
       "source": "Liga Nacional oficial"
     }
   ],
-  "finished": 145,
-  "pending": 394
+  "finished": 146,
+  "pending": 393
 }
