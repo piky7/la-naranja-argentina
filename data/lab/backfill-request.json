@@ -1,5 +1,6 @@
 {
   "matchId": null,
-  "reason": "Compactar la base histórica LAB por debajo del límite de GitHub y verificar la publicación sin perder boxscores.",
-  "allFinished": true
+  "reason": "Importar boxscores oficiales pendientes, incluyendo partidos del 02/12/2026",
+  "allFinished": true,
+  "requestedAt": "2026-12-03"
 }
