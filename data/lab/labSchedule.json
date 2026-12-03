@@ -3,7 +3,7 @@
   "season": "2026-2027",
   "source": "Liga Nacional oficial",
   "sourceUrl": "https://www.laliganacional.com.ar/laligaargentina/fixture?handler=ProximosPartidos&fechaInicio=2026-09-01&fechaFin=2027-06-30",
-  "importedAt": "2026-12-02T03:35:02.618Z",
+  "importedAt": "2026-12-03T16:18:00.551Z",
   "range": {
     "start": "2026-09-01",
     "end": "2027-06-30"
@@ -4928,9 +4928,10 @@
       "homeScore": 75,
       "awayScore": 78,
       "status": "finished",
-      "statusSource": "verified-results-2026-12-02",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2bgKqcN1W6H5d_yPxk8qgMbwZy_ALqyH1qm0CGPyxad1zIm6UZFFyuA==/santa-paula-g-vs-villa-san-martin",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-03T16:17:56.451Z"
     },
     {
       "id": "v2XNHrextHBFZdWpbwJV7jnkjp3FbjYBdMx-CkPbXxx7K3z_YmGlnkgw==",
@@ -4958,9 +4959,10 @@
       "homeScore": 99,
       "awayScore": 91,
       "status": "finished",
-      "statusSource": "verified-results-2026-12-02",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2XNHrextHBFZdWpbwJV7jnkjp3FbjYBdMx-CkPbXxx7K3z_YmGlnkgw==/central-entrerriano-vs-racing-a",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-03T16:17:57.925Z"
     },
     {
       "id": "v2EvfAuTtNAWMU8a4xWaG-LOMxztvFd9584Kny6AWVR7O7r1VgLiRfmQ==",
@@ -4988,9 +4990,10 @@
       "homeScore": 90,
       "awayScore": 97,
       "status": "finished",
-      "statusSource": "verified-results-2026-12-02",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2EvfAuTtNAWMU8a4xWaG-LOMxztvFd9584Kny6AWVR7O7r1VgLiRfmQ==/riachuelo-lr-vs-comunicaciones",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-03T16:17:59.323Z"
     },
     {
       "id": "v2CbVV8zXCwjj9-xZRxOgNerq1rIsG3cS4zf4532iuPwWMC4FNY9D4Jg==",
@@ -16603,6 +16606,6 @@
       "source": "Liga Nacional oficial"
     }
   ],
-  "finished": 148,
-  "pending": 391
+  "finished": 151,
+  "pending": 388
 }
