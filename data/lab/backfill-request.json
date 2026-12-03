@@ -1,6 +1,6 @@
 {
   "matchId": null,
-  "reason": "Importar boxscores oficiales pendientes, incluyendo partidos del 02/12/2026",
+  "reason": "Reintentar backfill completo LAB: importar y publicar boxscores oficiales pendientes del 02/12/2026 y anteriores",
   "allFinished": true,
-  "requestedAt": "2026-12-03"
+  "requestedAt": "2026-12-03T16:20:00-03:00"
 }
