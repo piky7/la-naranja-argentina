@@ -857,15 +857,9 @@ const standingsMatches = useMemo(() => {
   const standings = useMemo(() => {
     const finished = standingsMatches.filter(match => isMatchFinished(match));
     const byTeam = new Map(teams.map(team => [team.id, []]));
-    const byPair = new Map();
     for (const match of finished) {
       byTeam.get(match.homeTeam)?.push(match);
       if (match.awayTeam !== match.homeTeam) byTeam.get(match.awayTeam)?.push(match);
-      if (match.homeScore != null && match.awayScore != null) {
-        const pair = [match.homeTeam, match.awayTeam].sort().join('|');
-        if (!byPair.has(pair)) byPair.set(pair, []);
-        byPair.get(pair).push(match);
-      }
     }
     const rows = teams.map((team) => {
         const teamMatches = byTeam.get(team.id) || [];
