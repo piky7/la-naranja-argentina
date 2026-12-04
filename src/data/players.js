@@ -2622,4 +2622,12 @@ export const players = [
     teamId: "boca",
     number: 10,
   },
+  // Incorporaciones detectadas en planillas oficiales
+  {
+    id: "oficial-433219",
+    officialPlayerId: 433219,
+    name: "Jerome Dieu Donne Meyinsse",
+    teamId: "racing-chivilcoy",
+    number: 55,
+  },
 ];

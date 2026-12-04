@@ -1234,5 +1234,21 @@ export const matchResults = {
       "type": "official-final-status",
       "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2Uc7y8vlWq9ohrAhi9Bd9CV_FWmeJs-0jpwjQxoCHW4-_EvSq6F4Wgg==/gimnasia-cr-vs-boca"
     }
+  },
+  "2026-12-03-ferro-racing-chivilcoy": {
+    "status": "finished",
+    "homeScore": 93,
+    "awayScore": 108,
+    "time": "22:05",
+    "homeTeam": "ferro",
+    "awayTeam": "racing-chivilcoy",
+    "venue": null,
+    "tv": [],
+    "source": "Liga Nacional",
+    "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2jkXEggLcqmOtU6k7qs-2huSi-FvCtxb0V4VAKsyqBXo30MhMut5nEQ==/ferro-vs-racing-ch",
+    "finalEvidence": {
+      "type": "official-final-status",
+      "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2jkXEggLcqmOtU6k7qs-2huSi-FvCtxb0V4VAKsyqBXo30MhMut5nEQ==/ferro-vs-racing-ch"
+    }
   }
 };

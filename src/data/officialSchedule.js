@@ -714,31 +714,31 @@ export const officialSchedule = [
   {
     "id": "2026-12-07-san-martin-atenas",
     "date": "2026-12-07",
-    "time": null,
+    "time": "21:00",
     "homeTeam": "san-martin",
     "awayTeam": "atenas",
     "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2eNlKVj8NT-EBdolQh32e5FvtWjPrBDGd2ekgLaWRFQNv7vFM_zz5gQ==/san-martin-c-vs-atenas-c"
   },
   {
-    "id": "2026-12-09-regatas-atenas",
-    "date": "2026-12-09",
-    "time": null,
-    "homeTeam": "regatas",
-    "awayTeam": "atenas",
-    "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2qGkgDbmt3RqbZhNR4rvSgd-VB9HKbbF_7671AnRndIkZc7eDDCHcYg==/regatas-c-vs-atenas-c"
-  },
-  {
     "id": "2026-12-09-independiente-oliva-argentino",
     "date": "2026-12-09",
-    "time": null,
+    "time": "21:00",
     "homeTeam": "independiente-oliva",
     "awayTeam": "argentino",
     "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2DI3KNmxSq7kBVM_Zyjz537VqpO-CWEkLedWN7ZfJRBSkjP_tc8f5jg==/independiente-o-vs-argentino-j"
   },
   {
+    "id": "2026-12-09-regatas-atenas",
+    "date": "2026-12-09",
+    "time": "22:05",
+    "homeTeam": "regatas",
+    "awayTeam": "atenas",
+    "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2qGkgDbmt3RqbZhNR4rvSgd-VB9HKbbF_7671AnRndIkZc7eDDCHcYg==/regatas-c-vs-atenas-c"
+  },
+  {
     "id": "2026-12-10-obera-olimpico",
     "date": "2026-12-10",
-    "time": null,
+    "time": "21:00",
     "homeTeam": "obera",
     "awayTeam": "olimpico",
     "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2AhiZ7jbxpWigAXi76WYROd-Cymv3xAmqjt0cN6Y5A3abUcdwID-GIg==/obera-vs-olimpico-lb"
@@ -746,7 +746,7 @@ export const officialSchedule = [
   {
     "id": "2026-12-11-instituto-argentino",
     "date": "2026-12-11",
-    "time": null,
+    "time": "20:05",
     "homeTeam": "instituto",
     "awayTeam": "argentino",
     "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2uhSyVE6aJmVfXoKpnCXvr-7MSnDQo_njyz9cFgOAuJp_ZS49S09UtQ==/instituto-vs-argentino-j"
@@ -754,15 +754,23 @@ export const officialSchedule = [
   {
     "id": "2026-12-12-san-lorenzo-boca",
     "date": "2026-12-12",
-    "time": null,
+    "time": "11:30",
     "homeTeam": "san-lorenzo",
     "awayTeam": "boca",
     "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2tZwPgAoAYomYKDLXx5VKUeamaXJKS88TMe8MBTPtZZ3SA3F6SKM4Pw==/san-lorenzo-vs-boca"
   },
   {
+    "id": "2026-12-12-lanus-platense",
+    "date": "2026-12-12",
+    "time": "20:30",
+    "homeTeam": "lanus",
+    "awayTeam": "platense",
+    "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v26JmfHj7FenpTdGlNxCoCY4gU1WrmTqiSsQiG4mxZVmgCU2ZWd3aAJQ==/lanus-vs-platense"
+  },
+  {
     "id": "2026-12-12-independiente-oliva-racing-chivilcoy",
     "date": "2026-12-12",
-    "time": null,
+    "time": "21:00",
     "homeTeam": "independiente-oliva",
     "awayTeam": "racing-chivilcoy",
     "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2OytywGsqxHvvWg2VgSu2oX62Qkgiy2HGUgozOs5PenPp1VoHbJkVRA==/independiente-o-vs-racing-ch"
@@ -770,34 +778,26 @@ export const officialSchedule = [
   {
     "id": "2026-12-12-la-union-olimpico",
     "date": "2026-12-12",
-    "time": null,
+    "time": "21:30",
     "homeTeam": "la-union",
     "awayTeam": "olimpico",
     "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2iDPbHFFXD91VEyY_0WWkQSqw2cCZaAw9r2mDthyMzZ7oytwcsctJzA==/la-union-fsa-vs-olimpico-lb"
   },
   {
-    "id": "2026-12-12-lanus-platense",
-    "date": "2026-12-12",
-    "time": null,
-    "homeTeam": "lanus",
-    "awayTeam": "platense",
-    "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v26JmfHj7FenpTdGlNxCoCY4gU1WrmTqiSsQiG4mxZVmgCU2ZWd3aAJQ==/lanus-vs-platense"
+    "id": "2026-12-13-atenas-argentino",
+    "date": "2026-12-13",
+    "time": "20:30",
+    "homeTeam": "atenas",
+    "awayTeam": "argentino",
+    "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2MqAtGtwqOTiExDvbEcmEIT7JZjQg-_S5ep7E2ALlJLOOtliKxJy8AQ==/atenas-c-vs-argentino-j"
   },
   {
     "id": "2026-12-13-penarol-obera",
     "date": "2026-12-13",
-    "time": null,
+    "time": "21:00",
     "homeTeam": "penarol",
     "awayTeam": "obera",
     "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2j0sOIejHzAckI8RVdvdY_qoURE3uJNGyk5WCEMS-1q4eTxqyuO6L0g==/penarol-mdp-vs-obera"
-  },
-  {
-    "id": "2026-12-13-atenas-argentino",
-    "date": "2026-12-13",
-    "time": null,
-    "homeTeam": "atenas",
-    "awayTeam": "argentino",
-    "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2MqAtGtwqOTiExDvbEcmEIT7JZjQg-_S5ep7E2ALlJLOOtliKxJy8AQ==/atenas-c-vs-argentino-j"
   },
   {
     "id": "2026-12-15-ferro-obera",
@@ -808,97 +808,97 @@ export const officialSchedule = [
     "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2Ow4QDVc8LmNqKzGNGpcek73GCDhz53dlUv8_L78VOWfbPiFE-CnuMw==/ferro-vs-obera"
   },
   {
-    "id": "2026-12-16-san-martin-independiente-oliva",
-    "date": "2026-12-16",
-    "time": null,
-    "homeTeam": "san-martin",
-    "awayTeam": "independiente-oliva",
-    "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2bvkhY7NbaMCttdbOcHQ3NfHJnivv_lCkQWqco6zW-vPlSPYNgBVwTg==/san-martin-c-vs-independiente-o"
-  },
-  {
-    "id": "2026-12-16-la-union-quimsa",
-    "date": "2026-12-16",
-    "time": null,
-    "homeTeam": "la-union",
-    "awayTeam": "quimsa",
-    "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2KLVqZyVN_a_w4blRlZjk2Y4Y15JnsGv73ypaSt1mVQzYQGBQBW5jDQ==/la-union-fsa-vs-quimsa"
-  },
-  {
     "id": "2026-12-16-argentino-san-lorenzo",
     "date": "2026-12-16",
-    "time": null,
+    "time": "21:00",
     "homeTeam": "argentino",
     "awayTeam": "san-lorenzo",
     "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2HKi_ZYHGLXEtlS_BCGX4dUnmYAqdq_JYJVNpzMaSqFz93Dj3qE7mbA==/argentino-j-vs-san-lorenzo"
   },
   {
+    "id": "2026-12-16-la-union-quimsa",
+    "date": "2026-12-16",
+    "time": "21:30",
+    "homeTeam": "la-union",
+    "awayTeam": "quimsa",
+    "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2KLVqZyVN_a_w4blRlZjk2Y4Y15JnsGv73ypaSt1mVQzYQGBQBW5jDQ==/la-union-fsa-vs-quimsa"
+  },
+  {
+    "id": "2026-12-16-san-martin-independiente-oliva",
+    "date": "2026-12-16",
+    "time": "21:30",
+    "homeTeam": "san-martin",
+    "awayTeam": "independiente-oliva",
+    "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2bvkhY7NbaMCttdbOcHQ3NfHJnivv_lCkQWqco6zW-vPlSPYNgBVwTg==/san-martin-c-vs-independiente-o"
+  },
+  {
     "id": "2026-12-16-penarol-boca",
     "date": "2026-12-16",
-    "time": null,
+    "time": "22:05",
     "homeTeam": "penarol",
     "awayTeam": "boca",
     "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v284ck6Z3rcbwCbZgsxCVNInwYgvhoWziu7pPPj6m77_ZGkPhku9za8g==/penarol-mdp-vs-boca"
   },
   {
-    "id": "2026-12-18-regatas-independiente-oliva",
-    "date": "2026-12-18",
-    "time": null,
-    "homeTeam": "regatas",
-    "awayTeam": "independiente-oliva",
-    "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2kMNf0FpRWBPCFKn0XtJBw7USWiIfP4oVXyP7v58HHAYa3VhyO1LpHg==/regatas-c-vs-independiente-o"
-  },
-  {
-    "id": "2026-12-18-obera-quimsa",
-    "date": "2026-12-18",
-    "time": null,
-    "homeTeam": "obera",
-    "awayTeam": "quimsa",
-    "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2MtT9HB87UXNtgutA3GyBkBRtkDPrNvgepoi1aaXHVZ5nsYk9fJ3zkw==/obera-vs-quimsa"
-  },
-  {
     "id": "2026-12-18-instituto-platense",
     "date": "2026-12-18",
-    "time": null,
+    "time": "20:05",
     "homeTeam": "instituto",
     "awayTeam": "platense",
     "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v28RyLMQd9f8_nEYdpDGbYWWLv8Edlofgnnx3xo81I6dnVq6qvVWxzXg==/instituto-vs-platense"
   },
   {
+    "id": "2026-12-18-obera-quimsa",
+    "date": "2026-12-18",
+    "time": "21:00",
+    "homeTeam": "obera",
+    "awayTeam": "quimsa",
+    "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2MtT9HB87UXNtgutA3GyBkBRtkDPrNvgepoi1aaXHVZ5nsYk9fJ3zkw==/obera-vs-quimsa"
+  },
+  {
     "id": "2026-12-18-racing-chivilcoy-san-lorenzo",
     "date": "2026-12-18",
-    "time": null,
+    "time": "21:00",
     "homeTeam": "racing-chivilcoy",
     "awayTeam": "san-lorenzo",
     "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2CXabiI0LIvUv2FR_VrvbG2LvSX3RNdvkhuxmxW8IOhVLW5-BqsPoxg==/racing-ch-vs-san-lorenzo"
   },
   {
+    "id": "2026-12-18-regatas-independiente-oliva",
+    "date": "2026-12-18",
+    "time": "21:30",
+    "homeTeam": "regatas",
+    "awayTeam": "independiente-oliva",
+    "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2kMNf0FpRWBPCFKn0XtJBw7USWiIfP4oVXyP7v58HHAYa3VhyO1LpHg==/regatas-c-vs-independiente-o"
+  },
+  {
     "id": "2026-12-19-olimpico-gimnasia",
     "date": "2026-12-19",
-    "time": null,
+    "time": "11:30",
     "homeTeam": "olimpico",
     "awayTeam": "gimnasia",
     "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2rQM7TLyPXGkRgUQoTqzu964-BZQJHpVi62yVJwUjcjesxVTKL3-t-Q==/olimpico-lb-vs-gimnasia-cr"
   },
   {
-    "id": "2026-12-20-regatas-la-union",
-    "date": "2026-12-20",
-    "time": null,
-    "homeTeam": "regatas",
-    "awayTeam": "la-union",
-    "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v206kIKg6_B6ug-93MF2M3QDe-aYLiKcMAIfkijJfFkZPZY_YKQ4G0oQ==/regatas-c-vs-la-union-fsa"
-  },
-  {
     "id": "2026-12-20-atenas-platense",
     "date": "2026-12-20",
-    "time": null,
+    "time": "20:30",
     "homeTeam": "atenas",
     "awayTeam": "platense",
     "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2lHH9AqFR7bjSBo6SHoigQz5N3-gtP85i8WQWfF7rMDbignpM8eMIog==/atenas-c-vs-platense"
   },
   {
+    "id": "2026-12-20-regatas-la-union",
+    "date": "2026-12-20",
+    "time": "21:00",
+    "homeTeam": "regatas",
+    "awayTeam": "la-union",
+    "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v206kIKg6_B6ug-93MF2M3QDe-aYLiKcMAIfkijJfFkZPZY_YKQ4G0oQ==/regatas-c-vs-la-union-fsa"
+  },
+  {
     "id": "2026-12-21-boca-ferro",
     "date": "2026-12-21",
-    "time": null,
+    "time": "20:05",
     "homeTeam": "boca",
     "awayTeam": "ferro",
     "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2YSR1g_CIz72-2BuBRgi2T-mJ1Z6HmgjysInm6SrZ22gDQJAF7Yn6iA==/boca-vs-ferro"
@@ -906,7 +906,7 @@ export const officialSchedule = [
   {
     "id": "2026-12-21-quimsa-gimnasia",
     "date": "2026-12-21",
-    "time": null,
+    "time": "21:30",
     "homeTeam": "quimsa",
     "awayTeam": "gimnasia",
     "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2KQP7LRFHmQAX9D8PifcQA2rWCKBDuKZrCkdRqPevZDoIzGKrB_tJBw==/quimsa-vs-gimnasia-cr"
@@ -914,63 +914,71 @@ export const officialSchedule = [
   {
     "id": "2026-12-22-independiente-oliva-platense",
     "date": "2026-12-22",
-    "time": null,
+    "time": "21:00",
     "homeTeam": "independiente-oliva",
     "awayTeam": "platense",
     "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2pbZ-hYBy2nVA7n07YcVChSkXI5Asu3JaOUJ57wNFuhnj2xiEJyOBEw==/independiente-o-vs-platense"
   },
   {
-    "id": "2026-12-22-lanus-san-lorenzo",
-    "date": "2026-12-22",
-    "time": null,
-    "homeTeam": "lanus",
-    "awayTeam": "san-lorenzo",
-    "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2SPNcNOBEPghHsqALsN0COUK72z9TP5UkSbJ0VZ1DQTiu3y25glMuPA==/lanus-vs-san-lorenzo"
-  },
-  {
-    "id": "2026-12-22-san-martin-la-union",
-    "date": "2026-12-22",
-    "time": null,
-    "homeTeam": "san-martin",
-    "awayTeam": "la-union",
-    "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2EQop1tJk00cWM5-VduZ3fOUC-BCkY4nAM5tjsi7gBb3AvDyB5RhDNw==/san-martin-c-vs-la-union-fsa"
-  },
-  {
     "id": "2026-12-22-penarol-argentino",
     "date": "2026-12-22",
-    "time": null,
+    "time": "21:00",
     "homeTeam": "penarol",
     "awayTeam": "argentino",
     "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2qZdgNN8EXFXlLSGvuq8Eh1cSp7Oq7m9sNVXN0eMFRl1fUybY4UFc3A==/penarol-mdp-vs-argentino-j"
   },
   {
+    "id": "2026-12-22-san-martin-la-union",
+    "date": "2026-12-22",
+    "time": "21:30",
+    "homeTeam": "san-martin",
+    "awayTeam": "la-union",
+    "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2EQop1tJk00cWM5-VduZ3fOUC-BCkY4nAM5tjsi7gBb3AvDyB5RhDNw==/san-martin-c-vs-la-union-fsa"
+  },
+  {
+    "id": "2026-12-22-lanus-san-lorenzo",
+    "date": "2026-12-22",
+    "time": "22:05",
+    "homeTeam": "lanus",
+    "awayTeam": "san-lorenzo",
+    "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2SPNcNOBEPghHsqALsN0COUK72z9TP5UkSbJ0VZ1DQTiu3y25glMuPA==/lanus-vs-san-lorenzo"
+  },
+  {
     "id": "2026-12-27-independiente-oliva-atenas",
     "date": "2026-12-27",
-    "time": null,
+    "time": "21:00",
     "homeTeam": "independiente-oliva",
     "awayTeam": "atenas",
     "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2KkU3yYH6QDahU2RoGHULpE3_eZF84G4pSLyiT7XsA7RzKjpAzIo_zw==/independiente-o-vs-atenas-c"
   },
   {
-    "id": "2026-12-27-olimpico-quimsa",
-    "date": "2026-12-27",
-    "time": null,
-    "homeTeam": "olimpico",
-    "awayTeam": "quimsa",
-    "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2BiChVn3IoxW9YzfO6QCpst1ySujy_E9DuV-M_YB5lt5ey7U0aSSajw==/olimpico-lb-vs-quimsa"
-  },
-  {
     "id": "2026-12-27-obera-regatas",
     "date": "2026-12-27",
-    "time": null,
+    "time": "21:00",
     "homeTeam": "obera",
     "awayTeam": "regatas",
     "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v20EwD-uidPW06MQuds9O_Pyi_YyOqBRGTvio0xSfocUjpkjp8Jx3BDQ==/obera-vs-regatas-c"
   },
   {
+    "id": "2026-12-27-olimpico-quimsa",
+    "date": "2026-12-27",
+    "time": "22:05",
+    "homeTeam": "olimpico",
+    "awayTeam": "quimsa",
+    "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2BiChVn3IoxW9YzfO6QCpst1ySujy_E9DuV-M_YB5lt5ey7U0aSSajw==/olimpico-lb-vs-quimsa"
+  },
+  {
+    "id": "2026-12-28-ferro-san-lorenzo",
+    "date": "2026-12-28",
+    "time": "20:05",
+    "homeTeam": "ferro",
+    "awayTeam": "san-lorenzo",
+    "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2JTlIGVqiA8Eo5TruuNTmcyKfOq4yvJJj62JiZ8z7EWnG6YDWa4fStg==/ferro-vs-san-lorenzo"
+  },
+  {
     "id": "2026-12-28-racing-chivilcoy-argentino",
     "date": "2026-12-28",
-    "time": null,
+    "time": "21:00",
     "homeTeam": "racing-chivilcoy",
     "awayTeam": "argentino",
     "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2lrYKFgaCYaY7KNeAvWk4J8EKGjHWs8AP2yoQdL1qre8iExVg5BL8HA==/racing-ch-vs-argentino-j"
@@ -978,23 +986,15 @@ export const officialSchedule = [
   {
     "id": "2026-12-28-platense-boca",
     "date": "2026-12-28",
-    "time": null,
+    "time": "22:05",
     "homeTeam": "platense",
     "awayTeam": "boca",
     "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2XAXgiz9iaVXGRu1MtINyurpt0S_5Mjry28LwsQcpVrjuYC2rKuYDqg==/platense-vs-boca"
   },
   {
-    "id": "2026-12-28-ferro-san-lorenzo",
-    "date": "2026-12-28",
-    "time": "20:00",
-    "homeTeam": "ferro",
-    "awayTeam": "san-lorenzo",
-    "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2JTlIGVqiA8Eo5TruuNTmcyKfOq4yvJJj62JiZ8z7EWnG6YDWa4fStg==/ferro-vs-san-lorenzo"
-  },
-  {
     "id": "2026-12-29-obera-la-union",
     "date": "2026-12-29",
-    "time": null,
+    "time": "21:00",
     "homeTeam": "obera",
     "awayTeam": "la-union",
     "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2aWnwFclAYUNU0qTyYNaPWY4OzcRVtR_HwJWC6WqQa3Z3C1zpbn9HeA==/obera-vs-la-union-fsa"
@@ -1002,7 +1002,7 @@ export const officialSchedule = [
   {
     "id": "2026-12-29-instituto-independiente-oliva",
     "date": "2026-12-29",
-    "time": null,
+    "time": "21:00",
     "homeTeam": "instituto",
     "awayTeam": "independiente-oliva",
     "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2_R7yemdEq4W58RmIujpZhwtymVPoMXNXvwayEiJOJcNsYFSlowJniQ==/instituto-vs-independiente-o"
@@ -1010,7 +1010,7 @@ export const officialSchedule = [
   {
     "id": "2026-12-29-san-martin-regatas",
     "date": "2026-12-29",
-    "time": null,
+    "time": "22:05",
     "homeTeam": "san-martin",
     "awayTeam": "regatas",
     "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2MyuGaXdb1j-QxfvG0mo81SJd-ZvUL7z4124vDFCrOIvT59JEs8V6oA==/san-martin-c-vs-regatas-c"
