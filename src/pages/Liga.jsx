@@ -53,6 +53,7 @@ import { indexFinishedLiveMatches, getFinishedLiveMatch } from "../utils/indexFi
 import { players } from "../data/players";
 import { playerStats } from "../data/stats";
 import { getOfficialValuation } from "../utils/getOfficialValuation";
+import { sortLnbStandings } from "../utils/lnbStandings";
 import "./Liga.css";
 import "./Home.css";
 const formatLeagueCardWeekday = (date) => new Intl.DateTimeFormat("es-AR", { weekday: "short" })
@@ -430,93 +431,11 @@ const getHighlightedPlayers = (teamId, stat) => {
 
 
   const standings = useMemo(() => {
-    // Indexar enfrentamientos una sola vez para no recorrer todo el fixture
-    // en cada comparación del orden de la tabla.
-    const directMatchesByPair = new Map();
-    for (const match of matches) {
-      if (match.status !== "finished" || match.homeScore == null || match.awayScore == null) continue;
-      const pair = [match.homeTeam, match.awayTeam].sort().join("|");
-      if (!directMatchesByPair.has(pair)) directMatchesByPair.set(pair, []);
-      directMatchesByPair.get(pair).push(match);
-    }
-    return teams
-      .map((team) => {
-        const stats = getTeamStats(team.id);
-
-        return {
-          ...team,
-          ...stats,
-        };
-      })
-
-
-.sort((a, b) => {
-  const percentageA = a.gamesPlayed > 0
-    ? a.wins / a.gamesPlayed
-    : 0;
-
-  const percentageB = b.gamesPlayed > 0
-    ? b.wins / b.gamesPlayed
-    : 0;
-
-  // 1. Mayor porcentaje de victorias
-  if (Math.abs(percentageB - percentageA) > 0.000001) {
-    return percentageB - percentageA;
-  }
-
-  // 2. Enfrentamientos directos
-  const directMatches = directMatchesByPair.get([a.id, b.id].sort().join("|")) || [];
-
-  let directWinsA = 0;
-  let directWinsB = 0;
-  let directPointsA = 0;
-  let directPointsB = 0;
-
-  directMatches.forEach((match) => {
-    const scoreA = Number(
-      match.homeTeam === a.id
-        ? match.homeScore
-        : match.awayScore
-    );
-
-    const scoreB = Number(
-      match.homeTeam === b.id
-        ? match.homeScore
-        : match.awayScore
-    );
-
-    if (scoreA > scoreB) directWinsA++;
-    if (scoreB > scoreA) directWinsB++;
-
-    directPointsA += scoreA;
-    directPointsB += scoreB;
-  });
-
-  if (directWinsA !== directWinsB) {
-    return directWinsB - directWinsA;
-  }
-
-  // 3. Diferencia de puntos entre ambos equipos
-  if (
-    directMatches.length > 0 &&
-    directPointsA !== directPointsB
-  ) {
-    return directPointsB - directPointsA;
-  }
-
-  // 4. Mayor cantidad de partidos jugados
-  if (b.gamesPlayed !== a.gamesPlayed) {
-    return b.gamesPlayed - a.gamesPlayed;
-  }
-
-  // 5. Mejor diferencia general de puntos
-  if (b.difference !== a.difference) {
-    return b.difference - a.difference;
-  }
-
-  // 6. Orden alfabético
-  return a.name.localeCompare(b.name, "es");
-});
+    const rows = teams.map((team) => ({
+      ...team,
+      ...getTeamStats(team.id),
+    }));
+    return sortLnbStandings(rows, matches);
 
 
   }, [matches]);
