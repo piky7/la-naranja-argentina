@@ -1,4 +1,5 @@
 import { isPlayerAppearance } from "../utils/playerAppearance";
+import { sortLnbStandings } from "../utils/lnbStandings";
 
 import { useLiveSnapshot } from "../hooks/useLiveSnapshot";
 import LiveLedScore, { LiveLedPeriod } from "../components/LiveLedScore";
@@ -866,45 +867,19 @@ const standingsMatches = useMemo(() => {
         byPair.get(pair).push(match);
       }
     }
-    return teams
-      .map((team) => {
+    const rows = teams.map((team) => {
         const teamMatches = byTeam.get(team.id) || [];
-
-        let wins = 0;
-        let losses = 0;
-        let pointsFor = 0;
-        let pointsAgainst = 0;
-
+        let wins = 0, losses = 0, pointsFor = 0, pointsAgainst = 0;
         teamMatches.forEach((match) => {
           const isHome = match.homeTeam === team.id;
-
-          const teamScore = isHome
-            ? match.homeScore
-            : match.awayScore;
-
-          const opponentScore = isHome
-            ? match.awayScore
-            : match.homeScore;
-
-          if (
-            teamScore === null ||
-            opponentScore === null
-          ) {
-            return;
-          }
-
+          const teamScore = Number(isHome ? match.homeScore : match.awayScore);
+          const opponentScore = Number(isHome ? match.awayScore : match.homeScore);
+          if (!Number.isFinite(teamScore) || !Number.isFinite(opponentScore)) return;
           pointsFor += teamScore;
           pointsAgainst += opponentScore;
-
-          if (teamScore > opponentScore) {
-            wins++;
-          }
-
-          if (teamScore < opponentScore) {
-            losses++;
-          }
+          if (teamScore > opponentScore) wins++;
+          if (teamScore < opponentScore) losses++;
         });
-
         return {
           ...team,
           gamesPlayed: teamMatches.length,
@@ -914,76 +889,8 @@ const standingsMatches = useMemo(() => {
           pointsAgainst,
           difference: pointsFor - pointsAgainst,
         };
-      })
-
-
-.sort((a, b) => {
-  const percentageA = a.gamesPlayed > 0
-    ? a.wins / a.gamesPlayed
-    : 0;
-
-  const percentageB = b.gamesPlayed > 0
-    ? b.wins / b.gamesPlayed
-    : 0;
-
-  // 1. Mayor porcentaje de victorias
-  if (Math.abs(percentageB - percentageA) > 0.000001) {
-    return percentageB - percentageA;
-  }
-
-  // 2. Enfrentamientos directos
-  const directMatches = byPair.get([a.id, b.id].sort().join('|')) || [];
-
-  let directWinsA = 0;
-  let directWinsB = 0;
-  let directPointsA = 0;
-  let directPointsB = 0;
-
-  directMatches.forEach((match) => {
-    const aScore = Number(
-      match.homeTeam === a.id
-        ? match.homeScore
-        : match.awayScore
-    );
-
-    const bScore = Number(
-      match.homeTeam === b.id
-        ? match.homeScore
-        : match.awayScore
-    );
-
-    if (aScore > bScore) directWinsA++;
-    if (bScore > aScore) directWinsB++;
-
-    directPointsA += aScore;
-    directPointsB += bScore;
-  });
-
-  if (directWinsA !== directWinsB) {
-    return directWinsB - directWinsA;
-  }
-
-  // 3. Diferencia de puntos entre ambos equipos
-  if (
-    directMatches.length > 0 &&
-    directPointsA !== directPointsB
-  ) {
-    return directPointsB - directPointsA;
-  }
-
-  // 4. Mayor cantidad de partidos jugados
-  if (b.gamesPlayed !== a.gamesPlayed) {
-    return b.gamesPlayed - a.gamesPlayed;
-  }
-
-  // 5. Mejor diferencia general de puntos
-  if (b.difference !== a.difference) {
-    return b.difference - a.difference;
-  }
-
-  // 6. Orden alfabético
-  return a.name.localeCompare(b.name, "es");
-});
+      });
+    return sortLnbStandings(rows, finished);
 
 
   }, [lnbLiveMatches, liveDate]);
