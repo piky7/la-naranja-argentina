@@ -67,33 +67,23 @@ jobs:
               test -n "$OFFICIAL_MATCH_URL"
               # La Liga puede regenerar el ID interno de la URL. Resolver por URL exacta
               # o, como respaldo, por slug único de equipos.
-              export OFFICIAL_MATCH_URL="$(node - <<'NODE'
+              export OFFICIAL_MATCH_URL="$(node -e '
                 const fs = require("node:fs");
                 const requested = process.env.OFFICIAL_MATCH_URL;
-                const fixture = JSON.parse(fs.readFileSync("liga-events.json", "utf8"));
-                const matches = fixture.matches || [];
-                const exact = matches.filter(match => match.officialUrl === requested);
-                if (exact.length === 1) {
-                  console.log(exact[0].officialUrl);
-                  process.exit(0);
-                }
+                const matches = JSON.parse(fs.readFileSync("liga-events.json", "utf8")).matches || [];
                 const slug = value => {
                   try { return new URL(value).pathname.split("/").filter(Boolean).at(-1)?.toLowerCase() || ""; }
                   catch { return ""; }
                 };
-                const requestedSlug = slug(requested);
-                const candidates = requestedSlug
-                  ? matches.filter(match => slug(match.officialUrl) === requestedSlug)
-                  : [];
+                const exact = matches.filter(match => match.officialUrl === requested);
+                const candidates = exact.length === 1 ? exact : matches.filter(match => slug(match.officialUrl) === slug(requested));
                 if (candidates.length !== 1) {
                   console.error("No se pudo resolver de forma única el partido solicitado.");
-                  console.error("URL recibida:", requested);
-                  console.error("Coincidencias exactas:", exact.length, "por slug:", candidates.length);
+                  console.error("URL recibida:", requested, "coincidencias:", candidates.length);
                   process.exit(1);
                 }
-                console.log(candidates[0].officialUrl);
-              NODE
-              )"
+                process.stdout.write(candidates[0].officialUrl);
+              ')"
               echo "URL oficial vigente resuelta: $OFFICIAL_MATCH_URL"
               OFFICIAL_SYNC_MODE=full OFFICIAL_MATCH_URL="$OFFICIAL_MATCH_URL" node sync-liga-history.cjs
               node sync-official-stats-preview.cjs
