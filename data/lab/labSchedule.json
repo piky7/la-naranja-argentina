@@ -3,7 +3,7 @@
   "season": "2026-2027",
   "source": "Liga Nacional oficial",
   "sourceUrl": "https://www.laliganacional.com.ar/laligaargentina/fixture?handler=ProximosPartidos&fechaInicio=2026-09-01&fechaFin=2027-06-30",
-  "importedAt": "2026-12-04T02:09:18.387Z",
+  "importedAt": "2026-12-04T02:19:04.874Z",
   "range": {
     "start": "2026-09-01",
     "end": "2027-06-30"
@@ -5049,12 +5049,13 @@
         "url": "https://www.laliganacional.com.ar/laligaargentina/equipo/1670/113655/barrio-parque/inicio",
         "crestUrl": "https://www.laliganacional.com.ar/escudos/1670/113655"
       },
-      "homeScore": 0,
-      "awayScore": 0,
-      "status": "scheduled",
-      "statusSource": "score_presence_only",
+      "homeScore": 72,
+      "awayScore": 76,
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2R8KjnMar1XwWS4_lYjCq5U653Kjke81sWq1RY6iYOTwwDcl5-3ysaQ==/jujuy-basquet-vs-barrio-parque",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-04T02:19:03.889Z"
     },
     {
       "id": "v2RPvI9tNV2lM4MOSHJbNoyiOuhnC5XwjrQfibcz5L9db7CPNr_ajtmg==",
@@ -16607,6 +16608,6 @@
       "source": "Liga Nacional oficial"
     }
   ],
-  "finished": 152,
-  "pending": 387
+  "finished": 153,
+  "pending": 386
 }
