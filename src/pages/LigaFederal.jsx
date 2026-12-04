@@ -2,7 +2,7 @@ import "./LigaFederal.css";
 
 const zones = [
   { name: "Buenos Aires", short: "BA", color: "#e56a24", teams: ["Racing de Olavarría","Estudiantes de Olavarría","Estudiantes de La Plata","Atenas de La Plata","Somisa de San Nicolás","Belgrano de San Nicolás","Colón de Chivilcoy","Defensores Unidos de Zárate","Los Andes de Villa Ramallo","Ciudad de Campana"] },
-  { name: "Entre Ríos", short: "ER", color: "#2c9b70", teams: ["Sionista","Luis Luciano","Regatas","Peñarol","Atlético Tala","Ferro de San Salvador","Urquiza","Racing","Social Federación"] },
+  { name: "Entre Ríos", short: "ER", color: "#2c9b70", teams: ["Sionista","Luis Luciano","Regatas","Peñarol","Atlético Tala","Ferro de San Salvador","Urquiza","Racing","Social Federación","La Armonía"] },
   { name: "Chaco", short: "CHA", color: "#e3a72f", teams: ["Don Bosco de Resistencia","Asociación Italiana de Charata","Hércules de Charata","Unión Progresista de Villa Ángela"] },
   { name: "Santa Fe", short: "SF", color: "#3c82bd", teams: ["Sanjustino","Almagro de Esperanza","Gimnasia de Santa Fe","Rivadavia Juniors de Santa Fe"] },
   { name: "Córdoba", short: "CBA", color: "#7b6bc5", teams: ["Complejo Deportivo de Justiniano Posse","Banda Norte de Río Cuarto","Sportivo 9 de Julio de Río Tercero","Sparta de Villa María","Matienzo de Córdoba","Unión Central de Villa María","Unión de San Guillermo","El Tala de San Francisco"] },
@@ -78,9 +78,7 @@ const teamLogos = {
 };
 
 const pending = [
-  { name: "Neuquén / Río Negro", detail: "La final del Ascenso enfrenta a Biguá y Unión Alem Progresista de Allen. El campeón obtiene el ascenso directo; el subcampeón jugará una promoción.", teams: ["Biguá","Unión Alem Progresista"] },
-  { name: "Entre Ríos", detail: "Queda por definirse el último boleto provincial: Capuchinos y La Armonía igualaron 1-1 y disputan el tercer partido.", teams: ["Capuchinos","La Armonía"] },
-  { name: "Buenos Aires", detail: "La fase provincial bonaerense mantiene sus plazas pendientes. No confundir con FeBAMBA, que ya completó sus 24 clasificados.", teams: [] },
+  { name: "Neuquén / Río Negro", detail: "La definición del Ascenso regional enfrenta a Biguá y Unión Alem Progresista. El campeón obtiene el ascenso directo; el subcampeón disputa una promoción.", teams: ["Biguá","Unión Alem Progresista"] },
 ];
 
 function Shield({ name, color }) {
@@ -100,17 +98,25 @@ function Shield({ name, color }) {
 }
 
 export default function LigaFederal() {
-  const total = zones.reduce((sum, zone) => sum + zone.teams.length, 0) + 24;
+  const total = 108;
   return <main className="federal-page">
     <section className="federal-hero">
       <div className="federal-hero-kicker"><span>LA NARANJA ARGENTINA</span><i/> TEMPORADA 2027</div>
       <h1>LIGA FEDERAL <em>2027</em></h1>
       <p>El camino al básquet nacional. Equipos clasificados y plazas en disputa.</p>
       <div className="federal-hero-stats">
-        <div><strong>{total}</strong><span>CLASIFICADOS</span></div>
+        <div><strong>{total}</strong><span>CLUBES CONFIRMADOS POR CAB</span></div>
         <div><strong>{pending.length}</strong><span>REGIONES CON PLAZAS PENDIENTES</span></div>
-        <div><strong>01 DIC</strong><span>ÚLTIMO RELEVAMIENTO</span></div>
+        <div><strong>04 DIC</strong><span>ÚLTIMA ACTUALIZACIÓN LNA</span></div>
       </div>
+    </section>
+
+    <section className="federal-section federal-conference-overview">
+      <div className="federal-section-title"><div><span>DATOS OFICIALES · CAB 02/12/2026</span><h2>MAPA DE LAS 7 CONFERENCIAS</h2></div><strong>108 CLUBES</strong></div>
+      <div className="federal-zones-grid">
+        {[["Metropolitana","24","FeBAMBA"],["Centro / Litoral","37","Santa Fe 18 · Córdoba 9 · Entre Ríos 10"],["Sudeste","16","Buenos Aires 12 · La Pampa 4"],["NEA","12","Chaco 6 · Corrientes 3 · Misiones 2 · Formosa 1"],["Sur","11","Regiones 6 y 7: 8 · Chubut 3"],["NOA","8","Tucumán 4 · Catamarca 2 · Jujuy 1 · Salta 1"]].map(([name,count,detail])=><article className="federal-pending-card" key={name}><div><h3>{name}</h3><span>{count} EQUIPOS</span></div><p>{detail}</p></article>)}
+      </div>
+      <p className="federal-calendar-footnote">La CAB informó estos cupos como confirmados al 2 de diciembre. El detalle de nombres se publica abajo únicamente cuando pudo verificarse en fuentes provinciales.</p>
     </section>
 
     <section className="federal-status-legend" aria-label="Estados de clasificación">
@@ -120,7 +126,7 @@ export default function LigaFederal() {
     </section>
 
     <section id="federal-zones" className="federal-section">
-      <div className="federal-section-title"><div><span>FASE PROVINCIAL</span><h2>CLASIFICADOS</h2></div><strong>{total} EQUIPOS</strong></div>
+      <div className="federal-section-title"><div><span>RELEVAMIENTO DE CLUBES</span><h2>CLASIFICADOS Y REGIONES</h2></div><strong>108 PLAZAS ANUNCIADAS</strong></div>
       <div className="federal-zones-grid">
         {zones.map(zone => <article className="federal-zone-card" key={zone.name} style={{"--zone-color":zone.color}}>
           <header><div className="federal-zone-mark">{zone.short}</div><div><h3>{zone.name}</h3><span>{zone.teams.length} CLASIFICADOS</span></div><b>✓</b></header>
@@ -174,16 +180,16 @@ export default function LigaFederal() {
             <div className="federal-series"><strong>Unión de San Guillermo vs. Almafuerte</strong><span className="federal-series-status">Unión de San Guillermo clasificado · 2-0</span><p>Juego 2: Unión de San Guillermo 76–56 Almafuerte (28/11)</p></div>
             <div className="federal-calendar-divider"/>
             <div className="federal-series"><strong>El Tala vs. 9 de Julio de Morteros</strong><span className="federal-series-status">El Tala clasificado · 2-1</span><p>Juego 2: 9 de Julio 70–57 El Tala (28/11)</p><p>Juego 3: El Tala 69–67 9 de Julio (29/11)</p></div>
-            <small>Con estos resultados quedaron completas las ocho plazas cordobesas para 2027.</small>
+            <small>La prensa provincial identificó ocho clasificados deportivos; la CAB informó nueve plazas para Córdoba e Instituto confirmó su equipo de Liga de Desarrollo.</small>
           </div>
         </article>
         <article className="federal-calendar-card">
-          <header><div><span>REPECHAJE · 1 PLAZA PENDIENTE</span><h3>ENTRE RÍOS</h3></div><b>EN DEFINICIÓN</b></header>
+          <header><div><span>REPECHAJE · PLAZA DEFINIDA</span><h3>ENTRE RÍOS</h3></div><b>COMPLETADO</b></header>
           <div className="federal-calendar-body">
             <div className="federal-series"><strong>Social Federación vs. Independiente de La Paz</strong><span className="federal-series-status">Social Federación clasificado · 2-0</span><p>Juego 2: Social Federación 83–73 Independiente de La Paz (28/11)</p></div>
             <div className="federal-calendar-divider"/>
-            <div className="federal-series"><strong>Capuchinos vs. La Armonía</strong><span className="federal-series-status">Serie 1-1 · tercer partido pendiente de confirmar</span><p>Juego 2: Capuchinos 76–70 La Armonía</p></div>
-            <small>Social Federación se incorpora a los clasificados entrerrianos. La última plaza provincial se define entre Capuchinos y La Armonía.</small>
+            <div className="federal-series"><strong>Capuchinos vs. La Armonía</strong><span className="federal-series-status">La Armonía clasificada · 2-1</span><p>Juego 3: La Armonía 79–72 Capuchinos (29/11)</p></div>
+            <small>Social Federación se incorpora a los clasificados entrerrianos. La Armonía se quedó con la décima plaza entrerriana.</small>
           </div>
         </article>
         <article className="federal-calendar-card">
@@ -203,13 +209,13 @@ export default function LigaFederal() {
           </div>
         </article>
       </div>
-      <p className="federal-calendar-footnote">Información relevada al 01/12/2026. Los resultados y clasificaciones se contrastaron con las federaciones y medios provinciales; las definiciones pendientes se indican expresamente.</p>
+      <p className="federal-calendar-footnote">Información actualizada al 04/12/2026. Los resultados y clasificaciones se contrastaron con las federaciones y medios provinciales; las definiciones pendientes se indican expresamente.</p>
     </section>
 
     <section className="federal-info">
-      <div><span>FORMATO DE CLASIFICACIÓN</span><h2>EL TORNEO FEDERAL</h2><p>Las plazas provinciales se calculan sobre el 40% de los participantes de los respectivos Prefederales. La competencia nacional está prevista para febrero-junio de 2027.</p></div>
-      <div className="federal-info-note"><strong>RELEVAMIENTO ACTUALIZADO · 01/12/2026</strong><p>Este listado es un relevamiento periodístico de plazas provinciales confirmadas y definiciones en curso. No constituye todavía la nómina oficial definitiva de la CAB.</p><small>Organismo: Confederación Argentina de Básquet (CAB).</small></div>
+      <div><span>FORMATO DE CLASIFICACIÓN</span><h2>EL TORNEO FEDERAL</h2><p>La CAB informó 108 clubes confirmados distribuidos en siete conferencias. La competencia comenzará a fines de febrero y se extenderá hasta junio de 2027. Los planteles tendrán 6 mayores, 3 U21 y 3 juveniles.</p></div>
+      <div className="federal-info-note"><strong>ACTUALIZACIÓN LNA · 04/12/2026</strong><p>La cifra de 108 y el reparto regional son datos oficiales de CAB. Los nombres visibles son los clubes identificados en fuentes provinciales; no se completa con nombres no verificados la nómina de las regiones todavía incompletas.</p><small>Organismo: Confederación Argentina de Básquet (CAB).</small></div>
     </section>
-    <footer className="federal-disclaimer">Los escudos oficiales se muestran en los equipos cuyos archivos fueron incorporados; los demás identificadores son provisorios.</footer>
+    <footer className="federal-disclaimer">Los escudos oficiales se muestran en los equipos cuyos archivos fueron incorporados; los demás identificadores son provisorios. Datos generales: CAB (02/12/2026).</footer>
   </main>;
 }
