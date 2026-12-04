@@ -12,27 +12,25 @@ const ids = rows => rows.map(item => item.id);
 
 test("mantiene el porcentaje de victorias como criterio principal", () => {
   const rows = [row("a", 4, 5, 500, 80), row("b", 3, 4, 450, 90)];
-  assert.deepEqual(ids(sortLnbStandings(rows, [])), ["b", "a"]);
+  assert.deepEqual(ids(sortLnbStandings(rows, [])), ["a", "b"]);
 });
 
-test("desempata por victorias directas dentro de un grupo empatado", () => {
-  const rows = [row("a", 2, 4, 400, 10), row("b", 2, 4, 390, 5)];
-  const games = [game("a", "b", 80, 70), game("b", "a", 75, 70)];
-  assert.deepEqual(ids(sortLnbStandings(rows, games)), ["a", "b"]);
+test("desempata por victorias en la mini-tabla de equipos empatados", () => {
+  const rows = [row("a", 2, 4, 400, 10), row("b", 2, 4, 390, 5), row("c", 2, 4, 380, 0)];
+  const games = [game("a", "b", 70, 60), game("a", "c", 70, 60), game("b", "c", 70, 60)];
+  assert.deepEqual(ids(sortLnbStandings(rows, games)), ["a", "b", "c"]);
 });
 
-test("usa diferencia directa antes de puntos directos", () => {
-  const rows = [row("a", 2, 4, 400, 10), row("b", 2, 4, 390, 5)];
-  const games = [game("a", "b", 80, 70), game("b", "a", 75, 70)];
-  // Ambas ganaron una vez; A tiene +15 y B -15.
-  assert.deepEqual(ids(sortLnbStandings(rows, games)), ["a", "b"]);
+test("usa diferencia de puntos directa después de las victorias directas", () => {
+  const rows = [row("a", 2, 4, 400, 10), row("b", 2, 4, 390, 5), row("c", 2, 4, 380, 0)];
+  const games = [game("a", "b", 90, 70), game("b", "c", 80, 70), game("c", "a", 80, 75)];
+  assert.deepEqual(ids(sortLnbStandings(rows, games)), ["a", "c", "b"]);
 });
 
-test("usa puntos a favor directos cuando la diferencia directa es igual", () => {
-  const rows = [row("a", 2, 4, 400, 10), row("b", 2, 4, 390, 5)];
-  const games = [game("a", "b", 80, 70), game("b", "a", 70, 80)];
-  // Empate en victorias y diferencia (0); puntos directos también empatan.
-  assert.deepEqual(ids(sortLnbStandings(rows, games)), ["a", "b"]);
+test("usa puntos a favor directos cuando victorias y diferencia directa empatan", () => {
+  const rows = [row("a", 2, 4, 400, 10), row("b", 2, 4, 390, 5), row("c", 2, 4, 380, 0)];
+  const games = [game("a", "b", 90, 80), game("b", "c", 100, 90), game("c", "a", 110, 100)];
+  assert.deepEqual(ids(sortLnbStandings(rows, games)), ["c", "a", "b"]);
 });
 
 test("usa diferencia general y luego puntos a favor generales", () => {
@@ -41,11 +39,10 @@ test("usa diferencia general y luego puntos a favor generales", () => {
     row("b", 2, 4, 390, 5),
     row("c", 2, 4, 410, 5),
   ];
-  // Sin enfrentamientos directos: las métricas generales deciden.
   assert.deepEqual(ids(sortLnbStandings(rows, [])), ["a", "c", "b"]);
 });
 
-test("el sorteo final es reproducible y no alfabético", () => {
+test("el sorteo final es reproducible entre vistas y recargas", () => {
   const rows = [row("boca", 2, 4, 400, 0), row("ferro", 2, 4, 400, 0)];
   const first = ids(sortLnbStandings(rows, []));
   const second = ids(sortLnbStandings([...rows].reverse(), []));
