@@ -3,7 +3,7 @@
   "season": "2026-2027",
   "source": "Liga Nacional oficial",
   "sourceUrl": "https://www.laliganacional.com.ar/laligaargentina/fixture?handler=ProximosPartidos&fechaInicio=2026-09-01&fechaFin=2027-06-30",
-  "importedAt": "2026-12-03T16:18:00.551Z",
+  "importedAt": "2026-12-04T02:09:18.387Z",
   "range": {
     "start": "2026-09-01",
     "end": "2027-06-30"
@@ -5018,12 +5018,13 @@
         "url": "https://www.laliganacional.com.ar/laligaargentina/equipo/2039/114853/el-ceibo-sf/inicio",
         "crestUrl": "https://www.laliganacional.com.ar/escudos/2039/114853"
       },
-      "homeScore": 0,
-      "awayScore": 0,
-      "status": "scheduled",
-      "statusSource": "score_presence_only",
+      "homeScore": 85,
+      "awayScore": 91,
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2CbVV8zXCwjj9-xZRxOgNerq1rIsG3cS4zf4532iuPwWMC4FNY9D4Jg==/hindu-c-vs-el-ceibo-sf",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-04T02:09:17.262Z"
     },
     {
       "id": "v2R8KjnMar1XwWS4_lYjCq5U653Kjke81sWq1RY6iYOTwwDcl5-3ysaQ==",
@@ -16606,6 +16607,6 @@
       "source": "Liga Nacional oficial"
     }
   ],
-  "finished": 151,
-  "pending": 388
+  "finished": 152,
+  "pending": 387
 }
