@@ -82,11 +82,36 @@ async function main() {
         })
     : null;
   const targetUrl = process.env.OFFICIAL_MATCH_URL || "";
-  const partidosAConsultar = targetUrl
-    ? partidos.filter(partido => partido.officialUrl === targetUrl)
-    : recent ? pendientesRecientes : partidos;
-  if (targetUrl && partidosAConsultar.length !== 1) {
-    throw new Error("El partido solicitado no coincide con una única URL del fixture oficial.");
+  let partidosAConsultar;
+  if (targetUrl) {
+    const exactos = partidos.filter(partido => partido.officialUrl === targetUrl);
+    if (exactos.length === 1) {
+      partidosAConsultar = exactos;
+    } else {
+      // La Liga puede renovar el identificador interno de una URL conservando
+      // el slug del cruce. Este respaldo solo se acepta si identifica un único juego.
+      const slug = value => {
+        try {
+          return new URL(value).pathname.split("/").filter(Boolean).at(-1)?.toLowerCase() || "";
+        } catch {
+          return "";
+        }
+      };
+      const requestedSlug = slug(targetUrl);
+      const porSlug = requestedSlug
+        ? partidos.filter(partido => slug(partido.officialUrl) === requestedSlug)
+        : [];
+      if (porSlug.length !== 1) {
+        throw new Error(
+          "El partido solicitado no coincide de forma única con el fixture oficial " +
+          "(URL exacta: " + exactos.length + "; slug: " + porSlug.length + ")."
+        );
+      }
+      partidosAConsultar = porSlug;
+      console.log("URL recibida desactualizada; se usará la URL vigente del fixture: " + porSlug[0].officialUrl);
+    }
+  } else {
+    partidosAConsultar = recent ? pendientesRecientes : partidos;
   }
 
   let agregados = 0;
