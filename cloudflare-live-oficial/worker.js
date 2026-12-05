@@ -1208,27 +1208,17 @@ if (!nuevo) {
 }
 
 
-const ORIGENES_PERMITIDOS = [
-  "https://lanaranjaargentina.com.ar",
-  "http://localhost:5173",
-  "http://localhost:5174",
-];
-
+// Endpoint público de solo lectura: permitir su consumo desde la web,
+// la PWA instalada y cualquier navegador/origen. No se habilitan credenciales
+// ni métodos de escritura.
 const CORS_HEADERS = {
+  "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "GET",
-  "Access-Control-Allow-Headers": "Content-Type",
+  "Access-Control-Allow-Headers": "Content-Type, Cache-Control",
 };
 
-function obtenerCorsHeaders(request) {
-  const origen = request.headers.get("Origin");
-
-  return {
-    ...CORS_HEADERS,
-    ...(ORIGENES_PERMITIDOS.includes(origen)
-      ? { "Access-Control-Allow-Origin": origen }
-      : {}),
-    "Vary": "Origin",
-  };
+function obtenerCorsHeaders(_request) {
+  return { ...CORS_HEADERS };
 }
 
 export default {
