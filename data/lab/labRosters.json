@@ -1,7 +1,7 @@
 {
   "source": "Planillas oficiales de partidos importadas en LNA",
-  "generatedAt": "2026-12-05T01:54:18.561Z",
-  "boxscoresCount": 5131,
+  "generatedAt": "2026-12-05T01:55:26.743Z",
+  "boxscoresCount": 5132,
   "teams": {
     "112530": {
       "teamId": 112530,
@@ -20807,10 +20807,10 @@
           "teamId": 113741,
           "name": "ROSENDE, RAFAEL EDMUNDO",
           "number": "22",
-          "appearances": 8,
-          "gamesPlayed": 8,
-          "totalSeconds": 13652,
-          "lastSeen": "2026-12-02",
+          "appearances": 9,
+          "gamesPlayed": 9,
+          "totalSeconds": 15466,
+          "lastSeen": "2026-12-04",
           "games": [
             {
               "matchId": "v2RD2DdDVk2e-t4yTNFitpjnX7vcd2g60jKUR7u5p-3QVXaJYJeCcTqg==",
@@ -20859,55 +20859,739 @@
               "date": "2026-12-02",
               "minutes": "30:07",
               "points": 27
+            },
+            {
+              "matchId": "v2gW87QpBdL-Ycy70iHd5AgIL-8-4gWlNcy3NX-LNViZpCQNgkkl_zuQ==",
+              "date": "2026-12-04",
+              "minutes": "30:14",
+              "points": 8
             }
           ],
           "totals": {
-            "points": 121,
+            "points": 129,
             "rebounds": 51,
             "offensiveRebounds": 8,
             "defensiveRebounds": 43,
-            "assists": 19,
+            "assists": 20,
             "steals": 13,
-            "turnovers": 8,
+            "turnovers": 11,
             "blocks": 3,
-            "blocksReceived": 0,
-            "fouls": 30,
-            "foulsReceived": 24,
-            "valuation": 141,
-            "plusMinus": 53
+            "blocksReceived": 3,
+            "fouls": 33,
+            "foulsReceived": 27,
+            "valuation": 132,
+            "plusMinus": 37
           },
           "twoPointers": {
-            "made": 29,
-            "attempted": 49
+            "made": 30,
+            "attempted": 56
           },
           "threePointers": {
-            "made": 14,
-            "attempted": 36
+            "made": 16,
+            "attempted": 44
           },
           "freeThrows": {
             "made": 21,
             "attempted": 31
           },
-          "minutesTotal": "3:47:32",
-          "minutesAverage": "28:27",
+          "minutesTotal": "4:17:46",
+          "minutesAverage": "28:38",
           "averages": {
-            "points": 15.1,
-            "rebounds": 6.4,
-            "offensiveRebounds": 1,
-            "defensiveRebounds": 5.4,
-            "assists": 2.4,
-            "steals": 1.6,
-            "turnovers": 1,
-            "blocks": 0.4,
-            "blocksReceived": 0,
-            "fouls": 3.8,
+            "points": 14.3,
+            "rebounds": 5.7,
+            "offensiveRebounds": 0.9,
+            "defensiveRebounds": 4.8,
+            "assists": 2.2,
+            "steals": 1.4,
+            "turnovers": 1.2,
+            "blocks": 0.3,
+            "blocksReceived": 0.3,
+            "fouls": 3.7,
             "foulsReceived": 3,
-            "valuation": 17.6,
-            "plusMinus": 6.6
+            "valuation": 14.7,
+            "plusMinus": 4.1
           },
-          "twoPointersPct": 59.2,
-          "threePointersPct": 38.9,
+          "twoPointersPct": 53.6,
+          "threePointersPct": 36.4,
           "freeThrowsPct": 67.7
+        },
+        {
+          "id": 375122,
+          "teamId": 113741,
+          "name": "FERNANDEZ GAGO, MARIANO",
+          "number": "3",
+          "appearances": 9,
+          "gamesPlayed": 9,
+          "totalSeconds": 12468,
+          "lastSeen": "2026-12-04",
+          "games": [
+            {
+              "matchId": "v2RD2DdDVk2e-t4yTNFitpjnX7vcd2g60jKUR7u5p-3QVXaJYJeCcTqg==",
+              "date": "2026-10-26",
+              "minutes": "31:16",
+              "points": 12
+            },
+            {
+              "matchId": "v2viNtkXzgMFm0L6b48HIq-7dP9Q33VdlXOyzdzIFg1q21x8Drdkpakw==",
+              "date": "2026-10-29",
+              "minutes": "24:19",
+              "points": 11
+            },
+            {
+              "matchId": "v2h9BCxkkVwVRzUZdJWCkakIutiWNhawRWs0yuGm1gVTdTxK9Qso2g7Q==",
+              "date": "2026-11-09",
+              "minutes": "19:60",
+              "points": 11
+            },
+            {
+              "matchId": "v2SKmjjToqSPpF66vvw3v7CD5-0u7BiabvqYu0JiqFKhi8-mdqdRz1ww==",
+              "date": "2026-11-13",
+              "minutes": "24:21",
+              "points": 16
+            },
+            {
+              "matchId": "v2fZhZI18BghfU7yBN1QQ0heySq7RtusGJUNzr2n12mIMfiX718ISNzg==",
+              "date": "2026-11-17",
+              "minutes": "25:04",
+              "points": 16
+            },
+            {
+              "matchId": "v2NU7bjUc0dxEB6jrRnnrDUK1_8fYv64NYKgTaU8bcNwk0L3JTGIErCg==",
+              "date": "2026-11-19",
+              "minutes": "15:50",
+              "points": 3
+            },
+            {
+              "matchId": "v2EVkLSIbqFHo5CFjS2eTVBs7bBH22i2pmhhnuTjpKqyCxLsqGkC9iQQ==",
+              "date": "2026-11-22",
+              "minutes": "22:08",
+              "points": 6
+            },
+            {
+              "matchId": "v2rqeUEQvkiZ1kg5u5QXbOu9aSag_XrsT7K9euuOBEVBuwDbxavXGf6Q==",
+              "date": "2026-12-02",
+              "minutes": "20:19",
+              "points": 3
+            },
+            {
+              "matchId": "v2gW87QpBdL-Ycy70iHd5AgIL-8-4gWlNcy3NX-LNViZpCQNgkkl_zuQ==",
+              "date": "2026-12-04",
+              "minutes": "24:31",
+              "points": 10
+            }
+          ],
+          "totals": {
+            "points": 88,
+            "rebounds": 25,
+            "offensiveRebounds": 4,
+            "defensiveRebounds": 21,
+            "assists": 32,
+            "steals": 16,
+            "turnovers": 15,
+            "blocks": 0,
+            "blocksReceived": 4,
+            "fouls": 21,
+            "foulsReceived": 25,
+            "valuation": 84,
+            "plusMinus": -8
+          },
+          "twoPointers": {
+            "made": 21,
+            "attempted": 38
+          },
+          "threePointers": {
+            "made": 8,
+            "attempted": 44
+          },
+          "freeThrows": {
+            "made": 22,
+            "attempted": 31
+          },
+          "minutesTotal": "3:27:48",
+          "minutesAverage": "23:05",
+          "averages": {
+            "points": 9.8,
+            "rebounds": 2.8,
+            "offensiveRebounds": 0.4,
+            "defensiveRebounds": 2.3,
+            "assists": 3.6,
+            "steals": 1.8,
+            "turnovers": 1.7,
+            "blocks": 0,
+            "blocksReceived": 0.4,
+            "fouls": 2.3,
+            "foulsReceived": 2.8,
+            "valuation": 9.3,
+            "plusMinus": -0.9
+          },
+          "twoPointersPct": 55.3,
+          "threePointersPct": 18.2,
+          "freeThrowsPct": 71
+        },
+        {
+          "id": 332777,
+          "teamId": 113741,
+          "name": "LOPEZ ESTELA, TIAGO NAHUEL",
+          "number": "14",
+          "appearances": 9,
+          "gamesPlayed": 9,
+          "totalSeconds": 10924,
+          "lastSeen": "2026-12-04",
+          "games": [
+            {
+              "matchId": "v2RD2DdDVk2e-t4yTNFitpjnX7vcd2g60jKUR7u5p-3QVXaJYJeCcTqg==",
+              "date": "2026-10-26",
+              "minutes": "17:16",
+              "points": 9
+            },
+            {
+              "matchId": "v2viNtkXzgMFm0L6b48HIq-7dP9Q33VdlXOyzdzIFg1q21x8Drdkpakw==",
+              "date": "2026-10-29",
+              "minutes": "12:56",
+              "points": 3
+            },
+            {
+              "matchId": "v2h9BCxkkVwVRzUZdJWCkakIutiWNhawRWs0yuGm1gVTdTxK9Qso2g7Q==",
+              "date": "2026-11-09",
+              "minutes": "14:19",
+              "points": 6
+            },
+            {
+              "matchId": "v2SKmjjToqSPpF66vvw3v7CD5-0u7BiabvqYu0JiqFKhi8-mdqdRz1ww==",
+              "date": "2026-11-13",
+              "minutes": "08:41",
+              "points": 4
+            },
+            {
+              "matchId": "v2fZhZI18BghfU7yBN1QQ0heySq7RtusGJUNzr2n12mIMfiX718ISNzg==",
+              "date": "2026-11-17",
+              "minutes": "29:03",
+              "points": 20
+            },
+            {
+              "matchId": "v2NU7bjUc0dxEB6jrRnnrDUK1_8fYv64NYKgTaU8bcNwk0L3JTGIErCg==",
+              "date": "2026-11-19",
+              "minutes": "19:40",
+              "points": 11
+            },
+            {
+              "matchId": "v2EVkLSIbqFHo5CFjS2eTVBs7bBH22i2pmhhnuTjpKqyCxLsqGkC9iQQ==",
+              "date": "2026-11-22",
+              "minutes": "32:45",
+              "points": 19
+            },
+            {
+              "matchId": "v2rqeUEQvkiZ1kg5u5QXbOu9aSag_XrsT7K9euuOBEVBuwDbxavXGf6Q==",
+              "date": "2026-12-02",
+              "minutes": "18:58",
+              "points": 7
+            },
+            {
+              "matchId": "v2gW87QpBdL-Ycy70iHd5AgIL-8-4gWlNcy3NX-LNViZpCQNgkkl_zuQ==",
+              "date": "2026-12-04",
+              "minutes": "28:26",
+              "points": 6
+            }
+          ],
+          "totals": {
+            "points": 85,
+            "rebounds": 12,
+            "offensiveRebounds": 5,
+            "defensiveRebounds": 7,
+            "assists": 6,
+            "steals": 6,
+            "turnovers": 12,
+            "blocks": 0,
+            "blocksReceived": 2,
+            "fouls": 24,
+            "foulsReceived": 21,
+            "valuation": 62,
+            "plusMinus": -22
+          },
+          "twoPointers": {
+            "made": 19,
+            "attempted": 28
+          },
+          "threePointers": {
+            "made": 8,
+            "attempted": 24
+          },
+          "freeThrows": {
+            "made": 23,
+            "attempted": 28
+          },
+          "minutesTotal": "3:02:04",
+          "minutesAverage": "20:14",
+          "averages": {
+            "points": 9.4,
+            "rebounds": 1.3,
+            "offensiveRebounds": 0.6,
+            "defensiveRebounds": 0.8,
+            "assists": 0.7,
+            "steals": 0.7,
+            "turnovers": 1.3,
+            "blocks": 0,
+            "blocksReceived": 0.2,
+            "fouls": 2.7,
+            "foulsReceived": 2.3,
+            "valuation": 6.9,
+            "plusMinus": -2.4
+          },
+          "twoPointersPct": 67.9,
+          "threePointersPct": 33.3,
+          "freeThrowsPct": 82.1
+        },
+        {
+          "id": 272053,
+          "teamId": 113741,
+          "name": "SILVA, LUCIANO JOAQUIN",
+          "number": "10",
+          "appearances": 9,
+          "gamesPlayed": 9,
+          "totalSeconds": 10915,
+          "lastSeen": "2026-12-04",
+          "games": [
+            {
+              "matchId": "v2RD2DdDVk2e-t4yTNFitpjnX7vcd2g60jKUR7u5p-3QVXaJYJeCcTqg==",
+              "date": "2026-10-26",
+              "minutes": "26:23",
+              "points": 10
+            },
+            {
+              "matchId": "v2viNtkXzgMFm0L6b48HIq-7dP9Q33VdlXOyzdzIFg1q21x8Drdkpakw==",
+              "date": "2026-10-29",
+              "minutes": "24:21",
+              "points": 8
+            },
+            {
+              "matchId": "v2h9BCxkkVwVRzUZdJWCkakIutiWNhawRWs0yuGm1gVTdTxK9Qso2g7Q==",
+              "date": "2026-11-09",
+              "minutes": "14:59",
+              "points": 7
+            },
+            {
+              "matchId": "v2SKmjjToqSPpF66vvw3v7CD5-0u7BiabvqYu0JiqFKhi8-mdqdRz1ww==",
+              "date": "2026-11-13",
+              "minutes": "26:07",
+              "points": 1
+            },
+            {
+              "matchId": "v2fZhZI18BghfU7yBN1QQ0heySq7RtusGJUNzr2n12mIMfiX718ISNzg==",
+              "date": "2026-11-17",
+              "minutes": "06:48",
+              "points": 3
+            },
+            {
+              "matchId": "v2NU7bjUc0dxEB6jrRnnrDUK1_8fYv64NYKgTaU8bcNwk0L3JTGIErCg==",
+              "date": "2026-11-19",
+              "minutes": "20:20",
+              "points": 11
+            },
+            {
+              "matchId": "v2EVkLSIbqFHo5CFjS2eTVBs7bBH22i2pmhhnuTjpKqyCxLsqGkC9iQQ==",
+              "date": "2026-11-22",
+              "minutes": "21:15",
+              "points": 9
+            },
+            {
+              "matchId": "v2rqeUEQvkiZ1kg5u5QXbOu9aSag_XrsT7K9euuOBEVBuwDbxavXGf6Q==",
+              "date": "2026-12-02",
+              "minutes": "24:58",
+              "points": 14
+            },
+            {
+              "matchId": "v2gW87QpBdL-Ycy70iHd5AgIL-8-4gWlNcy3NX-LNViZpCQNgkkl_zuQ==",
+              "date": "2026-12-04",
+              "minutes": "16:44",
+              "points": 9
+            }
+          ],
+          "totals": {
+            "points": 72,
+            "rebounds": 13,
+            "offensiveRebounds": 5,
+            "defensiveRebounds": 8,
+            "assists": 16,
+            "steals": 1,
+            "turnovers": 16,
+            "blocks": 1,
+            "blocksReceived": 4,
+            "fouls": 16,
+            "foulsReceived": 21,
+            "valuation": 55,
+            "plusMinus": -23
+          },
+          "twoPointers": {
+            "made": 5,
+            "attempted": 10
+          },
+          "threePointers": {
+            "made": 14,
+            "attempted": 39
+          },
+          "freeThrows": {
+            "made": 20,
+            "attempted": 23
+          },
+          "minutesTotal": "3:01:55",
+          "minutesAverage": "20:13",
+          "averages": {
+            "points": 8,
+            "rebounds": 1.4,
+            "offensiveRebounds": 0.6,
+            "defensiveRebounds": 0.9,
+            "assists": 1.8,
+            "steals": 0.1,
+            "turnovers": 1.8,
+            "blocks": 0.1,
+            "blocksReceived": 0.4,
+            "fouls": 1.8,
+            "foulsReceived": 2.3,
+            "valuation": 6.1,
+            "plusMinus": -2.6
+          },
+          "twoPointersPct": 50,
+          "threePointersPct": 35.9,
+          "freeThrowsPct": 87
+        },
+        {
+          "id": 432010,
+          "teamId": 113741,
+          "name": "BORSATTI, MATIAS DANIEL",
+          "number": "5",
+          "appearances": 9,
+          "gamesPlayed": 9,
+          "totalSeconds": 10485,
+          "lastSeen": "2026-12-04",
+          "games": [
+            {
+              "matchId": "v2RD2DdDVk2e-t4yTNFitpjnX7vcd2g60jKUR7u5p-3QVXaJYJeCcTqg==",
+              "date": "2026-10-26",
+              "minutes": "28:24",
+              "points": 9
+            },
+            {
+              "matchId": "v2viNtkXzgMFm0L6b48HIq-7dP9Q33VdlXOyzdzIFg1q21x8Drdkpakw==",
+              "date": "2026-10-29",
+              "minutes": "28:03",
+              "points": 6
+            },
+            {
+              "matchId": "v2h9BCxkkVwVRzUZdJWCkakIutiWNhawRWs0yuGm1gVTdTxK9Qso2g7Q==",
+              "date": "2026-11-09",
+              "minutes": "16:27",
+              "points": 8
+            },
+            {
+              "matchId": "v2SKmjjToqSPpF66vvw3v7CD5-0u7BiabvqYu0JiqFKhi8-mdqdRz1ww==",
+              "date": "2026-11-13",
+              "minutes": "28:32",
+              "points": 11
+            },
+            {
+              "matchId": "v2fZhZI18BghfU7yBN1QQ0heySq7RtusGJUNzr2n12mIMfiX718ISNzg==",
+              "date": "2026-11-17",
+              "minutes": "15:34",
+              "points": 7
+            },
+            {
+              "matchId": "v2NU7bjUc0dxEB6jrRnnrDUK1_8fYv64NYKgTaU8bcNwk0L3JTGIErCg==",
+              "date": "2026-11-19",
+              "minutes": "09:43",
+              "points": 0
+            },
+            {
+              "matchId": "v2EVkLSIbqFHo5CFjS2eTVBs7bBH22i2pmhhnuTjpKqyCxLsqGkC9iQQ==",
+              "date": "2026-11-22",
+              "minutes": "13:56",
+              "points": 8
+            },
+            {
+              "matchId": "v2rqeUEQvkiZ1kg5u5QXbOu9aSag_XrsT7K9euuOBEVBuwDbxavXGf6Q==",
+              "date": "2026-12-02",
+              "minutes": "15:32",
+              "points": 0
+            },
+            {
+              "matchId": "v2gW87QpBdL-Ycy70iHd5AgIL-8-4gWlNcy3NX-LNViZpCQNgkkl_zuQ==",
+              "date": "2026-12-04",
+              "minutes": "18:34",
+              "points": 8
+            }
+          ],
+          "totals": {
+            "points": 57,
+            "rebounds": 32,
+            "offensiveRebounds": 10,
+            "defensiveRebounds": 22,
+            "assists": 8,
+            "steals": 15,
+            "turnovers": 18,
+            "blocks": 2,
+            "blocksReceived": 1,
+            "fouls": 25,
+            "foulsReceived": 2,
+            "valuation": 33,
+            "plusMinus": 3
+          },
+          "twoPointers": {
+            "made": 12,
+            "attempted": 22
+          },
+          "threePointers": {
+            "made": 11,
+            "attempted": 38
+          },
+          "freeThrows": {
+            "made": 0,
+            "attempted": 2
+          },
+          "minutesTotal": "2:54:45",
+          "minutesAverage": "19:25",
+          "averages": {
+            "points": 6.3,
+            "rebounds": 3.6,
+            "offensiveRebounds": 1.1,
+            "defensiveRebounds": 2.4,
+            "assists": 0.9,
+            "steals": 1.7,
+            "turnovers": 2,
+            "blocks": 0.2,
+            "blocksReceived": 0.1,
+            "fouls": 2.8,
+            "foulsReceived": 0.2,
+            "valuation": 3.7,
+            "plusMinus": 0.3
+          },
+          "twoPointersPct": 54.5,
+          "threePointersPct": 28.9,
+          "freeThrowsPct": 0
+        },
+        {
+          "id": 212160,
+          "teamId": 113741,
+          "name": "REMOLINA, NICOLAS",
+          "number": "11",
+          "appearances": 9,
+          "gamesPlayed": 9,
+          "totalSeconds": 11980,
+          "lastSeen": "2026-12-04",
+          "games": [
+            {
+              "matchId": "v2RD2DdDVk2e-t4yTNFitpjnX7vcd2g60jKUR7u5p-3QVXaJYJeCcTqg==",
+              "date": "2026-10-26",
+              "minutes": "17:44",
+              "points": 3
+            },
+            {
+              "matchId": "v2viNtkXzgMFm0L6b48HIq-7dP9Q33VdlXOyzdzIFg1q21x8Drdkpakw==",
+              "date": "2026-10-29",
+              "minutes": "17:54",
+              "points": 6
+            },
+            {
+              "matchId": "v2h9BCxkkVwVRzUZdJWCkakIutiWNhawRWs0yuGm1gVTdTxK9Qso2g7Q==",
+              "date": "2026-11-09",
+              "minutes": "22:36",
+              "points": 9
+            },
+            {
+              "matchId": "v2SKmjjToqSPpF66vvw3v7CD5-0u7BiabvqYu0JiqFKhi8-mdqdRz1ww==",
+              "date": "2026-11-13",
+              "minutes": "20:51",
+              "points": 0
+            },
+            {
+              "matchId": "v2fZhZI18BghfU7yBN1QQ0heySq7RtusGJUNzr2n12mIMfiX718ISNzg==",
+              "date": "2026-11-17",
+              "minutes": "16:39",
+              "points": 7
+            },
+            {
+              "matchId": "v2NU7bjUc0dxEB6jrRnnrDUK1_8fYv64NYKgTaU8bcNwk0L3JTGIErCg==",
+              "date": "2026-11-19",
+              "minutes": "24:10",
+              "points": 0
+            },
+            {
+              "matchId": "v2EVkLSIbqFHo5CFjS2eTVBs7bBH22i2pmhhnuTjpKqyCxLsqGkC9iQQ==",
+              "date": "2026-11-22",
+              "minutes": "19:36",
+              "points": 3
+            },
+            {
+              "matchId": "v2rqeUEQvkiZ1kg5u5QXbOu9aSag_XrsT7K9euuOBEVBuwDbxavXGf6Q==",
+              "date": "2026-12-02",
+              "minutes": "24:28",
+              "points": 9
+            },
+            {
+              "matchId": "v2gW87QpBdL-Ycy70iHd5AgIL-8-4gWlNcy3NX-LNViZpCQNgkkl_zuQ==",
+              "date": "2026-12-04",
+              "minutes": "35:42",
+              "points": 16
+            }
+          ],
+          "totals": {
+            "points": 53,
+            "rebounds": 22,
+            "offensiveRebounds": 4,
+            "defensiveRebounds": 18,
+            "assists": 26,
+            "steals": 8,
+            "turnovers": 16,
+            "blocks": 2,
+            "blocksReceived": 1,
+            "fouls": 29,
+            "foulsReceived": 12,
+            "valuation": 48,
+            "plusMinus": 1
+          },
+          "twoPointers": {
+            "made": 8,
+            "attempted": 21
+          },
+          "threePointers": {
+            "made": 10,
+            "attempted": 25
+          },
+          "freeThrows": {
+            "made": 7,
+            "attempted": 8
+          },
+          "minutesTotal": "3:19:40",
+          "minutesAverage": "22:11",
+          "averages": {
+            "points": 5.9,
+            "rebounds": 2.4,
+            "offensiveRebounds": 0.4,
+            "defensiveRebounds": 2,
+            "assists": 2.9,
+            "steals": 0.9,
+            "turnovers": 1.8,
+            "blocks": 0.2,
+            "blocksReceived": 0.1,
+            "fouls": 3.2,
+            "foulsReceived": 1.3,
+            "valuation": 5.3,
+            "plusMinus": 0.1
+          },
+          "twoPointersPct": 38.1,
+          "threePointersPct": 40,
+          "freeThrowsPct": 87.5
+        },
+        {
+          "id": 66494,
+          "teamId": 113741,
+          "name": "GAGLIARDI, LUCA",
+          "number": "25",
+          "appearances": 9,
+          "gamesPlayed": 9,
+          "totalSeconds": 6402,
+          "lastSeen": "2026-12-04",
+          "games": [
+            {
+              "matchId": "v2RD2DdDVk2e-t4yTNFitpjnX7vcd2g60jKUR7u5p-3QVXaJYJeCcTqg==",
+              "date": "2026-10-26",
+              "minutes": "09:41",
+              "points": 2
+            },
+            {
+              "matchId": "v2viNtkXzgMFm0L6b48HIq-7dP9Q33VdlXOyzdzIFg1q21x8Drdkpakw==",
+              "date": "2026-10-29",
+              "minutes": "12:51",
+              "points": 4
+            },
+            {
+              "matchId": "v2h9BCxkkVwVRzUZdJWCkakIutiWNhawRWs0yuGm1gVTdTxK9Qso2g7Q==",
+              "date": "2026-11-09",
+              "minutes": "22:15",
+              "points": 5
+            },
+            {
+              "matchId": "v2SKmjjToqSPpF66vvw3v7CD5-0u7BiabvqYu0JiqFKhi8-mdqdRz1ww==",
+              "date": "2026-11-13",
+              "minutes": "14:19",
+              "points": 4
+            },
+            {
+              "matchId": "v2fZhZI18BghfU7yBN1QQ0heySq7RtusGJUNzr2n12mIMfiX718ISNzg==",
+              "date": "2026-11-17",
+              "minutes": "10:40",
+              "points": 4
+            },
+            {
+              "matchId": "v2NU7bjUc0dxEB6jrRnnrDUK1_8fYv64NYKgTaU8bcNwk0L3JTGIErCg==",
+              "date": "2026-11-19",
+              "minutes": "06:58",
+              "points": 2
+            },
+            {
+              "matchId": "v2EVkLSIbqFHo5CFjS2eTVBs7bBH22i2pmhhnuTjpKqyCxLsqGkC9iQQ==",
+              "date": "2026-11-22",
+              "minutes": "13:08",
+              "points": 9
+            },
+            {
+              "matchId": "v2rqeUEQvkiZ1kg5u5QXbOu9aSag_XrsT7K9euuOBEVBuwDbxavXGf6Q==",
+              "date": "2026-12-02",
+              "minutes": "09:14",
+              "points": 3
+            },
+            {
+              "matchId": "v2gW87QpBdL-Ycy70iHd5AgIL-8-4gWlNcy3NX-LNViZpCQNgkkl_zuQ==",
+              "date": "2026-12-04",
+              "minutes": "07:36",
+              "points": 2
+            }
+          ],
+          "totals": {
+            "points": 35,
+            "rebounds": 32,
+            "offensiveRebounds": 12,
+            "defensiveRebounds": 20,
+            "assists": 5,
+            "steals": 4,
+            "turnovers": 7,
+            "blocks": 1,
+            "blocksReceived": 0,
+            "fouls": 17,
+            "foulsReceived": 8,
+            "valuation": 50,
+            "plusMinus": -4
+          },
+          "twoPointers": {
+            "made": 14,
+            "attempted": 23
+          },
+          "threePointers": {
+            "made": 0,
+            "attempted": 0
+          },
+          "freeThrows": {
+            "made": 7,
+            "attempted": 9
+          },
+          "minutesTotal": "1:46:42",
+          "minutesAverage": "11:51",
+          "averages": {
+            "points": 3.9,
+            "rebounds": 3.6,
+            "offensiveRebounds": 1.3,
+            "defensiveRebounds": 2.2,
+            "assists": 0.6,
+            "steals": 0.4,
+            "turnovers": 0.8,
+            "blocks": 0.1,
+            "blocksReceived": 0,
+            "fouls": 1.9,
+            "foulsReceived": 0.9,
+            "valuation": 5.6,
+            "plusMinus": -0.4
+          },
+          "twoPointersPct": 60.9,
+          "threePointersPct": 0,
+          "freeThrowsPct": 77.8
         },
         {
           "id": 76389,
@@ -21017,656 +21701,14 @@
           "freeThrowsPct": 77.3
         },
         {
-          "id": 332777,
-          "teamId": 113741,
-          "name": "LOPEZ ESTELA, TIAGO NAHUEL",
-          "number": "14",
-          "appearances": 8,
-          "gamesPlayed": 8,
-          "totalSeconds": 9218,
-          "lastSeen": "2026-12-02",
-          "games": [
-            {
-              "matchId": "v2RD2DdDVk2e-t4yTNFitpjnX7vcd2g60jKUR7u5p-3QVXaJYJeCcTqg==",
-              "date": "2026-10-26",
-              "minutes": "17:16",
-              "points": 9
-            },
-            {
-              "matchId": "v2viNtkXzgMFm0L6b48HIq-7dP9Q33VdlXOyzdzIFg1q21x8Drdkpakw==",
-              "date": "2026-10-29",
-              "minutes": "12:56",
-              "points": 3
-            },
-            {
-              "matchId": "v2h9BCxkkVwVRzUZdJWCkakIutiWNhawRWs0yuGm1gVTdTxK9Qso2g7Q==",
-              "date": "2026-11-09",
-              "minutes": "14:19",
-              "points": 6
-            },
-            {
-              "matchId": "v2SKmjjToqSPpF66vvw3v7CD5-0u7BiabvqYu0JiqFKhi8-mdqdRz1ww==",
-              "date": "2026-11-13",
-              "minutes": "08:41",
-              "points": 4
-            },
-            {
-              "matchId": "v2fZhZI18BghfU7yBN1QQ0heySq7RtusGJUNzr2n12mIMfiX718ISNzg==",
-              "date": "2026-11-17",
-              "minutes": "29:03",
-              "points": 20
-            },
-            {
-              "matchId": "v2NU7bjUc0dxEB6jrRnnrDUK1_8fYv64NYKgTaU8bcNwk0L3JTGIErCg==",
-              "date": "2026-11-19",
-              "minutes": "19:40",
-              "points": 11
-            },
-            {
-              "matchId": "v2EVkLSIbqFHo5CFjS2eTVBs7bBH22i2pmhhnuTjpKqyCxLsqGkC9iQQ==",
-              "date": "2026-11-22",
-              "minutes": "32:45",
-              "points": 19
-            },
-            {
-              "matchId": "v2rqeUEQvkiZ1kg5u5QXbOu9aSag_XrsT7K9euuOBEVBuwDbxavXGf6Q==",
-              "date": "2026-12-02",
-              "minutes": "18:58",
-              "points": 7
-            }
-          ],
-          "totals": {
-            "points": 79,
-            "rebounds": 10,
-            "offensiveRebounds": 5,
-            "defensiveRebounds": 5,
-            "assists": 6,
-            "steals": 5,
-            "turnovers": 10,
-            "blocks": 0,
-            "blocksReceived": 0,
-            "fouls": 23,
-            "foulsReceived": 18,
-            "valuation": 58,
-            "plusMinus": -1
-          },
-          "twoPointers": {
-            "made": 17,
-            "attempted": 25
-          },
-          "threePointers": {
-            "made": 8,
-            "attempted": 22
-          },
-          "freeThrows": {
-            "made": 21,
-            "attempted": 26
-          },
-          "minutesTotal": "2:33:38",
-          "minutesAverage": "19:12",
-          "averages": {
-            "points": 9.9,
-            "rebounds": 1.3,
-            "offensiveRebounds": 0.6,
-            "defensiveRebounds": 0.6,
-            "assists": 0.8,
-            "steals": 0.6,
-            "turnovers": 1.3,
-            "blocks": 0,
-            "blocksReceived": 0,
-            "fouls": 2.9,
-            "foulsReceived": 2.3,
-            "valuation": 7.3,
-            "plusMinus": -0.1
-          },
-          "twoPointersPct": 68,
-          "threePointersPct": 36.4,
-          "freeThrowsPct": 80.8
-        },
-        {
-          "id": 375122,
-          "teamId": 113741,
-          "name": "FERNANDEZ GAGO, MARIANO",
-          "number": "3",
-          "appearances": 8,
-          "gamesPlayed": 8,
-          "totalSeconds": 10997,
-          "lastSeen": "2026-12-02",
-          "games": [
-            {
-              "matchId": "v2RD2DdDVk2e-t4yTNFitpjnX7vcd2g60jKUR7u5p-3QVXaJYJeCcTqg==",
-              "date": "2026-10-26",
-              "minutes": "31:16",
-              "points": 12
-            },
-            {
-              "matchId": "v2viNtkXzgMFm0L6b48HIq-7dP9Q33VdlXOyzdzIFg1q21x8Drdkpakw==",
-              "date": "2026-10-29",
-              "minutes": "24:19",
-              "points": 11
-            },
-            {
-              "matchId": "v2h9BCxkkVwVRzUZdJWCkakIutiWNhawRWs0yuGm1gVTdTxK9Qso2g7Q==",
-              "date": "2026-11-09",
-              "minutes": "19:60",
-              "points": 11
-            },
-            {
-              "matchId": "v2SKmjjToqSPpF66vvw3v7CD5-0u7BiabvqYu0JiqFKhi8-mdqdRz1ww==",
-              "date": "2026-11-13",
-              "minutes": "24:21",
-              "points": 16
-            },
-            {
-              "matchId": "v2fZhZI18BghfU7yBN1QQ0heySq7RtusGJUNzr2n12mIMfiX718ISNzg==",
-              "date": "2026-11-17",
-              "minutes": "25:04",
-              "points": 16
-            },
-            {
-              "matchId": "v2NU7bjUc0dxEB6jrRnnrDUK1_8fYv64NYKgTaU8bcNwk0L3JTGIErCg==",
-              "date": "2026-11-19",
-              "minutes": "15:50",
-              "points": 3
-            },
-            {
-              "matchId": "v2EVkLSIbqFHo5CFjS2eTVBs7bBH22i2pmhhnuTjpKqyCxLsqGkC9iQQ==",
-              "date": "2026-11-22",
-              "minutes": "22:08",
-              "points": 6
-            },
-            {
-              "matchId": "v2rqeUEQvkiZ1kg5u5QXbOu9aSag_XrsT7K9euuOBEVBuwDbxavXGf6Q==",
-              "date": "2026-12-02",
-              "minutes": "20:19",
-              "points": 3
-            }
-          ],
-          "totals": {
-            "points": 78,
-            "rebounds": 20,
-            "offensiveRebounds": 4,
-            "defensiveRebounds": 16,
-            "assists": 27,
-            "steals": 12,
-            "turnovers": 12,
-            "blocks": 0,
-            "blocksReceived": 3,
-            "fouls": 19,
-            "foulsReceived": 21,
-            "valuation": 69,
-            "plusMinus": -7
-          },
-          "twoPointers": {
-            "made": 20,
-            "attempted": 35
-          },
-          "threePointers": {
-            "made": 7,
-            "attempted": 39
-          },
-          "freeThrows": {
-            "made": 17,
-            "attempted": 25
-          },
-          "minutesTotal": "3:03:17",
-          "minutesAverage": "22:55",
-          "averages": {
-            "points": 9.8,
-            "rebounds": 2.5,
-            "offensiveRebounds": 0.5,
-            "defensiveRebounds": 2,
-            "assists": 3.4,
-            "steals": 1.5,
-            "turnovers": 1.5,
-            "blocks": 0,
-            "blocksReceived": 0.4,
-            "fouls": 2.4,
-            "foulsReceived": 2.6,
-            "valuation": 8.6,
-            "plusMinus": -0.9
-          },
-          "twoPointersPct": 57.1,
-          "threePointersPct": 17.9,
-          "freeThrowsPct": 68
-        },
-        {
-          "id": 272053,
-          "teamId": 113741,
-          "name": "SILVA, LUCIANO JOAQUIN",
-          "number": "10",
-          "appearances": 8,
-          "gamesPlayed": 8,
-          "totalSeconds": 9911,
-          "lastSeen": "2026-12-02",
-          "games": [
-            {
-              "matchId": "v2RD2DdDVk2e-t4yTNFitpjnX7vcd2g60jKUR7u5p-3QVXaJYJeCcTqg==",
-              "date": "2026-10-26",
-              "minutes": "26:23",
-              "points": 10
-            },
-            {
-              "matchId": "v2viNtkXzgMFm0L6b48HIq-7dP9Q33VdlXOyzdzIFg1q21x8Drdkpakw==",
-              "date": "2026-10-29",
-              "minutes": "24:21",
-              "points": 8
-            },
-            {
-              "matchId": "v2h9BCxkkVwVRzUZdJWCkakIutiWNhawRWs0yuGm1gVTdTxK9Qso2g7Q==",
-              "date": "2026-11-09",
-              "minutes": "14:59",
-              "points": 7
-            },
-            {
-              "matchId": "v2SKmjjToqSPpF66vvw3v7CD5-0u7BiabvqYu0JiqFKhi8-mdqdRz1ww==",
-              "date": "2026-11-13",
-              "minutes": "26:07",
-              "points": 1
-            },
-            {
-              "matchId": "v2fZhZI18BghfU7yBN1QQ0heySq7RtusGJUNzr2n12mIMfiX718ISNzg==",
-              "date": "2026-11-17",
-              "minutes": "06:48",
-              "points": 3
-            },
-            {
-              "matchId": "v2NU7bjUc0dxEB6jrRnnrDUK1_8fYv64NYKgTaU8bcNwk0L3JTGIErCg==",
-              "date": "2026-11-19",
-              "minutes": "20:20",
-              "points": 11
-            },
-            {
-              "matchId": "v2EVkLSIbqFHo5CFjS2eTVBs7bBH22i2pmhhnuTjpKqyCxLsqGkC9iQQ==",
-              "date": "2026-11-22",
-              "minutes": "21:15",
-              "points": 9
-            },
-            {
-              "matchId": "v2rqeUEQvkiZ1kg5u5QXbOu9aSag_XrsT7K9euuOBEVBuwDbxavXGf6Q==",
-              "date": "2026-12-02",
-              "minutes": "24:58",
-              "points": 14
-            }
-          ],
-          "totals": {
-            "points": 63,
-            "rebounds": 11,
-            "offensiveRebounds": 4,
-            "defensiveRebounds": 7,
-            "assists": 16,
-            "steals": 1,
-            "turnovers": 14,
-            "blocks": 1,
-            "blocksReceived": 4,
-            "fouls": 13,
-            "foulsReceived": 18,
-            "valuation": 49,
-            "plusMinus": -20
-          },
-          "twoPointers": {
-            "made": 5,
-            "attempted": 10
-          },
-          "threePointers": {
-            "made": 12,
-            "attempted": 35
-          },
-          "freeThrows": {
-            "made": 17,
-            "attempted": 19
-          },
-          "minutesTotal": "2:45:11",
-          "minutesAverage": "20:39",
-          "averages": {
-            "points": 7.9,
-            "rebounds": 1.4,
-            "offensiveRebounds": 0.5,
-            "defensiveRebounds": 0.9,
-            "assists": 2,
-            "steals": 0.1,
-            "turnovers": 1.8,
-            "blocks": 0.1,
-            "blocksReceived": 0.5,
-            "fouls": 1.6,
-            "foulsReceived": 2.3,
-            "valuation": 6.1,
-            "plusMinus": -2.5
-          },
-          "twoPointersPct": 50,
-          "threePointersPct": 34.3,
-          "freeThrowsPct": 89.5
-        },
-        {
-          "id": 432010,
-          "teamId": 113741,
-          "name": "BORSATTI, MATIAS DANIEL",
-          "number": "5",
-          "appearances": 8,
-          "gamesPlayed": 8,
-          "totalSeconds": 9371,
-          "lastSeen": "2026-12-02",
-          "games": [
-            {
-              "matchId": "v2RD2DdDVk2e-t4yTNFitpjnX7vcd2g60jKUR7u5p-3QVXaJYJeCcTqg==",
-              "date": "2026-10-26",
-              "minutes": "28:24",
-              "points": 9
-            },
-            {
-              "matchId": "v2viNtkXzgMFm0L6b48HIq-7dP9Q33VdlXOyzdzIFg1q21x8Drdkpakw==",
-              "date": "2026-10-29",
-              "minutes": "28:03",
-              "points": 6
-            },
-            {
-              "matchId": "v2h9BCxkkVwVRzUZdJWCkakIutiWNhawRWs0yuGm1gVTdTxK9Qso2g7Q==",
-              "date": "2026-11-09",
-              "minutes": "16:27",
-              "points": 8
-            },
-            {
-              "matchId": "v2SKmjjToqSPpF66vvw3v7CD5-0u7BiabvqYu0JiqFKhi8-mdqdRz1ww==",
-              "date": "2026-11-13",
-              "minutes": "28:32",
-              "points": 11
-            },
-            {
-              "matchId": "v2fZhZI18BghfU7yBN1QQ0heySq7RtusGJUNzr2n12mIMfiX718ISNzg==",
-              "date": "2026-11-17",
-              "minutes": "15:34",
-              "points": 7
-            },
-            {
-              "matchId": "v2NU7bjUc0dxEB6jrRnnrDUK1_8fYv64NYKgTaU8bcNwk0L3JTGIErCg==",
-              "date": "2026-11-19",
-              "minutes": "09:43",
-              "points": 0
-            },
-            {
-              "matchId": "v2EVkLSIbqFHo5CFjS2eTVBs7bBH22i2pmhhnuTjpKqyCxLsqGkC9iQQ==",
-              "date": "2026-11-22",
-              "minutes": "13:56",
-              "points": 8
-            },
-            {
-              "matchId": "v2rqeUEQvkiZ1kg5u5QXbOu9aSag_XrsT7K9euuOBEVBuwDbxavXGf6Q==",
-              "date": "2026-12-02",
-              "minutes": "15:32",
-              "points": 0
-            }
-          ],
-          "totals": {
-            "points": 49,
-            "rebounds": 27,
-            "offensiveRebounds": 8,
-            "defensiveRebounds": 19,
-            "assists": 5,
-            "steals": 12,
-            "turnovers": 13,
-            "blocks": 2,
-            "blocksReceived": 0,
-            "fouls": 23,
-            "foulsReceived": 2,
-            "valuation": 25,
-            "plusMinus": 14
-          },
-          "twoPointers": {
-            "made": 8,
-            "attempted": 17
-          },
-          "threePointers": {
-            "made": 11,
-            "attempted": 36
-          },
-          "freeThrows": {
-            "made": 0,
-            "attempted": 2
-          },
-          "minutesTotal": "2:36:11",
-          "minutesAverage": "19:31",
-          "averages": {
-            "points": 6.1,
-            "rebounds": 3.4,
-            "offensiveRebounds": 1,
-            "defensiveRebounds": 2.4,
-            "assists": 0.6,
-            "steals": 1.5,
-            "turnovers": 1.6,
-            "blocks": 0.3,
-            "blocksReceived": 0,
-            "fouls": 2.9,
-            "foulsReceived": 0.3,
-            "valuation": 3.1,
-            "plusMinus": 1.8
-          },
-          "twoPointersPct": 47.1,
-          "threePointersPct": 30.6,
-          "freeThrowsPct": 0
-        },
-        {
-          "id": 212160,
-          "teamId": 113741,
-          "name": "REMOLINA, NICOLAS",
-          "number": "11",
-          "appearances": 8,
-          "gamesPlayed": 8,
-          "totalSeconds": 9838,
-          "lastSeen": "2026-12-02",
-          "games": [
-            {
-              "matchId": "v2RD2DdDVk2e-t4yTNFitpjnX7vcd2g60jKUR7u5p-3QVXaJYJeCcTqg==",
-              "date": "2026-10-26",
-              "minutes": "17:44",
-              "points": 3
-            },
-            {
-              "matchId": "v2viNtkXzgMFm0L6b48HIq-7dP9Q33VdlXOyzdzIFg1q21x8Drdkpakw==",
-              "date": "2026-10-29",
-              "minutes": "17:54",
-              "points": 6
-            },
-            {
-              "matchId": "v2h9BCxkkVwVRzUZdJWCkakIutiWNhawRWs0yuGm1gVTdTxK9Qso2g7Q==",
-              "date": "2026-11-09",
-              "minutes": "22:36",
-              "points": 9
-            },
-            {
-              "matchId": "v2SKmjjToqSPpF66vvw3v7CD5-0u7BiabvqYu0JiqFKhi8-mdqdRz1ww==",
-              "date": "2026-11-13",
-              "minutes": "20:51",
-              "points": 0
-            },
-            {
-              "matchId": "v2fZhZI18BghfU7yBN1QQ0heySq7RtusGJUNzr2n12mIMfiX718ISNzg==",
-              "date": "2026-11-17",
-              "minutes": "16:39",
-              "points": 7
-            },
-            {
-              "matchId": "v2NU7bjUc0dxEB6jrRnnrDUK1_8fYv64NYKgTaU8bcNwk0L3JTGIErCg==",
-              "date": "2026-11-19",
-              "minutes": "24:10",
-              "points": 0
-            },
-            {
-              "matchId": "v2EVkLSIbqFHo5CFjS2eTVBs7bBH22i2pmhhnuTjpKqyCxLsqGkC9iQQ==",
-              "date": "2026-11-22",
-              "minutes": "19:36",
-              "points": 3
-            },
-            {
-              "matchId": "v2rqeUEQvkiZ1kg5u5QXbOu9aSag_XrsT7K9euuOBEVBuwDbxavXGf6Q==",
-              "date": "2026-12-02",
-              "minutes": "24:28",
-              "points": 9
-            }
-          ],
-          "totals": {
-            "points": 37,
-            "rebounds": 19,
-            "offensiveRebounds": 3,
-            "defensiveRebounds": 16,
-            "assists": 24,
-            "steals": 7,
-            "turnovers": 13,
-            "blocks": 2,
-            "blocksReceived": 1,
-            "fouls": 26,
-            "foulsReceived": 10,
-            "valuation": 38,
-            "plusMinus": 11
-          },
-          "twoPointers": {
-            "made": 6,
-            "attempted": 16
-          },
-          "threePointers": {
-            "made": 7,
-            "attempted": 17
-          },
-          "freeThrows": {
-            "made": 4,
-            "attempted": 5
-          },
-          "minutesTotal": "2:43:58",
-          "minutesAverage": "20:30",
-          "averages": {
-            "points": 4.6,
-            "rebounds": 2.4,
-            "offensiveRebounds": 0.4,
-            "defensiveRebounds": 2,
-            "assists": 3,
-            "steals": 0.9,
-            "turnovers": 1.6,
-            "blocks": 0.3,
-            "blocksReceived": 0.1,
-            "fouls": 3.3,
-            "foulsReceived": 1.3,
-            "valuation": 4.8,
-            "plusMinus": 1.4
-          },
-          "twoPointersPct": 37.5,
-          "threePointersPct": 41.2,
-          "freeThrowsPct": 80
-        },
-        {
-          "id": 66494,
-          "teamId": 113741,
-          "name": "GAGLIARDI, LUCA",
-          "number": "25",
-          "appearances": 8,
-          "gamesPlayed": 8,
-          "totalSeconds": 5946,
-          "lastSeen": "2026-12-02",
-          "games": [
-            {
-              "matchId": "v2RD2DdDVk2e-t4yTNFitpjnX7vcd2g60jKUR7u5p-3QVXaJYJeCcTqg==",
-              "date": "2026-10-26",
-              "minutes": "09:41",
-              "points": 2
-            },
-            {
-              "matchId": "v2viNtkXzgMFm0L6b48HIq-7dP9Q33VdlXOyzdzIFg1q21x8Drdkpakw==",
-              "date": "2026-10-29",
-              "minutes": "12:51",
-              "points": 4
-            },
-            {
-              "matchId": "v2h9BCxkkVwVRzUZdJWCkakIutiWNhawRWs0yuGm1gVTdTxK9Qso2g7Q==",
-              "date": "2026-11-09",
-              "minutes": "22:15",
-              "points": 5
-            },
-            {
-              "matchId": "v2SKmjjToqSPpF66vvw3v7CD5-0u7BiabvqYu0JiqFKhi8-mdqdRz1ww==",
-              "date": "2026-11-13",
-              "minutes": "14:19",
-              "points": 4
-            },
-            {
-              "matchId": "v2fZhZI18BghfU7yBN1QQ0heySq7RtusGJUNzr2n12mIMfiX718ISNzg==",
-              "date": "2026-11-17",
-              "minutes": "10:40",
-              "points": 4
-            },
-            {
-              "matchId": "v2NU7bjUc0dxEB6jrRnnrDUK1_8fYv64NYKgTaU8bcNwk0L3JTGIErCg==",
-              "date": "2026-11-19",
-              "minutes": "06:58",
-              "points": 2
-            },
-            {
-              "matchId": "v2EVkLSIbqFHo5CFjS2eTVBs7bBH22i2pmhhnuTjpKqyCxLsqGkC9iQQ==",
-              "date": "2026-11-22",
-              "minutes": "13:08",
-              "points": 9
-            },
-            {
-              "matchId": "v2rqeUEQvkiZ1kg5u5QXbOu9aSag_XrsT7K9euuOBEVBuwDbxavXGf6Q==",
-              "date": "2026-12-02",
-              "minutes": "09:14",
-              "points": 3
-            }
-          ],
-          "totals": {
-            "points": 33,
-            "rebounds": 31,
-            "offensiveRebounds": 11,
-            "defensiveRebounds": 20,
-            "assists": 5,
-            "steals": 3,
-            "turnovers": 7,
-            "blocks": 1,
-            "blocksReceived": 0,
-            "fouls": 16,
-            "foulsReceived": 8,
-            "valuation": 47,
-            "plusMinus": 0
-          },
-          "twoPointers": {
-            "made": 13,
-            "attempted": 22
-          },
-          "threePointers": {
-            "made": 0,
-            "attempted": 0
-          },
-          "freeThrows": {
-            "made": 7,
-            "attempted": 9
-          },
-          "minutesTotal": "1:39:06",
-          "minutesAverage": "12:23",
-          "averages": {
-            "points": 4.1,
-            "rebounds": 3.9,
-            "offensiveRebounds": 1.4,
-            "defensiveRebounds": 2.5,
-            "assists": 0.6,
-            "steals": 0.4,
-            "turnovers": 0.9,
-            "blocks": 0.1,
-            "blocksReceived": 0,
-            "fouls": 2,
-            "foulsReceived": 1,
-            "valuation": 5.9,
-            "plusMinus": 0
-          },
-          "twoPointersPct": 59.1,
-          "threePointersPct": 0,
-          "freeThrowsPct": 77.8
-        },
-        {
           "id": 432011,
           "teamId": 113741,
           "name": "CARNEGLIA, MATIAS",
           "number": "33",
-          "appearances": 8,
-          "gamesPlayed": 6,
-          "totalSeconds": 8699,
-          "lastSeen": "2026-12-02",
+          "appearances": 9,
+          "gamesPlayed": 7,
+          "totalSeconds": 10043,
+          "lastSeen": "2026-12-04",
           "games": [
             {
               "matchId": "v2RD2DdDVk2e-t4yTNFitpjnX7vcd2g60jKUR7u5p-3QVXaJYJeCcTqg==",
@@ -21715,54 +21757,60 @@
               "date": "2026-12-02",
               "minutes": "30:46",
               "points": 25
+            },
+            {
+              "matchId": "v2gW87QpBdL-Ycy70iHd5AgIL-8-4gWlNcy3NX-LNViZpCQNgkkl_zuQ==",
+              "date": "2026-12-04",
+              "minutes": "22:24",
+              "points": 10
             }
           ],
           "totals": {
-            "points": 81,
-            "rebounds": 28,
-            "offensiveRebounds": 7,
-            "defensiveRebounds": 21,
-            "assists": 5,
+            "points": 91,
+            "rebounds": 34,
+            "offensiveRebounds": 9,
+            "defensiveRebounds": 25,
+            "assists": 6,
             "steals": 3,
-            "turnovers": 7,
-            "blocks": 2,
+            "turnovers": 9,
+            "blocks": 3,
             "blocksReceived": 0,
-            "fouls": 13,
-            "foulsReceived": 23,
-            "valuation": 87,
-            "plusMinus": -5
+            "fouls": 15,
+            "foulsReceived": 24,
+            "valuation": 99,
+            "plusMinus": -15
           },
           "twoPointers": {
-            "made": 30,
-            "attempted": 51
+            "made": 35,
+            "attempted": 58
           },
           "threePointers": {
             "made": 2,
-            "attempted": 9
+            "attempted": 10
           },
           "freeThrows": {
             "made": 15,
             "attempted": 22
           },
-          "minutesTotal": "2:24:59",
-          "minutesAverage": "24:10",
+          "minutesTotal": "2:47:23",
+          "minutesAverage": "23:55",
           "averages": {
-            "points": 13.5,
-            "rebounds": 4.7,
-            "offensiveRebounds": 1.2,
-            "defensiveRebounds": 3.5,
-            "assists": 0.8,
-            "steals": 0.5,
-            "turnovers": 1.2,
-            "blocks": 0.3,
+            "points": 13,
+            "rebounds": 4.9,
+            "offensiveRebounds": 1.3,
+            "defensiveRebounds": 3.6,
+            "assists": 0.9,
+            "steals": 0.4,
+            "turnovers": 1.3,
+            "blocks": 0.4,
             "blocksReceived": 0,
-            "fouls": 2.2,
-            "foulsReceived": 3.8,
-            "valuation": 14.5,
-            "plusMinus": -0.8
+            "fouls": 2.1,
+            "foulsReceived": 3.4,
+            "valuation": 14.1,
+            "plusMinus": -2.1
           },
-          "twoPointersPct": 58.8,
-          "threePointersPct": 22.2,
+          "twoPointersPct": 60.3,
+          "threePointersPct": 20,
           "freeThrowsPct": 68.2
         },
         {
@@ -21770,10 +21818,10 @@
           "teamId": 113741,
           "name": "TORRENS, JOSE",
           "number": "7",
-          "appearances": 8,
-          "gamesPlayed": 6,
-          "totalSeconds": 5137,
-          "lastSeen": "2026-12-02",
+          "appearances": 9,
+          "gamesPlayed": 7,
+          "totalSeconds": 6086,
+          "lastSeen": "2026-12-04",
           "games": [
             {
               "matchId": "v2RD2DdDVk2e-t4yTNFitpjnX7vcd2g60jKUR7u5p-3QVXaJYJeCcTqg==",
@@ -21822,65 +21870,71 @@
               "date": "2026-12-02",
               "minutes": "09:32",
               "points": 0
+            },
+            {
+              "matchId": "v2gW87QpBdL-Ycy70iHd5AgIL-8-4gWlNcy3NX-LNViZpCQNgkkl_zuQ==",
+              "date": "2026-12-04",
+              "minutes": "15:49",
+              "points": 11
             }
           ],
           "totals": {
-            "points": 25,
-            "rebounds": 12,
+            "points": 36,
+            "rebounds": 14,
             "offensiveRebounds": 3,
-            "defensiveRebounds": 9,
-            "assists": 4,
+            "defensiveRebounds": 11,
+            "assists": 5,
             "steals": 2,
-            "turnovers": 3,
+            "turnovers": 4,
             "blocks": 1,
             "blocksReceived": 0,
-            "fouls": 11,
-            "foulsReceived": 6,
-            "valuation": 27,
-            "plusMinus": -18
+            "fouls": 12,
+            "foulsReceived": 8,
+            "valuation": 39,
+            "plusMinus": -27
           },
           "twoPointers": {
-            "made": 11,
-            "attempted": 13
+            "made": 15,
+            "attempted": 17
           },
           "threePointers": {
             "made": 0,
-            "attempted": 0
+            "attempted": 1
           },
           "freeThrows": {
-            "made": 3,
-            "attempted": 10
+            "made": 6,
+            "attempted": 14
           },
-          "minutesTotal": "1:25:37",
-          "minutesAverage": "14:16",
+          "minutesTotal": "1:41:26",
+          "minutesAverage": "14:29",
           "averages": {
-            "points": 4.2,
+            "points": 5.1,
             "rebounds": 2,
-            "offensiveRebounds": 0.5,
-            "defensiveRebounds": 1.5,
+            "offensiveRebounds": 0.4,
+            "defensiveRebounds": 1.6,
             "assists": 0.7,
             "steals": 0.3,
-            "turnovers": 0.5,
-            "blocks": 0.2,
+            "turnovers": 0.6,
+            "blocks": 0.1,
             "blocksReceived": 0,
-            "fouls": 1.8,
-            "foulsReceived": 1,
-            "valuation": 4.5,
-            "plusMinus": -3
+            "fouls": 1.7,
+            "foulsReceived": 1.1,
+            "valuation": 5.6,
+            "plusMinus": -3.9
           },
-          "twoPointersPct": 84.6,
+          "twoPointersPct": 88.2,
           "threePointersPct": 0,
-          "freeThrowsPct": 30
+          "freeThrowsPct": 42.9
         },
         {
           "id": 388279,
           "teamId": 113741,
           "name": "MARTINEZ STUPFLER, FEDERICO",
           "number": "12",
-          "appearances": 7,
+          "appearances": 8,
           "gamesPlayed": 1,
           "totalSeconds": 55,
-          "lastSeen": "2026-12-02",
+          "lastSeen": "2026-12-04",
           "games": [
             {
               "matchId": "v2RD2DdDVk2e-t4yTNFitpjnX7vcd2g60jKUR7u5p-3QVXaJYJeCcTqg==",
@@ -21921,6 +21975,12 @@
             {
               "matchId": "v2rqeUEQvkiZ1kg5u5QXbOu9aSag_XrsT7K9euuOBEVBuwDbxavXGf6Q==",
               "date": "2026-12-02",
+              "minutes": "00:00",
+              "points": 0
+            },
+            {
+              "matchId": "v2gW87QpBdL-Ycy70iHd5AgIL-8-4gWlNcy3NX-LNViZpCQNgkkl_zuQ==",
+              "date": "2026-12-04",
               "minutes": "00:00",
               "points": 0
             }
@@ -21978,10 +22038,10 @@
           "teamId": 113741,
           "name": "CASTRO CORIA, JOAQUIN BAUTISTA",
           "number": "45",
-          "appearances": 6,
+          "appearances": 7,
           "gamesPlayed": 0,
           "totalSeconds": 0,
-          "lastSeen": "2026-12-02",
+          "lastSeen": "2026-12-04",
           "games": [
             {
               "matchId": "v2RD2DdDVk2e-t4yTNFitpjnX7vcd2g60jKUR7u5p-3QVXaJYJeCcTqg==",
@@ -22016,6 +22076,12 @@
             {
               "matchId": "v2rqeUEQvkiZ1kg5u5QXbOu9aSag_XrsT7K9euuOBEVBuwDbxavXGf6Q==",
               "date": "2026-12-02",
+              "minutes": "00:00",
+              "points": 0
+            },
+            {
+              "matchId": "v2gW87QpBdL-Ycy70iHd5AgIL-8-4gWlNcy3NX-LNViZpCQNgkkl_zuQ==",
+              "date": "2026-12-04",
               "minutes": "00:00",
               "points": 0
             }
@@ -22072,15 +22138,21 @@
           "id": 432012,
           "teamId": 113741,
           "name": "DELLA NEGRA, FACUNDO MARTIN",
-          "number": "12",
-          "appearances": 1,
+          "number": "8",
+          "appearances": 2,
           "gamesPlayed": 0,
           "totalSeconds": 0,
-          "lastSeen": "2026-11-09",
+          "lastSeen": "2026-12-04",
           "games": [
             {
               "matchId": "v2h9BCxkkVwVRzUZdJWCkakIutiWNhawRWs0yuGm1gVTdTxK9Qso2g7Q==",
               "date": "2026-11-09",
+              "minutes": "00:00",
+              "points": 0
+            },
+            {
+              "matchId": "v2gW87QpBdL-Ycy70iHd5AgIL-8-4gWlNcy3NX-LNViZpCQNgkkl_zuQ==",
+              "date": "2026-12-04",
               "minutes": "00:00",
               "points": 0
             }
@@ -22219,10 +22291,10 @@
           "teamId": 113925,
           "name": "CABRERA, GUIDO LEANDRO",
           "number": "99",
-          "appearances": 9,
-          "gamesPlayed": 9,
-          "totalSeconds": 16596,
-          "lastSeen": "2026-11-25",
+          "appearances": 10,
+          "gamesPlayed": 10,
+          "totalSeconds": 18105,
+          "lastSeen": "2026-12-04",
           "games": [
             {
               "matchId": "v2D-znCcdJh7qXvfud6LlEYsJ733f9Rm4a1B-1io1_SmwbFz6ZfXvNoQ==",
@@ -22277,65 +22349,71 @@
               "date": "2026-11-25",
               "minutes": "30:57",
               "points": 11
+            },
+            {
+              "matchId": "v2gW87QpBdL-Ycy70iHd5AgIL-8-4gWlNcy3NX-LNViZpCQNgkkl_zuQ==",
+              "date": "2026-12-04",
+              "minutes": "25:09",
+              "points": 13
             }
           ],
           "totals": {
-            "points": 114,
-            "rebounds": 40,
-            "offensiveRebounds": 4,
-            "defensiveRebounds": 36,
-            "assists": 24,
-            "steals": 17,
-            "turnovers": 24,
+            "points": 127,
+            "rebounds": 42,
+            "offensiveRebounds": 5,
+            "defensiveRebounds": 37,
+            "assists": 28,
+            "steals": 19,
+            "turnovers": 25,
             "blocks": 0,
-            "blocksReceived": 2,
-            "fouls": 15,
-            "foulsReceived": 31,
-            "valuation": 125,
-            "plusMinus": -52
+            "blocksReceived": 3,
+            "fouls": 19,
+            "foulsReceived": 32,
+            "valuation": 137,
+            "plusMinus": -39
           },
           "twoPointers": {
-            "made": 22,
-            "attempted": 51
+            "made": 25,
+            "attempted": 56
           },
           "threePointers": {
-            "made": 17,
-            "attempted": 44
+            "made": 19,
+            "attempted": 46
           },
           "freeThrows": {
-            "made": 19,
-            "attempted": 23
+            "made": 20,
+            "attempted": 26
           },
-          "minutesTotal": "4:36:36",
-          "minutesAverage": "30:44",
+          "minutesTotal": "5:01:45",
+          "minutesAverage": "30:11",
           "averages": {
             "points": 12.7,
-            "rebounds": 4.4,
-            "offensiveRebounds": 0.4,
-            "defensiveRebounds": 4,
-            "assists": 2.7,
+            "rebounds": 4.2,
+            "offensiveRebounds": 0.5,
+            "defensiveRebounds": 3.7,
+            "assists": 2.8,
             "steals": 1.9,
-            "turnovers": 2.7,
+            "turnovers": 2.5,
             "blocks": 0,
-            "blocksReceived": 0.2,
-            "fouls": 1.7,
-            "foulsReceived": 3.4,
-            "valuation": 13.9,
-            "plusMinus": -5.8
+            "blocksReceived": 0.3,
+            "fouls": 1.9,
+            "foulsReceived": 3.2,
+            "valuation": 13.7,
+            "plusMinus": -3.9
           },
-          "twoPointersPct": 43.1,
-          "threePointersPct": 38.6,
-          "freeThrowsPct": 82.6
+          "twoPointersPct": 44.6,
+          "threePointersPct": 41.3,
+          "freeThrowsPct": 76.9
         },
         {
           "id": 428599,
           "teamId": 113925,
           "name": "SINCONI BONETTO, GIAN FRANCO",
           "number": "6",
-          "appearances": 9,
-          "gamesPlayed": 9,
-          "totalSeconds": 16924,
-          "lastSeen": "2026-11-25",
+          "appearances": 10,
+          "gamesPlayed": 10,
+          "totalSeconds": 18703,
+          "lastSeen": "2026-12-04",
           "games": [
             {
               "matchId": "v2D-znCcdJh7qXvfud6LlEYsJ733f9Rm4a1B-1io1_SmwbFz6ZfXvNoQ==",
@@ -22390,65 +22468,71 @@
               "date": "2026-11-25",
               "minutes": "33:37",
               "points": 13
+            },
+            {
+              "matchId": "v2gW87QpBdL-Ycy70iHd5AgIL-8-4gWlNcy3NX-LNViZpCQNgkkl_zuQ==",
+              "date": "2026-12-04",
+              "minutes": "29:39",
+              "points": 18
             }
           ],
           "totals": {
-            "points": 109,
-            "rebounds": 66,
-            "offensiveRebounds": 23,
-            "defensiveRebounds": 43,
-            "assists": 19,
-            "steals": 13,
-            "turnovers": 16,
+            "points": 127,
+            "rebounds": 70,
+            "offensiveRebounds": 25,
+            "defensiveRebounds": 45,
+            "assists": 20,
+            "steals": 15,
+            "turnovers": 17,
             "blocks": 4,
             "blocksReceived": 2,
             "fouls": 30,
-            "foulsReceived": 16,
-            "valuation": 133,
-            "plusMinus": -64
+            "foulsReceived": 22,
+            "valuation": 159,
+            "plusMinus": -61
           },
           "twoPointers": {
-            "made": 45,
-            "attempted": 71
+            "made": 53,
+            "attempted": 80
           },
           "threePointers": {
             "made": 3,
-            "attempted": 20
+            "attempted": 21
           },
           "freeThrows": {
-            "made": 10,
-            "attempted": 13
+            "made": 12,
+            "attempted": 17
           },
-          "minutesTotal": "4:42:04",
-          "minutesAverage": "31:20",
+          "minutesTotal": "5:11:43",
+          "minutesAverage": "31:10",
           "averages": {
-            "points": 12.1,
-            "rebounds": 7.3,
-            "offensiveRebounds": 2.6,
-            "defensiveRebounds": 4.8,
-            "assists": 2.1,
-            "steals": 1.4,
-            "turnovers": 1.8,
+            "points": 12.7,
+            "rebounds": 7,
+            "offensiveRebounds": 2.5,
+            "defensiveRebounds": 4.5,
+            "assists": 2,
+            "steals": 1.5,
+            "turnovers": 1.7,
             "blocks": 0.4,
             "blocksReceived": 0.2,
-            "fouls": 3.3,
-            "foulsReceived": 1.8,
-            "valuation": 14.8,
-            "plusMinus": -7.1
+            "fouls": 3,
+            "foulsReceived": 2.2,
+            "valuation": 15.9,
+            "plusMinus": -6.1
           },
-          "twoPointersPct": 63.4,
-          "threePointersPct": 15,
-          "freeThrowsPct": 76.9
+          "twoPointersPct": 66.3,
+          "threePointersPct": 14.3,
+          "freeThrowsPct": 70.6
         },
         {
           "id": 427828,
           "teamId": 113925,
           "name": "SANCHEZ, JOAQUIN",
           "number": "4",
-          "appearances": 9,
-          "gamesPlayed": 9,
-          "totalSeconds": 15397,
-          "lastSeen": "2026-11-25",
+          "appearances": 10,
+          "gamesPlayed": 10,
+          "totalSeconds": 16565,
+          "lastSeen": "2026-12-04",
           "games": [
             {
               "matchId": "v2D-znCcdJh7qXvfud6LlEYsJ733f9Rm4a1B-1io1_SmwbFz6ZfXvNoQ==",
@@ -22503,65 +22587,71 @@
               "date": "2026-11-25",
               "minutes": "30:19",
               "points": 13
+            },
+            {
+              "matchId": "v2gW87QpBdL-Ycy70iHd5AgIL-8-4gWlNcy3NX-LNViZpCQNgkkl_zuQ==",
+              "date": "2026-12-04",
+              "minutes": "19:28",
+              "points": 9
             }
           ],
           "totals": {
-            "points": 100,
-            "rebounds": 18,
+            "points": 109,
+            "rebounds": 20,
             "offensiveRebounds": 2,
-            "defensiveRebounds": 16,
-            "assists": 17,
+            "defensiveRebounds": 18,
+            "assists": 18,
             "steals": 13,
-            "turnovers": 15,
+            "turnovers": 17,
             "blocks": 1,
             "blocksReceived": 1,
-            "fouls": 21,
-            "foulsReceived": 22,
-            "valuation": 75,
-            "plusMinus": 5
+            "fouls": 24,
+            "foulsReceived": 23,
+            "valuation": 78,
+            "plusMinus": 20
           },
           "twoPointers": {
-            "made": 21,
-            "attempted": 38
+            "made": 22,
+            "attempted": 40
           },
           "threePointers": {
-            "made": 14,
-            "attempted": 48
+            "made": 15,
+            "attempted": 53
           },
           "freeThrows": {
-            "made": 16,
-            "attempted": 24
+            "made": 20,
+            "attempted": 28
           },
-          "minutesTotal": "4:16:37",
-          "minutesAverage": "28:31",
+          "minutesTotal": "4:36:05",
+          "minutesAverage": "27:37",
           "averages": {
-            "points": 11.1,
+            "points": 10.9,
             "rebounds": 2,
             "offensiveRebounds": 0.2,
             "defensiveRebounds": 1.8,
-            "assists": 1.9,
-            "steals": 1.4,
+            "assists": 1.8,
+            "steals": 1.3,
             "turnovers": 1.7,
             "blocks": 0.1,
             "blocksReceived": 0.1,
-            "fouls": 2.3,
-            "foulsReceived": 2.4,
-            "valuation": 8.3,
-            "plusMinus": 0.6
+            "fouls": 2.4,
+            "foulsReceived": 2.3,
+            "valuation": 7.8,
+            "plusMinus": 2
           },
-          "twoPointersPct": 55.3,
-          "threePointersPct": 29.2,
-          "freeThrowsPct": 66.7
+          "twoPointersPct": 55,
+          "threePointersPct": 28.3,
+          "freeThrowsPct": 71.4
         },
         {
           "id": 427821,
           "teamId": 113925,
           "name": "PROME, TIZIANO URIEL SEBASTIAN",
           "number": "28",
-          "appearances": 9,
-          "gamesPlayed": 9,
-          "totalSeconds": 12341,
-          "lastSeen": "2026-11-25",
+          "appearances": 10,
+          "gamesPlayed": 10,
+          "totalSeconds": 13695,
+          "lastSeen": "2026-12-04",
           "games": [
             {
               "matchId": "v2D-znCcdJh7qXvfud6LlEYsJ733f9Rm4a1B-1io1_SmwbFz6ZfXvNoQ==",
@@ -22616,65 +22706,71 @@
               "date": "2026-11-25",
               "minutes": "20:50",
               "points": 12
+            },
+            {
+              "matchId": "v2gW87QpBdL-Ycy70iHd5AgIL-8-4gWlNcy3NX-LNViZpCQNgkkl_zuQ==",
+              "date": "2026-12-04",
+              "minutes": "22:34",
+              "points": 14
             }
           ],
           "totals": {
-            "points": 87,
-            "rebounds": 49,
-            "offensiveRebounds": 23,
-            "defensiveRebounds": 26,
-            "assists": 7,
-            "steals": 9,
-            "turnovers": 14,
-            "blocks": 4,
+            "points": 101,
+            "rebounds": 54,
+            "offensiveRebounds": 26,
+            "defensiveRebounds": 28,
+            "assists": 8,
+            "steals": 11,
+            "turnovers": 17,
+            "blocks": 5,
             "blocksReceived": 5,
-            "fouls": 23,
-            "foulsReceived": 13,
-            "valuation": 87,
-            "plusMinus": -68
+            "fouls": 25,
+            "foulsReceived": 15,
+            "valuation": 103,
+            "plusMinus": -61
           },
           "twoPointers": {
-            "made": 26,
-            "attempted": 48
+            "made": 32,
+            "attempted": 55
           },
           "threePointers": {
             "made": 7,
-            "attempted": 22
+            "attempted": 25
           },
           "freeThrows": {
-            "made": 14,
-            "attempted": 17
+            "made": 16,
+            "attempted": 19
           },
-          "minutesTotal": "3:25:41",
-          "minutesAverage": "22:51",
+          "minutesTotal": "3:48:15",
+          "minutesAverage": "22:50",
           "averages": {
-            "points": 9.7,
+            "points": 10.1,
             "rebounds": 5.4,
             "offensiveRebounds": 2.6,
-            "defensiveRebounds": 2.9,
+            "defensiveRebounds": 2.8,
             "assists": 0.8,
-            "steals": 1,
-            "turnovers": 1.6,
-            "blocks": 0.4,
-            "blocksReceived": 0.6,
-            "fouls": 2.6,
-            "foulsReceived": 1.4,
-            "valuation": 9.7,
-            "plusMinus": -7.6
+            "steals": 1.1,
+            "turnovers": 1.7,
+            "blocks": 0.5,
+            "blocksReceived": 0.5,
+            "fouls": 2.5,
+            "foulsReceived": 1.5,
+            "valuation": 10.3,
+            "plusMinus": -6.1
           },
-          "twoPointersPct": 54.2,
-          "threePointersPct": 31.8,
-          "freeThrowsPct": 82.4
+          "twoPointersPct": 58.2,
+          "threePointersPct": 28,
+          "freeThrowsPct": 84.2
         },
         {
           "id": 427822,
           "teamId": 113925,
           "name": "KOZAR, MIRKO FEDERICO",
           "number": "24",
-          "appearances": 9,
-          "gamesPlayed": 9,
-          "totalSeconds": 6231,
-          "lastSeen": "2026-11-25",
+          "appearances": 10,
+          "gamesPlayed": 10,
+          "totalSeconds": 6907,
+          "lastSeen": "2026-12-04",
           "games": [
             {
               "matchId": "v2D-znCcdJh7qXvfud6LlEYsJ733f9Rm4a1B-1io1_SmwbFz6ZfXvNoQ==",
@@ -22729,54 +22825,60 @@
               "date": "2026-11-25",
               "minutes": "06:04",
               "points": 0
+            },
+            {
+              "matchId": "v2gW87QpBdL-Ycy70iHd5AgIL-8-4gWlNcy3NX-LNViZpCQNgkkl_zuQ==",
+              "date": "2026-12-04",
+              "minutes": "11:16",
+              "points": 5
             }
           ],
           "totals": {
-            "points": 58,
-            "rebounds": 13,
+            "points": 63,
+            "rebounds": 16,
             "offensiveRebounds": 5,
-            "defensiveRebounds": 8,
+            "defensiveRebounds": 11,
             "assists": 6,
-            "steals": 3,
-            "turnovers": 16,
+            "steals": 5,
+            "turnovers": 17,
             "blocks": 1,
             "blocksReceived": 0,
-            "fouls": 16,
-            "foulsReceived": 7,
-            "valuation": 26,
-            "plusMinus": 7
+            "fouls": 17,
+            "foulsReceived": 9,
+            "valuation": 34,
+            "plusMinus": 15
           },
           "twoPointers": {
-            "made": 5,
-            "attempted": 13
+            "made": 6,
+            "attempted": 14
           },
           "threePointers": {
-            "made": 15,
-            "attempted": 36
+            "made": 16,
+            "attempted": 39
           },
           "freeThrows": {
             "made": 3,
             "attempted": 4
           },
-          "minutesTotal": "1:43:51",
-          "minutesAverage": "11:32",
+          "minutesTotal": "1:55:07",
+          "minutesAverage": "11:31",
           "averages": {
-            "points": 6.4,
-            "rebounds": 1.4,
-            "offensiveRebounds": 0.6,
-            "defensiveRebounds": 0.9,
-            "assists": 0.7,
-            "steals": 0.3,
-            "turnovers": 1.8,
+            "points": 6.3,
+            "rebounds": 1.6,
+            "offensiveRebounds": 0.5,
+            "defensiveRebounds": 1.1,
+            "assists": 0.6,
+            "steals": 0.5,
+            "turnovers": 1.7,
             "blocks": 0.1,
             "blocksReceived": 0,
-            "fouls": 1.8,
-            "foulsReceived": 0.8,
-            "valuation": 2.9,
-            "plusMinus": 0.8
+            "fouls": 1.7,
+            "foulsReceived": 0.9,
+            "valuation": 3.4,
+            "plusMinus": 1.5
           },
-          "twoPointersPct": 38.5,
-          "threePointersPct": 41.7,
+          "twoPointersPct": 42.9,
+          "threePointersPct": 41,
           "freeThrowsPct": 75
         },
         {
@@ -22784,10 +22886,10 @@
           "teamId": 113925,
           "name": "EDER, IGNACIO JOSE",
           "number": "9",
-          "appearances": 9,
-          "gamesPlayed": 9,
-          "totalSeconds": 10203,
-          "lastSeen": "2026-11-25",
+          "appearances": 10,
+          "gamesPlayed": 10,
+          "totalSeconds": 10967,
+          "lastSeen": "2026-12-04",
           "games": [
             {
               "matchId": "v2D-znCcdJh7qXvfud6LlEYsJ733f9Rm4a1B-1io1_SmwbFz6ZfXvNoQ==",
@@ -22842,54 +22944,60 @@
               "date": "2026-11-25",
               "minutes": "07:45",
               "points": 0
+            },
+            {
+              "matchId": "v2gW87QpBdL-Ycy70iHd5AgIL-8-4gWlNcy3NX-LNViZpCQNgkkl_zuQ==",
+              "date": "2026-12-04",
+              "minutes": "12:44",
+              "points": 7
             }
           ],
           "totals": {
-            "points": 45,
-            "rebounds": 18,
-            "offensiveRebounds": 8,
-            "defensiveRebounds": 10,
-            "assists": 13,
-            "steals": 3,
-            "turnovers": 13,
+            "points": 52,
+            "rebounds": 21,
+            "offensiveRebounds": 9,
+            "defensiveRebounds": 12,
+            "assists": 16,
+            "steals": 4,
+            "turnovers": 14,
             "blocks": 1,
             "blocksReceived": 0,
-            "fouls": 11,
-            "foulsReceived": 9,
-            "valuation": 45,
-            "plusMinus": -28
+            "fouls": 12,
+            "foulsReceived": 10,
+            "valuation": 57,
+            "plusMinus": -26
           },
           "twoPointers": {
-            "made": 12,
-            "attempted": 19
+            "made": 14,
+            "attempted": 21
           },
           "threePointers": {
-            "made": 6,
-            "attempted": 15
+            "made": 7,
+            "attempted": 17
           },
           "freeThrows": {
             "made": 3,
             "attempted": 7
           },
-          "minutesTotal": "2:50:03",
-          "minutesAverage": "18:54",
+          "minutesTotal": "3:02:47",
+          "minutesAverage": "18:17",
           "averages": {
-            "points": 5,
-            "rebounds": 2,
+            "points": 5.2,
+            "rebounds": 2.1,
             "offensiveRebounds": 0.9,
-            "defensiveRebounds": 1.1,
-            "assists": 1.4,
-            "steals": 0.3,
+            "defensiveRebounds": 1.2,
+            "assists": 1.6,
+            "steals": 0.4,
             "turnovers": 1.4,
             "blocks": 0.1,
             "blocksReceived": 0,
             "fouls": 1.2,
             "foulsReceived": 1,
-            "valuation": 5,
-            "plusMinus": -3.1
+            "valuation": 5.7,
+            "plusMinus": -2.6
           },
-          "twoPointersPct": 63.2,
-          "threePointersPct": 40,
+          "twoPointersPct": 66.7,
+          "threePointersPct": 41.2,
           "freeThrowsPct": 42.9
         },
         {
@@ -22897,10 +23005,10 @@
           "teamId": 113925,
           "name": "CAIRE, MATIAS EZEQUIEL",
           "number": "20",
-          "appearances": 8,
-          "gamesPlayed": 8,
-          "totalSeconds": 15358,
-          "lastSeen": "2026-11-25",
+          "appearances": 9,
+          "gamesPlayed": 9,
+          "totalSeconds": 17123,
+          "lastSeen": "2026-12-04",
           "games": [
             {
               "matchId": "v2D-znCcdJh7qXvfud6LlEYsJ733f9Rm4a1B-1io1_SmwbFz6ZfXvNoQ==",
@@ -22949,54 +23057,60 @@
               "date": "2026-11-25",
               "minutes": "30:09",
               "points": 11
+            },
+            {
+              "matchId": "v2gW87QpBdL-Ycy70iHd5AgIL-8-4gWlNcy3NX-LNViZpCQNgkkl_zuQ==",
+              "date": "2026-12-04",
+              "minutes": "29:25",
+              "points": 13
             }
           ],
           "totals": {
-            "points": 114,
-            "rebounds": 28,
+            "points": 127,
+            "rebounds": 30,
             "offensiveRebounds": 9,
-            "defensiveRebounds": 19,
-            "assists": 24,
-            "steals": 7,
-            "turnovers": 12,
+            "defensiveRebounds": 21,
+            "assists": 28,
+            "steals": 9,
+            "turnovers": 16,
             "blocks": 0,
             "blocksReceived": 2,
-            "fouls": 14,
-            "foulsReceived": 29,
-            "valuation": 108,
-            "plusMinus": -16
+            "fouls": 16,
+            "foulsReceived": 30,
+            "valuation": 117,
+            "plusMinus": -6
           },
           "twoPointers": {
-            "made": 34,
-            "attempted": 66
+            "made": 39,
+            "attempted": 75
           },
           "threePointers": {
-            "made": 10,
-            "attempted": 34
+            "made": 11,
+            "attempted": 38
           },
           "freeThrows": {
             "made": 16,
             "attempted": 26
           },
-          "minutesTotal": "4:15:58",
-          "minutesAverage": "32:00",
+          "minutesTotal": "4:45:23",
+          "minutesAverage": "31:43",
           "averages": {
-            "points": 14.3,
-            "rebounds": 3.5,
-            "offensiveRebounds": 1.1,
-            "defensiveRebounds": 2.4,
-            "assists": 3,
-            "steals": 0.9,
-            "turnovers": 1.5,
+            "points": 14.1,
+            "rebounds": 3.3,
+            "offensiveRebounds": 1,
+            "defensiveRebounds": 2.3,
+            "assists": 3.1,
+            "steals": 1,
+            "turnovers": 1.8,
             "blocks": 0,
-            "blocksReceived": 0.3,
+            "blocksReceived": 0.2,
             "fouls": 1.8,
-            "foulsReceived": 3.6,
-            "valuation": 13.5,
-            "plusMinus": -2
+            "foulsReceived": 3.3,
+            "valuation": 13,
+            "plusMinus": -0.7
           },
-          "twoPointersPct": 51.5,
-          "threePointersPct": 29.4,
+          "twoPointersPct": 52,
+          "threePointersPct": 28.9,
           "freeThrowsPct": 61.5
         },
         {
@@ -23004,10 +23118,10 @@
           "teamId": 113925,
           "name": "GARCIA, IGNACIO JOAQUIN",
           "number": "22",
-          "appearances": 9,
+          "appearances": 10,
           "gamesPlayed": 8,
           "totalSeconds": 6691,
-          "lastSeen": "2026-11-25",
+          "lastSeen": "2026-12-04",
           "games": [
             {
               "matchId": "v2D-znCcdJh7qXvfud6LlEYsJ733f9Rm4a1B-1io1_SmwbFz6ZfXvNoQ==",
@@ -23060,6 +23174,12 @@
             {
               "matchId": "v2mJ41fw1tEfBt3McSBZskj4jLfBFPhIp1lVr7sCldAqsaIv8khbmYgw==",
               "date": "2026-11-25",
+              "minutes": "00:00",
+              "points": 0
+            },
+            {
+              "matchId": "v2gW87QpBdL-Ycy70iHd5AgIL-8-4gWlNcy3NX-LNViZpCQNgkkl_zuQ==",
+              "date": "2026-12-04",
               "minutes": "00:00",
               "points": 0
             }
@@ -23117,10 +23237,10 @@
           "teamId": 113925,
           "name": "LONGONI, LUCIO LUCAS",
           "number": "7",
-          "appearances": 6,
-          "gamesPlayed": 6,
-          "totalSeconds": 6974,
-          "lastSeen": "2026-11-25",
+          "appearances": 7,
+          "gamesPlayed": 7,
+          "totalSeconds": 8254,
+          "lastSeen": "2026-12-04",
           "games": [
             {
               "matchId": "v2D-znCcdJh7qXvfud6LlEYsJ733f9Rm4a1B-1io1_SmwbFz6ZfXvNoQ==",
@@ -23157,54 +23277,60 @@
               "date": "2026-11-25",
               "minutes": "18:50",
               "points": 0
+            },
+            {
+              "matchId": "v2gW87QpBdL-Ycy70iHd5AgIL-8-4gWlNcy3NX-LNViZpCQNgkkl_zuQ==",
+              "date": "2026-12-04",
+              "minutes": "21:20",
+              "points": 4
             }
           ],
           "totals": {
-            "points": 28,
-            "rebounds": 32,
-            "offensiveRebounds": 7,
-            "defensiveRebounds": 25,
-            "assists": 3,
-            "steals": 3,
-            "turnovers": 2,
-            "blocks": 7,
+            "points": 32,
+            "rebounds": 42,
+            "offensiveRebounds": 9,
+            "defensiveRebounds": 33,
+            "assists": 4,
+            "steals": 4,
+            "turnovers": 3,
+            "blocks": 13,
             "blocksReceived": 0,
-            "fouls": 17,
+            "fouls": 21,
             "foulsReceived": 7,
-            "valuation": 50,
-            "plusMinus": 13
+            "valuation": 62,
+            "plusMinus": 30
           },
           "twoPointers": {
-            "made": 11,
-            "attempted": 18
+            "made": 13,
+            "attempted": 22
           },
           "threePointers": {
             "made": 1,
-            "attempted": 2
+            "attempted": 5
           },
           "freeThrows": {
             "made": 3,
             "attempted": 6
           },
-          "minutesTotal": "1:56:14",
-          "minutesAverage": "19:22",
+          "minutesTotal": "2:17:34",
+          "minutesAverage": "19:39",
           "averages": {
-            "points": 4.7,
-            "rebounds": 5.3,
-            "offensiveRebounds": 1.2,
-            "defensiveRebounds": 4.2,
-            "assists": 0.5,
-            "steals": 0.5,
-            "turnovers": 0.3,
-            "blocks": 1.2,
+            "points": 4.6,
+            "rebounds": 6,
+            "offensiveRebounds": 1.3,
+            "defensiveRebounds": 4.7,
+            "assists": 0.6,
+            "steals": 0.6,
+            "turnovers": 0.4,
+            "blocks": 1.9,
             "blocksReceived": 0,
-            "fouls": 2.8,
-            "foulsReceived": 1.2,
-            "valuation": 8.3,
-            "plusMinus": 2.2
+            "fouls": 3,
+            "foulsReceived": 1,
+            "valuation": 8.9,
+            "plusMinus": 4.3
           },
-          "twoPointersPct": 61.1,
-          "threePointersPct": 50,
+          "twoPointersPct": 59.1,
+          "threePointersPct": 20,
           "freeThrowsPct": 50
         },
         {
@@ -23212,64 +23338,70 @@
           "teamId": 113925,
           "name": "BRITOS, ALEJO",
           "number": "23",
-          "appearances": 1,
-          "gamesPlayed": 1,
-          "totalSeconds": 1289,
-          "lastSeen": "2026-11-25",
+          "appearances": 2,
+          "gamesPlayed": 2,
+          "totalSeconds": 2993,
+          "lastSeen": "2026-12-04",
           "games": [
             {
               "matchId": "v2mJ41fw1tEfBt3McSBZskj4jLfBFPhIp1lVr7sCldAqsaIv8khbmYgw==",
               "date": "2026-11-25",
               "minutes": "21:29",
               "points": 5
+            },
+            {
+              "matchId": "v2gW87QpBdL-Ycy70iHd5AgIL-8-4gWlNcy3NX-LNViZpCQNgkkl_zuQ==",
+              "date": "2026-12-04",
+              "minutes": "28:24",
+              "points": 14
             }
           ],
           "totals": {
-            "points": 5,
+            "points": 19,
             "rebounds": 2,
             "offensiveRebounds": 0,
             "defensiveRebounds": 2,
-            "assists": 2,
-            "steals": 1,
-            "turnovers": 0,
+            "assists": 5,
+            "steals": 4,
+            "turnovers": 2,
             "blocks": 0,
             "blocksReceived": 0,
-            "fouls": 1,
-            "foulsReceived": 2,
-            "valuation": 3,
-            "plusMinus": 2
+            "fouls": 3,
+            "foulsReceived": 4,
+            "valuation": 14,
+            "plusMinus": 12
           },
           "twoPointers": {
-            "made": 1,
-            "attempted": 3
+            "made": 2,
+            "attempted": 4
           },
           "threePointers": {
-            "made": 1,
-            "attempted": 7
+            "made": 5,
+            "attempted": 16
           },
           "freeThrows": {
             "made": 0,
-            "attempted": 0
+            "attempted": 2
           },
-          "minutesTotal": "21:29",
-          "minutesAverage": "21:29",
+          "minutesTotal": "49:53",
+          "minutesAverage": "24:57",
           "averages": {
-            "points": 5,
-            "rebounds": 2,
+            "points": 9.5,
+            "rebounds": 1,
             "offensiveRebounds": 0,
-            "defensiveRebounds": 2,
-            "assists": 2,
-            "steals": 1,
-            "turnovers": 0,
+            "defensiveRebounds": 1,
+            "assists": 2.5,
+            "steals": 2,
+            "turnovers": 1,
             "blocks": 0,
             "blocksReceived": 0,
-            "fouls": 1,
+            "fouls": 1.5,
             "foulsReceived": 2,
-            "valuation": 3,
-            "plusMinus": 2
+            "valuation": 7,
+            "plusMinus": 6
           },
-          "twoPointersPct": 33.3,
-          "threePointersPct": 14.3,
+          "twoPointersPct": 50,
+          "threePointersPct": 31.3,
           "freeThrowsPct": 0
         },
         {
@@ -23277,10 +23409,10 @@
           "teamId": 113925,
           "name": "ANDRIOLI BLANC, MAXIMO",
           "number": "77",
-          "appearances": 7,
+          "appearances": 8,
           "gamesPlayed": 0,
           "totalSeconds": 0,
-          "lastSeen": "2026-11-10",
+          "lastSeen": "2026-12-04",
           "games": [
             {
               "matchId": "v2D-znCcdJh7qXvfud6LlEYsJ733f9Rm4a1B-1io1_SmwbFz6ZfXvNoQ==",
@@ -23321,6 +23453,12 @@
             {
               "matchId": "v2He5Dir0mxb3BedZVGr3AHq1YCtwv7OspZ4_c8HMQl--g1JyEDKqcGA==",
               "date": "2026-11-10",
+              "minutes": "00:00",
+              "points": 0
+            },
+            {
+              "matchId": "v2gW87QpBdL-Ycy70iHd5AgIL-8-4gWlNcy3NX-LNViZpCQNgkkl_zuQ==",
+              "date": "2026-12-04",
               "minutes": "00:00",
               "points": 0
             }
@@ -23378,10 +23516,10 @@
           "teamId": 113925,
           "name": "BERNASCONI RUGGERO, GONZALO",
           "number": "21",
-          "appearances": 7,
+          "appearances": 8,
           "gamesPlayed": 0,
           "totalSeconds": 0,
-          "lastSeen": "2026-11-10",
+          "lastSeen": "2026-12-04",
           "games": [
             {
               "matchId": "v2D-znCcdJh7qXvfud6LlEYsJ733f9Rm4a1B-1io1_SmwbFz6ZfXvNoQ==",
@@ -23422,6 +23560,12 @@
             {
               "matchId": "v2He5Dir0mxb3BedZVGr3AHq1YCtwv7OspZ4_c8HMQl--g1JyEDKqcGA==",
               "date": "2026-11-10",
+              "minutes": "00:00",
+              "points": 0
+            },
+            {
+              "matchId": "v2gW87QpBdL-Ycy70iHd5AgIL-8-4gWlNcy3NX-LNViZpCQNgkkl_zuQ==",
+              "date": "2026-12-04",
               "minutes": "00:00",
               "points": 0
             }
