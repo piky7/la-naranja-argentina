@@ -3,7 +3,7 @@
   "season": "2026-2027",
   "source": "Liga Nacional oficial",
   "sourceUrl": "https://www.laliganacional.com.ar/laligaargentina/fixture?handler=ProximosPartidos&fechaInicio=2026-09-01&fechaFin=2027-06-30",
-  "importedAt": "2026-12-05T00:06:03.568Z",
+  "importedAt": "2026-12-05T00:14:25.362Z",
   "range": {
     "start": "2026-09-01",
     "end": "2027-06-30"
@@ -309,10 +309,11 @@
       },
       "homeScore": 78,
       "awayScore": 79,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2Ja1IT2sbUJu_25L20uC5SVe1AG1Xv3Mx8VgubcI6c2v8O878ijLnZQ==/quilmes-mdp-vs-river",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:10:53.698Z"
     },
     {
       "id": "v2d6Buj98fwVmn3YWatZNC_ZCh8WhKkOnYnqVEAjhbb7fJxkWZ3yxKyQ==",
@@ -339,10 +340,11 @@
       },
       "homeScore": 96,
       "awayScore": 87,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2d6Buj98fwVmn3YWatZNC_ZCh8WhKkOnYnqVEAjhbb7fJxkWZ3yxKyQ==/union-sf-vs-bochas-cc",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:10:55.063Z"
     },
     {
       "id": "v21Tz_lKIzjpxqs9yC95CGRJ7h87KvAAhn1ODQ7L0lx4UwxcMch00S7A==",
@@ -369,10 +371,11 @@
       },
       "homeScore": 79,
       "awayScore": 75,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v21Tz_lKIzjpxqs9yC95CGRJ7h87KvAAhn1ODQ7L0lx4UwxcMch00S7A==/gimnasia-lp-vs-central-entrerriano",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:10:56.573Z"
     },
     {
       "id": "v2v2p6Nsx5-vRyENK7Cykiyn1068zaY3pYj0mE6bngKPgGzx9mRfCm9w==",
@@ -399,10 +402,11 @@
       },
       "homeScore": 88,
       "awayScore": 66,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2v2p6Nsx5-vRyENK7Cykiyn1068zaY3pYj0mE6bngKPgGzx9mRfCm9w==/centenario-vt-vs-rocamora",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:10:58.089Z"
     },
     {
       "id": "v2nvltVfte-Kmjwqyop5Z0rH4A9Lamp8bUltvyv2yOc41PWGWET8joJA==",
@@ -429,10 +433,11 @@
       },
       "homeScore": 84,
       "awayScore": 73,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2nvltVfte-Kmjwqyop5Z0rH4A9Lamp8bUltvyv2yOc41PWGWET8joJA==/provincial-r-vs-la-union-c",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:10:59.445Z"
     },
     {
       "id": "v2X_GYYcUPkSwuSBg8geu5oKij4twUsl5e4lBfUIrZ_U0xWwIAWgVc1A==",
@@ -459,10 +464,11 @@
       },
       "homeScore": 74,
       "awayScore": 83,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2X_GYYcUPkSwuSBg8geu5oKij4twUsl5e4lBfUIrZ_U0xWwIAWgVc1A==/union-mdp-vs-river",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:11:00.759Z"
     },
     {
       "id": "v2A76aAIX7Bz_Pggnna7ROBsr3-KB4eQf8oLSywccwuZYMy1Q_UdtFFQ==",
@@ -489,10 +495,11 @@
       },
       "homeScore": 101,
       "awayScore": 74,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2A76aAIX7Bz_Pggnna7ROBsr3-KB4eQf8oLSywccwuZYMy1Q_UdtFFQ==/santa-paula-g-vs-bochas-cc",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:11:02.163Z"
     },
     {
       "id": "v2hHxJnH-9g0VaGvCHhGaEo9WH7-U-KV1NGkt6-GpefzxGG40s5qUQbA==",
@@ -519,10 +526,11 @@
       },
       "homeScore": 92,
       "awayScore": 88,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2hHxJnH-9g0VaGvCHhGaEo9WH7-U-KV1NGkt6-GpefzxGG40s5qUQbA==/comunicaciones-vs-el-ceibo-sf",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:11:03.495Z"
     },
     {
       "id": "v2voZYq7r46rt6MoTQVVAgd0HqLOfSi8JV6yrx8UCr9mMcu29uE7e4fQ==",
@@ -549,10 +557,11 @@
       },
       "homeScore": 69,
       "awayScore": 77,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2voZYq7r46rt6MoTQVVAgd0HqLOfSi8JV6yrx8UCr9mMcu29uE7e4fQ==/jujuy-basquet-vs-hindu-c",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:11:04.921Z"
     },
     {
       "id": "v2BUCIfF6XiCBsZq6dkz6fNCuoID4ya_OG_TvZeWE3b2uDwzATKs2ATg==",
@@ -579,10 +588,11 @@
       },
       "homeScore": 93,
       "awayScore": 74,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2BUCIfF6XiCBsZq6dkz6fNCuoID4ya_OG_TvZeWE3b2uDwzATKs2ATg==/quilmes-mdp-vs-central-entrerriano",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:11:06.231Z"
     },
     {
       "id": "v25LWgzCGxMEuK7HCfhOJRGyS9F-PhbZioa2mSla6RfFKa2Bu6bi31rA==",
@@ -609,10 +619,11 @@
       },
       "homeScore": 65,
       "awayScore": 62,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v25LWgzCGxMEuK7HCfhOJRGyS9F-PhbZioa2mSla6RfFKa2Bu6bi31rA==/dep-norte-vs-rocamora",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:11:07.602Z"
     },
     {
       "id": "v2LLF3zslzbbPPkcc38fkt9tIklGxlH6dz8Go3Nt-0JfntjiJLHB4_3A==",
@@ -639,10 +650,11 @@
       },
       "homeScore": 86,
       "awayScore": 76,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2LLF3zslzbbPPkcc38fkt9tIklGxlH6dz8Go3Nt-0JfntjiJLHB4_3A==/dep-viedma-vs-pico-fc",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:11:08.906Z"
     },
     {
       "id": "v2uXx0p8XLkMPabs0aFLh3FdAwarqx6fyEtcHFfUhF8rIsvfnVDay4bg==",
@@ -669,10 +681,11 @@
       },
       "homeScore": 68,
       "awayScore": 76,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2uXx0p8XLkMPabs0aFLh3FdAwarqx6fyEtcHFfUhF8rIsvfnVDay4bg==/mitre-posadas-vs-el-ceibo-sf",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:11:10.264Z"
     },
     {
       "id": "v2LCRP42zpjTCQpEAg5r2MZfmk_RfO7luYFyRYBP8iMmNH4qgJztEKbg==",
@@ -699,10 +712,11 @@
       },
       "homeScore": 85,
       "awayScore": 74,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2LCRP42zpjTCQpEAg5r2MZfmk_RfO7luYFyRYBP8iMmNH4qgJztEKbg==/salta-basket-vs-hindu-c",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:11:11.586Z"
     },
     {
       "id": "v27sffYmBLHqlCQ11pRg9J1c8qs64rtqzpKZqZZoKPQJ9GOhGiU81TYA==",
@@ -729,10 +743,11 @@
       },
       "homeScore": 80,
       "awayScore": 78,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v27sffYmBLHqlCQ11pRg9J1c8qs64rtqzpKZqZZoKPQJ9GOhGiU81TYA==/regatas-sn-vs-centenario-vt",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:11:12.919Z"
     },
     {
       "id": "v20oLeytSJO15fun3LDChxaRE5P79t35dzXjYQ5Ojz_fjMDkIVLNSItQ==",
@@ -759,10 +774,11 @@
       },
       "homeScore": 79,
       "awayScore": 64,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v20oLeytSJO15fun3LDChxaRE5P79t35dzXjYQ5Ojz_fjMDkIVLNSItQ==/la-union-c-vs-pergamino-basquet",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:11:14.353Z"
     },
     {
       "id": "v29KGCfbGzaa4sZdADCiMBYDnZaM-sBlS_JxQFpfYW3lwtmuDlWKU2uw==",
@@ -789,10 +805,11 @@
       },
       "homeScore": 81,
       "awayScore": 91,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v29KGCfbGzaa4sZdADCiMBYDnZaM-sBlS_JxQFpfYW3lwtmuDlWKU2uw==/gimnasia-lp-vs-ciclista-j",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:11:15.699Z"
     },
     {
       "id": "v2lDuDNYuDA4IFf_PhEEKzU5DBcSe4jlJr_ST2-T2zIiy4U36k_CZFNg==",
@@ -819,10 +836,11 @@
       },
       "homeScore": 83,
       "awayScore": 89,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2lDuDNYuDA4IFf_PhEEKzU5DBcSe4jlJr_ST2-T2zIiy4U36k_CZFNg==/santa-paula-g-vs-barrio-parque",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:11:17.037Z"
     },
     {
       "id": "v28wVJywUhGwOUgPb99X7nViZ-mgFXP0XvWfKIkzCtSOTJClAD_KFKsg==",
@@ -849,10 +867,11 @@
       },
       "homeScore": 56,
       "awayScore": 52,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v28wVJywUhGwOUgPb99X7nViZ-mgFXP0XvWfKIkzCtSOTJClAD_KFKsg==/villa-mitre-bb-vs-pico-fc",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:11:18.353Z"
     },
     {
       "id": "v2y4HeQuYeqHVnFPG1pP7YjmZf_KYA8-sLrhI4no4kNNHL5C-ZhKO06A==",
@@ -879,10 +898,11 @@
       },
       "homeScore": 71,
       "awayScore": 53,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2y4HeQuYeqHVnFPG1pP7YjmZf_KYA8-sLrhI4no4kNNHL5C-ZhKO06A==/union-mdp-vs-central-entrerriano",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:11:19.824Z"
     },
     {
       "id": "v2sGwVVQ7pl65l1H6bhNgMll1BzCCN__d--8OfAw491fVdF8S3f46p5w==",
@@ -909,10 +929,11 @@
       },
       "homeScore": 75,
       "awayScore": 80,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2sGwVVQ7pl65l1H6bhNgMll1BzCCN__d--8OfAw491fVdF8S3f46p5w==/union-sf-vs-barrio-parque",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:11:21.188Z"
     },
     {
       "id": "v2CoeQEKIzHAtX_c49NxUeOCqBS3tCizQPZ0urgM2mcvPNxU4edeGfbw==",
@@ -939,10 +960,11 @@
       },
       "homeScore": 85,
       "awayScore": 73,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2CoeQEKIzHAtX_c49NxUeOCqBS3tCizQPZ0urgM2mcvPNxU4edeGfbw==/villa-san-martin-vs-el-ceibo-sf",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:11:22.516Z"
     },
     {
       "id": "v2liWzxHxAYWKHu2Cs9qb09lErIDTNc59m5FiRrv7PZm2_6QpWNkRglw==",
@@ -969,10 +991,11 @@
       },
       "homeScore": 77,
       "awayScore": 75,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2liWzxHxAYWKHu2Cs9qb09lErIDTNc59m5FiRrv7PZm2_6QpWNkRglw==/rocamora-vs-pergamino-basquet",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:11:23.879Z"
     },
     {
       "id": "v2FSqrJSU81s7rxaQxESPY3_asXfSWKBPF8iAh-i9EjPUO43xMU7i4Iw==",
@@ -999,10 +1022,11 @@
       },
       "homeScore": 76,
       "awayScore": 91,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2FSqrJSU81s7rxaQxESPY3_asXfSWKBPF8iAh-i9EjPUO43xMU7i4Iw==/bochas-cc-vs-sp-suardi",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:11:25.399Z"
     },
     {
       "id": "v2SnmPIYZNzkV8Zcz5vnqlG3aLA3LkvlKxGA4DvykhzDPpMuHaHanJZw==",
@@ -1029,10 +1053,11 @@
       },
       "homeScore": 54,
       "awayScore": 72,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2SnmPIYZNzkV8Zcz5vnqlG3aLA3LkvlKxGA4DvykhzDPpMuHaHanJZw==/regatas-sn-vs-dep-norte",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:11:26.768Z"
     },
     {
       "id": "v2-V0T0jEBoq49vBxOV1Ik0cZFofFTyfLZJGoT-_e-qUs9ZNkJFIqENw==",
@@ -1059,10 +1084,11 @@
       },
       "homeScore": 82,
       "awayScore": 94,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2-V0T0jEBoq49vBxOV1Ik0cZFofFTyfLZJGoT-_e-qUs9ZNkJFIqENw==/riachuelo-lr-vs-santa-paula-g",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:11:28.116Z"
     },
     {
       "id": "v2pJEVkBwRufkvr-9bC0-wcf9xPv6SQTZ9FkeDYhPW3mNpGznfHnjCag==",
@@ -1089,10 +1115,11 @@
       },
       "homeScore": 90,
       "awayScore": 68,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2pJEVkBwRufkvr-9bC0-wcf9xPv6SQTZ9FkeDYhPW3mNpGznfHnjCag==/central-entrerriano-vs-pergamino-basquet",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:11:29.393Z"
     },
     {
       "id": "v2bVF4ewM_Y0FLbDZW9Hcfq7_X37N9DuwiXvqgAEpHnrqYi4L0jeNXfQ==",
@@ -1119,10 +1146,11 @@
       },
       "homeScore": 86,
       "awayScore": 87,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2bVF4ewM_Y0FLbDZW9Hcfq7_X37N9DuwiXvqgAEpHnrqYi4L0jeNXfQ==/la-union-c-vs-river",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:11:30.755Z"
     },
     {
       "id": "v2UPubzvE6TYS6rjonvHPUrWRlsRYI71Mzhyl-LmT7rq8aRBUhXWwFtA==",
@@ -1149,10 +1177,11 @@
       },
       "homeScore": 88,
       "awayScore": 80,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2UPubzvE6TYS6rjonvHPUrWRlsRYI71Mzhyl-LmT7rq8aRBUhXWwFtA==/ciclista-j-vs-quilmes-mdp",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:11:32.065Z"
     },
     {
       "id": "v2Je4kX34ei2tWQZPvOL86X7Z7dGduMfsEVa43_dQ9VynqGJ-LOairaw==",
@@ -1179,10 +1208,11 @@
       },
       "homeScore": 58,
       "awayScore": 73,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2Je4kX34ei2tWQZPvOL86X7Z7dGduMfsEVa43_dQ9VynqGJ-LOairaw==/centenario-vt-vs-gimnasia-lp",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:11:33.524Z"
     },
     {
       "id": "v25wI7OfpEzpycJCw_3n6l0QweKTAOF2JDmN9X_ThJqHeH9KjpEP2jeA==",
@@ -1209,10 +1239,11 @@
       },
       "homeScore": 86,
       "awayScore": 93,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v25wI7OfpEzpycJCw_3n6l0QweKTAOF2JDmN9X_ThJqHeH9KjpEP2jeA==/amancay-lr-vs-santa-paula-g",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:11:35.007Z"
     },
     {
       "id": "v2bJevbqs08gtbNm_SiKJVv6fzj7OKI9229ewj8WzMZX5C0omouleXig==",
@@ -1239,10 +1270,11 @@
       },
       "homeScore": 80,
       "awayScore": 82,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2bJevbqs08gtbNm_SiKJVv6fzj7OKI9229ewj8WzMZX5C0omouleXig==/villa-san-martin-vs-mitre-posadas",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:11:36.292Z"
     },
     {
       "id": "v2bakms1_FT41WbLYtf1Mz7X77fzGyFuaNmF2y10K76TbutWgdPXWP-Q==",
@@ -1269,10 +1301,11 @@
       },
       "homeScore": 81,
       "awayScore": 75,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2bakms1_FT41WbLYtf1Mz7X77fzGyFuaNmF2y10K76TbutWgdPXWP-Q==/rocamora-vs-river",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:11:37.679Z"
     },
     {
       "id": "v2JNFKlqpUUkZQZJ7BPPfBJCCiKMC8cGcvdC3ZRVwdyfPT8TPub2y96w==",
@@ -1299,10 +1332,11 @@
       },
       "homeScore": 108,
       "awayScore": 104,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2JNFKlqpUUkZQZJ7BPPfBJCCiKMC8cGcvdC3ZRVwdyfPT8TPub2y96w==/regatas-sn-vs-racing-a",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:11:39.224Z"
     },
     {
       "id": "v2pkB5iM3jmQ4wXVrDfDix453i01jXOpOV7IxBZ9mmDLXwK3JASkxVrQ==",
@@ -1329,10 +1363,11 @@
       },
       "homeScore": 87,
       "awayScore": 75,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2pkB5iM3jmQ4wXVrDfDix453i01jXOpOV7IxBZ9mmDLXwK3JASkxVrQ==/san-isidro-vs-riachuelo-lr",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:11:40.539Z"
     },
     {
       "id": "v2df-2M39noNYF78df9xoouBNCq98iJrWOMMzOGx5VNypgXIrG_ZbjtA==",
@@ -1359,10 +1394,11 @@
       },
       "homeScore": 87,
       "awayScore": 84,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2df-2M39noNYF78df9xoouBNCq98iJrWOMMzOGx5VNypgXIrG_ZbjtA==/hindu-c-vs-bochas-cc",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:11:41.894Z"
     },
     {
       "id": "v2SU0Uo_iZn9YyxmYtfhmDg4nuz11o1bSC5zcVdpdICWi-RPa0OTGmpw==",
@@ -1389,10 +1425,11 @@
       },
       "homeScore": 80,
       "awayScore": 75,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2SU0Uo_iZn9YyxmYtfhmDg4nuz11o1bSC5zcVdpdICWi-RPa0OTGmpw==/pico-fc-vs-quilmes-mdp",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:11:43.201Z"
     },
     {
       "id": "v2StaJJbvgNal6l8L_BxnhKyn33JR4n9HpG7SQ_w274Mf79lACTltxZg==",
@@ -1419,10 +1456,11 @@
       },
       "homeScore": 94,
       "awayScore": 82,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2StaJJbvgNal6l8L_BxnhKyn33JR4n9HpG7SQ_w274Mf79lACTltxZg==/independiente-sde-vs-santa-paula-g",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:11:44.534Z"
     },
     {
       "id": "v2tAgCefsLk4sHt9wjs6jx6AXAM-6AQWDNbCVhbZgHCqg0jRbNcO4wyg==",
@@ -1449,10 +1487,11 @@
       },
       "homeScore": 90,
       "awayScore": 63,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2tAgCefsLk4sHt9wjs6jx6AXAM-6AQWDNbCVhbZgHCqg0jRbNcO4wyg==/centenario-vt-vs-union-mdp",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:11:45.858Z"
     },
     {
       "id": "v2ChCV6KWv8yFxSlals0efNyovVByXWsmtdJBBWNxoZ0RWXfNsHw_sdA==",
@@ -1479,10 +1518,11 @@
       },
       "homeScore": 73,
       "awayScore": 44,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2ChCV6KWv8yFxSlals0efNyovVByXWsmtdJBBWNxoZ0RWXfNsHw_sdA==/dep-norte-vs-gimnasia-lp",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:11:47.154Z"
     },
     {
       "id": "v2b4GMWBk-e-QaCnog-_5wFRgkxb1fWcPxvAyVCJkgjVaSUEduvqdFPQ==",
@@ -1509,10 +1549,11 @@
       },
       "homeScore": 82,
       "awayScore": 64,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2b4GMWBk-e-QaCnog-_5wFRgkxb1fWcPxvAyVCJkgjVaSUEduvqdFPQ==/el-ceibo-sf-vs-riachuelo-lr",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:11:48.457Z"
     },
     {
       "id": "v2tg35wuiSOmLJg9Ail_SWemmdEZJqzFVeCQSOnpH2oJMwbjvRzuWvpg==",
@@ -1539,10 +1580,11 @@
       },
       "homeScore": 85,
       "awayScore": 71,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2tg35wuiSOmLJg9Ail_SWemmdEZJqzFVeCQSOnpH2oJMwbjvRzuWvpg==/racing-a-vs-la-union-c",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:11:49.758Z"
     },
     {
       "id": "v2j_O71zP8-2YeN2_YrQpUcn0-85Z8PfjPqIoTPSNdTwKg9zy-a-VjRw==",
@@ -1569,10 +1611,11 @@
       },
       "homeScore": 113,
       "awayScore": 84,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2j_O71zP8-2YeN2_YrQpUcn0-85Z8PfjPqIoTPSNdTwKg9zy-a-VjRw==/san-isidro-vs-jujuy-basquet",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:11:51.199Z"
     },
     {
       "id": "v2tW902uJb70NevnHrtn2aNxrcuuikas0nvUSbKpIH6FOGgca_w3w6BA==",
@@ -1599,10 +1642,11 @@
       },
       "homeScore": 80,
       "awayScore": 85,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2tW902uJb70NevnHrtn2aNxrcuuikas0nvUSbKpIH6FOGgca_w3w6BA==/river-vs-ciclista-j",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:11:52.576Z"
     },
     {
       "id": "v2pxXyvJh1HoTyg_yM-aSRR1hgZpem0YQA8EbGTngIYPvWnnekYsN8xg==",
@@ -1629,10 +1673,11 @@
       },
       "homeScore": 79,
       "awayScore": 92,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2pxXyvJh1HoTyg_yM-aSRR1hgZpem0YQA8EbGTngIYPvWnnekYsN8xg==/bochas-cc-vs-amancay-lr",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:11:54.145Z"
     },
     {
       "id": "v2cZunDinNhSnaqyAxZyr6AShZL23xgcfg4FMwCxPXTuwH-KMBdFKDkA==",
@@ -1659,10 +1704,11 @@
       },
       "homeScore": 63,
       "awayScore": 55,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2cZunDinNhSnaqyAxZyr6AShZL23xgcfg4FMwCxPXTuwH-KMBdFKDkA==/dep-norte-vs-union-mdp",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:11:55.592Z"
     },
     {
       "id": "v2jOn9s-t-6Y0xFXWqgENq-Oq_uIAXIPUTVlgWIDulftX349hYkqpOPA==",
@@ -1689,10 +1735,11 @@
       },
       "homeScore": 75,
       "awayScore": 53,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2jOn9s-t-6Y0xFXWqgENq-Oq_uIAXIPUTVlgWIDulftX349hYkqpOPA==/sp-suardi-vs-riachuelo-lr",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:11:56.978Z"
     },
     {
       "id": "v2KEVJ4pLrjMq941uGZ8515qa4XLUO6hc8oXQ81y59v_I4tJAXoHHLDw==",
@@ -1719,10 +1766,11 @@
       },
       "homeScore": 96,
       "awayScore": 82,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2KEVJ4pLrjMq941uGZ8515qa4XLUO6hc8oXQ81y59v_I4tJAXoHHLDw==/union-sf-vs-comunicaciones",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:11:58.787Z"
     },
     {
       "id": "v2UWnQN51GEgc_Nyo4CvwpoOEcfYCoYY8TAOGTKoG_Bi5hhZ3n5yG6qQ==",
@@ -1749,10 +1797,11 @@
       },
       "homeScore": 69,
       "awayScore": 80,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2UWnQN51GEgc_Nyo4CvwpoOEcfYCoYY8TAOGTKoG_Bi5hhZ3n5yG6qQ==/independiente-sde-vs-salta-basket",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:12:00.093Z"
     },
     {
       "id": "v21mZ_jCT0B3LQlge_j_C_KmkAjfdSr_uyxCJrEn6BnV78TYEXQz1Gqw==",
@@ -1779,10 +1828,11 @@
       },
       "homeScore": 76,
       "awayScore": 80,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v21mZ_jCT0B3LQlge_j_C_KmkAjfdSr_uyxCJrEn6BnV78TYEXQz1Gqw==/hindu-c-vs-amancay-lr",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:12:01.382Z"
     },
     {
       "id": "v2vWYgQjlg-dtRfYOky28j5Kyf7HBNzfvhSpAcxUr4zcXA-SX5EYAhZg==",
@@ -1809,10 +1859,11 @@
       },
       "homeScore": 85,
       "awayScore": 81,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2vWYgQjlg-dtRfYOky28j5Kyf7HBNzfvhSpAcxUr4zcXA-SX5EYAhZg==/el-ceibo-sf-vs-jujuy-basquet",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:12:02.677Z"
     },
     {
       "id": "v2ylNhqFO5GL8HRPefyth2EfpWQLvAmmBcu-VNG707odK9eHKhawm3Tg==",
@@ -1839,10 +1890,11 @@
       },
       "homeScore": 82,
       "awayScore": 67,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2ylNhqFO5GL8HRPefyth2EfpWQLvAmmBcu-VNG707odK9eHKhawm3Tg==/ciclista-j-vs-dep-viedma",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:12:03.965Z"
     },
     {
       "id": "v2mBCK9bj6TFi1ohC0bEknfCeOj2f5hN-NzcguaCLIiZi0uBzZQgQjnA==",
@@ -1869,10 +1921,11 @@
       },
       "homeScore": 93,
       "awayScore": 87,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2mBCK9bj6TFi1ohC0bEknfCeOj2f5hN-NzcguaCLIiZi0uBzZQgQjnA==/santa-paula-g-vs-comunicaciones",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:12:05.521Z"
     },
     {
       "id": "v2j4I7Oa4ofdtsJ6hSL3P9R49M2DYMHmOwseJhSIdc1Go7ij9uw6Ycyw==",
@@ -1899,10 +1952,11 @@
       },
       "homeScore": 68,
       "awayScore": 84,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2j4I7Oa4ofdtsJ6hSL3P9R49M2DYMHmOwseJhSIdc1Go7ij9uw6Ycyw==/provincial-r-vs-centenario-vt",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:12:06.824Z"
     },
     {
       "id": "v2Jlk7Buk3b6GHvLtRkvJdscFtImODdHd2dQ3OxUZBk-uK10yUiwQtYA==",
@@ -1929,10 +1983,11 @@
       },
       "homeScore": 62,
       "awayScore": 73,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2Jlk7Buk3b6GHvLtRkvJdscFtImODdHd2dQ3OxUZBk-uK10yUiwQtYA==/barrio-jardin-t-vs-salta-basket",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:12:08.327Z"
     },
     {
       "id": "v2vm_ANKvUBa8SJwsufONLOAnDEcuezZzQp7KVKVXKABd0RJwnL3gplw==",
@@ -1959,10 +2014,11 @@
       },
       "homeScore": 83,
       "awayScore": 79,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2vm_ANKvUBa8SJwsufONLOAnDEcuezZzQp7KVKVXKABd0RJwnL3gplw==/sp-suardi-vs-jujuy-basquet",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:12:09.637Z"
     },
     {
       "id": "v2dykPMydGc-ZXCyQFA9wudDRgzUz5Fv__9IkcJEYh2NcC3lYU5-pd5Q==",
@@ -1989,10 +2045,11 @@
       },
       "homeScore": 74,
       "awayScore": 77,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2dykPMydGc-ZXCyQFA9wudDRgzUz5Fv__9IkcJEYh2NcC3lYU5-pd5Q==/barrio-parque-vs-amancay-lr",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:12:10.971Z"
     },
     {
       "id": "v2KA58_IBNTa0PPgXPMq49FbdK_EMuxp6Uc_kc3F7m2qxeEYMbOE-Z4Q==",
@@ -2019,10 +2076,11 @@
       },
       "homeScore": 103,
       "awayScore": 80,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2KA58_IBNTa0PPgXPMq49FbdK_EMuxp6Uc_kc3F7m2qxeEYMbOE-Z4Q==/central-entrerriano-vs-la-union-c",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:12:12.271Z"
     },
     {
       "id": "v28FNN979vdpYmBDawncKllgI2kFEWd_N9hl8wIVsQmwvNPNQkUV9qvA==",
@@ -2049,10 +2107,11 @@
       },
       "homeScore": 89,
       "awayScore": 96,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v28FNN979vdpYmBDawncKllgI2kFEWd_N9hl8wIVsQmwvNPNQkUV9qvA==/pergamino-basquet-vs-dep-viedma",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:12:13.552Z"
     },
     {
       "id": "v2MMgIH1kGZSvXTtdQ8iPB0RYSEdumxCsN_mj6jZgQmjhl0Iq94_Uo8A==",
@@ -2079,10 +2138,11 @@
       },
       "homeScore": 69,
       "awayScore": 55,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2MMgIH1kGZSvXTtdQ8iPB0RYSEdumxCsN_mj6jZgQmjhl0Iq94_Uo8A==/barrio-jardin-t-vs-villa-san-martin",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:12:14.843Z"
     },
     {
       "id": "v2WqgSZS7JaphwJ3eSDjQnPviDH1PxQPIJ9N2TY2Z_-xdbhPrr_9LoyA==",
@@ -2109,10 +2169,11 @@
       },
       "homeScore": 75,
       "awayScore": 61,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2WqgSZS7JaphwJ3eSDjQnPviDH1PxQPIJ9N2TY2Z_-xdbhPrr_9LoyA==/pico-fc-vs-dep-norte",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:12:16.137Z"
     },
     {
       "id": "v2nHaC_gchdRbcEIRj-ispZuMzOzLlXPP1IEDsdp5rhxnENdPan2zGFg==",
@@ -2139,10 +2200,11 @@
       },
       "homeScore": 96,
       "awayScore": 82,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2nHaC_gchdRbcEIRj-ispZuMzOzLlXPP1IEDsdp5rhxnENdPan2zGFg==/gimnasia-lp-vs-river",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:12:17.486Z"
     },
     {
       "id": "v2m02jVHwIuhfj9btdjC6kv6H7pF1POsj0lPdw3c075svjTtSS96zVNg==",
@@ -2169,10 +2231,11 @@
       },
       "homeScore": 79,
       "awayScore": 95,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2m02jVHwIuhfj9btdjC6kv6H7pF1POsj0lPdw3c075svjTtSS96zVNg==/centenario-vt-vs-dep-viedma",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:12:18.839Z"
     },
     {
       "id": "v2kz6MtSfDd18lyf3NDRS9d7Oy-uvp5-VrI8pJY7_rZ8TnZjAfc9JyUg==",
@@ -2199,10 +2262,11 @@
       },
       "homeScore": 77,
       "awayScore": 79,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2kz6MtSfDd18lyf3NDRS9d7Oy-uvp5-VrI8pJY7_rZ8TnZjAfc9JyUg==/sp-suardi-vs-san-isidro",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:12:20.124Z"
     },
     {
       "id": "v2G9lvXI4oQHRnR5ShGaCdB4oP8D1RlDZR-r0bDOBqodQ7RF4cXVJJSg==",
@@ -2229,10 +2293,11 @@
       },
       "homeScore": 98,
       "awayScore": 63,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2G9lvXI4oQHRnR5ShGaCdB4oP8D1RlDZR-r0bDOBqodQ7RF4cXVJJSg==/provincial-r-vs-ciclista-j",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:12:21.407Z"
     },
     {
       "id": "v2HBOzJtSZvn8BSMB07MgA3HafqNHIBE5Yok2ohOHL-0UDEtRX4w4yeQ==",
@@ -2259,10 +2324,11 @@
       },
       "homeScore": 82,
       "awayScore": 58,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2HBOzJtSZvn8BSMB07MgA3HafqNHIBE5Yok2ohOHL-0UDEtRX4w4yeQ==/barrio-parque-vs-independiente-sde",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:12:22.667Z"
     },
     {
       "id": "v2GzHSGiy5h_AEVC7zxH6QFTzragF4mjidxlTTcaOXWaLf9tUf4HHoxQ==",
@@ -2289,10 +2355,11 @@
       },
       "homeScore": 90,
       "awayScore": 55,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2GzHSGiy5h_AEVC7zxH6QFTzragF4mjidxlTTcaOXWaLf9tUf4HHoxQ==/villa-mitre-bb-vs-dep-norte",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:12:24.184Z"
     },
     {
       "id": "v2PgNXk_lyOY_e8Une_WQYD7uwFLDRShBNA9M3TKSBNgNA307Jlyy7Hw==",
@@ -2319,10 +2386,11 @@
       },
       "homeScore": 66,
       "awayScore": 59,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2PgNXk_lyOY_e8Une_WQYD7uwFLDRShBNA9M3TKSBNgNA307Jlyy7Hw==/jujuy-basquet-vs-villa-san-martin",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:12:25.482Z"
     },
     {
       "id": "v2B7HXZpETBe6VBGv4Ljsem5jtMD6mKudCMqbonWB7lyjqSktXZ96rEw==",
@@ -2349,10 +2417,11 @@
       },
       "homeScore": 94,
       "awayScore": 65,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2B7HXZpETBe6VBGv4Ljsem5jtMD6mKudCMqbonWB7lyjqSktXZ96rEw==/hindu-c-vs-independiente-sde",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:12:27.011Z"
     },
     {
       "id": "v2v9pcxQlBpr-qdUHsOvs9ZWVrF3k0YdJfcDEehdcNMy1kHo73eRFblg==",
@@ -2379,10 +2448,11 @@
       },
       "homeScore": 75,
       "awayScore": 92,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2v9pcxQlBpr-qdUHsOvs9ZWVrF3k0YdJfcDEehdcNMy1kHo73eRFblg==/rocamora-vs-regatas-sn",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:12:28.328Z"
     },
     {
       "id": "v2MHZnh3E4l1bjhusnX6tao7v_ecA-VYa2X-ObwJpYVd5A7L-siSmhPQ==",
@@ -2409,10 +2479,11 @@
       },
       "homeScore": 90,
       "awayScore": 72,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2MHZnh3E4l1bjhusnX6tao7v_ecA-VYa2X-ObwJpYVd5A7L-siSmhPQ==/salta-basket-vs-villa-san-martin",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:12:29.704Z"
     },
     {
       "id": "v2kOiDKixifJlSqRXz23igoMybikENLeCerB-cl2v4-4hz1zKWhAjP4Q==",
@@ -2439,10 +2510,11 @@
       },
       "homeScore": 98,
       "awayScore": 96,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2kOiDKixifJlSqRXz23igoMybikENLeCerB-cl2v4-4hz1zKWhAjP4Q==/gimnasia-lp-vs-pergamino-basquet",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:12:31.029Z"
     },
     {
       "id": "v2Dud8M6xgX5TVdlR84HPwJptgQLNvFD9hG9-HsgIA9nxJZGt_EZrNtQ==",
@@ -2469,10 +2541,11 @@
       },
       "homeScore": 96,
       "awayScore": 91,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2Dud8M6xgX5TVdlR84HPwJptgQLNvFD9hG9-HsgIA9nxJZGt_EZrNtQ==/amancay-lr-vs-barrio-jardin-t",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:12:32.315Z"
     },
     {
       "id": "v2V9jPtsz2iHKAEXlQCT47Eqjy_E8dfuX5MbHxaN-EJ0M6u7ZwcfFEIg==",
@@ -2499,10 +2572,11 @@
       },
       "homeScore": 89,
       "awayScore": 83,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2V9jPtsz2iHKAEXlQCT47Eqjy_E8dfuX5MbHxaN-EJ0M6u7ZwcfFEIg==/la-union-c-vs-provincial-r",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:12:33.667Z"
     },
     {
       "id": "v2WEsENPyt7bSB0b-gGFksuFtvXgaApuuIpW-pPPlo_UyM8a9uMYvMzg==",
@@ -2529,10 +2603,11 @@
       },
       "homeScore": 95,
       "awayScore": 86,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2WEsENPyt7bSB0b-gGFksuFtvXgaApuuIpW-pPPlo_UyM8a9uMYvMzg==/dep-viedma-vs-dep-norte",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:12:34.943Z"
     },
     {
       "id": "v2ahQlDffrVByVzzaHXeLXnvIM0pFifZOyzQzbqurN-oxeMAiP7V8vTQ==",
@@ -2559,10 +2634,11 @@
       },
       "homeScore": 85,
       "awayScore": 74,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2ahQlDffrVByVzzaHXeLXnvIM0pFifZOyzQzbqurN-oxeMAiP7V8vTQ==/central-entrerriano-vs-regatas-sn",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:12:36.374Z"
     },
     {
       "id": "v20M_Z2t6bmWFBNYLASZf4sqWWfH3unAvkH8pQITUokxmfWq8TbMHTJg==",
@@ -2589,10 +2665,11 @@
       },
       "homeScore": 84,
       "awayScore": 72,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v20M_Z2t6bmWFBNYLASZf4sqWWfH3unAvkH8pQITUokxmfWq8TbMHTJg==/rocamora-vs-provincial-r",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:12:37.675Z"
     },
     {
       "id": "v24Ze88y0Q86FGK_BnKX-X9pjctzwZ77BR0KXsTZAFZtMtwMCVqs-zDQ==",
@@ -2619,10 +2696,11 @@
       },
       "homeScore": 96,
       "awayScore": 91,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v24Ze88y0Q86FGK_BnKX-X9pjctzwZ77BR0KXsTZAFZtMtwMCVqs-zDQ==/riachuelo-lr-vs-barrio-jardin-t",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:12:38.955Z"
     },
     {
       "id": "v2ZQt-PzZ3ckgsAcGSqBmO6PEDa6c6bHpptK_kCEfdIPSnMaNsiPSyKQ==",
@@ -2649,10 +2727,11 @@
       },
       "homeScore": 73,
       "awayScore": 61,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2ZQt-PzZ3ckgsAcGSqBmO6PEDa6c6bHpptK_kCEfdIPSnMaNsiPSyKQ==/racing-a-vs-pico-fc",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:12:40.248Z"
     },
     {
       "id": "v29rXFidYW07DIHCvNfsE4la52am--fBGwtttIutMP_Vag_N0Rf7yd5A==",
@@ -2679,10 +2758,11 @@
       },
       "homeScore": 96,
       "awayScore": 92,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v29rXFidYW07DIHCvNfsE4la52am--fBGwtttIutMP_Vag_N0Rf7yd5A==/el-ceibo-sf-vs-santa-paula-g",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:12:41.544Z"
     },
     {
       "id": "v216NfGYLZVkpRRlKtmZl_FBxiObowLnee7K9thuP9iE0AL3O020Zfrw==",
@@ -2709,10 +2789,11 @@
       },
       "homeScore": 90,
       "awayScore": 101,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v216NfGYLZVkpRRlKtmZl_FBxiObowLnee7K9thuP9iE0AL3O020Zfrw==/comunicaciones-vs-sp-suardi",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:12:42.831Z"
     },
     {
       "id": "v2V5Z4xs287ENg0-O87c7YbtmU40vPjtqBgXZbsU5uGz_C7xgcA8vNxw==",
@@ -2739,10 +2820,11 @@
       },
       "homeScore": 95,
       "awayScore": 99,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2V5Z4xs287ENg0-O87c7YbtmU40vPjtqBgXZbsU5uGz_C7xgcA8vNxw==/union-mdp-vs-villa-mitre-bb",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:12:44.333Z"
     },
     {
       "id": "v2jyDmQ-UNiHBFSGJoHJcBcrFy7fqZKs6v8zRpDjwHAeP4iKoDa5dZqw==",
@@ -2769,10 +2851,11 @@
       },
       "homeScore": 79,
       "awayScore": 72,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2jyDmQ-UNiHBFSGJoHJcBcrFy7fqZKs6v8zRpDjwHAeP4iKoDa5dZqw==/quilmes-mdp-vs-villa-mitre-bb",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:12:45.657Z"
     },
     {
       "id": "v2JRJhxzF2OHvp9i_3cSM8DsGl5D9CjrJOlMWpyb8Itz-JCa0BGBnmYg==",
@@ -2799,10 +2882,11 @@
       },
       "homeScore": 74,
       "awayScore": 90,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2JRJhxzF2OHvp9i_3cSM8DsGl5D9CjrJOlMWpyb8Itz-JCa0BGBnmYg==/central-entrerriano-vs-provincial-r",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:12:46.974Z"
     },
     {
       "id": "v2Sq9LKIpY4sO5mJBf4bwjr31OxKnYrVjMI-xqg18oC27I8-J42OLZIA==",
@@ -2829,10 +2913,11 @@
       },
       "homeScore": 82,
       "awayScore": 88,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2Sq9LKIpY4sO5mJBf4bwjr31OxKnYrVjMI-xqg18oC27I8-J42OLZIA==/amancay-lr-vs-union-sf",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:12:48.324Z"
     },
     {
       "id": "v2JV5clcD7_oNnmowaEOK99USgjOWtol4gDry1uWhqOgWhCCBtagYPDw==",
@@ -2859,10 +2944,11 @@
       },
       "homeScore": 73,
       "awayScore": 74,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2JV5clcD7_oNnmowaEOK99USgjOWtol4gDry1uWhqOgWhCCBtagYPDw==/la-union-c-vs-regatas-sn",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:12:49.666Z"
     },
     {
       "id": "v23f3r83sSJrtruuQPDiNfaC0Ys7sxXDqnbwy-hLKn6-VR39Z7ZqrvIg==",
@@ -2889,10 +2975,11 @@
       },
       "homeScore": 66,
       "awayScore": 81,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v23f3r83sSJrtruuQPDiNfaC0Ys7sxXDqnbwy-hLKn6-VR39Z7ZqrvIg==/river-vs-pico-fc",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:12:50.996Z"
     },
     {
       "id": "v2MuZSaAURlH8Y6fAv7m2mKWqVxA5m2SjTmP5XSkeioQCahAaDsM8eVw==",
@@ -2919,10 +3006,11 @@
       },
       "homeScore": 79,
       "awayScore": 68,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2MuZSaAURlH8Y6fAv7m2mKWqVxA5m2SjTmP5XSkeioQCahAaDsM8eVw==/mitre-posadas-vs-sp-suardi",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:12:52.278Z"
     },
     {
       "id": "v2N4yHZKCSTPTar8BUrplxSjYxO9zjDXqOUvbo-eZEctK_6NhuXABJMg==",
@@ -2949,10 +3037,11 @@
       },
       "homeScore": 92,
       "awayScore": 104,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2N4yHZKCSTPTar8BUrplxSjYxO9zjDXqOUvbo-eZEctK_6NhuXABJMg==/riachuelo-lr-vs-union-sf",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:12:53.604Z"
     },
     {
       "id": "v2DXy21vwY5-CRZtc8Isnl_PvK6V5Xz40VLllBSY6EV-jxegzIccOklA==",
@@ -2979,10 +3068,11 @@
       },
       "homeScore": 81,
       "awayScore": 68,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2DXy21vwY5-CRZtc8Isnl_PvK6V5Xz40VLllBSY6EV-jxegzIccOklA==/barrio-jardin-t-vs-bochas-cc",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:12:54.895Z"
     },
     {
       "id": "v2GGic5gDol8tZ1oQM6UlRpC1ZkdXkGzZMl4WQXhZi5rd-H0Lp9UPCoQ==",
@@ -3009,10 +3099,11 @@
       },
       "homeScore": 74,
       "awayScore": 81,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2GGic5gDol8tZ1oQM6UlRpC1ZkdXkGzZMl4WQXhZi5rd-H0Lp9UPCoQ==/racing-a-vs-gimnasia-lp",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:12:56.191Z"
     },
     {
       "id": "v2yEHPMJuSwqfaH1yHPK4v_DB9KsvIpbInuzFLxlqpWMewgcEzGvW65w==",
@@ -3039,10 +3130,11 @@
       },
       "homeScore": 82,
       "awayScore": 74,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2yEHPMJuSwqfaH1yHPK4v_DB9KsvIpbInuzFLxlqpWMewgcEzGvW65w==/san-isidro-vs-el-ceibo-sf",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:12:57.487Z"
     },
     {
       "id": "v2TiOJcNjhw-eD2n1QQPAVqR463_B3JgyyLuRnjOpyw_FxiwyTkiqOnA==",
@@ -3069,10 +3161,11 @@
       },
       "homeScore": 75,
       "awayScore": 73,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2TiOJcNjhw-eD2n1QQPAVqR463_B3JgyyLuRnjOpyw_FxiwyTkiqOnA==/central-entrerriano-vs-rocamora",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:12:58.790Z"
     },
     {
       "id": "v29QRtS9knujOZs0aVhkppJASKxkMYfMtK13HMrrDQpG3c5_zjQ7yfzA==",
@@ -3099,10 +3192,11 @@
       },
       "homeScore": 72,
       "awayScore": 64,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v29QRtS9knujOZs0aVhkppJASKxkMYfMtK13HMrrDQpG3c5_zjQ7yfzA==/villa-san-martin-vs-sp-suardi",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:13:00.078Z"
     },
     {
       "id": "v2cM_p_GkEfu9nZ8IgFEa70tXU4izkjFdx48hwkvZzG1RiDWHHcQE84g==",
@@ -3129,10 +3223,11 @@
       },
       "homeScore": 87,
       "awayScore": 80,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2cM_p_GkEfu9nZ8IgFEa70tXU4izkjFdx48hwkvZzG1RiDWHHcQE84g==/centenario-vt-vs-quilmes-mdp",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:13:01.402Z"
     },
     {
       "id": "v2fOPVXPuRcjC0Y-HvPNDYBGQGTKsb8L4cLKxBJwdNrl9RF6dHP3uDgg==",
@@ -3159,10 +3254,11 @@
       },
       "homeScore": 88,
       "awayScore": 73,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2fOPVXPuRcjC0Y-HvPNDYBGQGTKsb8L4cLKxBJwdNrl9RF6dHP3uDgg==/salta-basket-vs-bochas-cc",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:13:02.714Z"
     },
     {
       "id": "v2i_RyRCI4BrwnWNGrN3umJOmL-SjvDWSz3GGAjCIy6Rv8c0o6B8f0oQ==",
@@ -3189,10 +3285,11 @@
       },
       "homeScore": 69,
       "awayScore": 76,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2i_RyRCI4BrwnWNGrN3umJOmL-SjvDWSz3GGAjCIy6Rv8c0o6B8f0oQ==/independiente-sde-vs-mitre-posadas",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:13:04.070Z"
     },
     {
       "id": "v2h-eOkZKVbMkMtTuPbyPORArb07o0G5FOmlMOHmthfTMaaaVJLl0gGQ==",
@@ -3219,10 +3316,11 @@
       },
       "homeScore": 96,
       "awayScore": 92,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2h-eOkZKVbMkMtTuPbyPORArb07o0G5FOmlMOHmthfTMaaaVJLl0gGQ==/regatas-sn-vs-ciclista-j",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:13:05.364Z"
     },
     {
       "id": "v2ABjGwbXN7qhqhefCvebtBeJxHI3waO_VbVZBYZLVmJtnQd7_P8EI8A==",
@@ -3249,10 +3347,11 @@
       },
       "homeScore": 100,
       "awayScore": 96,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2ABjGwbXN7qhqhefCvebtBeJxHI3waO_VbVZBYZLVmJtnQd7_P8EI8A==/jujuy-basquet-vs-bochas-cc",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:13:06.746Z"
     },
     {
       "id": "v2LHM7lvyIwSXKOBaS3ArRVd5ggnaahk0cVrm8JNpb8-4AAdi01bCxIg==",
@@ -3279,10 +3378,11 @@
       },
       "homeScore": 79,
       "awayScore": 84,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2LHM7lvyIwSXKOBaS3ArRVd5ggnaahk0cVrm8JNpb8-4AAdi01bCxIg==/provincial-r-vs-quilmes-mdp",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:13:08.221Z"
     },
     {
       "id": "v2qtmwfKK6LFSXmv6BMhHwm6jz7v73_SqewNt540u_Eb8_LmbVz7jw_A==",
@@ -3309,10 +3409,11 @@
       },
       "homeScore": 83,
       "awayScore": 70,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2qtmwfKK6LFSXmv6BMhHwm6jz7v73_SqewNt540u_Eb8_LmbVz7jw_A==/riachuelo-lr-vs-mitre-posadas",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:13:09.720Z"
     },
     {
       "id": "v2OBOfHy-f-vP11xuyQHBHOggM8FsWhvjLlwiS8jJfEUo3_vrJ6qFZiA==",
@@ -3339,10 +3440,11 @@
       },
       "homeScore": 94,
       "awayScore": 93,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2OBOfHy-f-vP11xuyQHBHOggM8FsWhvjLlwiS8jJfEUo3_vrJ6qFZiA==/santa-paula-g-vs-hindu-c",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:13:11.076Z"
     },
     {
       "id": "v2AqofCIwqMmQsQvnRLFYdG5h0V71GjvUqew8LGmFj68KaU3ZOKuaEjA==",
@@ -3369,10 +3471,11 @@
       },
       "homeScore": 58,
       "awayScore": 71,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2AqofCIwqMmQsQvnRLFYdG5h0V71GjvUqew8LGmFj68KaU3ZOKuaEjA==/dep-norte-vs-centenario-vt",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:13:12.886Z"
     },
     {
       "id": "v2knF36zFbUIrJJsAaD415pa6gFI6o1egZxlxw-3wiVwdIzo2vank0WA==",
@@ -3399,10 +3502,11 @@
       },
       "homeScore": 85,
       "awayScore": 64,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2knF36zFbUIrJJsAaD415pa6gFI6o1egZxlxw-3wiVwdIzo2vank0WA==/amancay-lr-vs-mitre-posadas",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:13:14.180Z"
     },
     {
       "id": "v2p62HiKqaiaM26MBeIW2Z7MpnKlH4G34DcC_BgItQ0QkQhJU4Gyt43g==",
@@ -3429,10 +3533,11 @@
       },
       "homeScore": 88,
       "awayScore": 86,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2p62HiKqaiaM26MBeIW2Z7MpnKlH4G34DcC_BgItQ0QkQhJU4Gyt43g==/union-mdp-vs-racing-a",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:13:15.473Z"
     },
     {
       "id": "v2LRq1j1axbWXTBHmI7otQ1-AGpAyYhes2Khn3HLb4SW9bGzPQasmQ6w==",
@@ -3459,10 +3564,11 @@
       },
       "homeScore": 83,
       "awayScore": 99,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2LRq1j1axbWXTBHmI7otQ1-AGpAyYhes2Khn3HLb4SW9bGzPQasmQ6w==/union-sf-vs-hindu-c",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:13:17.001Z"
     },
     {
       "id": "v2Pjps0gHP-JogVuiFa2CLY0rLAmeoUaC3kLOPtym88jJAlxL2eW2jJA==",
@@ -3489,10 +3595,11 @@
       },
       "homeScore": 82,
       "awayScore": 68,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2Pjps0gHP-JogVuiFa2CLY0rLAmeoUaC3kLOPtym88jJAlxL2eW2jJA==/pergamino-basquet-vs-central-entrerriano",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:13:18.466Z"
     },
     {
       "id": "v2CirPs99-8JVN1q16q2HZMEQlFT5_5tp3N8_FRBxrYAgo6ny67XQMjg==",
@@ -3519,10 +3626,11 @@
       },
       "homeScore": 65,
       "awayScore": 79,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2CirPs99-8JVN1q16q2HZMEQlFT5_5tp3N8_FRBxrYAgo6ny67XQMjg==/villa-san-martin-vs-san-isidro",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:13:19.753Z"
     },
     {
       "id": "v2FCaG4fQ0SGeWpbMxOfT1TeAJRzJKECQgYebojru2uzRamW2AHaU7cA==",
@@ -3549,10 +3657,11 @@
       },
       "homeScore": 75,
       "awayScore": 71,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2FCaG4fQ0SGeWpbMxOfT1TeAJRzJKECQgYebojru2uzRamW2AHaU7cA==/barrio-parque-vs-sp-suardi",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:13:21.052Z"
     },
     {
       "id": "v2vMkseW-rYDzATh-ymoiVBgn-_hBHvAsbgL9GhUwgorLkZckdGttxRg==",
@@ -3579,10 +3688,11 @@
       },
       "homeScore": 86,
       "awayScore": 68,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2vMkseW-rYDzATh-ymoiVBgn-_hBHvAsbgL9GhUwgorLkZckdGttxRg==/river-vs-regatas-sn",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:13:22.343Z"
     },
     {
       "id": "v2o0w2MdKfMmrl11q3LRnxV5EcO2x4AL6-Rrd5xwOkJiJAxvOeBro7tg==",
@@ -3609,10 +3719,11 @@
       },
       "homeScore": 72,
       "awayScore": 81,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2o0w2MdKfMmrl11q3LRnxV5EcO2x4AL6-Rrd5xwOkJiJAxvOeBro7tg==/quilmes-mdp-vs-racing-a",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:13:23.655Z"
     },
     {
       "id": "v2BocxvcodBtFo2Pp5_cgRMzNxLww85k5HtJZQIMdlhz_g_95sV9LrhQ==",
@@ -3639,10 +3750,11 @@
       },
       "homeScore": 86,
       "awayScore": 81,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2BocxvcodBtFo2Pp5_cgRMzNxLww85k5HtJZQIMdlhz_g_95sV9LrhQ==/gimnasia-lp-vs-dep-norte",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:13:24.939Z"
     },
     {
       "id": "v22_FY225jDYQXmWtogPjG18SfIf2JN-wl3t8tpzCBPb9u1xRCFVUsLA==",
@@ -3669,10 +3781,11 @@
       },
       "homeScore": 83,
       "awayScore": 78,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v22_FY225jDYQXmWtogPjG18SfIf2JN-wl3t8tpzCBPb9u1xRCFVUsLA==/ciclista-j-vs-central-entrerriano",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:13:26.427Z"
     },
     {
       "id": "v2ZGmWLK5nWzHEznWONPo_jaAZ5eu5j4kcIqX5R70lnqyBFUDA4dh7fw==",
@@ -3729,10 +3842,11 @@
       },
       "homeScore": 79,
       "awayScore": 74,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2ppcr25C_ALPbZrQ30jOPfnntxxbbpv6lNobJSsVOyKPdXWYi2xWmCg==/barrio-jardin-t-vs-independiente-sde",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:13:28.921Z"
     },
     {
       "id": "v2ubmUQNjC51shSTZO1ax-O6UHGtgmPbT_qD9CsjCJWy4DxrLRzwWCjg==",
@@ -3759,10 +3873,11 @@
       },
       "homeScore": 83,
       "awayScore": 68,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2ubmUQNjC51shSTZO1ax-O6UHGtgmPbT_qD9CsjCJWy4DxrLRzwWCjg==/pico-fc-vs-union-mdp",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:13:30.273Z"
     },
     {
       "id": "v2u4jj0jvWtpThXPF3OjNhixyNh67HsRxn5LnCYopz-iBXOG45YIYStQ==",
@@ -3789,10 +3904,11 @@
       },
       "homeScore": 77,
       "awayScore": 81,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2u4jj0jvWtpThXPF3OjNhixyNh67HsRxn5LnCYopz-iBXOG45YIYStQ==/racing-a-vs-dep-norte",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:13:31.709Z"
     },
     {
       "id": "v2m3GSr5pufOOjaapDlmFaUJPf5V22d3SPKWDEViIwcnHFFhDR0zliTQ==",
@@ -3819,10 +3935,11 @@
       },
       "homeScore": 89,
       "awayScore": 87,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2m3GSr5pufOOjaapDlmFaUJPf5V22d3SPKWDEViIwcnHFFhDR0zliTQ==/regatas-sn-vs-provincial-r",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:13:32.980Z"
     },
     {
       "id": "v2Popt6Iw_Tx-XMMENFFZkSCHqkHVAgc86UEJ9GWL7o6RBtoy4xoGhTA==",
@@ -3849,10 +3966,11 @@
       },
       "homeScore": 59,
       "awayScore": 64,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2Popt6Iw_Tx-XMMENFFZkSCHqkHVAgc86UEJ9GWL7o6RBtoy4xoGhTA==/mitre-posadas-vs-san-isidro",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:13:34.358Z"
     },
     {
       "id": "v2CDEsc-KQMm05ZQ3uj_J_gMhyGqBQanZcO30wlJVkFo8gvt3Bj3TfiA==",
@@ -3879,10 +3997,11 @@
       },
       "homeScore": 67,
       "awayScore": 71,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2CDEsc-KQMm05ZQ3uj_J_gMhyGqBQanZcO30wlJVkFo8gvt3Bj3TfiA==/centenario-vt-vs-central-entrerriano",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:13:35.621Z"
     },
     {
       "id": "v2vodtwyGhC18tucg3AR6lnemx356VJ-Plo_TEW_b7TomIkJpm53b5aA==",
@@ -3909,10 +4028,11 @@
       },
       "homeScore": 94,
       "awayScore": 65,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2vodtwyGhC18tucg3AR6lnemx356VJ-Plo_TEW_b7TomIkJpm53b5aA==/barrio-parque-vs-riachuelo-lr",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:13:36.889Z"
     },
     {
       "id": "v2zd9I8arbvhHb3F8Vv0fldyzt5CkYGXoQpCuX4ADg0pbkpav-7Hr-Uw==",
@@ -3939,10 +4059,11 @@
       },
       "homeScore": 86,
       "awayScore": 70,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2zd9I8arbvhHb3F8Vv0fldyzt5CkYGXoQpCuX4ADg0pbkpav-7Hr-Uw==/dep-viedma-vs-gimnasia-lp",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:13:38.173Z"
     },
     {
       "id": "v2ZTwte_qPC7rFSIb8lLDxjyBF_FOdN8mwd9qDB5dnqufnkul0W1FKeg==",
@@ -3969,10 +4090,11 @@
       },
       "homeScore": 87,
       "awayScore": 72,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2ZTwte_qPC7rFSIb8lLDxjyBF_FOdN8mwd9qDB5dnqufnkul0W1FKeg==/pico-fc-vs-la-union-c",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:13:39.727Z"
     },
     {
       "id": "v2OPOCm4OkMjRc2RnNzaQiRdMgng6PrOi5wjMG8AqxzX4qhNYLODHMbA==",
@@ -3999,10 +4121,11 @@
       },
       "homeScore": 84,
       "awayScore": 89,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2OPOCm4OkMjRc2RnNzaQiRdMgng6PrOi5wjMG8AqxzX4qhNYLODHMbA==/pergamino-basquet-vs-union-mdp",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:13:41.018Z"
     },
     {
       "id": "v2C2-N5CTENdrmJ9hyRgg2t68jnhG84aFZkndUHjmNdvCLaKMsQoDMEA==",
@@ -4029,10 +4152,11 @@
       },
       "homeScore": 94,
       "awayScore": 99,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2C2-N5CTENdrmJ9hyRgg2t68jnhG84aFZkndUHjmNdvCLaKMsQoDMEA==/bochas-cc-vs-el-ceibo-sf",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:13:42.322Z"
     },
     {
       "id": "v2k6ZmLXB54IAQ2pCKdZf24rCWQbTAulxfhAdJkYvAUf-K2OzpHharTw==",
@@ -4059,10 +4183,11 @@
       },
       "homeScore": 91,
       "awayScore": 83,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2k6ZmLXB54IAQ2pCKdZf24rCWQbTAulxfhAdJkYvAUf-K2OzpHharTw==/river-vs-dep-norte",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:13:43.683Z"
     },
     {
       "id": "v28Mr91-LXTgVqgN5QtSdnteKP7ulXCjxG3X1ddiQsooPG9UxvemG1qQ==",
@@ -4089,10 +4214,11 @@
       },
       "homeScore": 80,
       "awayScore": 70,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v28Mr91-LXTgVqgN5QtSdnteKP7ulXCjxG3X1ddiQsooPG9UxvemG1qQ==/ciclista-j-vs-union-mdp",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:13:45.003Z"
     },
     {
       "id": "v2eaQNLb9KiSdnliAr-VquWIKTJkoS_52HP4Qpm2lFVLxE411KAYjKiQ==",
@@ -4119,10 +4245,11 @@
       },
       "homeScore": 96,
       "awayScore": 74,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2eaQNLb9KiSdnliAr-VquWIKTJkoS_52HP4Qpm2lFVLxE411KAYjKiQ==/hindu-c-vs-riachuelo-lr",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:13:46.304Z"
     },
     {
       "id": "v2n3aXKPoolXCLB1pY4lqhXhEK7nW8uFcRtwl4GugZBfHfifXofplOnA==",
@@ -4149,10 +4276,11 @@
       },
       "homeScore": 97,
       "awayScore": 79,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2n3aXKPoolXCLB1pY4lqhXhEK7nW8uFcRtwl4GugZBfHfifXofplOnA==/jujuy-basquet-vs-barrio-jardin-t",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:13:47.766Z"
     },
     {
       "id": "v2cNyaZQvVUP7MXm51m3xJWKEapPwMh9rXCkLR7dmZfOWKCxHWKls8ww==",
@@ -4179,10 +4307,11 @@
       },
       "homeScore": 93,
       "awayScore": 71,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2cNyaZQvVUP7MXm51m3xJWKEapPwMh9rXCkLR7dmZfOWKCxHWKls8ww==/sp-suardi-vs-santa-paula-g",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:13:49.072Z"
     },
     {
       "id": "v2czXWrVRZfiZoqLhQHqFpEHi2Ke-v5OMy5OuCZYG1i1gdPd2h4p8kmw==",
@@ -4209,10 +4338,11 @@
       },
       "homeScore": 84,
       "awayScore": 77,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2czXWrVRZfiZoqLhQHqFpEHi2Ke-v5OMy5OuCZYG1i1gdPd2h4p8kmw==/villa-mitre-bb-vs-gimnasia-lp",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:13:50.396Z"
     },
     {
       "id": "v2iMLj2BnoN_f0ARBFosG0uH_Yeg-j_P64tPMoA3m1XFFKIyk8g-FDJg==",
@@ -4239,10 +4369,11 @@
       },
       "homeScore": 73,
       "awayScore": 65,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2iMLj2BnoN_f0ARBFosG0uH_Yeg-j_P64tPMoA3m1XFFKIyk8g-FDJg==/centenario-vt-vs-la-union-c",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:13:51.701Z"
     },
     {
       "id": "v2UZcQzZks9m7wMAX1DG1muBP7frdco8Lp2fzBK6FKxAHDNgf2f3djpg==",
@@ -4269,10 +4400,11 @@
       },
       "homeScore": 88,
       "awayScore": 87,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2UZcQzZks9m7wMAX1DG1muBP7frdco8Lp2fzBK6FKxAHDNgf2f3djpg==/quilmes-mdp-vs-dep-viedma",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:13:52.994Z"
     },
     {
       "id": "v2BaMbzHbGqT-ZCHKyxQ1unpk7HO_ldyCwmTA-A_RJDN_7J_dnGr4CHA==",
@@ -4299,10 +4431,11 @@
       },
       "homeScore": 87,
       "awayScore": 67,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2BaMbzHbGqT-ZCHKyxQ1unpk7HO_ldyCwmTA-A_RJDN_7J_dnGr4CHA==/salta-basket-vs-barrio-jardin-t",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:13:54.545Z"
     },
     {
       "id": "v2CzpLLVacDH4zM2eHA5Wx22rpWBkcDxJnsngRQJM7nn8Qqn1F0KHLVg==",
@@ -4329,10 +4462,11 @@
       },
       "homeScore": 82,
       "awayScore": 61,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2CzpLLVacDH4zM2eHA5Wx22rpWBkcDxJnsngRQJM7nn8Qqn1F0KHLVg==/bochas-cc-vs-riachuelo-lr",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:13:55.821Z"
     },
     {
       "id": "v21HwKWGdCkQFeH1z5I-1IHufCFut91ICX61a7KJXzkxD2vRUieCuh9g==",
@@ -4359,10 +4493,11 @@
       },
       "homeScore": 80,
       "awayScore": 68,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v21HwKWGdCkQFeH1z5I-1IHufCFut91ICX61a7KJXzkxD2vRUieCuh9g==/ciclista-j-vs-pico-fc",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:13:57.247Z"
     },
     {
       "id": "v2J1XjKqzYuNsxSF5x5elqA1NPkD9Jme8La7yLV4NmrgwFK9o1DYOWXw==",
@@ -4389,10 +4524,11 @@
       },
       "homeScore": 69,
       "awayScore": 93,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2J1XjKqzYuNsxSF5x5elqA1NPkD9Jme8La7yLV4NmrgwFK9o1DYOWXw==/independiente-sde-vs-amancay-lr",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:13:58.609Z"
     },
     {
       "id": "v2QEFlLvZ9847519Esez4XI-tN2EmtLbNB3mNIUYEKsBgVHKcs-oWkyQ==",
@@ -4419,10 +4555,11 @@
       },
       "homeScore": 81,
       "awayScore": 79,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2QEFlLvZ9847519Esez4XI-tN2EmtLbNB3mNIUYEKsBgVHKcs-oWkyQ==/centenario-vt-vs-villa-mitre-bb",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:13:59.899Z"
     },
     {
       "id": "v2s24FWouF57OHmPaeSEua9TnuUSIMXsQRMAv4Zwdp_lE0Onbx5ClbKQ==",
@@ -4449,10 +4586,11 @@
       },
       "homeScore": 96,
       "awayScore": 102,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2s24FWouF57OHmPaeSEua9TnuUSIMXsQRMAv4Zwdp_lE0Onbx5ClbKQ==/union-mdp-vs-dep-viedma",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:14:01.389Z"
     },
     {
       "id": "v2nrG1v57tDP5aVPL9IqDdjTwclp4VKRWfY9w0KeOSAw6H0XMWWOzzBA==",
@@ -4479,10 +4617,11 @@
       },
       "homeScore": 62,
       "awayScore": 75,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2nrG1v57tDP5aVPL9IqDdjTwclp4VKRWfY9w0KeOSAw6H0XMWWOzzBA==/gimnasia-lp-vs-pico-fc",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:14:02.739Z"
     },
     {
       "id": "v2dlvBws-Fdl5Bg8cVCS6LWOPVMhEyaXLVjNC8mM0kh_iCuxLa0z4Cjw==",
@@ -4509,10 +4648,11 @@
       },
       "homeScore": 98,
       "awayScore": 69,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2dlvBws-Fdl5Bg8cVCS6LWOPVMhEyaXLVjNC8mM0kh_iCuxLa0z4Cjw==/salta-basket-vs-sp-suardi",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:14:04.234Z"
     },
     {
       "id": "v2qCfnnbQKLx2XRRvBGagRQkZbNnu3bMCYpaEZn-PlPYwhXTlD1WMXBQ==",
@@ -4539,10 +4679,11 @@
       },
       "homeScore": 91,
       "awayScore": 79,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2qCfnnbQKLx2XRRvBGagRQkZbNnu3bMCYpaEZn-PlPYwhXTlD1WMXBQ==/barrio-jardin-t-vs-amancay-lr",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:14:05.713Z"
     },
     {
       "id": "v2Y-NL0tqa4tw1zLYdwTimJluBqYTTF88H_juAr0II8YRlzbJQ5poHuw==",
@@ -4569,10 +4710,11 @@
       },
       "homeScore": 91,
       "awayScore": 68,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2Y-NL0tqa4tw1zLYdwTimJluBqYTTF88H_juAr0II8YRlzbJQ5poHuw==/union-sf-vs-villa-san-martin",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:14:07.068Z"
     },
     {
       "id": "v2CYCzoKvcwxlfjP26tvaFz26qj3MetsuNOWciBRFbLxuHWCwLLcXwfQ==",
@@ -4599,10 +4741,11 @@
       },
       "homeScore": 73,
       "awayScore": 85,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2CYCzoKvcwxlfjP26tvaFz26qj3MetsuNOWciBRFbLxuHWCwLLcXwfQ==/rocamora-vs-dep-viedma",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:14:08.390Z"
     },
     {
       "id": "v2Aeb8KTJbwPpqnAdG47Xe5dserHm-j24TyRw_962YcvB-1tUifWXk5A==",
@@ -4629,10 +4772,11 @@
       },
       "homeScore": 69,
       "awayScore": 79,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2Aeb8KTJbwPpqnAdG47Xe5dserHm-j24TyRw_962YcvB-1tUifWXk5A==/independiente-sde-vs-comunicaciones",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:14:09.733Z"
     },
     {
       "id": "v2QVmaUlpQeBf0cM1FFi2JHqvaEAkmskgNTnd833UDQSim2cYYEGyOHw==",
@@ -4659,10 +4803,11 @@
       },
       "homeScore": 82,
       "awayScore": 57,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2QVmaUlpQeBf0cM1FFi2JHqvaEAkmskgNTnd833UDQSim2cYYEGyOHw==/provincial-r-vs-villa-mitre-bb",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:14:11.546Z"
     },
     {
       "id": "v2XLhmNk0HrLesBXgMyukbvrp_kS4vXgepZoCoAoFK3zUY5AXrmkZ_VA==",
@@ -4689,10 +4834,11 @@
       },
       "homeScore": 71,
       "awayScore": 60,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2XLhmNk0HrLesBXgMyukbvrp_kS4vXgepZoCoAoFK3zUY5AXrmkZ_VA==/dep-norte-vs-villa-mitre-bb",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:14:13.003Z"
     },
     {
       "id": "v2Z_2X33PitRTLrih-3C-YlIlOFp7PZ87oXg4oedjaUzrEYr786wAc3w==",
@@ -4719,10 +4865,11 @@
       },
       "homeScore": 68,
       "awayScore": 75,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2Z_2X33PitRTLrih-3C-YlIlOFp7PZ87oXg4oedjaUzrEYr786wAc3w==/jujuy-basquet-vs-sp-suardi",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:14:14.343Z"
     },
     {
       "id": "v2mR3gs0h53gpyo7q85bAMLvp8zFgqNWJve2vxsupP4x-L-Q7YGMVVRw==",
@@ -4749,10 +4896,11 @@
       },
       "homeScore": 97,
       "awayScore": 92,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2mR3gs0h53gpyo7q85bAMLvp8zFgqNWJve2vxsupP4x-L-Q7YGMVVRw==/barrio-jardin-t-vs-barrio-parque",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:14:16.027Z"
     },
     {
       "id": "v2c8aZbiiS7pAKtViQc9bfrE9PKwYWXv2x0RIIPmH16didencHA5FgVQ==",
@@ -4779,10 +4927,11 @@
       },
       "homeScore": 75,
       "awayScore": 78,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2c8aZbiiS7pAKtViQc9bfrE9PKwYWXv2x0RIIPmH16didencHA5FgVQ==/santa-paula-g-vs-villa-san-martin",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:14:17.506Z"
     },
     {
       "id": "v2brJernzK0kh-VXKwTKe4FlhkocuE_lSeDyk5xMqDx-QKhJyic9zp_g==",
@@ -4809,10 +4958,11 @@
       },
       "homeScore": 99,
       "awayScore": 91,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2brJernzK0kh-VXKwTKe4FlhkocuE_lSeDyk5xMqDx-QKhJyic9zp_g==/central-entrerriano-vs-racing-a",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:14:18.800Z"
     },
     {
       "id": "v2WLG_Nmdd6nNzpSkymLlNUxuZa_JoEcusg-FtdXQ8VMet-TgxXXXbuw==",
@@ -4839,10 +4989,11 @@
       },
       "homeScore": 90,
       "awayScore": 97,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2WLG_Nmdd6nNzpSkymLlNUxuZa_JoEcusg-FtdXQ8VMet-TgxXXXbuw==/riachuelo-lr-vs-comunicaciones",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T00:14:20.128Z"
     },
     {
       "id": "v2uG9aeqJZgwC0CbpKRQ8goE4v0wo0OhgGDnWm4_J__iNs0uy4Su7btQ==",
@@ -16457,6 +16608,6 @@
       "source": "Liga Nacional oficial"
     }
   ],
-  "finished": 2,
-  "pending": 537
+  "finished": 153,
+  "pending": 386
 }
