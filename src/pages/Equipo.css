@@ -4447,3 +4447,60 @@
     font-size: 19px;
   }
 }
+
+
+/* Plantel móvil: dar prioridad al nombre y compactar las columnas de promedios. */
+@media (max-width: 600px) {
+  .team-page .team-roster-head,
+  .team-page .team-roster-row {
+    grid-template-columns: minmax(0, 1fr) 48px 20px 27px 27px 27px 34px 28px !important;
+    column-gap: 2px;
+    padding: 6px 4px;
+  }
+
+  .team-page .team-roster-head {
+    font-size: 7px;
+    letter-spacing: -.15px;
+  }
+
+  .team-page .team-roster-row {
+    min-height: 43px;
+    height: 43px;
+    font-size: 9px;
+  }
+
+  .team-page .team-roster-row .team-roster-name {
+    gap: 3px;
+  }
+
+  .team-page .team-roster-row .team-roster-crest {
+    flex-basis: 17px;
+    width: 17px;
+    height: 17px;
+  }
+
+  .team-page .team-roster-row .team-roster-name > span {
+    font-size: 9px;
+    letter-spacing: -.15px;
+  }
+
+  .team-page .team-roster-row .team-roster-pos {
+    max-width: 48px;
+    padding: 3px 2px;
+    font-size: 7px;
+    letter-spacing: -.2px;
+  }
+
+  .team-page .team-roster-row > span:nth-child(n+3) {
+    font-size: 8px;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media (max-width: 370px) {
+  .team-page .team-roster-head,
+  .team-page .team-roster-row {
+    grid-template-columns: minmax(0, 1fr) 43px 18px 25px 25px 25px 31px 26px !important;
+    column-gap: 1px;
+  }
+}
