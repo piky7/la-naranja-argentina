@@ -21,3 +21,16 @@ test("El pie de resultados tiene estilos independientes del popup próximo",()=>
   assert.match(footer,/text-align: right/);
   assert.match(footer,/@media \(max-width: 600px\)/);
 });
+
+
+test("El popup final respeta el viewport dinámico de Chrome móvil",()=>{
+  const homeCss=readFileSync(new URL("../src/pages/Home.css",import.meta.url),"utf8");
+  const fix=homeCss.slice(homeCss.lastIndexOf("FIX Chrome/iOS browser chrome"));
+  assert.match(fix,/height: 100dvh/);
+  assert.match(fix,/max-height: 100dvh/);
+  assert.match(fix,/align-items: stretch/);
+  assert.match(fix,/justify-content: flex-start/);
+  assert.match(fix,/overflow-y: auto/);
+  assert.match(fix,/env\(safe-area-inset-top/);
+  assert.match(fix,/env\(safe-area-inset-bottom/);
+});
