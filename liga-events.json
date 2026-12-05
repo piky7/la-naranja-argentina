@@ -1,7 +1,7 @@
 {
   "source": "Liga Nacional",
   "dateFrom": "2026-09-01",
-  "dateTo": "2027-01-03",
+  "dateTo": "2027-01-04",
   "matches": [
     {
       "date": "2026-09-28",
@@ -1564,8 +1564,8 @@
         "officialClubId": 88,
         "officialTeamId": 113373
       },
-      "homeScore": 0,
-      "awayScore": 0,
+      "homeScore": 88,
+      "awayScore": 68,
       "status": "unverified",
       "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2qwBh5lhRELhJ68L4jENX68dZw9Ctmvul79VWI9NgGz4kBqU96ZwXjA==/olimpico-lb-vs-san-lorenzo"
     },

@@ -2630,4 +2630,12 @@ export const players = [
     teamId: "racing-chivilcoy",
     number: 55,
   },
+  // Incorporaciones detectadas en planillas oficiales
+  {
+    id: "oficial-380816",
+    officialPlayerId: 380816,
+    name: "Richard Samuel Granberry Jr.",
+    teamId: "olimpico",
+    number: 32,
+  },
 ];
