@@ -3,7 +3,7 @@
   "season": "2026-2027",
   "source": "Liga Nacional oficial",
   "sourceUrl": "https://www.laliganacional.com.ar/laligaargentina/fixture?handler=ProximosPartidos&fechaInicio=2026-09-01&fechaFin=2027-06-30",
-  "importedAt": "2026-12-05T01:55:26.234Z",
+  "importedAt": "2026-12-05T01:56:09.177Z",
   "range": {
     "start": "2026-09-01",
     "end": "2027-06-30"
@@ -5080,12 +5080,13 @@
         "url": "https://www.laliganacional.com.ar/laligaargentina/equipo/1913/115314/union-sf/inicio",
         "crestUrl": "https://www.laliganacional.com.ar/escudos/1913/115314"
       },
-      "homeScore": 0,
-      "awayScore": 0,
-      "status": "scheduled",
-      "statusSource": "score_presence_only",
+      "homeScore": 111,
+      "awayScore": 106,
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2B_RZkSgiwQE9_xE1h1AK6oPxfLrZPgJaNix76ZaCCzskrP1XPeFIbw==/bochas-cc-vs-union-sf",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T01:56:08.315Z"
     },
     {
       "id": "v2Pn2WBuGE0GpE8jwu_HQu2cLBp9tojI5KXJ8qJ61qdTqz48ann56qxA==",
@@ -16610,6 +16611,6 @@
       "source": "Liga Nacional oficial"
     }
   ],
-  "finished": 155,
-  "pending": 384
+  "finished": 156,
+  "pending": 383
 }
