@@ -3,7 +3,7 @@
   "season": "2026-2027",
   "source": "Liga Nacional oficial",
   "sourceUrl": "https://www.laliganacional.com.ar/laligaargentina/fixture?handler=ProximosPartidos&fechaInicio=2026-09-01&fechaFin=2027-06-30",
-  "importedAt": "2026-12-05T01:56:09.177Z",
+  "importedAt": "2026-12-05T02:15:17.315Z",
   "range": {
     "start": "2026-09-01",
     "end": "2027-06-30"
@@ -5173,12 +5173,13 @@
         "url": "https://www.laliganacional.com.ar/laligaargentina/equipo/1435/112548/comunicaciones/inicio",
         "crestUrl": "https://www.laliganacional.com.ar/escudos/1435/112548"
       },
-      "homeScore": 0,
-      "awayScore": 0,
-      "status": "scheduled",
-      "statusSource": "score_presence_only",
+      "homeScore": 67,
+      "awayScore": 86,
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v290qhfpDyGuIStDUTYAc48IAIuUq0DbRTaXaw5ZuWwhGsqcagiF8qOg==/amancay-lr-vs-comunicaciones",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T02:15:16.143Z"
     },
     {
       "id": "v2ACOl17JUnfDR738ADOBEN7al6PBm2j2_WiUcXY24MppzHJMjaeCpKQ==",
@@ -16611,6 +16612,6 @@
       "source": "Liga Nacional oficial"
     }
   ],
-  "finished": 156,
-  "pending": 383
+  "finished": 157,
+  "pending": 382
 }
