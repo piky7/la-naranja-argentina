@@ -12174,3 +12174,56 @@
 .home-team-modal-v2.lab-team-modal .lab-team-stats-loading .lab-match-opening-spinner {
   border-top-color: #27bdd5 !important;
 }
+
+
+/* FIX Chrome/iOS browser chrome: finished-results modal must fit the
+   dynamically visible viewport and start at the top of its own scroll area.
+   The previous 100vh + vertical centering could place the modal partly
+   behind Chrome's address/footer bars. */
+@media (max-width: 600px) {
+  .match-modal-overlay.match-modal-finished-overlay {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    min-height: 0 !important;
+    max-height: 100dvh !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    display: flex !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    box-sizing: border-box !important;
+  }
+
+  .match-modal-finished-overlay > .match-modal-finished-scroll {
+    width: 100% !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    min-height: 0 !important;
+    max-height: 100dvh !important;
+    margin: 0 !important;
+    padding: max(8px, env(safe-area-inset-top, 0px)) 8px max(8px, env(safe-area-inset-bottom, 0px)) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior-y: contain;
+    -webkit-overflow-scrolling: touch;
+    box-sizing: border-box !important;
+  }
+
+  .match-modal-finished-overlay .match-modal-finished {
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    max-width: 520px !important;
+    height: auto !important;
+    max-height: none !important;
+    margin: 0 auto 8px !important;
+    overflow: visible !important;
+    transform: none !important;
+  }
+}
