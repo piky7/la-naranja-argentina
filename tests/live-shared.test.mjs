@@ -28,5 +28,7 @@ test("El estado compartido deduplica solicitudes y evita polling en segundo plan
   assert.match(store, /POLL_MS = 20_000/);
   assert.match(store, /refreshLiveSnapshot\(\{ force: true \}\)/);
   assert.match(store, /STALE_AFTER_MS = 90_000/);
-  assert.match(store, /Cache-Control/);
+  assert.match(store, /cache: "no-store"/);
+  assert.match(store, /mode: "cors"/);
+  assert.doesNotMatch(store, /headers:\s*\{/);
 });
