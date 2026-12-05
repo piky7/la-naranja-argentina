@@ -35,9 +35,12 @@ export function refreshLiveSnapshot({ force = false } = {}) {
   lastAttemptAt = Date.now();
   inFlight = (async () => {
     try {
+      // cache: "no-store" evita reutilizar respuestas HTTP sin agregar
+      // headers no safelisted que disparen un preflight CORS (OPTIONS).
+      // El Worker expone un GET público y no necesita headers personalizados.
       const response = await fetch(API, {
         cache: "no-store",
-        headers: { "Cache-Control": "no-cache" },
+        mode: "cors",
       });
       if (!response.ok) throw new Error("HTTP " + response.status);
       const data = await response.json();
