@@ -3,7 +3,7 @@
   "season": "2026-2027",
   "source": "Liga Nacional oficial",
   "sourceUrl": "https://www.laliganacional.com.ar/laligaargentina/fixture?handler=ProximosPartidos&fechaInicio=2026-09-01&fechaFin=2027-06-30",
-  "importedAt": "2026-12-04T09:00:16.286Z",
+  "importedAt": "2026-12-05T01:54:17.732Z",
   "range": {
     "start": "2026-09-01",
     "end": "2027-06-30"
@@ -5110,12 +5110,13 @@
         "url": "https://www.laliganacional.com.ar/laligaargentina/equipo/1836/112840/villa-san-martin/inicio",
         "crestUrl": "https://www.laliganacional.com.ar/escudos/1836/112840"
       },
-      "homeScore": 0,
-      "awayScore": 0,
-      "status": "scheduled",
-      "statusSource": "score_presence_only",
+      "homeScore": 76,
+      "awayScore": 75,
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2Pn2WBuGE0GpE8jwu_HQu2cLBp9tojI5KXJ8qJ61qdTqz48ann56qxA==/sp-suardi-vs-villa-san-martin",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T01:54:16.550Z"
     },
     {
       "id": "v2gW87QpBdL-Ycy70iHd5AgIL-8-4gWlNcy3NX-LNViZpCQNgkkl_zuQ==",
@@ -16608,6 +16609,6 @@
       "source": "Liga Nacional oficial"
     }
   ],
-  "finished": 153,
-  "pending": 386
+  "finished": 154,
+  "pending": 385
 }
