@@ -8,3 +8,5 @@
   Cache-Control: no-cache, no-store, must-revalidate
 /lab-boxscores/*
   Cache-Control: no-store, no-cache, must-revalidate
+/critical.css
+  Cache-Control: no-cache, no-store, must-revalidate
