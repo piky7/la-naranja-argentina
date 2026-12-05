@@ -3,7 +3,7 @@
   "season": "2026-2027",
   "source": "Liga Nacional oficial",
   "sourceUrl": "https://www.laliganacional.com.ar/laligaargentina/fixture?handler=ProximosPartidos&fechaInicio=2026-09-01&fechaFin=2027-06-30",
-  "importedAt": "2026-12-05T02:15:17.315Z",
+  "importedAt": "2026-12-05T02:16:09.583Z",
   "range": {
     "start": "2026-09-01",
     "end": "2027-06-30"
@@ -5204,12 +5204,13 @@
         "url": "https://www.laliganacional.com.ar/laligaargentina/equipo/1670/113655/barrio-parque/inicio",
         "crestUrl": "https://www.laliganacional.com.ar/escudos/1670/113655"
       },
-      "homeScore": 0,
-      "awayScore": 0,
-      "status": "scheduled",
-      "statusSource": "score_presence_only",
+      "homeScore": 79,
+      "awayScore": 84,
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2ACOl17JUnfDR738ADOBEN7al6PBm2j2_WiUcXY24MppzHJMjaeCpKQ==/salta-basket-vs-barrio-parque",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-05T02:16:08.600Z"
     },
     {
       "id": "v2XM4hz27nKB5xegFvl8D11WUCotBe6_0qiHe899KNPYEF4eVuA4Dg9Q==",
@@ -16612,6 +16613,6 @@
       "source": "Liga Nacional oficial"
     }
   ],
-  "finished": 157,
-  "pending": 382
+  "finished": 158,
+  "pending": 381
 }
