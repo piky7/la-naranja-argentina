@@ -1,7 +1,7 @@
 {
   "source": "Liga Nacional",
   "dateFrom": "2026-09-01",
-  "dateTo": "2027-01-04",
+  "dateTo": "2027-01-05",
   "matches": [
     {
       "date": "2026-09-28",
@@ -1582,8 +1582,8 @@
         "officialClubId": 1992,
         "officialTeamId": 114607
       },
-      "homeScore": 0,
-      "awayScore": 0,
+      "homeScore": 36,
+      "awayScore": 30,
       "status": "unverified",
       "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2p3ayCBhlDOmrhURyg96dZ8u4v8xFrpL1sRddWggxVruzxjv2QIDnPA==/platense-vs-racing-ch"
     },
