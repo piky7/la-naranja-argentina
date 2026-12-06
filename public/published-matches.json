@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T00:06:58.938Z",
+  "generatedAt": "2026-12-06T01:50:48.799Z",
   "matches": {
     "2026-10-08-san-lorenzo-gimnasia": {
       "status": "published",
@@ -695,6 +695,14 @@
       "awayScore": 68,
       "homeTeam": "olimpico",
       "awayTeam": "san-lorenzo",
+      "hasStats": true
+    },
+    "2026-12-05-platense-racing-chivilcoy": {
+      "status": "published",
+      "homeScore": 75,
+      "awayScore": 72,
+      "homeTeam": "platense",
+      "awayTeam": "racing-chivilcoy",
       "hasStats": true
     }
   }
