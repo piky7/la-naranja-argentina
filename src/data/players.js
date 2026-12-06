@@ -1440,6 +1440,15 @@ export const players = [
   // PLATENSE
 
 {
+  id: "charles-mitchell",
+  name: "Charles Mitchell",
+  teamId: "platense",
+  position: "Ala-pívot",
+  nationality: "Estados Unidos",
+  category: "E",
+},
+
+{
   id: "giovanni-pappalardi",
   name: "Giovanni Pappalardi",
   teamId: "platense",
