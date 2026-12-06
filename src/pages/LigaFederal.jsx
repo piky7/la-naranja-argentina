@@ -3,7 +3,9 @@ import "./LigaFederal.css";
 const zones = [
   { name: "Buenos Aires", short: "BA", color: "#e56a24", teams: ["Racing de Olavarría","Estudiantes de Olavarría","Estudiantes de La Plata","Atenas de La Plata","Somisa de San Nicolás","Belgrano de San Nicolás","Colón de Chivilcoy","Defensores Unidos de Zárate","Los Andes de Villa Ramallo","Ciudad de Campana"] },
   { name: "Entre Ríos", short: "ER", color: "#2c9b70", teams: ["Sionista","Luis Luciano","Regatas","Peñarol","Atlético Tala","Ferro de San Salvador","Urquiza","Racing","Social Federación","La Armonía"] },
-  { name: "Chaco", short: "CHA", color: "#e3a72f", teams: ["Don Bosco de Resistencia","Asociación Italiana de Charata","Hércules de Charata","Unión Progresista de Villa Ángela"] },
+  { name: "Chaco", short: "CHA", color: "#e3a72f", teams: ["Don Bosco de Resistencia","Hindú Club de Resistencia","Asociación Italiana de Charata","Hércules de Charata","Asociación Española de Charata","Unión Progresista de Villa Ángela"] },
+  { name: "Corrientes", short: "COR", color: "#5b8fc9", teams: ["San Lorenzo de Monte Caseros","San Martín de Curuzú Cuatiá"] },
+  { name: "Formosa", short: "FOR", color: "#b36bbd", teams: ["Sarmiento de Formosa"] },
   { name: "Santa Fe", short: "SF", color: "#3c82bd", teams: ["Sanjustino","Almagro de Esperanza","Gimnasia de Santa Fe","Rivadavia Juniors de Santa Fe"] },
   { name: "Córdoba", short: "CBA", color: "#7b6bc5", teams: ["Complejo Deportivo de Justiniano Posse","Banda Norte de Río Cuarto","Sportivo 9 de Julio de Río Tercero","Sparta de Villa María","Matienzo de Córdoba","Unión Central de Villa María","Unión de San Guillermo","El Tala de San Francisco"] },
   { name: "Neuquén / Río Negro", short: "PAT", color: "#2b9fa4", teams: ["Deportivo Roca","Centro Español de Plottier","Pérfora (Plaza Huincul)","Pacífico (Neuquén)"] },
@@ -78,6 +80,9 @@ const teamLogos = {
 };
 
 const pending = [
+  { name: "Corrientes", detail: "San Lorenzo de Monte Caseros y San Martín de Curuzú Cuatiá aparecen como representantes. Colón de Corrientes Capital todavía requiere confirmación definitiva.", teams: ["Colón (Corrientes)"] },
+  { name: "La Pampa", detail: "La CAB asignó cuatro plazas. All Boys, Independiente de General Pico y Ferro de Pico aparecen en el relevamiento; la participación de Estudiantes de Santa Rosa requiere confirmación.", teams: ["All Boys de Santa Rosa","Independiente de General Pico","Ferro de General Pico","Estudiantes de Santa Rosa"] },
+  { name: "Chubut", detail: "La CAB asignó tres plazas. Federación Deportiva figura como clasificado; Brown de Madryn, Gimnasia y Deportivo Madryn aparecen en la definición provincial, pero la distribución final de las plazas no está confirmada.", teams: ["Federación Deportiva","Brown de Madryn","Gimnasia y Esgrima","Deportivo Madryn"] },
   { name: "Neuquén / Río Negro", detail: "La definición del Ascenso regional enfrenta a Biguá y Unión Alem Progresista. El campeón obtiene el ascenso directo; el subcampeón disputa una promoción.", teams: ["Biguá","Unión Alem Progresista"] },
 ];
 
@@ -209,12 +214,12 @@ export default function LigaFederal() {
           </div>
         </article>
       </div>
-      <p className="federal-calendar-footnote">Información actualizada al 04/12/2026. Los resultados y clasificaciones se contrastaron con las federaciones y medios provinciales; las definiciones pendientes se indican expresamente.</p>
+      <p className="federal-calendar-footnote">Información actualizada al 06/12/2026. Los resultados y clasificaciones se contrastaron con las federaciones y medios provinciales; las definiciones pendientes se indican expresamente.</p>
     </section>
 
     <section className="federal-info">
-      <div><span>FORMATO DE CLASIFICACIÓN</span><h2>EL TORNEO FEDERAL</h2><p>La CAB informó 108 clubes confirmados distribuidos en siete conferencias. La competencia comenzará a fines de febrero y se extenderá hasta junio de 2027. Los planteles tendrán 6 mayores, 3 U21 y 3 juveniles.</p></div>
-      <div className="federal-info-note"><strong>ACTUALIZACIÓN LNA · 04/12/2026</strong><p>La cifra de 108 y el reparto regional son datos oficiales de CAB. Los nombres visibles son los clubes identificados en fuentes provinciales; no se completa con nombres no verificados la nómina de las regiones todavía incompletas.</p><small>Organismo: Confederación Argentina de Básquet (CAB).</small></div>
+      <div><span>FORMATO DE CLASIFICACIÓN</span><h2>EL TORNEO FEDERAL</h2><p>La CAB informó 108 clubes confirmados distribuidos en siete conferencias. La competencia comenzará a fines de febrero de 2027. Cada equipo podrá conformar una plantilla de 12 jugadores: 6 mayores, 3 U21 y 3 juveniles. Los campeones de los Pre-Federales clasificados tendrán bonificada la totalidad de la inscripción.</p></div>
+      <div className="federal-info-note"><strong>ACTUALIZACIÓN LNA · 06/12/2026</strong><p>La cifra de 108 y el reparto regional son datos oficiales de CAB. Los nombres visibles se separan entre representantes identificados y plazas cuya participación o asignación definitiva todavía requiere confirmación. No se completan cupos con nombres no verificados.</p><small>Organismo: Confederación Argentina de Básquet (CAB).</small></div>
     </section>
     <footer className="federal-disclaimer">Los escudos oficiales se muestran en los equipos cuyos archivos fueron incorporados; los demás identificadores son provisorios. Datos generales: CAB (02/12/2026).</footer>
   </main>;
