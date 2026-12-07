@@ -3,7 +3,7 @@
   "season": "2026-2027",
   "source": "Liga Nacional oficial",
   "sourceUrl": "https://www.laliganacional.com.ar/laligaargentina/fixture?handler=ProximosPartidos&fechaInicio=2026-09-01&fechaFin=2027-06-30",
-  "importedAt": "2026-12-07T02:01:52.604Z",
+  "importedAt": "2026-12-07T02:15:25.825Z",
   "range": {
     "start": "2026-09-01",
     "end": "2027-06-30"
@@ -5297,12 +5297,13 @@
         "url": "https://www.laliganacional.com.ar/laligaargentina/equipo/1913/115314/union-sf/inicio",
         "crestUrl": "https://www.laliganacional.com.ar/escudos/1913/115314"
       },
-      "homeScore": 0,
-      "awayScore": 0,
-      "status": "scheduled",
-      "statusSource": "score_presence_only",
+      "homeScore": 84,
+      "awayScore": 86,
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v26zjpEjRJUguRuNGl8xKUJSihOz1NDO_cqJmilN8eZiFBZI2ZAwihkA==/san-isidro-vs-union-sf",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-07T02:15:24.324Z"
     },
     {
       "id": "v2W70DdCg_yyhBFnWbH6sBcL2hWx7t0ePgq3G3_Ipupo3EwHCgUumY7Q==",
@@ -16615,6 +16616,6 @@
       "source": "Liga Nacional oficial"
     }
   ],
-  "finished": 160,
-  "pending": 379
+  "finished": 161,
+  "pending": 378
 }
