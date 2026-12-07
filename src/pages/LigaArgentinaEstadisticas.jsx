@@ -13,10 +13,10 @@ import "./LigaArgentinaEstadisticas.css";
 const number = value => Number.isFinite(Number(value)) ? Number(value) : 0;
 const fmt = value => Number(value || 0).toFixed(1).replace(".", ",");
 const formatPersonName = value => String(value || "").toLocaleLowerCase("es").replace(/(^|[\s'’\-])([a-záéíóúüñ])/gu, (_, sep, letter) => sep + letter.toLocaleUpperCase("es"));
-const teams = fixture.teams;
-const teamFor = id => teams.find(team => Number(team.teamId) === Number(id));
-const allPlayers = Object.values(rosters.teams || {}).flatMap(roster =>
-  (roster.players || []).map(player => ({
+const teams = (Array.isArray(fixture?.teams) ? fixture.teams : []).filter(team => team && team.teamId != null);
+const teamFor = id => teams.find(team => team && Number(team.teamId) === Number(id));
+const allPlayers = Object.values(rosters?.teams || {}).filter(roster => roster && typeof roster === "object").flatMap(roster =>
+  (Array.isArray(roster.players) ? roster.players : []).filter(player => player && typeof player === "object").map(player => ({
     ...player,
     team: teamFor(player.teamId),
     averages: player.averages || {},
@@ -33,7 +33,7 @@ function calculateMvpCounts() {
   const seen = new Set();
   // El resumen también conserva boxscores históricos. Contar únicamente
   // partidos finalizados del fixture de la temporada LAB actualmente publicada.
-  const currentSeasonMatches = fixture.matches.filter(match =>
+  const currentSeasonMatches = (Array.isArray(fixture?.matches) ? fixture.matches : []).filter(match => match &&
     String(match.season || fixture.season) === String(fixture.season) &&
     isLabMatchFinished(match)
   );
@@ -61,8 +61,8 @@ const teamRows = (() => {
     homeRebounds:0,homeAssists:0,homeCollectiveGames:0,
     awayRebounds:0,awayAssists:0,awayCollectiveGames:0
   }]));
-  for (const match of fixture.matches) {
-    if (!isLabMatchFinished(match)) continue;
+  for (const match of (Array.isArray(fixture?.matches) ? fixture.matches : [])) {
+    if (!match?.homeTeam?.teamId || !match?.awayTeam?.teamId || !isLabMatchFinished(match)) continue;
     const home = map.get(Number(match.homeTeam.teamId)), away = map.get(Number(match.awayTeam.teamId));
     if (!home || !away) continue;
     const hs=number(match.homeScore), as=number(match.awayScore);
@@ -72,7 +72,7 @@ const teamRows = (() => {
     away.awayPoints+=as; away.awayPointsAgainst+=hs;
     if (hs>as) {home.wins++;away.losses++;home.homeWins++;}
     else if(as>hs) {away.wins++;home.losses++;away.awayWins++;}
-    const comparison=boxscoreSummary[match.id]?.teamComparison;
+    const comparison=boxscoreSummary?.[match.id]?.teamComparison;
     if (comparison?.home && comparison?.away) {
       const hr=number(comparison.home.rebounds), ha=number(comparison.home.assists);
       const ar=number(comparison.away.rebounds), aa=number(comparison.away.assists);
@@ -165,8 +165,8 @@ function LigaArgentinaEstadisticas(){
     }),[scope,teamMetric,teamDirection]);
   const maxTeamValue=Math.max(1,...orderedTeams.map(r=>r.value||0));
   const toggleSort=key=>{if(sortBy===key)setSortDir(d=>d==="desc"?"asc":"desc");else{setSortBy(key);setSortDir("desc");}};
-  const selectedPlayerMatch=selectedPlayer ? fixture.matches.filter(game=>
-    game.status === "finished" &&
+  const selectedPlayerMatch=selectedPlayer ? (Array.isArray(fixture?.matches) ? fixture.matches : []).filter(game=>
+    game?.status === "finished" && game.homeTeam && game.awayTeam &&
     (Number(game.homeTeam.teamId)===Number(selectedPlayer.teamId)||Number(game.awayTeam.teamId)===Number(selectedPlayer.teamId))
   ).sort((x,y)=>String(y.date).localeCompare(String(x.date)))[0] : null;
   const selectedPlayerMatchContext=selectedPlayerMatch ? {...selectedPlayerMatch,homeTeam:{...selectedPlayerMatch.homeTeam,id:String(selectedPlayerMatch.homeTeam.teamId),logo:labCrest(selectedPlayerMatch.homeTeam)},awayTeam:{...selectedPlayerMatch.awayTeam,id:String(selectedPlayerMatch.awayTeam.teamId),logo:labCrest(selectedPlayerMatch.awayTeam)}} : null;
@@ -206,7 +206,7 @@ function LigaArgentinaEstadisticas(){
         <div className="team-ranking-tools"><div className="team-ranking-heading"><span className="team-ranking-eyebrow">RANKING DE EQUIPOS · 2026/27</span><h2>{teamMetrics.find(m=>m[0]===teamMetric)?.[2]}</h2><p>{fixedTeamScope?(teamMetric==="homeWins"?"Victorias acumuladas como local":"Victorias acumuladas como visitante"):scope==="overall"?"Todos los partidos":scope==="home"?"Partidos como local":"Partidos como visitante"}</p></div>
           <div className="team-ranking-controls"><label>ORDENAR<select value={teamDirection} onChange={e=>setTeamDirection(e.target.value)}><option value="best">Mejor a peor</option><option value="worst">Peor a mejor</option></select></label></div></div>
         <div className="team-ranking-list"><div className="team-ranking-listhead"><span>POS. · EQUIPO</span><span>{teamMetrics.find(m=>m[0]===teamMetric)?.[1]} / PJ</span></div>
-          {orderedTeams.map((row,i)=><div className="team-ranking-row" key={row.team.teamId} style={{"--ranking-team-color":labMatchColor(row.team)}}><span className="team-ranking-position">{i+1}.</span><img className="team-ranking-logo" src={labCrest(row.team)} alt=""/><span className="team-ranking-name">{row.team.name}<small>{teamGamesForMetric(row)} PJ</small></span><span className="team-ranking-track"><span style={{width:`${row.value==null?0:Math.max(4,100*row.value/maxTeamValue)}%`}}/></span><strong className="team-ranking-value">{row.value==null?"—":fmt(row.value)}</strong></div>)}
+          {orderedTeams.map((row,i)=><div className="team-ranking-row" key={row.team?.teamId} style={{"--ranking-team-color":labMatchColor(row.team)}}><span className="team-ranking-position">{i+1}.</span><img className="team-ranking-logo" src={labCrest(row.team)} alt=""/><span className="team-ranking-name">{row.team?.name || "Equipo sin identificar"}<small>{teamGamesForMetric(row)} PJ</small></span><span className="team-ranking-track"><span style={{width:`${row.value==null?0:Math.max(4,100*row.value/maxTeamValue)}%`}}/></span><strong className="team-ranking-value">{row.value==null?"—":fmt(row.value)}</strong></div>)}
         </div><p className="team-ranking-note">Puntos y victorias se calculan con resultados finales. Rebotes y asistencias utilizan únicamente partidos con comparativa colectiva oficial.</p>
       </div>}
 
@@ -224,7 +224,7 @@ function LigaArgentinaEstadisticas(){
         <p className="triple-note">El MVP se calcula por mayor valoración individual en cada boxscore oficial. En caso de empate, todos los jugadores empatados reciben una distinción.</p>
       </section>}
     </section>
-    {selectedPlayer && selectedPlayerMatchContext && <LabPlayerModal player={selectedPlayer} match={selectedPlayerMatchContext} team={{...selectedPlayer.team,id:String(selectedPlayer.teamId),logo:labCrest(selectedPlayer.team)}} initialTab="season" onClose={()=>setSelectedPlayer(null)}/>}
+    {selectedPlayer && selectedPlayer.team && selectedPlayerMatchContext && <LabPlayerModal player={selectedPlayer} match={selectedPlayerMatchContext} team={{...selectedPlayer.team,id:String(selectedPlayer.teamId),logo:labCrest(selectedPlayer.team)}} initialTab="season" onClose={()=>setSelectedPlayer(null)}/>}
   </main>;
 }
 export default LigaArgentinaEstadisticas;
