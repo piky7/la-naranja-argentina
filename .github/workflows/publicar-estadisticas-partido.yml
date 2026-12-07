@@ -111,7 +111,17 @@ jobs:
             node --check cloudflare-live-oficial/worker.js
             npm run build
 
-            git add src/data/players.js src/data/matchStats.js src/data/matchResults.js public/published-matches.json data/lab/labSchedule.json data/lab/labBoxscores.json data/lab/labRosters.json data/lab/labBoxscoreSummary.json public/lab-boxscores liga-history.json
+            # Archivos compartidos por ambas competencias.
+            git add src/data/players.js src/data/matchStats.js src/data/matchResults.js public/published-matches.json
+
+            if [ "$COMPETITION" = "LAB" ]; then
+              # El resumen se genera localmente y está excluido por .gitignore;
+              # forzar su inclusión para publicar estadísticas colectivas y MVP.
+              git add data/lab/labSchedule.json data/lab/labBoxscores.json data/lab/labRosters.json public/lab-boxscores
+              git add -f data/lab/labBoxscoreSummary.json
+            else
+              git add liga-history.json
+            fi
             if git diff --cached --quiet; then
               echo "Los datos ya estaban publicados; ejecución idempotente."
               exit 0
