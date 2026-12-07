@@ -50,6 +50,9 @@ jobs:
               node scripts/sync-lab-boxscores.cjs --match="$MATCH_ID"
               node scripts/publish-lab-results.cjs
               node scripts/build-lab-rosters.cjs
+              # Regenerar el resumen compacto consumido por la pantalla de estadísticas
+              # (incluye comparativas colectivas y MVP) en cada publicación puntual.
+              node scripts/build-lab-boxscore-summary.cjs
               node --input-type=module -e '
                 import fs from "node:fs";
                 const fixture=JSON.parse(fs.readFileSync("data/lab/labSchedule.json","utf8"));
@@ -108,7 +111,7 @@ jobs:
             node --check cloudflare-live-oficial/worker.js
             npm run build
 
-            git add src/data/players.js src/data/matchStats.js src/data/matchResults.js public/published-matches.json data/lab/labSchedule.json data/lab/labBoxscores.json data/lab/labRosters.json liga-history.json
+            git add src/data/players.js src/data/matchStats.js src/data/matchResults.js public/published-matches.json data/lab/labSchedule.json data/lab/labBoxscores.json data/lab/labRosters.json data/lab/labBoxscoreSummary.json public/lab-boxscores liga-history.json
             if git diff --cached --quiet; then
               echo "Los datos ya estaban publicados; ejecución idempotente."
               exit 0
