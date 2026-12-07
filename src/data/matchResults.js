@@ -1282,5 +1282,21 @@ export const matchResults = {
       "type": "official-final-status",
       "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2p3ayCBhlDOmrhURyg96dZ8u4v8xFrpL1sRddWggxVruzxjv2QIDnPA==/platense-vs-racing-ch"
     }
+  },
+  "2026-12-06-quimsa-san-lorenzo": {
+    "status": "finished",
+    "homeScore": 84,
+    "awayScore": 65,
+    "time": "21:00",
+    "homeTeam": "quimsa",
+    "awayTeam": "san-lorenzo",
+    "venue": null,
+    "tv": [],
+    "source": "Liga Nacional",
+    "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v22bQrDwJ1KEg25AlnagjXL62W_1w1I7A72IQHJ3KUacMte8Gz7j2zOA==/quimsa-vs-san-lorenzo",
+    "finalEvidence": {
+      "type": "official-final-status",
+      "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v22bQrDwJ1KEg25AlnagjXL62W_1w1I7A72IQHJ3KUacMte8Gz7j2zOA==/quimsa-vs-san-lorenzo"
+    }
   }
 };

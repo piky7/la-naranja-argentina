@@ -3,7 +3,7 @@
   "season": "2026-2027",
   "source": "Liga Nacional oficial",
   "sourceUrl": "https://www.laliganacional.com.ar/laligaargentina/fixture?handler=ProximosPartidos&fechaInicio=2026-09-01&fechaFin=2027-06-30",
-  "importedAt": "2026-12-07T01:55:19.155Z",
+  "importedAt": "2026-12-07T02:01:52.604Z",
   "range": {
     "start": "2026-09-01",
     "end": "2027-06-30"
@@ -5235,12 +5235,13 @@
         "url": "https://www.laliganacional.com.ar/laligaargentina/equipo/2254/114918/pergamino-basquet/inicio",
         "crestUrl": "https://www.laliganacional.com.ar/escudos/2254/114918"
       },
-      "homeScore": 37,
-      "awayScore": 22,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "homeScore": 87,
+      "awayScore": 79,
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2Zh6bUm7gGWIRYPkc_MnISvZWZFXlJgzuwhjsqyIcTsZ2iCiLB-RLQg==/regatas-sn-vs-pergamino-basquet",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-07T02:01:51.383Z"
     },
     {
       "id": "v2TAgG5NrqoIcnKPcj5JB0H-hNg71YLcOylURjTVIUY_nDWkVqnw2U0Q==",
@@ -16614,6 +16615,6 @@
       "source": "Liga Nacional oficial"
     }
   ],
-  "finished": 159,
-  "pending": 380
+  "finished": 160,
+  "pending": 379
 }
