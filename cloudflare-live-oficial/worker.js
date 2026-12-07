@@ -954,6 +954,19 @@ async function generarLiveLab(fecha, anteriores, env) {
       if (anterior) results.push({ ...anterior, eventId: "LAB:" + id, matchId: id, officialUrl: match.officialUrl, isStale: true });
     }
   }
+  // No perder un encuentro que ya estaba en seguimiento si el fixture oficial
+  // lo omite temporalmente (respuesta incompleta, reprogramación o caché atrasada).
+  // Se conserva el último estado conocido marcado como stale hasta recuperarlo.
+  const includedIds = new Set(results.map(item => String(item.matchId || item.eventId || "").replace(/^LAB:/, "")));
+  const includedTeams = new Set(results.map(item => String(item.homeTeam) + "|" + String(item.awayTeam)));
+  for (const previous of previousMatches) {
+    const previousId = String(previous.matchId || previous.eventId || "").replace(/^LAB:/, "");
+    const previousTeams = String(previous.homeTeam) + "|" + String(previous.awayTeam);
+    if (previous.status !== "live" && previous.isLive !== true && previous.status !== "finished") continue;
+    if (includedIds.has(previousId) || includedTeams.has(previousTeams)) continue;
+    results.push({ ...previous, isStale: previous.status === "finished" ? false : true });
+    console.warn("LAB: se conserva partido en seguimiento ausente del fixture", previousId || previousTeams);
+  }
   return results;
 }
 
