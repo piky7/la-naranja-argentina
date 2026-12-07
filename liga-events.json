@@ -1,7 +1,7 @@
 {
   "source": "Liga Nacional",
   "dateFrom": "2026-09-01",
-  "dateTo": "2027-01-05",
+  "dateTo": "2027-01-06",
   "matches": [
     {
       "date": "2026-09-28",
@@ -1600,8 +1600,8 @@
         "officialClubId": 88,
         "officialTeamId": 113373
       },
-      "homeScore": 0,
-      "awayScore": 0,
+      "homeScore": 12,
+      "awayScore": 5,
       "status": "unverified",
       "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v22bQrDwJ1KEg25AlnagjXL62W_1w1I7A72IQHJ3KUacMte8Gz7j2zOA==/quimsa-vs-san-lorenzo"
     },
