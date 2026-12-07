@@ -1,0 +1,108 @@
+name: Republicar partidos pendientes (LAB + LNB)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/republicar-partidos-pendientes.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: lna-republicacion-pendientes
+  cancel-in-progress: false
+
+jobs:
+  republicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Instalar dependencias
+        run: npm ci
+      - name: Recuperar y publicar Regatas (SN) vs Pergamino (LAB)
+        env:
+          MATCH_ID: v2Zh6bUm7gGWIRYPkc_MnISvZWZFXlJgzuwhjsqyIcTsZ2iCiLB-RLQg==
+        run: |
+          set -euo pipefail
+          node scripts/sync-lab-boxscores.cjs --match="$MATCH_ID"
+          node scripts/publish-lab-results.cjs
+          node scripts/build-lab-rosters.cjs
+          node scripts/build-lab-boxscore-summary.cjs
+          node --input-type=module -e '
+            import fs from "node:fs";
+            const fixture=JSON.parse(fs.readFileSync("data/lab/labSchedule.json","utf8"));
+            const boxes=JSON.parse(fs.readFileSync("data/lab/labBoxscores.json","utf8"));
+            const match=fixture.matches.find(item=>item.id===process.env.MATCH_ID);
+            const box=boxes[process.env.MATCH_ID];
+            if (!match || !box || box.status!=="finished" || !box.players?.length ||
+                !box.teamComparison?.home || !box.teamComparison?.away ||
+                Number(match.homeScore)!==Number(box.homeScore) ||
+                Number(match.awayScore)!==Number(box.awayScore)) {
+              throw new Error("El boxscore de Regatas no superó la validación de integridad.");
+            }
+          '
+      - name: Recuperar y publicar Quimsa vs San Lorenzo (LNB)
+        env:
+          OFFICIAL_MATCH_URL: https://www.laliganacional.com.ar/laliga/partido/v2T_4NO8Fg-fMb8_Iiry96BkKdxjlxsDEV00uUxpQ3pUvQhinudwHfCg==/quimsa-vs-san-lorenzo
+        run: |
+          set -euo pipefail
+          export OFFICIAL_MATCH_URL="$(node -e '
+            const fs = require("node:fs");
+            const requested = process.env.OFFICIAL_MATCH_URL;
+            const matches = JSON.parse(fs.readFileSync("liga-events.json", "utf8")).matches || [];
+            const slug = value => {
+              try { return new URL(value).pathname.split("/").filter(Boolean).at(-1)?.toLowerCase() || ""; }
+              catch { return ""; }
+            };
+            const exact = matches.filter(match => match.officialUrl === requested);
+            const candidates = exact.length === 1 ? exact : matches.filter(match => slug(match.officialUrl) === slug(requested));
+            if (candidates.length !== 1) {
+              console.error("No se pudo resolver de forma única el partido solicitado.");
+              console.error("URL recibida:", requested, "coincidencias:", candidates.length);
+              process.exit(1);
+            }
+            process.stdout.write(candidates[0].officialUrl);
+          ')"
+          echo "URL oficial vigente resuelta: $OFFICIAL_MATCH_URL"
+          OFFICIAL_SYNC_MODE=full OFFICIAL_MATCH_URL="$OFFICIAL_MATCH_URL" node sync-liga-history.cjs
+          node scripts/sync-official-roster.cjs
+          node scripts/check-player-roster.mjs
+          node sync-official-stats-preview.cjs
+          node publish-official-stats.cjs
+          node --input-type=module -e '
+            const {matchPlayerStats}=await import("./src/data/matchStats.js?verify-publish");
+            const record=Object.values(matchPlayerStats).find(item=>item?.officialUrl===process.env.OFFICIAL_MATCH_URL);
+            if (!record || !Array.isArray(record[record.homeTeam]) || !record[record.homeTeam].length ||
+                !Array.isArray(record[record.awayTeam]) || !record[record.awayTeam].length) {
+              throw new Error("La planilla Quimsa-San Lorenzo no quedó publicada con estadísticas de ambos equipos.");
+            }
+          '
+      - name: Validar build y publicar ambos partidos
+        run: |
+          set -euo pipefail
+          node --check cloudflare-live-oficial/worker.js
+          npm run build
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/players.js src/data/matchStats.js src/data/matchResults.js public/published-matches.json
+          git add data/lab/labSchedule.json data/lab/labBoxscores.json data/lab/labRosters.json public/lab-boxscores
+          git add -f data/lab/labBoxscoreSummary.json
+          git add liga-history.json
+          if git diff --cached --quiet; then
+            echo "::error::No hay cambios para publicar; revisar la extracción de ambos partidos."
+            exit 1
+          fi
+          git commit -m "Republicar estadísticas pendientes de LAB y LNB"
+          git push origin HEAD:main
+          echo "Ambos partidos quedaron publicados en main."
