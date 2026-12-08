@@ -1298,5 +1298,21 @@ export const matchResults = {
       "type": "official-final-status",
       "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v22bQrDwJ1KEg25AlnagjXL62W_1w1I7A72IQHJ3KUacMte8Gz7j2zOA==/quimsa-vs-san-lorenzo"
     }
+  },
+  "2026-12-07-san-martin-atenas": {
+    "status": "finished",
+    "homeScore": 66,
+    "awayScore": 98,
+    "time": "21:00",
+    "homeTeam": "san-martin",
+    "awayTeam": "atenas",
+    "venue": null,
+    "tv": [],
+    "source": "Liga Nacional",
+    "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2eNlKVj8NT-EBdolQh32e5FvtWjPrBDGd2ekgLaWRFQNv7vFM_zz5gQ==/san-martin-c-vs-atenas-c",
+    "finalEvidence": {
+      "type": "official-final-status",
+      "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2eNlKVj8NT-EBdolQh32e5FvtWjPrBDGd2ekgLaWRFQNv7vFM_zz5gQ==/san-martin-c-vs-atenas-c"
+    }
   }
 };
