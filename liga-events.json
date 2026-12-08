@@ -1618,8 +1618,8 @@
         "officialClubId": 1498,
         "officialTeamId": 112793
       },
-      "homeScore": 30,
-      "awayScore": 51,
+      "homeScore": 66,
+      "awayScore": 98,
       "status": "unverified",
       "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2eNlKVj8NT-EBdolQh32e5FvtWjPrBDGd2ekgLaWRFQNv7vFM_zz5gQ==/san-martin-c-vs-atenas-c"
     },
@@ -1843,24 +1843,6 @@
       "date": "2026-12-16",
       "time": "21:30",
       "home": {
-        "name": "SAN MARTÍN (C)",
-        "officialClubId": 1426,
-        "officialTeamId": 113546
-      },
-      "away": {
-        "name": "INDEPENDIENTE (O)",
-        "officialClubId": 2025,
-        "officialTeamId": 114628
-      },
-      "homeScore": 0,
-      "awayScore": 0,
-      "status": "unverified",
-      "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2bvkhY7NbaMCttdbOcHQ3NfHJnivv_lCkQWqco6zW-vPlSPYNgBVwTg==/san-martin-c-vs-independiente-o"
-    },
-    {
-      "date": "2026-12-16",
-      "time": "21:30",
-      "home": {
         "name": "LA UNION FSA",
         "officialClubId": 1541,
         "officialTeamId": 114763
@@ -1874,6 +1856,24 @@
       "awayScore": 0,
       "status": "unverified",
       "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2KLVqZyVN_a_w4blRlZjk2Y4Y15JnsGv73ypaSt1mVQzYQGBQBW5jDQ==/la-union-fsa-vs-quimsa"
+    },
+    {
+      "date": "2026-12-16",
+      "time": "21:30",
+      "home": {
+        "name": "SAN MARTÍN (C)",
+        "officialClubId": 1426,
+        "officialTeamId": 113546
+      },
+      "away": {
+        "name": "INDEPENDIENTE (O)",
+        "officialClubId": 2025,
+        "officialTeamId": 114628
+      },
+      "homeScore": 0,
+      "awayScore": 0,
+      "status": "unverified",
+      "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2bvkhY7NbaMCttdbOcHQ3NfHJnivv_lCkQWqco6zW-vPlSPYNgBVwTg==/san-martin-c-vs-independiente-o"
     },
     {
       "date": "2026-12-16",
