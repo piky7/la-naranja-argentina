@@ -1,7 +1,7 @@
 {
   "source": "Liga Nacional",
   "dateFrom": "2026-09-01",
-  "dateTo": "2027-01-06",
+  "dateTo": "2027-01-07",
   "matches": [
     {
       "date": "2026-09-28",
@@ -1618,8 +1618,8 @@
         "officialClubId": 1498,
         "officialTeamId": 112793
       },
-      "homeScore": 0,
-      "awayScore": 0,
+      "homeScore": 5,
+      "awayScore": 11,
       "status": "unverified",
       "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2eNlKVj8NT-EBdolQh32e5FvtWjPrBDGd2ekgLaWRFQNv7vFM_zz5gQ==/san-martin-c-vs-atenas-c"
     },

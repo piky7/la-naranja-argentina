@@ -1,7 +1,7 @@
 {
   "source": "Planillas oficiales de partidos importadas en LNA",
-  "generatedAt": "2026-12-07T18:06:03.690Z",
-  "boxscoresCount": 6415,
+  "generatedAt": "2026-12-08T00:06:24.385Z",
+  "boxscoresCount": 6419,
   "teams": {
     "112530": {
       "teamId": 112530,
@@ -103,7 +103,7 @@
           "lastSeen": "2026-12-06",
           "games": [
             {
-              "matchId": "v2JTcm-kseAJx39V7-86zcx05OlI_ALAGaJJn3zcoSXQB0a-pJDD9_1w==",
+              "matchId": "v2A1A0W4C60P-fq-FPGMR-N3R2nku9wOOlEdlOKV5lcTZ9tCH3iqUuiw==",
               "date": "2026-12-06",
               "minutes": "20:21",
               "points": 14
@@ -168,7 +168,7 @@
           "lastSeen": "2026-12-06",
           "games": [
             {
-              "matchId": "v2JTcm-kseAJx39V7-86zcx05OlI_ALAGaJJn3zcoSXQB0a-pJDD9_1w==",
+              "matchId": "v2A1A0W4C60P-fq-FPGMR-N3R2nku9wOOlEdlOKV5lcTZ9tCH3iqUuiw==",
               "date": "2026-12-06",
               "minutes": "24:52",
               "points": 12
@@ -233,7 +233,7 @@
           "lastSeen": "2026-12-06",
           "games": [
             {
-              "matchId": "v2JTcm-kseAJx39V7-86zcx05OlI_ALAGaJJn3zcoSXQB0a-pJDD9_1w==",
+              "matchId": "v2A1A0W4C60P-fq-FPGMR-N3R2nku9wOOlEdlOKV5lcTZ9tCH3iqUuiw==",
               "date": "2026-12-06",
               "minutes": "24:04",
               "points": 12
@@ -298,7 +298,7 @@
           "lastSeen": "2026-12-06",
           "games": [
             {
-              "matchId": "v2JTcm-kseAJx39V7-86zcx05OlI_ALAGaJJn3zcoSXQB0a-pJDD9_1w==",
+              "matchId": "v2A1A0W4C60P-fq-FPGMR-N3R2nku9wOOlEdlOKV5lcTZ9tCH3iqUuiw==",
               "date": "2026-12-06",
               "minutes": "17:60",
               "points": 10
@@ -363,7 +363,7 @@
           "lastSeen": "2026-12-06",
           "games": [
             {
-              "matchId": "v2JTcm-kseAJx39V7-86zcx05OlI_ALAGaJJn3zcoSXQB0a-pJDD9_1w==",
+              "matchId": "v2A1A0W4C60P-fq-FPGMR-N3R2nku9wOOlEdlOKV5lcTZ9tCH3iqUuiw==",
               "date": "2026-12-06",
               "minutes": "33:44",
               "points": 10
@@ -428,7 +428,7 @@
           "lastSeen": "2026-12-06",
           "games": [
             {
-              "matchId": "v2JTcm-kseAJx39V7-86zcx05OlI_ALAGaJJn3zcoSXQB0a-pJDD9_1w==",
+              "matchId": "v2A1A0W4C60P-fq-FPGMR-N3R2nku9wOOlEdlOKV5lcTZ9tCH3iqUuiw==",
               "date": "2026-12-06",
               "minutes": "27:26",
               "points": 9
@@ -493,7 +493,7 @@
           "lastSeen": "2026-12-06",
           "games": [
             {
-              "matchId": "v2JTcm-kseAJx39V7-86zcx05OlI_ALAGaJJn3zcoSXQB0a-pJDD9_1w==",
+              "matchId": "v2A1A0W4C60P-fq-FPGMR-N3R2nku9wOOlEdlOKV5lcTZ9tCH3iqUuiw==",
               "date": "2026-12-06",
               "minutes": "25:57",
               "points": 7
@@ -558,7 +558,7 @@
           "lastSeen": "2026-12-06",
           "games": [
             {
-              "matchId": "v2JTcm-kseAJx39V7-86zcx05OlI_ALAGaJJn3zcoSXQB0a-pJDD9_1w==",
+              "matchId": "v2A1A0W4C60P-fq-FPGMR-N3R2nku9wOOlEdlOKV5lcTZ9tCH3iqUuiw==",
               "date": "2026-12-06",
               "minutes": "04:21",
               "points": 3
@@ -623,7 +623,7 @@
           "lastSeen": "2026-12-06",
           "games": [
             {
-              "matchId": "v2JTcm-kseAJx39V7-86zcx05OlI_ALAGaJJn3zcoSXQB0a-pJDD9_1w==",
+              "matchId": "v2A1A0W4C60P-fq-FPGMR-N3R2nku9wOOlEdlOKV5lcTZ9tCH3iqUuiw==",
               "date": "2026-12-06",
               "minutes": "21:15",
               "points": 0
@@ -688,7 +688,7 @@
           "lastSeen": "2026-12-06",
           "games": [
             {
-              "matchId": "v2JTcm-kseAJx39V7-86zcx05OlI_ALAGaJJn3zcoSXQB0a-pJDD9_1w==",
+              "matchId": "v2A1A0W4C60P-fq-FPGMR-N3R2nku9wOOlEdlOKV5lcTZ9tCH3iqUuiw==",
               "date": "2026-12-06",
               "minutes": "00:00",
               "points": 0
@@ -753,7 +753,7 @@
           "lastSeen": "2026-12-06",
           "games": [
             {
-              "matchId": "v2JTcm-kseAJx39V7-86zcx05OlI_ALAGaJJn3zcoSXQB0a-pJDD9_1w==",
+              "matchId": "v2A1A0W4C60P-fq-FPGMR-N3R2nku9wOOlEdlOKV5lcTZ9tCH3iqUuiw==",
               "date": "2026-12-06",
               "minutes": "00:00",
               "points": 0
@@ -818,7 +818,7 @@
           "lastSeen": "2026-12-06",
           "games": [
             {
-              "matchId": "v2JTcm-kseAJx39V7-86zcx05OlI_ALAGaJJn3zcoSXQB0a-pJDD9_1w==",
+              "matchId": "v2A1A0W4C60P-fq-FPGMR-N3R2nku9wOOlEdlOKV5lcTZ9tCH3iqUuiw==",
               "date": "2026-12-06",
               "minutes": "00:00",
               "points": 0
@@ -929,7 +929,7 @@
           "lastSeen": "2026-12-06",
           "games": [
             {
-              "matchId": "v2JTcm-kseAJx39V7-86zcx05OlI_ALAGaJJn3zcoSXQB0a-pJDD9_1w==",
+              "matchId": "v2A1A0W4C60P-fq-FPGMR-N3R2nku9wOOlEdlOKV5lcTZ9tCH3iqUuiw==",
               "date": "2026-12-06",
               "minutes": "25:10",
               "points": 18
@@ -994,7 +994,7 @@
           "lastSeen": "2026-12-06",
           "games": [
             {
-              "matchId": "v2JTcm-kseAJx39V7-86zcx05OlI_ALAGaJJn3zcoSXQB0a-pJDD9_1w==",
+              "matchId": "v2A1A0W4C60P-fq-FPGMR-N3R2nku9wOOlEdlOKV5lcTZ9tCH3iqUuiw==",
               "date": "2026-12-06",
               "minutes": "22:42",
               "points": 18
@@ -1059,7 +1059,7 @@
           "lastSeen": "2026-12-06",
           "games": [
             {
-              "matchId": "v2JTcm-kseAJx39V7-86zcx05OlI_ALAGaJJn3zcoSXQB0a-pJDD9_1w==",
+              "matchId": "v2A1A0W4C60P-fq-FPGMR-N3R2nku9wOOlEdlOKV5lcTZ9tCH3iqUuiw==",
               "date": "2026-12-06",
               "minutes": "24:37",
               "points": 9
@@ -1124,7 +1124,7 @@
           "lastSeen": "2026-12-06",
           "games": [
             {
-              "matchId": "v2JTcm-kseAJx39V7-86zcx05OlI_ALAGaJJn3zcoSXQB0a-pJDD9_1w==",
+              "matchId": "v2A1A0W4C60P-fq-FPGMR-N3R2nku9wOOlEdlOKV5lcTZ9tCH3iqUuiw==",
               "date": "2026-12-06",
               "minutes": "32:30",
               "points": 6
@@ -1189,7 +1189,7 @@
           "lastSeen": "2026-12-06",
           "games": [
             {
-              "matchId": "v2JTcm-kseAJx39V7-86zcx05OlI_ALAGaJJn3zcoSXQB0a-pJDD9_1w==",
+              "matchId": "v2A1A0W4C60P-fq-FPGMR-N3R2nku9wOOlEdlOKV5lcTZ9tCH3iqUuiw==",
               "date": "2026-12-06",
               "minutes": "34:48",
               "points": 5
@@ -1254,7 +1254,7 @@
           "lastSeen": "2026-12-06",
           "games": [
             {
-              "matchId": "v2JTcm-kseAJx39V7-86zcx05OlI_ALAGaJJn3zcoSXQB0a-pJDD9_1w==",
+              "matchId": "v2A1A0W4C60P-fq-FPGMR-N3R2nku9wOOlEdlOKV5lcTZ9tCH3iqUuiw==",
               "date": "2026-12-06",
               "minutes": "24:16",
               "points": 4
@@ -1319,7 +1319,7 @@
           "lastSeen": "2026-12-06",
           "games": [
             {
-              "matchId": "v2JTcm-kseAJx39V7-86zcx05OlI_ALAGaJJn3zcoSXQB0a-pJDD9_1w==",
+              "matchId": "v2A1A0W4C60P-fq-FPGMR-N3R2nku9wOOlEdlOKV5lcTZ9tCH3iqUuiw==",
               "date": "2026-12-06",
               "minutes": "11:27",
               "points": 4
@@ -1384,7 +1384,7 @@
           "lastSeen": "2026-12-06",
           "games": [
             {
-              "matchId": "v2JTcm-kseAJx39V7-86zcx05OlI_ALAGaJJn3zcoSXQB0a-pJDD9_1w==",
+              "matchId": "v2A1A0W4C60P-fq-FPGMR-N3R2nku9wOOlEdlOKV5lcTZ9tCH3iqUuiw==",
               "date": "2026-12-06",
               "minutes": "11:26",
               "points": 3
@@ -1449,7 +1449,7 @@
           "lastSeen": "2026-12-06",
           "games": [
             {
-              "matchId": "v2JTcm-kseAJx39V7-86zcx05OlI_ALAGaJJn3zcoSXQB0a-pJDD9_1w==",
+              "matchId": "v2A1A0W4C60P-fq-FPGMR-N3R2nku9wOOlEdlOKV5lcTZ9tCH3iqUuiw==",
               "date": "2026-12-06",
               "minutes": "13:04",
               "points": 2
@@ -1514,7 +1514,7 @@
           "lastSeen": "2026-12-06",
           "games": [
             {
-              "matchId": "v2JTcm-kseAJx39V7-86zcx05OlI_ALAGaJJn3zcoSXQB0a-pJDD9_1w==",
+              "matchId": "v2A1A0W4C60P-fq-FPGMR-N3R2nku9wOOlEdlOKV5lcTZ9tCH3iqUuiw==",
               "date": "2026-12-06",
               "minutes": "00:00",
               "points": 0
@@ -1579,7 +1579,7 @@
           "lastSeen": "2026-12-06",
           "games": [
             {
-              "matchId": "v2JTcm-kseAJx39V7-86zcx05OlI_ALAGaJJn3zcoSXQB0a-pJDD9_1w==",
+              "matchId": "v2A1A0W4C60P-fq-FPGMR-N3R2nku9wOOlEdlOKV5lcTZ9tCH3iqUuiw==",
               "date": "2026-12-06",
               "minutes": "00:00",
               "points": 0
@@ -1672,7 +1672,7 @@
           "lastSeen": "2026-12-06",
           "games": [
             {
-              "matchId": "v20E0SKFOuG46zJO9WSOMSZkTNXqet6oobK4kf5O39XChIIlQRF1p_Tg==",
+              "matchId": "v2gGGlTmgHZTWQWtxYQ5lNtK0B29_y_B6Ke32Cecr7HjOh_x5UR61fAw==",
               "date": "2026-12-06",
               "minutes": "22:39",
               "points": 18
@@ -1737,7 +1737,7 @@
           "lastSeen": "2026-12-06",
           "games": [
             {
-              "matchId": "v20E0SKFOuG46zJO9WSOMSZkTNXqet6oobK4kf5O39XChIIlQRF1p_Tg==",
+              "matchId": "v2gGGlTmgHZTWQWtxYQ5lNtK0B29_y_B6Ke32Cecr7HjOh_x5UR61fAw==",
               "date": "2026-12-06",
               "minutes": "24:06",
               "points": 14
@@ -1802,7 +1802,7 @@
           "lastSeen": "2026-12-06",
           "games": [
             {
-              "matchId": "v20E0SKFOuG46zJO9WSOMSZkTNXqet6oobK4kf5O39XChIIlQRF1p_Tg==",
+              "matchId": "v2gGGlTmgHZTWQWtxYQ5lNtK0B29_y_B6Ke32Cecr7HjOh_x5UR61fAw==",
               "date": "2026-12-06",
               "minutes": "27:47",
               "points": 13
@@ -1867,7 +1867,7 @@
           "lastSeen": "2026-12-06",
           "games": [
             {
-              "matchId": "v20E0SKFOuG46zJO9WSOMSZkTNXqet6oobK4kf5O39XChIIlQRF1p_Tg==",
+              "matchId": "v2gGGlTmgHZTWQWtxYQ5lNtK0B29_y_B6Ke32Cecr7HjOh_x5UR61fAw==",
               "date": "2026-12-06",
               "minutes": "15:36",
               "points": 11
@@ -1932,7 +1932,7 @@
           "lastSeen": "2026-12-06",
           "games": [
             {
-              "matchId": "v20E0SKFOuG46zJO9WSOMSZkTNXqet6oobK4kf5O39XChIIlQRF1p_Tg==",
+              "matchId": "v2gGGlTmgHZTWQWtxYQ5lNtK0B29_y_B6Ke32Cecr7HjOh_x5UR61fAw==",
               "date": "2026-12-06",
               "minutes": "16:10",
               "points": 9
@@ -1997,7 +1997,7 @@
           "lastSeen": "2026-12-06",
           "games": [
             {
-              "matchId": "v20E0SKFOuG46zJO9WSOMSZkTNXqet6oobK4kf5O39XChIIlQRF1p_Tg==",
+              "matchId": "v2gGGlTmgHZTWQWtxYQ5lNtK0B29_y_B6Ke32Cecr7HjOh_x5UR61fAw==",
               "date": "2026-12-06",
               "minutes": "26:22",
               "points": 9
@@ -2062,7 +2062,7 @@
           "lastSeen": "2026-12-06",
           "games": [
             {
-              "matchId": "v20E0SKFOuG46zJO9WSOMSZkTNXqet6oobK4kf5O39XChIIlQRF1p_Tg==",
+              "matchId": "v2gGGlTmgHZTWQWtxYQ5lNtK0B29_y_B6Ke32Cecr7HjOh_x5UR61fAw==",
               "date": "2026-12-06",
               "minutes": "19:28",
               "points": 5
@@ -2127,7 +2127,7 @@
           "lastSeen": "2026-12-06",
           "games": [
             {
-              "matchId": "v20E0SKFOuG46zJO9WSOMSZkTNXqet6oobK4kf5O39XChIIlQRF1p_Tg==",
+              "matchId": "v2gGGlTmgHZTWQWtxYQ5lNtK0B29_y_B6Ke32Cecr7HjOh_x5UR61fAw==",
               "date": "2026-12-06",
               "minutes": "20:05",
               "points": 5
@@ -2192,7 +2192,7 @@
           "lastSeen": "2026-12-06",
           "games": [
             {
-              "matchId": "v20E0SKFOuG46zJO9WSOMSZkTNXqet6oobK4kf5O39XChIIlQRF1p_Tg==",
+              "matchId": "v2gGGlTmgHZTWQWtxYQ5lNtK0B29_y_B6Ke32Cecr7HjOh_x5UR61fAw==",
               "date": "2026-12-06",
               "minutes": "15:17",
               "points": 5
@@ -2257,7 +2257,7 @@
           "lastSeen": "2026-12-06",
           "games": [
             {
-              "matchId": "v20E0SKFOuG46zJO9WSOMSZkTNXqet6oobK4kf5O39XChIIlQRF1p_Tg==",
+              "matchId": "v2gGGlTmgHZTWQWtxYQ5lNtK0B29_y_B6Ke32Cecr7HjOh_x5UR61fAw==",
               "date": "2026-12-06",
               "minutes": "09:07",
               "points": 2
@@ -2322,7 +2322,7 @@
           "lastSeen": "2026-12-06",
           "games": [
             {
-              "matchId": "v20E0SKFOuG46zJO9WSOMSZkTNXqet6oobK4kf5O39XChIIlQRF1p_Tg==",
+              "matchId": "v2gGGlTmgHZTWQWtxYQ5lNtK0B29_y_B6Ke32Cecr7HjOh_x5UR61fAw==",
               "date": "2026-12-06",
               "minutes": "01:41",
               "points": 0
@@ -2387,7 +2387,7 @@
           "lastSeen": "2026-12-06",
           "games": [
             {
-              "matchId": "v20E0SKFOuG46zJO9WSOMSZkTNXqet6oobK4kf5O39XChIIlQRF1p_Tg==",
+              "matchId": "v2gGGlTmgHZTWQWtxYQ5lNtK0B29_y_B6Ke32Cecr7HjOh_x5UR61fAw==",
               "date": "2026-12-06",
               "minutes": "01:41",
               "points": 0
@@ -2480,7 +2480,7 @@
           "lastSeen": "2026-12-06",
           "games": [
             {
-              "matchId": "v2kkRu0gxdDqsXGvR1e9pTbZu5-DMNSHODPwBI3u-T5WWU4dfu6LUgsA==",
+              "matchId": "v2Crh4f-PeopcYTqFJpFh5zvVCy9jaBQg-YqnW4ht5jxX-GEYvL9xTsA==",
               "date": "2026-12-06",
               "minutes": "29:26",
               "points": 17
@@ -2545,7 +2545,7 @@
           "lastSeen": "2026-12-06",
           "games": [
             {
-              "matchId": "v2kkRu0gxdDqsXGvR1e9pTbZu5-DMNSHODPwBI3u-T5WWU4dfu6LUgsA==",
+              "matchId": "v2Crh4f-PeopcYTqFJpFh5zvVCy9jaBQg-YqnW4ht5jxX-GEYvL9xTsA==",
               "date": "2026-12-06",
               "minutes": "32:48",
               "points": 15
@@ -2610,7 +2610,7 @@
           "lastSeen": "2026-12-06",
           "games": [
             {
-              "matchId": "v2kkRu0gxdDqsXGvR1e9pTbZu5-DMNSHODPwBI3u-T5WWU4dfu6LUgsA==",
+              "matchId": "v2Crh4f-PeopcYTqFJpFh5zvVCy9jaBQg-YqnW4ht5jxX-GEYvL9xTsA==",
               "date": "2026-12-06",
               "minutes": "25:56",
               "points": 15
@@ -2675,7 +2675,7 @@
           "lastSeen": "2026-12-06",
           "games": [
             {
-              "matchId": "v2kkRu0gxdDqsXGvR1e9pTbZu5-DMNSHODPwBI3u-T5WWU4dfu6LUgsA==",
+              "matchId": "v2Crh4f-PeopcYTqFJpFh5zvVCy9jaBQg-YqnW4ht5jxX-GEYvL9xTsA==",
               "date": "2026-12-06",
               "minutes": "27:19",
               "points": 11
@@ -2740,7 +2740,7 @@
           "lastSeen": "2026-12-06",
           "games": [
             {
-              "matchId": "v2kkRu0gxdDqsXGvR1e9pTbZu5-DMNSHODPwBI3u-T5WWU4dfu6LUgsA==",
+              "matchId": "v2Crh4f-PeopcYTqFJpFh5zvVCy9jaBQg-YqnW4ht5jxX-GEYvL9xTsA==",
               "date": "2026-12-06",
               "minutes": "22:55",
               "points": 9
@@ -2805,7 +2805,7 @@
           "lastSeen": "2026-12-06",
           "games": [
             {
-              "matchId": "v2kkRu0gxdDqsXGvR1e9pTbZu5-DMNSHODPwBI3u-T5WWU4dfu6LUgsA==",
+              "matchId": "v2Crh4f-PeopcYTqFJpFh5zvVCy9jaBQg-YqnW4ht5jxX-GEYvL9xTsA==",
               "date": "2026-12-06",
               "minutes": "21:10",
               "points": 7
@@ -2870,7 +2870,7 @@
           "lastSeen": "2026-12-06",
           "games": [
             {
-              "matchId": "v2kkRu0gxdDqsXGvR1e9pTbZu5-DMNSHODPwBI3u-T5WWU4dfu6LUgsA==",
+              "matchId": "v2Crh4f-PeopcYTqFJpFh5zvVCy9jaBQg-YqnW4ht5jxX-GEYvL9xTsA==",
               "date": "2026-12-06",
               "minutes": "24:50",
               "points": 6
@@ -2935,7 +2935,7 @@
           "lastSeen": "2026-12-06",
           "games": [
             {
-              "matchId": "v2kkRu0gxdDqsXGvR1e9pTbZu5-DMNSHODPwBI3u-T5WWU4dfu6LUgsA==",
+              "matchId": "v2Crh4f-PeopcYTqFJpFh5zvVCy9jaBQg-YqnW4ht5jxX-GEYvL9xTsA==",
               "date": "2026-12-06",
               "minutes": "11:52",
               "points": 4
@@ -3000,7 +3000,7 @@
           "lastSeen": "2026-12-06",
           "games": [
             {
-              "matchId": "v2kkRu0gxdDqsXGvR1e9pTbZu5-DMNSHODPwBI3u-T5WWU4dfu6LUgsA==",
+              "matchId": "v2Crh4f-PeopcYTqFJpFh5zvVCy9jaBQg-YqnW4ht5jxX-GEYvL9xTsA==",
               "date": "2026-12-06",
               "minutes": "03:44",
               "points": 0
@@ -3065,7 +3065,7 @@
           "lastSeen": "2026-12-06",
           "games": [
             {
-              "matchId": "v2kkRu0gxdDqsXGvR1e9pTbZu5-DMNSHODPwBI3u-T5WWU4dfu6LUgsA==",
+              "matchId": "v2Crh4f-PeopcYTqFJpFh5zvVCy9jaBQg-YqnW4ht5jxX-GEYvL9xTsA==",
               "date": "2026-12-06",
               "minutes": "00:00",
               "points": 0
@@ -3130,7 +3130,7 @@
           "lastSeen": "2026-12-06",
           "games": [
             {
-              "matchId": "v2kkRu0gxdDqsXGvR1e9pTbZu5-DMNSHODPwBI3u-T5WWU4dfu6LUgsA==",
+              "matchId": "v2Crh4f-PeopcYTqFJpFh5zvVCy9jaBQg-YqnW4ht5jxX-GEYvL9xTsA==",
               "date": "2026-12-06",
               "minutes": "00:00",
               "points": 0
@@ -3195,7 +3195,7 @@
           "lastSeen": "2026-12-06",
           "games": [
             {
-              "matchId": "v2kkRu0gxdDqsXGvR1e9pTbZu5-DMNSHODPwBI3u-T5WWU4dfu6LUgsA==",
+              "matchId": "v2Crh4f-PeopcYTqFJpFh5zvVCy9jaBQg-YqnW4ht5jxX-GEYvL9xTsA==",
               "date": "2026-12-06",
               "minutes": "00:00",
               "points": 0
@@ -3279,7 +3279,7 @@
           "lastSeen": "2026-12-06",
           "games": [
             {
-              "matchId": "v2sHYldQH1xcvOnoZMFuhG6EXJn0KTIKU6Hw7uf-NtZlxqTdTG7tEG9Q==",
+              "matchId": "v2lLWHyVw1JEW8U8PKSdvKmjfhX-GS6QIpy5YIQDL9h-QBV9p3eE5VFw==",
               "date": "2026-12-06",
               "minutes": "24:34",
               "points": 24
@@ -3344,7 +3344,7 @@
           "lastSeen": "2026-12-06",
           "games": [
             {
-              "matchId": "v2sHYldQH1xcvOnoZMFuhG6EXJn0KTIKU6Hw7uf-NtZlxqTdTG7tEG9Q==",
+              "matchId": "v2lLWHyVw1JEW8U8PKSdvKmjfhX-GS6QIpy5YIQDL9h-QBV9p3eE5VFw==",
               "date": "2026-12-06",
               "minutes": "31:10",
               "points": 15
@@ -3409,7 +3409,7 @@
           "lastSeen": "2026-12-06",
           "games": [
             {
-              "matchId": "v2sHYldQH1xcvOnoZMFuhG6EXJn0KTIKU6Hw7uf-NtZlxqTdTG7tEG9Q==",
+              "matchId": "v2lLWHyVw1JEW8U8PKSdvKmjfhX-GS6QIpy5YIQDL9h-QBV9p3eE5VFw==",
               "date": "2026-12-06",
               "minutes": "27:29",
               "points": 14
@@ -3474,7 +3474,7 @@
           "lastSeen": "2026-12-06",
           "games": [
             {
-              "matchId": "v2sHYldQH1xcvOnoZMFuhG6EXJn0KTIKU6Hw7uf-NtZlxqTdTG7tEG9Q==",
+              "matchId": "v2lLWHyVw1JEW8U8PKSdvKmjfhX-GS6QIpy5YIQDL9h-QBV9p3eE5VFw==",
               "date": "2026-12-06",
               "minutes": "32:19",
               "points": 11
@@ -3539,7 +3539,7 @@
           "lastSeen": "2026-12-06",
           "games": [
             {
-              "matchId": "v2sHYldQH1xcvOnoZMFuhG6EXJn0KTIKU6Hw7uf-NtZlxqTdTG7tEG9Q==",
+              "matchId": "v2lLWHyVw1JEW8U8PKSdvKmjfhX-GS6QIpy5YIQDL9h-QBV9p3eE5VFw==",
               "date": "2026-12-06",
               "minutes": "20:21",
               "points": 8
@@ -3604,7 +3604,7 @@
           "lastSeen": "2026-12-06",
           "games": [
             {
-              "matchId": "v2sHYldQH1xcvOnoZMFuhG6EXJn0KTIKU6Hw7uf-NtZlxqTdTG7tEG9Q==",
+              "matchId": "v2lLWHyVw1JEW8U8PKSdvKmjfhX-GS6QIpy5YIQDL9h-QBV9p3eE5VFw==",
               "date": "2026-12-06",
               "minutes": "24:44",
               "points": 7
@@ -3669,7 +3669,7 @@
           "lastSeen": "2026-12-06",
           "games": [
             {
-              "matchId": "v2sHYldQH1xcvOnoZMFuhG6EXJn0KTIKU6Hw7uf-NtZlxqTdTG7tEG9Q==",
+              "matchId": "v2lLWHyVw1JEW8U8PKSdvKmjfhX-GS6QIpy5YIQDL9h-QBV9p3eE5VFw==",
               "date": "2026-12-06",
               "minutes": "13:10",
               "points": 5
@@ -3734,7 +3734,7 @@
           "lastSeen": "2026-12-06",
           "games": [
             {
-              "matchId": "v2sHYldQH1xcvOnoZMFuhG6EXJn0KTIKU6Hw7uf-NtZlxqTdTG7tEG9Q==",
+              "matchId": "v2lLWHyVw1JEW8U8PKSdvKmjfhX-GS6QIpy5YIQDL9h-QBV9p3eE5VFw==",
               "date": "2026-12-06",
               "minutes": "20:19",
               "points": 3
@@ -3799,7 +3799,7 @@
           "lastSeen": "2026-12-06",
           "games": [
             {
-              "matchId": "v2sHYldQH1xcvOnoZMFuhG6EXJn0KTIKU6Hw7uf-NtZlxqTdTG7tEG9Q==",
+              "matchId": "v2lLWHyVw1JEW8U8PKSdvKmjfhX-GS6QIpy5YIQDL9h-QBV9p3eE5VFw==",
               "date": "2026-12-06",
               "minutes": "05:54",
               "points": 0
@@ -3864,7 +3864,7 @@
           "lastSeen": "2026-12-06",
           "games": [
             {
-              "matchId": "v2sHYldQH1xcvOnoZMFuhG6EXJn0KTIKU6Hw7uf-NtZlxqTdTG7tEG9Q==",
+              "matchId": "v2lLWHyVw1JEW8U8PKSdvKmjfhX-GS6QIpy5YIQDL9h-QBV9p3eE5VFw==",
               "date": "2026-12-06",
               "minutes": "00:00",
               "points": 0
@@ -3929,7 +3929,7 @@
           "lastSeen": "2026-12-06",
           "games": [
             {
-              "matchId": "v2sHYldQH1xcvOnoZMFuhG6EXJn0KTIKU6Hw7uf-NtZlxqTdTG7tEG9Q==",
+              "matchId": "v2lLWHyVw1JEW8U8PKSdvKmjfhX-GS6QIpy5YIQDL9h-QBV9p3eE5VFw==",
               "date": "2026-12-06",
               "minutes": "00:00",
               "points": 0
@@ -4031,7 +4031,7 @@
           "lastSeen": "2026-12-06",
           "games": [
             {
-              "matchId": "v2sHYldQH1xcvOnoZMFuhG6EXJn0KTIKU6Hw7uf-NtZlxqTdTG7tEG9Q==",
+              "matchId": "v2lLWHyVw1JEW8U8PKSdvKmjfhX-GS6QIpy5YIQDL9h-QBV9p3eE5VFw==",
               "date": "2026-12-06",
               "minutes": "21:11",
               "points": 14
@@ -4096,7 +4096,7 @@
           "lastSeen": "2026-12-06",
           "games": [
             {
-              "matchId": "v2sHYldQH1xcvOnoZMFuhG6EXJn0KTIKU6Hw7uf-NtZlxqTdTG7tEG9Q==",
+              "matchId": "v2lLWHyVw1JEW8U8PKSdvKmjfhX-GS6QIpy5YIQDL9h-QBV9p3eE5VFw==",
               "date": "2026-12-06",
               "minutes": "36:11",
               "points": 13
@@ -4161,7 +4161,7 @@
           "lastSeen": "2026-12-06",
           "games": [
             {
-              "matchId": "v2sHYldQH1xcvOnoZMFuhG6EXJn0KTIKU6Hw7uf-NtZlxqTdTG7tEG9Q==",
+              "matchId": "v2lLWHyVw1JEW8U8PKSdvKmjfhX-GS6QIpy5YIQDL9h-QBV9p3eE5VFw==",
               "date": "2026-12-06",
               "minutes": "24:49",
               "points": 10
@@ -4226,7 +4226,7 @@
           "lastSeen": "2026-12-06",
           "games": [
             {
-              "matchId": "v2sHYldQH1xcvOnoZMFuhG6EXJn0KTIKU6Hw7uf-NtZlxqTdTG7tEG9Q==",
+              "matchId": "v2lLWHyVw1JEW8U8PKSdvKmjfhX-GS6QIpy5YIQDL9h-QBV9p3eE5VFw==",
               "date": "2026-12-06",
               "minutes": "20:27",
               "points": 10
@@ -4291,7 +4291,7 @@
           "lastSeen": "2026-12-06",
           "games": [
             {
-              "matchId": "v2sHYldQH1xcvOnoZMFuhG6EXJn0KTIKU6Hw7uf-NtZlxqTdTG7tEG9Q==",
+              "matchId": "v2lLWHyVw1JEW8U8PKSdvKmjfhX-GS6QIpy5YIQDL9h-QBV9p3eE5VFw==",
               "date": "2026-12-06",
               "minutes": "17:33",
               "points": 10
@@ -4356,7 +4356,7 @@
           "lastSeen": "2026-12-06",
           "games": [
             {
-              "matchId": "v2sHYldQH1xcvOnoZMFuhG6EXJn0KTIKU6Hw7uf-NtZlxqTdTG7tEG9Q==",
+              "matchId": "v2lLWHyVw1JEW8U8PKSdvKmjfhX-GS6QIpy5YIQDL9h-QBV9p3eE5VFw==",
               "date": "2026-12-06",
               "minutes": "19:08",
               "points": 10
@@ -4421,7 +4421,7 @@
           "lastSeen": "2026-12-06",
           "games": [
             {
-              "matchId": "v2sHYldQH1xcvOnoZMFuhG6EXJn0KTIKU6Hw7uf-NtZlxqTdTG7tEG9Q==",
+              "matchId": "v2lLWHyVw1JEW8U8PKSdvKmjfhX-GS6QIpy5YIQDL9h-QBV9p3eE5VFw==",
               "date": "2026-12-06",
               "minutes": "19:40",
               "points": 6
@@ -4486,7 +4486,7 @@
           "lastSeen": "2026-12-06",
           "games": [
             {
-              "matchId": "v2sHYldQH1xcvOnoZMFuhG6EXJn0KTIKU6Hw7uf-NtZlxqTdTG7tEG9Q==",
+              "matchId": "v2lLWHyVw1JEW8U8PKSdvKmjfhX-GS6QIpy5YIQDL9h-QBV9p3eE5VFw==",
               "date": "2026-12-06",
               "minutes": "25:24",
               "points": 3
@@ -4551,7 +4551,7 @@
           "lastSeen": "2026-12-06",
           "games": [
             {
-              "matchId": "v2sHYldQH1xcvOnoZMFuhG6EXJn0KTIKU6Hw7uf-NtZlxqTdTG7tEG9Q==",
+              "matchId": "v2lLWHyVw1JEW8U8PKSdvKmjfhX-GS6QIpy5YIQDL9h-QBV9p3eE5VFw==",
               "date": "2026-12-06",
               "minutes": "11:50",
               "points": 3
@@ -4616,7 +4616,7 @@
           "lastSeen": "2026-12-06",
           "games": [
             {
-              "matchId": "v2sHYldQH1xcvOnoZMFuhG6EXJn0KTIKU6Hw7uf-NtZlxqTdTG7tEG9Q==",
+              "matchId": "v2lLWHyVw1JEW8U8PKSdvKmjfhX-GS6QIpy5YIQDL9h-QBV9p3eE5VFw==",
               "date": "2026-12-06",
               "minutes": "03:47",
               "points": 0
@@ -4681,7 +4681,7 @@
           "lastSeen": "2026-12-06",
           "games": [
             {
-              "matchId": "v2sHYldQH1xcvOnoZMFuhG6EXJn0KTIKU6Hw7uf-NtZlxqTdTG7tEG9Q==",
+              "matchId": "v2lLWHyVw1JEW8U8PKSdvKmjfhX-GS6QIpy5YIQDL9h-QBV9p3eE5VFw==",
               "date": "2026-12-06",
               "minutes": "00:00",
               "points": 0
@@ -4792,7 +4792,7 @@
           "lastSeen": "2026-12-06",
           "games": [
             {
-              "matchId": "v20E0SKFOuG46zJO9WSOMSZkTNXqet6oobK4kf5O39XChIIlQRF1p_Tg==",
+              "matchId": "v2gGGlTmgHZTWQWtxYQ5lNtK0B29_y_B6Ke32Cecr7HjOh_x5UR61fAw==",
               "date": "2026-12-06",
               "minutes": "37:18",
               "points": 18
@@ -4857,7 +4857,7 @@
           "lastSeen": "2026-12-06",
           "games": [
             {
-              "matchId": "v20E0SKFOuG46zJO9WSOMSZkTNXqet6oobK4kf5O39XChIIlQRF1p_Tg==",
+              "matchId": "v2gGGlTmgHZTWQWtxYQ5lNtK0B29_y_B6Ke32Cecr7HjOh_x5UR61fAw==",
               "date": "2026-12-06",
               "minutes": "34:16",
               "points": 17
@@ -4922,7 +4922,7 @@
           "lastSeen": "2026-12-06",
           "games": [
             {
-              "matchId": "v20E0SKFOuG46zJO9WSOMSZkTNXqet6oobK4kf5O39XChIIlQRF1p_Tg==",
+              "matchId": "v2gGGlTmgHZTWQWtxYQ5lNtK0B29_y_B6Ke32Cecr7HjOh_x5UR61fAw==",
               "date": "2026-12-06",
               "minutes": "28:50",
               "points": 16
@@ -4987,7 +4987,7 @@
           "lastSeen": "2026-12-06",
           "games": [
             {
-              "matchId": "v20E0SKFOuG46zJO9WSOMSZkTNXqet6oobK4kf5O39XChIIlQRF1p_Tg==",
+              "matchId": "v2gGGlTmgHZTWQWtxYQ5lNtK0B29_y_B6Ke32Cecr7HjOh_x5UR61fAw==",
               "date": "2026-12-06",
               "minutes": "23:14",
               "points": 6
@@ -5052,7 +5052,7 @@
           "lastSeen": "2026-12-06",
           "games": [
             {
-              "matchId": "v20E0SKFOuG46zJO9WSOMSZkTNXqet6oobK4kf5O39XChIIlQRF1p_Tg==",
+              "matchId": "v2gGGlTmgHZTWQWtxYQ5lNtK0B29_y_B6Ke32Cecr7HjOh_x5UR61fAw==",
               "date": "2026-12-06",
               "minutes": "29:49",
               "points": 4
@@ -5117,7 +5117,7 @@
           "lastSeen": "2026-12-06",
           "games": [
             {
-              "matchId": "v20E0SKFOuG46zJO9WSOMSZkTNXqet6oobK4kf5O39XChIIlQRF1p_Tg==",
+              "matchId": "v2gGGlTmgHZTWQWtxYQ5lNtK0B29_y_B6Ke32Cecr7HjOh_x5UR61fAw==",
               "date": "2026-12-06",
               "minutes": "16:55",
               "points": 3
@@ -5182,7 +5182,7 @@
           "lastSeen": "2026-12-06",
           "games": [
             {
-              "matchId": "v20E0SKFOuG46zJO9WSOMSZkTNXqet6oobK4kf5O39XChIIlQRF1p_Tg==",
+              "matchId": "v2gGGlTmgHZTWQWtxYQ5lNtK0B29_y_B6Ke32Cecr7HjOh_x5UR61fAw==",
               "date": "2026-12-06",
               "minutes": "28:35",
               "points": 3
@@ -5247,7 +5247,7 @@
           "lastSeen": "2026-12-06",
           "games": [
             {
-              "matchId": "v20E0SKFOuG46zJO9WSOMSZkTNXqet6oobK4kf5O39XChIIlQRF1p_Tg==",
+              "matchId": "v2gGGlTmgHZTWQWtxYQ5lNtK0B29_y_B6Ke32Cecr7HjOh_x5UR61fAw==",
               "date": "2026-12-06",
               "minutes": "01:01",
               "points": 2
@@ -5312,7 +5312,7 @@
           "lastSeen": "2026-12-06",
           "games": [
             {
-              "matchId": "v20E0SKFOuG46zJO9WSOMSZkTNXqet6oobK4kf5O39XChIIlQRF1p_Tg==",
+              "matchId": "v2gGGlTmgHZTWQWtxYQ5lNtK0B29_y_B6Ke32Cecr7HjOh_x5UR61fAw==",
               "date": "2026-12-06",
               "minutes": "00:00",
               "points": 0
@@ -5387,7 +5387,7 @@
           "lastSeen": "2026-12-06",
           "games": [
             {
-              "matchId": "v2kkRu0gxdDqsXGvR1e9pTbZu5-DMNSHODPwBI3u-T5WWU4dfu6LUgsA==",
+              "matchId": "v2Crh4f-PeopcYTqFJpFh5zvVCy9jaBQg-YqnW4ht5jxX-GEYvL9xTsA==",
               "date": "2026-12-06",
               "minutes": "24:14",
               "points": 19
@@ -5452,7 +5452,7 @@
           "lastSeen": "2026-12-06",
           "games": [
             {
-              "matchId": "v2kkRu0gxdDqsXGvR1e9pTbZu5-DMNSHODPwBI3u-T5WWU4dfu6LUgsA==",
+              "matchId": "v2Crh4f-PeopcYTqFJpFh5zvVCy9jaBQg-YqnW4ht5jxX-GEYvL9xTsA==",
               "date": "2026-12-06",
               "minutes": "15:45",
               "points": 12
@@ -5517,7 +5517,7 @@
           "lastSeen": "2026-12-06",
           "games": [
             {
-              "matchId": "v2kkRu0gxdDqsXGvR1e9pTbZu5-DMNSHODPwBI3u-T5WWU4dfu6LUgsA==",
+              "matchId": "v2Crh4f-PeopcYTqFJpFh5zvVCy9jaBQg-YqnW4ht5jxX-GEYvL9xTsA==",
               "date": "2026-12-06",
               "minutes": "22:35",
               "points": 11
@@ -5582,7 +5582,7 @@
           "lastSeen": "2026-12-06",
           "games": [
             {
-              "matchId": "v2kkRu0gxdDqsXGvR1e9pTbZu5-DMNSHODPwBI3u-T5WWU4dfu6LUgsA==",
+              "matchId": "v2Crh4f-PeopcYTqFJpFh5zvVCy9jaBQg-YqnW4ht5jxX-GEYvL9xTsA==",
               "date": "2026-12-06",
               "minutes": "17:41",
               "points": 10
@@ -5647,7 +5647,7 @@
           "lastSeen": "2026-12-06",
           "games": [
             {
-              "matchId": "v2kkRu0gxdDqsXGvR1e9pTbZu5-DMNSHODPwBI3u-T5WWU4dfu6LUgsA==",
+              "matchId": "v2Crh4f-PeopcYTqFJpFh5zvVCy9jaBQg-YqnW4ht5jxX-GEYvL9xTsA==",
               "date": "2026-12-06",
               "minutes": "24:01",
               "points": 10
@@ -5712,7 +5712,7 @@
           "lastSeen": "2026-12-06",
           "games": [
             {
-              "matchId": "v2kkRu0gxdDqsXGvR1e9pTbZu5-DMNSHODPwBI3u-T5WWU4dfu6LUgsA==",
+              "matchId": "v2Crh4f-PeopcYTqFJpFh5zvVCy9jaBQg-YqnW4ht5jxX-GEYvL9xTsA==",
               "date": "2026-12-06",
               "minutes": "17:25",
               "points": 9
@@ -5777,7 +5777,7 @@
           "lastSeen": "2026-12-06",
           "games": [
             {
-              "matchId": "v2kkRu0gxdDqsXGvR1e9pTbZu5-DMNSHODPwBI3u-T5WWU4dfu6LUgsA==",
+              "matchId": "v2Crh4f-PeopcYTqFJpFh5zvVCy9jaBQg-YqnW4ht5jxX-GEYvL9xTsA==",
               "date": "2026-12-06",
               "minutes": "15:54",
               "points": 8
@@ -5842,7 +5842,7 @@
           "lastSeen": "2026-12-06",
           "games": [
             {
-              "matchId": "v2kkRu0gxdDqsXGvR1e9pTbZu5-DMNSHODPwBI3u-T5WWU4dfu6LUgsA==",
+              "matchId": "v2Crh4f-PeopcYTqFJpFh5zvVCy9jaBQg-YqnW4ht5jxX-GEYvL9xTsA==",
               "date": "2026-12-06",
               "minutes": "16:57",
               "points": 6
@@ -5907,7 +5907,7 @@
           "lastSeen": "2026-12-06",
           "games": [
             {
-              "matchId": "v2kkRu0gxdDqsXGvR1e9pTbZu5-DMNSHODPwBI3u-T5WWU4dfu6LUgsA==",
+              "matchId": "v2Crh4f-PeopcYTqFJpFh5zvVCy9jaBQg-YqnW4ht5jxX-GEYvL9xTsA==",
               "date": "2026-12-06",
               "minutes": "14:18",
               "points": 1
@@ -5972,7 +5972,7 @@
           "lastSeen": "2026-12-06",
           "games": [
             {
-              "matchId": "v2kkRu0gxdDqsXGvR1e9pTbZu5-DMNSHODPwBI3u-T5WWU4dfu6LUgsA==",
+              "matchId": "v2Crh4f-PeopcYTqFJpFh5zvVCy9jaBQg-YqnW4ht5jxX-GEYvL9xTsA==",
               "date": "2026-12-06",
               "minutes": "15:11",
               "points": 0
@@ -6037,7 +6037,7 @@
           "lastSeen": "2026-12-06",
           "games": [
             {
-              "matchId": "v2kkRu0gxdDqsXGvR1e9pTbZu5-DMNSHODPwBI3u-T5WWU4dfu6LUgsA==",
+              "matchId": "v2Crh4f-PeopcYTqFJpFh5zvVCy9jaBQg-YqnW4ht5jxX-GEYvL9xTsA==",
               "date": "2026-12-06",
               "minutes": "05:27",
               "points": 0
@@ -6102,7 +6102,7 @@
           "lastSeen": "2026-12-06",
           "games": [
             {
-              "matchId": "v2kkRu0gxdDqsXGvR1e9pTbZu5-DMNSHODPwBI3u-T5WWU4dfu6LUgsA==",
+              "matchId": "v2Crh4f-PeopcYTqFJpFh5zvVCy9jaBQg-YqnW4ht5jxX-GEYvL9xTsA==",
               "date": "2026-12-06",
               "minutes": "10:33",
               "points": 0
