@@ -1,66 +1,125 @@
-import { StrictMode } from 'react'
+import { StrictMode, useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { registerSW } from 'virtual:pwa-register'
 import './index.css'
 import App from './App.jsx'
 
-// Recuperar automáticamente cuando una PWA conserva HTML antiguo que apunta
-// a chunks eliminados por un despliegue nuevo. Evita bucles de recarga.
+// Las actualizaciones se descargan en segundo plano, pero nunca interrumpen
+// una navegación. La nueva versión queda esperando la decisión del usuario.
 const CHUNK_RELOAD_KEY = 'lna-chunk-reload-at'
+let updateSW = () => Promise.resolve()
+let updatePending = false
+
+const notifyUpdateAvailable = () => {
+  updatePending = true
+  window.dispatchEvent(new Event('lna:update-available'))
+}
+
 window.addEventListener('vite:preloadError', (event) => {
+  // Un chunk antiguo puede dejar de estar disponible tras un despliegue.
+  // Evitar la recarga automática: ofrecer actualizar cuando el usuario quiera.
   event.preventDefault()
-  const now = Date.now()
   let previous = 0
   try {
     previous = Number(sessionStorage.getItem(CHUNK_RELOAD_KEY) || 0)
   } catch {
-    // Si el almacenamiento está bloqueado, se intenta una recarga igualmente.
+    // El aviso sigue funcionando aunque el almacenamiento esté bloqueado.
   }
-  if (now - previous < 15000) {
+  if (Date.now() - previous < 15000) {
     console.error('Falló la carga de un módulo después de reintentar:', event.payload)
     return
   }
   try {
-    sessionStorage.setItem(CHUNK_RELOAD_KEY, String(now))
+    sessionStorage.setItem(CHUNK_RELOAD_KEY, String(Date.now()))
   } catch {
-    // La recarga sigue siendo útil aunque no se pueda guardar el límite.
+    // No dependemos del almacenamiento para mostrar el aviso.
   }
-  window.location.reload()
+  notifyUpdateAvailable()
 })
 
-// La PWA comprueba nuevas versiones al iniciarse y al volver al primer plano.
-// Si hay un popup o una planilla LAB abriéndose, espera a que termine antes de recargar.
-let updateSW = () => Promise.resolve()
-let updatePending = false
-let updateObserver = null
+function AppUpdateNotice() {
+  const [visible, setVisible] = useState(updatePending)
 
-const hasBlockingOverlay = () => Boolean(document.querySelector(
-  'body.lna-stats-loading, [role="dialog"], [aria-modal="true"], .match-modal-overlay, .home-modal-overlay, .lab-match-opening'
-))
+  useEffect(() => {
+    const showNotice = () => setVisible(true)
+    window.addEventListener('lna:update-available', showNotice)
+    return () => window.removeEventListener('lna:update-available', showNotice)
+  }, [])
 
-const applyUpdateWhenSafe = () => {
-  if (!updatePending || hasBlockingOverlay()) return
-  updatePending = false
-  updateObserver?.disconnect()
-  updateObserver = null
-  void updateSW(true)
+  if (!visible) return null
+
+  return (
+    <aside
+      role="status"
+      aria-live="polite"
+      style={{
+        position: 'fixed',
+        zIndex: 100000,
+        left: 12,
+        right: 12,
+        bottom: 'calc(env(safe-area-inset-bottom, 0px) + 16px)',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        gap: 12,
+        padding: '12px 14px',
+        border: '1px solid rgba(255,140,32,.65)',
+        borderRadius: 14,
+        background: 'rgba(12,24,37,.97)',
+        boxShadow: '0 8px 28px rgba(0,0,0,.42)',
+        color: '#fff',
+        fontSize: 13,
+      }}
+    >
+      <span style={{ minWidth: 0, lineHeight: 1.35 }}>
+        <strong style={{ display: 'block', color: '#ff9a35' }}>Nueva versión disponible</strong>
+        Podés seguir usando LNA y actualizar cuando quieras.
+      </span>
+      <button
+        type="button"
+        onClick={() => {
+          setVisible(false)
+          void updateSW(true)
+        }}
+        style={{
+          flexShrink: 0,
+          border: 0,
+          borderRadius: 9,
+          padding: '10px 13px',
+          background: '#ff8c20',
+          color: '#101820',
+          fontWeight: 800,
+          fontSize: 12,
+        }}
+      >
+        Actualizar
+      </button>
+      <button
+        type="button"
+        aria-label="Cerrar aviso"
+        onClick={() => setVisible(false)}
+        style={{
+          flexShrink: 0,
+          border: 0,
+          padding: 4,
+          background: 'transparent',
+          color: '#aebdca',
+          fontSize: 18,
+          lineHeight: 1,
+        }}
+      >
+        ×
+      </button>
+    </aside>
+  )
 }
 
 updateSW = registerSW({
   immediate: true,
   onNeedRefresh() {
-    updatePending = true
-    if (hasBlockingOverlay()) {
-      updateObserver = new MutationObserver(applyUpdateWhenSafe)
-      updateObserver.observe(document.body, {
-        childList: true,
-        subtree: true,
-        attributes: true,
-        attributeFilter: ['class', 'role', 'aria-modal'],
-      })
-      return
-    }
-    applyUpdateWhenSafe()
+    // El service worker nuevo queda instalado y esperando; no hacer skipWaiting
+    // ni recargar hasta que el usuario toque "Actualizar".
+    notifyUpdateAvailable()
   },
   onRegisteredSW(_swUrl, registration) {
     if (!registration) return
@@ -70,6 +129,7 @@ updateSW = registerSW({
       if (checking || !navigator.onLine) return
       checking = true
       try {
+        // Comprobar y descargar en segundo plano. No activa ni recarga la app.
         await registration.update()
       } catch (error) {
         console.warn('No se pudo comprobar la actualización de LNA:', error)
@@ -89,6 +149,9 @@ updateSW = registerSW({
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <App />
+    <>
+      <App />
+      <AppUpdateNotice />
+    </>
   </StrictMode>,
 )
