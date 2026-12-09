@@ -6,22 +6,25 @@ const pendingBoxscores = new Map();
 const BOXSCORE_BATCH_SIZE = 8;
 
 const publicFilename = id => String(id).split("+").join("-").split("/").join("_").replace(/=+$/g, "") + ".json";
-let publishedMatchIdsPromise = null;
+let publishedMatchIndexPromise = null;
 
-async function getPublishedMatchIds() {
-  if (!publishedMatchIdsPromise) {
-    publishedMatchIdsPromise = fetch(`${BASE_URL}lab-boxscores/index.json`, { cache: "no-store" })
+async function getPublishedMatchIndex() {
+  if (!publishedMatchIndexPromise) {
+    publishedMatchIndexPromise = fetch(`${BASE_URL}lab-boxscores/index.json`, { cache: "no-store" })
       .then(response => {
         if (!response.ok) throw new Error("No se pudo consultar el índice de planillas LAB (HTTP " + response.status + ").");
         return response.json();
       })
-      .then(index => Array.isArray(index?.matchIds) ? index.matchIds.map(String) : [])
+      .then(index => ({
+        matchIds: Array.isArray(index?.matchIds) ? index.matchIds.map(String) : [],
+        aliases: index?.aliases && typeof index.aliases === "object" ? index.aliases : {}
+      }))
       .catch(error => {
-        publishedMatchIdsPromise = null;
+        publishedMatchIndexPromise = null;
         throw error;
       });
   }
-  return publishedMatchIdsPromise;
+  return publishedMatchIndexPromise;
 }
 
 async function loadOne(matchId) {
@@ -51,13 +54,17 @@ async function loadOne(matchId) {
 }
 
 export async function loadLabBoxscores(matchIds = null) {
-  const ids = matchIds == null
-    ? await getPublishedMatchIds()
+  const index = await getPublishedMatchIndex();
+  const requestedIds = matchIds == null
+    ? index.matchIds
     : [...new Set(matchIds.map(String))];
   const entries = [];
-  for (let start = 0; start < ids.length; start += BOXSCORE_BATCH_SIZE) {
-    const batch = ids.slice(start, start + BOXSCORE_BATCH_SIZE);
-    const loaded = await Promise.all(batch.map(async id => [id, await loadOne(id)]));
+  for (let start = 0; start < requestedIds.length; start += BOXSCORE_BATCH_SIZE) {
+    const batch = requestedIds.slice(start, start + BOXSCORE_BATCH_SIZE);
+    const loaded = await Promise.all(batch.map(async requestedId => {
+      const sourceId = index.aliases[requestedId] || requestedId;
+      return [requestedId, await loadOne(sourceId)];
+    }));
     entries.push(...loaded);
   }
   return Object.fromEntries(entries.filter(([, box]) => box));
