@@ -19,63 +19,83 @@ const fmt = seconds => {
   return h ? `${h}:${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}` : `${m}:${String(s).padStart(2,"0")}`;
 };
 const fields = ["points","rebounds","offensiveRebounds","defensiveRebounds","assists","steals","turnovers","blocks","blocksReceived","fouls","foulsReceived","valuation","plusMinus"];
-// Usar exclusivamente los boxscores vinculados a los IDs vigentes del fixture.
- // El archivo histórico puede conservar entradas antiguas con IDs anteriores;
- // recorrerlo completo infla PJ y duplica participaciones.
- const argentinaToday = new Intl.DateTimeFormat("en-CA", {
-   timeZone: "America/Argentina/Buenos_Aires", year: "numeric", month: "2-digit", day: "2-digit"
- }).format(new Date());
- const countedMatches = new Set();
- for (const match of fixture.matches) {
-   const finalByStatus = match.status === "finished" ||
-     (match.status === "score_available" && String(match.date || "") < argentinaToday);
-   const hasValidScore = match.homeScore != null && match.awayScore != null &&
-     Number.isFinite(Number(match.homeScore)) && Number.isFinite(Number(match.awayScore)) &&
-     !(Number(match.homeScore) === 0 && Number(match.awayScore) === 0);
-   if (!finalByStatus || !hasValidScore || countedMatches.has(match.id)) continue;
-   const box = boxes[match.id];
-   if (box?.status !== "finished" || !Array.isArray(box.players) || !box.players.length ||
-       Number(box.homeTeamId) !== Number(match.homeTeam.teamId) ||
-       Number(box.awayTeamId) !== Number(match.awayTeam.teamId) ||
-       Number(box.homeScore) !== Number(match.homeScore) ||
-       Number(box.awayScore) !== Number(match.awayScore)) continue;
-   countedMatches.add(match.id);
-   const seenPlayers = new Set();
-   for (const p of box.players) {
-     const teamId = Number(p.teamId), playerId = Number(p.id);
-     if (!teamInfo.has(teamId) || !playerId) continue;
-     const appearanceKey = `${teamId}:${playerId}`;
-     if (seenPlayers.has(appearanceKey)) continue;
-     seenPlayers.add(appearanceKey);
-     if (!teams.has(teamId)) teams.set(teamId, new Map());
-     const roster = teams.get(teamId);
-     if (!roster.has(playerId)) roster.set(playerId, {
-       id: playerId, teamId, name: p.name, number: p.number, appearances: 0, gamesPlayed: 0,
-       totalSeconds: 0, lastSeen: box.date, games: [], totals: Object.fromEntries(fields.map(k=>[k,0])),
-       twoPointers:{made:0,attempted:0},threePointers:{made:0,attempted:0},freeThrows:{made:0,attempted:0}
-     });
-     const player = roster.get(playerId);
-     player.appearances++;
-     const seconds = toSeconds(p.minutes);
-     player.totalSeconds += seconds;
-     if (seconds > 0) player.gamesPlayed++;
-     if (box.date >= player.lastSeen) { player.lastSeen = box.date; player.name = p.name; player.number = p.number; }
-     player.games.push({matchId:match.id,date:box.date,minutes:p.minutes,points:p.points});
-     for (const key of fields) player.totals[key] += Number(p[key] || 0);
-     for (const key of ["twoPointers","threePointers","freeThrows"]) {
-       player[key].made += Number(p[key]?.made || 0);
-       player[key].attempted += Number(p[key]?.attempted || 0);
-     }
-   }
- }
+
+const scoreKey = match => [match.date, Number(match.homeTeamId ?? match.homeTeam?.teamId),
+  Number(match.awayTeamId ?? match.awayTeam?.teamId), Number(match.homeScore), Number(match.awayScore)].join("|");
+const teamsDateKey = match => [match.date, Number(match.homeTeamId ?? match.homeTeam?.teamId),
+  Number(match.awayTeamId ?? match.awayTeam?.teamId)].join("|");
+const boxesByScore = new Map(), boxesByTeamsDate = new Map();
+for (const [id, box] of Object.entries(boxes)) {
+  if (!box?.date || box.homeTeamId == null || box.awayTeamId == null) continue;
+  for (const [map, key] of [[boxesByScore, scoreKey(box)], [boxesByTeamsDate, teamsDateKey(box)]]) {
+    if (!map.has(key)) map.set(key, []);
+    map.get(key).push([id, box]);
+  }
+}
+const argentinaToday = new Intl.DateTimeFormat("en-CA", {
+  timeZone: "America/Argentina/Buenos_Aires", year: "numeric", month: "2-digit", day: "2-digit"
+}).format(new Date());
+const countedMatches = new Set();
+
+for (const match of fixture.matches) {
+  const finalByStatus = match.status === "finished" ||
+    (match.status === "score_available" && String(match.date || "") < argentinaToday);
+  const hasValidScore = match.homeScore != null && match.awayScore != null &&
+    Number.isFinite(Number(match.homeScore)) && Number.isFinite(Number(match.awayScore)) &&
+    !(Number(match.homeScore) === 0 && Number(match.awayScore) === 0);
+  if (!finalByStatus || !hasValidScore || countedMatches.has(String(match.id))) continue;
+
+  let box = boxes[match.id];
+  if (!box) {
+    const exact = boxesByScore.get(scoreKey(match)) || [];
+    const candidates = exact.length === 1 ? exact : (boxesByTeamsDate.get(teamsDateKey(match)) || []);
+    if (candidates.length === 1) box = candidates[0][1];
+  }
+  if (box?.status !== "finished" || !Array.isArray(box.players) || !box.players.length ||
+      Number(box.homeTeamId) !== Number(match.homeTeam.teamId) ||
+      Number(box.awayTeamId) !== Number(match.awayTeam.teamId) ||
+      Number(box.homeScore) !== Number(match.homeScore) ||
+      Number(box.awayScore) !== Number(match.awayScore)) continue;
+
+  countedMatches.add(String(match.id));
+  const seenPlayers = new Set();
+  for (const p of box.players) {
+    const teamId = Number(p.teamId), playerId = Number(p.id);
+    if (!teamInfo.has(teamId) || !playerId) continue;
+    const appearanceKey = `${teamId}:${playerId}`;
+    if (seenPlayers.has(appearanceKey)) continue;
+    seenPlayers.add(appearanceKey);
+    if (!teams.has(teamId)) teams.set(teamId, new Map());
+    const roster = teams.get(teamId);
+    if (!roster.has(playerId)) roster.set(playerId, {
+      id: playerId, teamId, name: p.name, number: p.number, appearances: 0, gamesPlayed: 0,
+      totalSeconds: 0, lastSeen: box.date, games: [], totals: Object.fromEntries(fields.map(k=>[k,0])),
+      twoPointers:{made:0,attempted:0},threePointers:{made:0,attempted:0},freeThrows:{made:0,attempted:0}
+    });
+    const player = roster.get(playerId);
+    player.appearances++;
+    const seconds = toSeconds(p.minutes);
+    player.totalSeconds += seconds;
+    if (seconds > 0) player.gamesPlayed++;
+    if (box.date >= player.lastSeen) { player.lastSeen = box.date; player.name = p.name; player.number = p.number; }
+    player.games.push({matchId:String(match.id),sourceMatchId:box.matchId || null,date:box.date,minutes:p.minutes,points:p.points});
+    for (const key of fields) player.totals[key] += Number(p[key] || 0);
+    for (const key of ["twoPointers","threePointers","freeThrows"]) {
+      player[key].made += Number(p[key]?.made || 0);
+      player[key].attempted += Number(p[key]?.attempted || 0);
+    }
+  }
+}
 const result = {
   source: "Planillas oficiales de partidos importadas en LNA",
   generatedAt: new Date().toISOString(),
   boxscoresCount: Object.keys(boxes).length,
+  matchedFixtureMatches: countedMatches.size,
   teams: Object.fromEntries([...teamInfo.entries()].map(([id, info]) => {
     const players = [...(teams.get(id)?.values() || [])].map(p => {
       const avg = Object.fromEntries(fields.map(k => [k, p.gamesPlayed ? +(p.totals[k]/p.gamesPlayed).toFixed(1) : 0]));
       return {...p, minutesTotal:fmt(p.totalSeconds), minutesAverage:fmt(p.gamesPlayed ? p.totalSeconds/p.gamesPlayed : 0), averages:avg,
+        threePointersMade:p.threePointers.made,
         twoPointersPct:p.twoPointers.attempted?+(100*p.twoPointers.made/p.twoPointers.attempted).toFixed(1):0,
         threePointersPct:p.threePointers.attempted?+(100*p.threePointers.made/p.threePointers.attempted).toFixed(1):0,
         freeThrowsPct:p.freeThrows.attempted?+(100*p.freeThrows.made/p.freeThrows.attempted).toFixed(1):0
@@ -85,4 +105,4 @@ const result = {
   }))
 };
 fs.writeFileSync(outPath, JSON.stringify(result,null,2)+"\n");
-console.log("PLANTELES GENERADOS", JSON.stringify({boxscores:result.boxscoresCount,equipos:Object.keys(result.teams).length,jugadoresDetectados:Object.values(result.teams).reduce((n,t)=>n+t.playersCount,0)}));
+console.log("PLANTELES GENERADOS", JSON.stringify({boxscores:result.boxscoresCount,partidosVinculados:result.matchedFixtureMatches,equipos:Object.keys(result.teams).length,jugadoresDetectados:Object.values(result.teams).reduce((n,t)=>n+t.playersCount,0)}));
