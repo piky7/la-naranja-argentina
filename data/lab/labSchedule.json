@@ -3,7 +3,7 @@
   "season": "2026-2027",
   "source": "Liga Nacional oficial",
   "sourceUrl": "https://www.laliganacional.com.ar/laligaargentina/fixture?handler=ProximosPartidos&fechaInicio=2026-09-01&fechaFin=2027-06-30",
-  "importedAt": "2026-12-09T06:06:19.101Z",
+  "importedAt": "2026-12-09T06:37:13.870Z",
   "range": {
     "start": "2026-09-01",
     "end": "2027-06-30"
@@ -5233,7 +5233,7 @@
       "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2_Zhf96LCsAaCf3NHKgjltZZAsSmKBcMaIafp0eQjeQ5eylzUL6bocg==/el-ceibo-sf-vs-union-sf",
       "source": "Liga Nacional oficial",
-      "boxscoreImportedAt": "2026-12-09T06:06:14.982Z"
+      "boxscoreImportedAt": "2026-12-09T06:37:12.515Z"
     },
     {
       "id": "v2Tdoae8wYsZK9sdrAeti3C53q2piRkGPmTm59jqtdTzHLRvFwb4VKmA==",
