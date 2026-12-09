@@ -3,7 +3,7 @@
   "season": "2026-2027",
   "source": "Liga Nacional oficial",
   "sourceUrl": "https://www.laliganacional.com.ar/laligaargentina/fixture?handler=ProximosPartidos&fechaInicio=2026-09-01&fechaFin=2027-06-30",
-  "importedAt": "2026-12-09T06:37:13.870Z",
+  "importedAt": "2026-12-09T06:38:23.284Z",
   "range": {
     "start": "2026-09-01",
     "end": "2027-06-30"
@@ -5295,7 +5295,7 @@
       "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2IJs4MJf3pD91n840xzepOjGni2s8XSKCpTfSbkcct8w6QC3WzQvFSQ==/comunicaciones-vs-mitre-posadas",
       "source": "Liga Nacional oficial",
-      "boxscoreImportedAt": "2026-12-09T06:06:17.953Z"
+      "boxscoreImportedAt": "2026-12-09T06:38:21.455Z"
     },
     {
       "id": "v2_Bkgprgvxp8mOuCjCpE9WmDCJgXARxFCayKRZBfql6sOfLnRlolfyA==",
