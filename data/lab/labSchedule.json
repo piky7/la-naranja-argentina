@@ -3,7 +3,7 @@
   "season": "2026-2027",
   "source": "Liga Nacional oficial",
   "sourceUrl": "https://www.laliganacional.com.ar/laligaargentina/fixture?handler=ProximosPartidos&fechaInicio=2026-09-01&fechaFin=2027-06-30",
-  "importedAt": "2026-12-09T02:19:19.015Z",
+  "importedAt": "2026-12-09T02:35:29.432Z",
   "range": {
     "start": "2026-09-01",
     "end": "2027-06-30"
@@ -5259,12 +5259,13 @@
         "url": "https://www.laliganacional.com.ar/laligaargentina/equipo/1789/114045/hindu-c/inicio",
         "crestUrl": "https://www.laliganacional.com.ar/escudos/1789/114045"
       },
-      "homeScore": 0,
-      "awayScore": 0,
-      "status": "scheduled",
-      "statusSource": "score_presence_only",
+      "homeScore": 66,
+      "awayScore": 61,
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2K5qNn97ZMoCMjHiPhfce07IQnoqx0F2Ye-l3AmqjTz62Ox_Hi9M6DA==/villa-san-martin-vs-hindu-c",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-09T02:35:27.780Z"
     },
     {
       "id": "v2NdbJsMmTbvmNDLi_npW8DVtmOp_xrJ_MextHGoQCdrVaQvZ05w4dcA==",
@@ -16458,6 +16459,6 @@
       "source": "Liga Nacional oficial"
     }
   ],
-  "finished": 3,
-  "pending": 536
+  "finished": 4,
+  "pending": 535
 }
