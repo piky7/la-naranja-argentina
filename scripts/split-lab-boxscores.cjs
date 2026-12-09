@@ -5,7 +5,38 @@ function publicFilename(matchId) {
   return String(matchId).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "") + ".json";
 }
 
-function splitBoxscores(sourceFile, outputDir, publicDir = null) {
+function scoreKey(match) {
+  return [match.date, Number(match.homeTeamId ?? match.homeTeam?.teamId), Number(match.awayTeamId ?? match.awayTeam?.teamId),
+    Number(match.homeScore), Number(match.awayScore)].join("|");
+}
+function teamsDateKey(match) {
+  return [match.date, Number(match.homeTeamId ?? match.homeTeam?.teamId), Number(match.awayTeamId ?? match.awayTeam?.teamId)].join("|");
+}
+
+function buildAliases(boxes, fixtureFile) {
+  if (!fixtureFile || !fs.existsSync(fixtureFile)) return {};
+  const fixture = JSON.parse(fs.readFileSync(fixtureFile, "utf8"));
+  const byScore = new Map(), byTeamsDate = new Map();
+  for (const [id, box] of Object.entries(boxes)) {
+    if (!box?.date || box.homeTeamId == null || box.awayTeamId == null) continue;
+    const add = (map, key) => {
+      if (!map.has(key)) map.set(key, []);
+      map.get(key).push(id);
+    };
+    add(byScore, scoreKey(box));
+    add(byTeamsDate, teamsDateKey(box));
+  }
+  const aliases = {};
+  for (const match of fixture.matches || []) {
+    if (!match?.id || boxes[match.id] || !match.homeTeam || !match.awayTeam) continue;
+    const exact = byScore.get(scoreKey(match)) || [];
+    const candidates = exact.length === 1 ? exact : (byTeamsDate.get(teamsDateKey(match)) || []);
+    if (candidates.length === 1) aliases[String(match.id)] = candidates[0];
+  }
+  return aliases;
+}
+
+function splitBoxscores(sourceFile, outputDir, publicDir = null, fixtureFile = path.join(__dirname, "../data/lab/labSchedule.json")) {
   if (!fs.existsSync(sourceFile)) throw new Error("No existe la base histórica LAB: " + sourceFile);
   const raw = fs.readFileSync(sourceFile, "utf8");
   const boxes = JSON.parse(raw);
@@ -13,6 +44,7 @@ function splitBoxscores(sourceFile, outputDir, publicDir = null) {
     throw new Error("La base histórica LAB debe ser un objeto indexado por ID de partido.");
   }
   const entries = Object.entries(boxes);
+  const aliases = buildAliases(boxes, fixtureFile);
   const nextFiles = new Set();
   fs.mkdirSync(outputDir, { recursive: true });
   if (publicDir) fs.mkdirSync(publicDir, { recursive: true });
@@ -32,10 +64,14 @@ function splitBoxscores(sourceFile, outputDir, publicDir = null) {
     for (const filename of fs.readdirSync(publicDir)) {
       if (filename.endsWith(".json") && !publicFiles.has(filename)) fs.unlinkSync(path.join(publicDir, filename));
     }
-    fs.writeFileSync(path.join(publicDir, "index.json"), JSON.stringify({ matchIds: entries.map(([matchId]) => String(matchId)) }) + "\n");
+    fs.writeFileSync(path.join(publicDir, "index.json"), JSON.stringify({
+      matchIds: entries.map(([matchId]) => String(matchId)),
+      aliases
+    }) + "\n");
   }
   const result = {
     matches: entries.length,
+    aliases: Object.keys(aliases).length,
     sourceBytes: Buffer.byteLength(raw),
     shardBytes: [...nextFiles].reduce((sum, filename) => sum + fs.statSync(path.join(outputDir, filename)).size, 0),
     files: nextFiles.size,
@@ -52,4 +88,4 @@ if (require.main === module) {
     path.join(__dirname, "../public/lab-boxscores")
   );
 }
-module.exports = { splitBoxscores };
+module.exports = { splitBoxscores, buildAliases };
