@@ -27,6 +27,27 @@ test("la partición LAB conserva cada boxscore histórico sin alterar su conteni
   fs.rmSync(root, { recursive: true, force: true });
 });
 
+test("el índice crea alias cuando el ID del fixture cambió pero el partido histórico es el mismo", () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "lna-lab-alias-"));
+  const source = path.join(root, "labBoxscores.json");
+  const output = path.join(root, "boxscores");
+  const publicDir = path.join(root, "public");
+  const fixtureFile = path.join(root, "labSchedule.json");
+  const oldId = "ID-HISTORICO";
+  const newId = "ID-ACTUAL";
+  const historical = {
+    [oldId]: { matchId: oldId, status: "finished", date: "2026-10-15", homeTeamId: 10, awayTeamId: 20, homeScore: 78, awayScore: 79, players: [{ id: 10 }] }
+  };
+  const fixture = { matches: [{ id: newId, date: "2026-10-15", homeTeam: { teamId: 10 }, awayTeam: { teamId: 20 }, homeScore: 78, awayScore: 79 }] };
+  fs.writeFileSync(source, JSON.stringify(historical));
+  fs.writeFileSync(fixtureFile, JSON.stringify(fixture));
+  splitBoxscores(source, output, publicDir, fixtureFile);
+  const index = JSON.parse(fs.readFileSync(path.join(publicDir, "index.json"), "utf8"));
+  assert.equal(index.aliases[newId], oldId);
+  assert.equal(index.matchIds.includes(oldId), true);
+  fs.rmSync(root, { recursive: true, force: true });
+});
+
 test("la partición elimina shards obsoletos y mantiene la cantidad exacta de partidos", () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "lna-lab-shards-clean-"));
   const source = path.join(root, "labBoxscores.json");
