@@ -2,6 +2,7 @@ import { Component, lazy, Suspense, useEffect, useRef, useState } from "react";
 import { BrowserRouter, Routes, Route, Navigate, useLocation, useNavigate } from "react-router-dom";
 
 import Header from "./components/Header";
+import { refreshLiveSnapshot } from "./hooks/useLiveSnapshot";
 const LigaFederal = lazy(() => import("./pages/LigaFederal"));
 import SeoMeta from "./components/SeoMeta";
 import Footer from "./components/Footer";
@@ -217,8 +218,13 @@ function AppContent() {
     }
   }, [location.pathname, selectedTournament, navigate]);
 
-  const changeTournament = (tournament) => {
+  const changeTournament = async (tournament) => {
     const nextTournament = ["lnb", "lab", "federal"].includes(tournament) ? tournament : "lnb";
+    // Antes de montar LAB, esperar una lectura oficial LIVE reciente. Así la
+    // primera renderización usa el snapshot actualizado y no el horario del fixture.
+    if (nextTournament === "lab" && selectedTournament !== "lab") {
+      await refreshLiveSnapshot({ force: true });
+    }
     setSelectedTournament(nextTournament);
     try {
       localStorage.setItem("lna-selected-tournament", nextTournament);
