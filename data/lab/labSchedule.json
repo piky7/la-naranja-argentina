@@ -3,7 +3,7 @@
   "season": "2026-2027",
   "source": "Liga Nacional oficial",
   "sourceUrl": "https://www.laliganacional.com.ar/laligaargentina/fixture?handler=ProximosPartidos&fechaInicio=2026-09-01&fechaFin=2027-06-30",
-  "importedAt": "2026-12-09T01:39:32.007Z",
+  "importedAt": "2026-12-09T02:19:19.015Z",
   "range": {
     "start": "2026-09-01",
     "end": "2027-06-30"
@@ -5289,12 +5289,13 @@
         "url": "https://www.laliganacional.com.ar/laligaargentina/equipo/1725/115054/mitre-posadas/inicio",
         "crestUrl": "https://www.laliganacional.com.ar/escudos/1725/115054"
       },
-      "homeScore": 0,
-      "awayScore": 0,
-      "status": "scheduled",
-      "statusSource": "score_presence_only",
+      "homeScore": 88,
+      "awayScore": 79,
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2NdbJsMmTbvmNDLi_npW8DVtmOp_xrJ_MextHGoQCdrVaQvZ05w4dcA==/comunicaciones-vs-mitre-posadas",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-09T02:19:17.649Z"
     },
     {
       "id": "v2I0Z6jh2TY_y6R8G_F0K5rLyxSVol4cNzZaJ0Wq3kJXgjJ3h3lE2t4A==",
@@ -16457,6 +16458,6 @@
       "source": "Liga Nacional oficial"
     }
   ],
-  "finished": 2,
-  "pending": 537
+  "finished": 3,
+  "pending": 536
 }
