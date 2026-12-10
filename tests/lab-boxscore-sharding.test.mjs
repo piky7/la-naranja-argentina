@@ -48,7 +48,7 @@ test("el índice crea alias cuando el ID del fixture cambió pero el partido his
   fs.rmSync(root, { recursive: true, force: true });
 });
 
-test("la partición elimina shards obsoletos y mantiene la cantidad exacta de partidos", () => {
+test("la partición no borra shards históricos aunque no figuren en una base parcial", () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "lna-lab-shards-clean-"));
   const source = path.join(root, "labBoxscores.json");
   const output = path.join(root, "boxscores");
@@ -56,6 +56,6 @@ test("la partición elimina shards obsoletos y mantiene la cantidad exacta de pa
   fs.writeFileSync(path.join(output, "ANTIGUO.json"), "{}");
   fs.writeFileSync(source, JSON.stringify({ "PARTIDO-1": { players: [] } }));
   splitBoxscores(source, output);
-  assert.deepEqual(fs.readdirSync(output).sort(), ["labBoxscores-PARTIDO-1.json"]);
+  assert.deepEqual(fs.readdirSync(output).sort(), ["ANTIGUO.json", "labBoxscores-PARTIDO-1.json"]);
   fs.rmSync(root, { recursive: true, force: true });
 });
