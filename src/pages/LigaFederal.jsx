@@ -36,6 +36,9 @@ const teamLogos = {
   "Unión Vecinal de Munro": "https://www.argentina.basketball/themes/ee/site/default/asset/img/competiciones/Uni%C3%B3n_Vecinal_de_Munro.png",
   "Defensores de Hurlingham": "https://www.argentina.basketball/themes/ee/site/default/asset/img/competiciones/Def._Hurlingham_.png",
 
+  "Asociación Española de Charata": "https://api.clupik.com/clubs/27752/images/navbarApp.png",
+  "Sarmiento de Formosa": "https://images.seeklogo.com/logo-png/22/1/sarmiento-formosa-logo-png_seeklogo-224379.png",
+  "San Martín de Curuzú Cuatiá": "https://databasquet.com.ar/wp-content/uploads/2022/05/SanMartinCC.jpg",
   "Don Bosco de Resistencia": "/federal-team-logos/don-bosco-resistencia.webp",
   "Asociación Italiana de Charata": "/federal-team-logos/italiana-charata.webp",
   "Hércules de Charata": "/federal-team-logos/hercules-charata.webp",
