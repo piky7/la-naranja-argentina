@@ -258,10 +258,13 @@ jobs:
               done
             fi
             if [ "$PUBLICAR_LAB" = "true" ]; then
-              for f in data/lab/labSchedule.json data/lab/labBoxscores.json data/lab/labRosters.json; do
-                mkdir -p "$(dirname "$f")"
-                cp "artefactos/lab/$(basename "$f")" "$f"
-              done
+              mkdir -p data/lab
+              cp artefactos/lab/labSchedule.json data/lab/labSchedule.json
+              # El artefacto se creó en paralelo y puede estar basado en un main
+              # anterior. Unirlo con el histórico más reciente, nunca reemplazarlo.
+              cp artefactos/lab/labBoxscores.json /tmp/labBoxscores.incoming.json
+              node scripts/merge-lab-boxscore-history.cjs data/lab/labBoxscores.json /tmp/labBoxscores.incoming.json
+              # Los planteles se regeneran en npm run build a partir del histórico unido.
             fi
           }
 
