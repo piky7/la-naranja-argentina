@@ -10,6 +10,10 @@ permissions:
   contents: write
 
 concurrency:
+  group: lna-publicacion-datos-main
+  cancel-in-progress: false
+
+concurrency:
   group: lna-republicacion-pendientes
   cancel-in-progress: false
 
