@@ -3,7 +3,7 @@
   "season": "2026-2027",
   "source": "Liga Nacional oficial",
   "sourceUrl": "https://www.laliganacional.com.ar/laligaargentina/fixture?handler=ProximosPartidos&fechaInicio=2026-09-01&fechaFin=2027-06-30",
-  "importedAt": "2026-12-10T01:50:23.858Z",
+  "importedAt": "2026-12-10T02:16:25.760Z",
   "range": {
     "start": "2026-09-01",
     "end": "2027-06-30"
@@ -5382,12 +5382,13 @@
         "url": "https://www.laliganacional.com.ar/laligaargentina/equipo/1926/112888/centenario-vt/inicio",
         "crestUrl": "https://www.laliganacional.com.ar/escudos/1926/112888"
       },
-      "homeScore": 0,
-      "awayScore": 0,
-      "status": "scheduled",
-      "statusSource": "score_presence_only",
+      "homeScore": 78,
+      "awayScore": 62,
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2L28xZqe-bvj49TvrmqZsxy2U7Ye1wEE3mFyc_P1nx5A2FLZ7bMdqaA==/pico-fc-vs-centenario-vt",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-10T02:16:24.183Z"
     },
     {
       "id": "v2rFoTYZ0enw5fK5n74m2HNy7-9yl9k7RszYdkVnmsEj4a6D_8TlgS0A==",
@@ -16460,6 +16461,6 @@
       "source": "Liga Nacional oficial"
     }
   ],
-  "finished": 5,
-  "pending": 534
+  "finished": 6,
+  "pending": 533
 }
