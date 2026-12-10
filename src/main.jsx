@@ -4,61 +4,21 @@ import { registerSW } from 'virtual:pwa-register'
 import './index.css'
 import App from './App.jsx'
 
-// Las versiones nuevas se descargan y activan automáticamente.
-// El Service Worker controla el momento de recarga para no pedir intervención.
-let updateSW = () => Promise.resolve()
-const CHUNK_RELOAD_KEY = 'lna-chunk-reload-at'
-
-window.addEventListener('vite:preloadError', (event) => {
-  // Si un despliegue retiró un chunk que la versión abierta todavía necesita,
-  // activar la actualización automáticamente, con protección contra bucles.
-  event.preventDefault()
-  let previous = 0
-  try {
-    previous = Number(sessionStorage.getItem(CHUNK_RELOAD_KEY) || 0)
-  } catch {
-    // Continuar sin almacenamiento.
-  }
-  if (Date.now() - previous < 15000) {
-    console.error('Falló la carga de un módulo después de actualizar:', event.payload)
-    return
-  }
-  try {
-    sessionStorage.setItem(CHUNK_RELOAD_KEY, String(Date.now()))
-  } catch {
-    // La actualización no depende del almacenamiento.
-  }
-  void updateSW(true)
-})
-
-updateSW = registerSW({
+// Las actualizaciones del código se descargan en segundo plano, pero no se
+// activan sobre una sesión abierta. El SW nuevo queda esperando a que se cierre
+// la versión actual y se aplica en la próxima apertura real de la PWA.
+registerSW({
   immediate: true,
   onNeedRefresh() {
-    // Con registerType:autoUpdate, el nuevo Service Worker se activa solo.
-    // Este callback queda como respaldo por si el registro solicita refresh.
-    void updateSW(true)
+    // Intencionalmente no llamar updateSW(): evita recargas durante la navegación.
   },
   onRegisteredSW(_swUrl, registration) {
-    if (!registration) return
+    if (!registration || !navigator.onLine) return
 
-    let checking = false
-    const checkForUpdates = async () => {
-      if (checking || !navigator.onLine) return
-      checking = true
-      try {
-        await registration.update()
-      } catch (error) {
-        console.warn('No se pudo comprobar la actualización de LNA:', error)
-      } finally {
-        checking = false
-      }
-    }
-
-    void checkForUpdates()
-    window.addEventListener('focus', checkForUpdates)
-    window.addEventListener('online', checkForUpdates)
-    document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState === 'visible') void checkForUpdates()
+    // Comprobar una vez al iniciar. Si hay una versión nueva, queda en espera;
+    // no comprobar/forzar activación al volver de segundo plano o cambiar de foco.
+    void registration.update().catch((error) => {
+      console.warn('No se pudo comprobar la actualización de LNA:', error)
     })
   },
 })
