@@ -14,7 +14,7 @@ export default defineConfig({
           groups: [
             {
               name: "match-stats",
-              test: /[\\/]src[\\/]data[\\/]matchStats\\.js$/,
+              test: /[\\/]src[\\/]data[\\/]matchStats\.js$/,
             },
           ],
         },
@@ -73,7 +73,7 @@ export default defineConfig({
             },
           },
           {
-            urlPattern: /\\/assets\\/labBoxscores-[^/]+\\.js$/,
+            urlPattern: /\/assets\/labBoxscores-[^/]+\.js$/,
             handler: "CacheFirst",
             options: {
               cacheName: "lna-lab-boxscores-v1",
