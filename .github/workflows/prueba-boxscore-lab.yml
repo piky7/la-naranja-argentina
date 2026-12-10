@@ -6,6 +6,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: lna-publicacion-datos-main
+  cancel-in-progress: false
+
 jobs:
   inspeccionar-boxscore-lab:
     runs-on: ubuntu-latest
