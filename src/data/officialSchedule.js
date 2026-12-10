@@ -816,20 +816,20 @@ export const officialSchedule = [
     "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2HKi_ZYHGLXEtlS_BCGX4dUnmYAqdq_JYJVNpzMaSqFz93Dj3qE7mbA==/argentino-j-vs-san-lorenzo"
   },
   {
-    "id": "2026-12-16-san-martin-independiente-oliva",
-    "date": "2026-12-16",
-    "time": "21:30",
-    "homeTeam": "san-martin",
-    "awayTeam": "independiente-oliva",
-    "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2bvkhY7NbaMCttdbOcHQ3NfHJnivv_lCkQWqco6zW-vPlSPYNgBVwTg==/san-martin-c-vs-independiente-o"
-  },
-  {
     "id": "2026-12-16-la-union-quimsa",
     "date": "2026-12-16",
     "time": "21:30",
     "homeTeam": "la-union",
     "awayTeam": "quimsa",
     "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2KLVqZyVN_a_w4blRlZjk2Y4Y15JnsGv73ypaSt1mVQzYQGBQBW5jDQ==/la-union-fsa-vs-quimsa"
+  },
+  {
+    "id": "2026-12-16-san-martin-independiente-oliva",
+    "date": "2026-12-16",
+    "time": "21:30",
+    "homeTeam": "san-martin",
+    "awayTeam": "independiente-oliva",
+    "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2bvkhY7NbaMCttdbOcHQ3NfHJnivv_lCkQWqco6zW-vPlSPYNgBVwTg==/san-martin-c-vs-independiente-o"
   },
   {
     "id": "2026-12-16-penarol-boca",
@@ -1022,5 +1022,21 @@ export const officialSchedule = [
     "homeTeam": "lanus",
     "awayTeam": "ferro",
     "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2b4KjcbbHDdSbmLHNN7LAS_NmjHPmq1ny1KWxCbxL78cfAIegyYUYfw==/lanus-vs-ferro"
+  },
+  {
+    "id": "2027-01-10-instituto-boca",
+    "date": "2027-01-10",
+    "time": null,
+    "homeTeam": "instituto",
+    "awayTeam": "boca",
+    "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2RixW1fDK5UWQ6up8wbxUkj5vMEm03vs7rSwxxLRxZ5G4ltJ0jbDYDA==/instituto-vs-boca"
+  },
+  {
+    "id": "2027-01-10-platense-san-martin",
+    "date": "2027-01-10",
+    "time": null,
+    "homeTeam": "platense",
+    "awayTeam": "san-martin",
+    "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2QyYe5iyL5gdvll2B6JxyzeYJfl1-z9EL68xQUBL1OhwIVvNuKS2sXg==/platense-vs-san-martin-c"
   }
 ];
