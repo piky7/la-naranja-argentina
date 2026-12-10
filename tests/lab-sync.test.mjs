@@ -6,6 +6,7 @@ import { createRequire } from "node:module";
 const require = createRequire(import.meta.url);
 const { isOfficialFinal, parseScore, validateCompletedBoxscore } = require("../scripts/sync-lab-boxscores.cjs");
 const { parseFixtureRows } = require("../scripts/parse-fixture-lab.cjs");
+const { preserveHistoricalResult } = require("../scripts/sync-lab-fixture.cjs");
 
 test("LAB reconoce únicamente estados oficiales de partido finalizado", () => {
   assert.equal(isOfficialFinal("Finalizado"), true);
@@ -66,4 +67,35 @@ test("LAB conserva como jugados los resultados históricos score_available", () 
   assert.equal(isLabMatchFinished({status:"score_available",date,homeScore:0,awayScore:0}), false);
   assert.equal(isLabMatchFinished({status:"score_available",date:"2999-01-01",homeScore:83,awayScore:78}), false);
   assert.equal(isLabMatchFinished({status:"finished",date:"2999-01-01",homeScore:83,awayScore:78}), true);
+});
+
+
+test("LAB conserva un resultado histórico score_available si la fuente lo reemplaza por 0-0", () => {
+  const old = {
+    id: "old-id", date: "2026-10-15", status: "score_available", homeScore: 78, awayScore: 79,
+    homeTeam: { teamId: 112559 }, awayTeam: { teamId: 114766 }, statusSource: "official-score"
+  };
+  const refreshed = {
+    id: "new-id", date: "2026-10-15", status: "scheduled", homeScore: 0, awayScore: 0,
+    homeTeam: { teamId: 112559 }, awayTeam: { teamId: 114766 }
+  };
+  assert.equal(preserveHistoricalResult(refreshed, [old], "2026-12-10"), true);
+  assert.equal(refreshed.homeScore, 78);
+  assert.equal(refreshed.awayScore, 79);
+  assert.equal(refreshed.status, "score_available");
+});
+
+test("LAB no conserva resultados históricos si cambian fecha/equipos o el marcador es inválido", () => {
+  const old = {
+    id: "same", date: "2026-10-15", status: "score_available", homeScore: 78, awayScore: 79,
+    homeTeam: { teamId: 112559 }, awayTeam: { teamId: 114766 }
+  };
+  const changed = {
+    id: "same", date: "2026-10-16", status: "scheduled", homeScore: 0, awayScore: 0,
+    homeTeam: { teamId: 112559 }, awayTeam: { teamId: 114766 }
+  };
+  assert.equal(preserveHistoricalResult(changed, [old], "2026-12-10"), false);
+  const invalid = { ...old, homeScore: 0, awayScore: 0 };
+  const target = { ...changed, date: old.date };
+  assert.equal(preserveHistoricalResult(target, [invalid], "2026-12-10"), false);
 });
