@@ -186,6 +186,7 @@ export default function LigaFederal() {
             <small>Resultados publicados por la Federación Bonaerense de Básquetbol. Cada ganador del R8 obtiene una plaza para la Liga Federal 2027.</small>
           </div>
         </article>
+        <article className="federal-calendar-card">
           <header><div><span>RECLASIFICACIÓN · 8 PLAZAS</span><h3>FeBAMBA</h3></div><b>COMPLETADO</b></header>
           <div className="federal-calendar-body">
             <strong className="federal-calendar-label">RESULTADOS · 23/11</strong>
