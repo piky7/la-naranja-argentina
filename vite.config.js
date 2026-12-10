@@ -25,8 +25,8 @@ export default defineConfig({
     react(),
 
     VitePWA({
-      registerType: "autoUpdate",
-      // El registro se gestiona desde main.jsx para comprobar actualizaciones al reanudar.
+      registerType: "prompt",
+      // El registro se gestiona desde main.jsx. Las versiones nuevas esperan al próximo inicio.
       injectRegister: null,
 
       manifest: {
