@@ -3,7 +3,7 @@
   "season": "2026-2027",
   "source": "Liga Nacional oficial",
   "sourceUrl": "https://www.laliganacional.com.ar/laligaargentina/fixture?handler=ProximosPartidos&fechaInicio=2026-09-01&fechaFin=2027-06-30",
-  "importedAt": "2026-12-10T01:40:29.134Z",
+  "importedAt": "2026-12-10T01:50:23.858Z",
   "range": {
     "start": "2026-09-01",
     "end": "2027-06-30"
@@ -5320,12 +5320,13 @@
         "url": "https://www.laliganacional.com.ar/laligaargentina/equipo/2377/112559/quilmes-mdp/inicio",
         "crestUrl": "https://www.laliganacional.com.ar/escudos/2377/112559"
       },
-      "homeScore": 9,
-      "awayScore": 6,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "homeScore": 81,
+      "awayScore": 92,
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2yyCnu0uhmrfIF-17LABGCnyUlkRFx_KBStU3i4romLKDKeS2BJGPmQ==/pergamino-basquet-vs-quilmes-mdp",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-10T01:50:22.195Z"
     },
     {
       "id": "v20SRYMFDYQBGvqGqx-wS2CDtGHp7jzWIARSiy8ri_5Vtl0I3PBHCCeA==",
@@ -16459,6 +16460,6 @@
       "source": "Liga Nacional oficial"
     }
   ],
-  "finished": 4,
-  "pending": 535
+  "finished": 5,
+  "pending": 534
 }
