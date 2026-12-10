@@ -3,7 +3,7 @@
   "season": "2026-2027",
   "source": "Liga Nacional oficial",
   "sourceUrl": "https://www.laliganacional.com.ar/laligaargentina/fixture?handler=ProximosPartidos&fechaInicio=2026-09-01&fechaFin=2027-06-30",
-  "importedAt": "2026-12-10T06:34:11.428Z",
+  "importedAt": "2026-12-10T06:35:27.587Z",
   "range": {
     "start": "2026-09-01",
     "end": "2027-06-30"
@@ -5354,7 +5354,7 @@
       "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2E98J5P71uRvEeW3io5Q_xfxT5N858sBD970CXyWHJ0PduPs3osqp9g==/la-union-c-vs-union-mdp",
       "source": "Liga Nacional oficial",
-      "boxscoreImportedAt": "2026-12-10T06:06:07.916Z"
+      "boxscoreImportedAt": "2026-12-10T06:35:25.735Z"
     },
     {
       "id": "v2ResuT2IuhCXxVTqAVPAltrx-4PWOm1Yf-3emdhaWul9ckzMm7qSFEg==",
