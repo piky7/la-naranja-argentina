@@ -3,7 +3,7 @@
   "season": "2026-2027",
   "source": "Liga Nacional oficial",
   "sourceUrl": "https://www.laliganacional.com.ar/laligaargentina/fixture?handler=ProximosPartidos&fechaInicio=2026-09-01&fechaFin=2027-06-30",
-  "importedAt": "2026-12-10T00:06:21.531Z",
+  "importedAt": "2026-12-10T01:40:29.134Z",
   "range": {
     "start": "2026-09-01",
     "end": "2027-06-30"
@@ -5350,12 +5350,13 @@
         "url": "https://www.laliganacional.com.ar/laligaargentina/equipo/2378/115029/union-mdp/inicio",
         "crestUrl": "https://www.laliganacional.com.ar/escudos/2378/115029"
       },
-      "homeScore": 10,
-      "awayScore": 6,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "homeScore": 96,
+      "awayScore": 63,
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v20SRYMFDYQBGvqGqx-wS2CDtGHp7jzWIARSiy8ri_5Vtl0I3PBHCCeA==/la-union-c-vs-union-mdp",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-10T01:40:27.937Z"
     },
     {
       "id": "v2L28xZqe-bvj49TvrmqZsxy2U7Ye1wEE3mFyc_P1nx5A2FLZ7bMdqaA==",
@@ -16458,6 +16459,6 @@
       "source": "Liga Nacional oficial"
     }
   ],
-  "finished": 3,
-  "pending": 536
+  "finished": 4,
+  "pending": 535
 }
