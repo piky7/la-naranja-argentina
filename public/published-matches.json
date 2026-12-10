@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T02:16:35.646Z",
+  "generatedAt": "2026-12-10T03:14:32.622Z",
   "matches": {
     "2026-10-08-san-lorenzo-gimnasia": {
       "status": "published",
@@ -727,6 +727,14 @@
       "awayScore": 79,
       "homeTeam": "independiente-oliva",
       "awayTeam": "argentino",
+      "hasStats": true
+    },
+    "2026-12-09-regatas-atenas": {
+      "status": "published",
+      "homeScore": 69,
+      "awayScore": 75,
+      "homeTeam": "regatas",
+      "awayTeam": "atenas",
       "hasStats": true
     }
   }

@@ -1330,5 +1330,21 @@ export const matchResults = {
       "type": "official-final-status",
       "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2DI3KNmxSq7kBVM_Zyjz537VqpO-CWEkLedWN7ZfJRBSkjP_tc8f5jg==/independiente-o-vs-argentino-j"
     }
+  },
+  "2026-12-09-regatas-atenas": {
+    "status": "finished",
+    "homeScore": 69,
+    "awayScore": 75,
+    "time": "22:05",
+    "homeTeam": "regatas",
+    "awayTeam": "atenas",
+    "venue": null,
+    "tv": [],
+    "source": "Liga Nacional",
+    "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2qGkgDbmt3RqbZhNR4rvSgd-VB9HKbbF_7671AnRndIkZc7eDDCHcYg==/regatas-c-vs-atenas-c",
+    "finalEvidence": {
+      "type": "official-final-status",
+      "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2qGkgDbmt3RqbZhNR4rvSgd-VB9HKbbF_7671AnRndIkZc7eDDCHcYg==/regatas-c-vs-atenas-c"
+    }
   }
 };
