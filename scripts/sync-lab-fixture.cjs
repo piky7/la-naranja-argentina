@@ -2,6 +2,41 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { parseFixtureRows } = require("./parse-fixture-lab.cjs");
 
+function argentinaToday(now = new Date()) {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "America/Argentina/Buenos_Aires", year: "numeric", month: "2-digit", day: "2-digit" }).format(now);
+}
+
+function hasValidScore(match) {
+  const home = Number(match?.homeScore), away = Number(match?.awayScore);
+  return match?.homeScore != null && match?.awayScore != null &&
+    Number.isFinite(home) && Number.isFinite(away) && !(home === 0 && away === 0) && home !== away;
+}
+
+function sameMatch(a, b) {
+  return a?.date === b?.date &&
+    Number(a?.homeTeam?.teamId) === Number(b?.homeTeam?.teamId) &&
+    Number(a?.awayTeam?.teamId) === Number(b?.awayTeam?.teamId);
+}
+
+function preserveHistoricalResult(match, previousMatches, today = argentinaToday()) {
+  if (hasValidScore(match)) return false;
+  const byId = previousMatches.find(old => old.id === match.id && sameMatch(old, match));
+  const candidates = byId ? [byId] : previousMatches.filter(old => sameMatch(old, match));
+  if (candidates.length !== 1) return false;
+  const old = candidates[0];
+  const isVerifiedHistorical = old.status === "finished" ||
+    (old.status === "score_available" && old.date < today);
+  if (!isVerifiedHistorical || !hasValidScore(old)) return false;
+  Object.assign(match, {
+    homeScore: Number(old.homeScore),
+    awayScore: Number(old.awayScore),
+    status: old.status,
+    statusSource: old.statusSource || "preserved-historical-official-score",
+    ...(old.boxscoreImportedAt ? { boxscoreImportedAt: old.boxscoreImportedAt } : {})
+  });
+  return true;
+}
+
 const BASE = "https://www.laliganacional.com.ar";
 const START = process.env.LAB_START_DATE || "2026-09-01";
 const END = process.env.LAB_END_DATE || "2027-06-30";
@@ -40,26 +75,26 @@ async function main() {
     ? JSON.parse(fs.readFileSync(boxesPath, "utf8")) : {};
   const previous = fs.existsSync(existingPath) && fs.readFileSync(existingPath, "utf8").trim()
     ? JSON.parse(fs.readFileSync(existingPath, "utf8")) : null;
-  const previousById = new Map((previous?.matches || []).map(match => [match.id, match]));
+  const previousMatches = previous?.matches || [];
+  let preservedHistorical = 0;
   for (const match of matches) {
     const box = boxes[match.id];
-    const old = previousById.get(match.id);
+    const old = previousMatches.find(item => item.id === match.id && sameMatch(item, match));
     const valid = box?.status === "finished" && Array.isArray(box.players) && box.players.length > 0 &&
       box.teamComparison?.home && box.teamComparison?.away &&
       Number(box.homeTeamId) === Number(match.homeTeam.teamId) &&
-      Number(box.awayTeamId) === Number(match.awayTeam.teamId);
+      Number(box.awayTeamId) === Number(match.awayTeam.teamId) &&
+      Number.isFinite(Number(box.homeScore)) && Number.isFinite(Number(box.awayScore)) &&
+      !(Number(box.homeScore) === 0 && Number(box.awayScore) === 0) &&
+      Number(box.homeScore) !== Number(box.awayScore);
     if (valid) {
       match.homeScore = Number(box.homeScore);
       match.awayScore = Number(box.awayScore);
       match.status = "finished";
       match.statusSource = "official-final-and-complete-boxscore";
       match.boxscoreImportedAt = box.importedAt || null;
-    } else if (old?.status === "finished") {
-      Object.assign(match, {
-        homeScore: old.homeScore, awayScore: old.awayScore,
-        status: "finished", statusSource: old.statusSource,
-        boxscoreImportedAt: old.boxscoreImportedAt || null
-      });
+    } else if (preserveHistoricalResult(match, previousMatches)) {
+      preservedHistorical++;
     }
   }
 
@@ -83,6 +118,8 @@ async function main() {
     withScore: matches.filter(m => m.homeScore !== null && m.awayScore !== null).length,
     upcoming: matches.filter(m => m.homeScore === null && m.awayScore === null).length,
     partial: matches.filter(m => m.status === "needs_review").length,
+    preservedHistorical,
   }, null, 2));
 }
-main().catch(error => { console.error(error); process.exitCode = 1; });
+if (require.main === module) main().catch(error => { console.error(error); process.exitCode = 1; });
+module.exports = { hasValidScore, sameMatch, preserveHistoricalResult };
