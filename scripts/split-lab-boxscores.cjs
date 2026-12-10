@@ -55,15 +55,13 @@ function splitBoxscores(sourceFile, outputDir, publicDir = null, fixtureFile = p
     if (publicDir) fs.writeFileSync(path.join(publicDir, publicFilename(matchId)), JSON.stringify(box) + "\n");
     nextFiles.add(filename);
   }
-  for (const filename of fs.readdirSync(outputDir)) {
-    if (filename.endsWith(".json") && !nextFiles.has(filename)) fs.unlinkSync(path.join(outputDir, filename));
-  }
+  // No borrar shards históricos por diferencias con una copia incompleta.
+  // El índice solo publica los IDs presentes en la base maestra validada.
   let publicFiles = new Set();
   if (publicDir) {
     publicFiles = new Set([...entries.map(([matchId]) => publicFilename(matchId)), "index.json"]);
-    for (const filename of fs.readdirSync(publicDir)) {
-      if (filename.endsWith(".json") && !publicFiles.has(filename)) fs.unlinkSync(path.join(publicDir, filename));
-    }
+    // Los shards que ya no figuren en la base maestra no se borran automáticamente.
+    // Así una ejecución con datos parciales no destruye archivos históricos.
     fs.writeFileSync(path.join(publicDir, "index.json"), JSON.stringify({
       matchIds: entries.map(([matchId]) => String(matchId)),
       aliases
