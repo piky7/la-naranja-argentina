@@ -14,7 +14,7 @@ export default defineConfig({
           groups: [
             {
               name: "match-stats",
-              test: /[\\/]src[\\/]data[\\/]matchStats\.js$/,
+              test: /[\\/]src[\\/]data[\\/]matchStats\\.js$/,
             },
           ],
         },
@@ -25,7 +25,7 @@ export default defineConfig({
     react(),
 
     VitePWA({
-      registerType: "prompt",
+      registerType: "autoUpdate",
       // El registro se gestiona desde main.jsx para comprobar actualizaciones al reanudar.
       injectRegister: null,
 
@@ -73,7 +73,7 @@ export default defineConfig({
             },
           },
           {
-            urlPattern: /\/assets\/labBoxscores-[^/]+\.js$/,
+            urlPattern: /\\/assets\\/labBoxscores-[^/]+\\.js$/,
             handler: "CacheFirst",
             options: {
               cacheName: "lna-lab-boxscores-v1",
