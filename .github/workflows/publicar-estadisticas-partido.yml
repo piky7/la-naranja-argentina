@@ -29,6 +29,7 @@ jobs:
       - name: Instalar dependencias
         run: npm ci
       - name: Extraer, validar y publicar con reintentos seguros
+        id: publicar_partido
         env:
           COMPETITION: ${{ github.event.client_payload.competition }}
           MATCH_ID: ${{ github.event.client_payload.matchId }}
@@ -142,4 +143,5 @@ jobs:
         if: failure()
         env:
           STEPS_JSON: ${{ toJSON(steps) }}
+          GITHUB_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: node scripts/report-workflow-failure.cjs
