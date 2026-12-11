@@ -3682,6 +3682,8 @@
       "time": "21:30",
       "venue": "EL PLATEADO",
       "homeTeam": {
+      "resultType": "administrative_forfeit",
+      "resultNote": "Resultado adjudicado administrativamente 0-20; no hubo partido disputado ni estadísticas de juego.",
         "name": "COMUNICACIONES",
         "clubId": 1435,
         "teamId": 112548,
