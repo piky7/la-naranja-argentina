@@ -103,7 +103,7 @@ jobs:
             src/data/matchResults.js
             src/data/players.js
             public/published-matches.json
-            officialRetryState.json
+            data/officialRetryState.json
           if-no-files-found: error
           retention-days: 2
       - name: Guardar diagnóstico LNB
@@ -246,8 +246,8 @@ jobs:
                 mkdir -p "$(dirname "$f")"
                 cp "artefactos/lnb/$f" "$f"
               done
-              cp artefactos/lnb/officialRetryState.json /tmp/officialRetryState.incoming.json
-              node scripts/merge-official-retry-state.cjs officialRetryState.json /tmp/officialRetryState.incoming.json
+              cp artefactos/lnb/data/officialRetryState.json /tmp/officialRetryState.incoming.json
+              node scripts/merge-official-retry-state.cjs data/officialRetryState.json /tmp/officialRetryState.incoming.json
             fi
             if [ "$PUBLICAR_LAB" = "true" ]; then
               mkdir -p data/lab
@@ -278,7 +278,7 @@ jobs:
             npm run build:ci
             rm -f data/lab/backfill-request.json
             git add liga-events.json liga-history.json src/data/officialSchedule.js src/data/matchStats.js src/data/matchResults.js src/data/players.js public/published-matches.json public/lab-boxscores data/lab/labSchedule.json data/lab/labBoxscores.json data/lab/labRosters.json
-            if [ "$PUBLICAR_LNB" = "true" ] && [ -f officialRetryState.json ]; then git add officialRetryState.json; fi
+            if [ "$PUBLICAR_LNB" = "true" ] && [ -f data/officialRetryState.json ]; then git add data/officialRetryState.json; fi
             # Stage deletion of the optional request file without requiring it to exist.
             git add -A -- data/lab
             if git diff --cached --quiet; then
