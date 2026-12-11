@@ -149,6 +149,8 @@ function Liga() {
     });
   }, [liveSnapshot]);
 
+  const standingsRows = useMemo(() => buildLnbStandingsRows(teams, matches), [matches]);
+
   const [selectedTeam, setSelectedTeam] = useState(null);
   const [selectedMatch, setSelectedMatch] = useState(null);
   const [selectedUpcomingMatch, setSelectedUpcomingMatch] = useState(null);
@@ -267,7 +269,7 @@ const getPlayerLastMatches = (player) => {
   };
 
   const getTeamStats = (teamId) => {
-    const row = buildLnbStandingsRows(teams, matches).find(team => team.id === teamId);
+    const row = standingsRows.find(team => team.id === teamId);
     if (!row) return { gamesPlayed: 0, wins: 0, losses: 0, pointsFor: 0, pointsAgainst: 0, difference: 0 };
     const { gamesPlayed, wins, losses, pointsFor, pointsAgainst, difference } = row;
     return { gamesPlayed, wins, losses, pointsFor, pointsAgainst, difference };
@@ -353,10 +355,7 @@ const getHighlightedPlayers = (teamId, stat) => {
   ];
 
 
-  const standings = useMemo(() => {
-    const rows = buildLnbStandingsRows(teams, matches);
-    return sortLnbStandings(rows, matches);
-  }, [matches]);
+  const standings = useMemo(() => sortLnbStandings(standingsRows, matches), [standingsRows, matches]);
 
   /*
     =========================
