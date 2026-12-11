@@ -53,9 +53,17 @@ function isOfficialFinal(statusText) {
     /\b(partido finalizado|final del partido|encuentro finalizado)\b/.test(value);
 }
 function normalizePlayer(raw, row) {
-  const safe = key => number(raw[key]) ?? 0;
-  const made = value => Math.max(0, number(value) ?? 0);
-  const attempts = value => Math.max(0, number(value) ?? 0);
+  // Un cero oficial se conserva como 0; un campo ausente queda null.
+  // Nunca completar una estadística faltante con un cero ficticio.
+  const safe = key => number(raw[key]);
+  const made = value => {
+    const parsed = number(value);
+    return parsed == null || parsed < 0 ? null : parsed;
+  };
+  const attempts = value => {
+    const parsed = number(value);
+    return parsed == null || parsed < 0 ? null : parsed;
+  };
   return {
     id: safe("IdJugador"), clubId: safe("IdClub"), teamId: safe("IdEquipo"),
     number: String(raw.Dorsal ?? ""), name: String(raw.NombreCompleto || raw.Nombre || "").trim(),
@@ -139,8 +147,10 @@ function validateCompletedBoxscore(match, statusText, homeScore, awayScore, play
     return "La planilla no contiene exactamente los dos equipos del partido.";
   if (home.filter(p => minutesPlayed(p.minutes) > 0).length < 5 || away.filter(p => minutesPlayed(p.minutes) > 0).length < 5)
     return "La planilla todavía no contiene cinco jugadores con minutos por equipo.";
-  if (home.reduce((sum,p)=>sum+Number(p.points||0),0) !== homeScore ||
-      away.reduce((sum,p)=>sum+Number(p.points||0),0) !== awayScore)
+  if ([...home, ...away].some(player => !Number.isInteger(player.points) || player.points < 0))
+    return "La planilla contiene puntos individuales ausentes o inválidos.";
+  if (home.reduce((sum,p)=>sum+p.points,0) !== homeScore ||
+      away.reduce((sum,p)=>sum+p.points,0) !== awayScore)
     return "La suma de puntos de jugadores no coincide con el marcador oficial.";
   if (!teamComparison?.home || !teamComparison?.away)
     return "La comparativa colectiva oficial todavía no está completa.";
@@ -269,4 +279,4 @@ async function main() {
   }));
 }
 if (require.main === module) main().catch(error => { console.error(error); process.exitCode = 1; });
-module.exports = { isOfficialFinal, parseScore, validateCompletedBoxscore, parseOfficialTeamComparison, isCompleteBoxscore, shouldImportBoxscore, fetchOfficialPage };
+module.exports = { isOfficialFinal, parseScore, normalizePlayer, validateCompletedBoxscore, parseOfficialTeamComparison, isCompleteBoxscore, shouldImportBoxscore, fetchOfficialPage };
