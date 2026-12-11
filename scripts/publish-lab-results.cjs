@@ -10,6 +10,7 @@ function isValidBoxscoreForMatch(match, box) {
     box.teamComparison?.home && box.teamComparison?.away &&
     Number(box.homeTeamId) === Number(match.homeTeam?.teamId) &&
     Number(box.awayTeamId) === Number(match.awayTeam?.teamId) &&
+    box.homeScore != null && box.awayScore != null &&
     Number.isFinite(Number(box.homeScore)) && Number.isFinite(Number(box.awayScore)) &&
     Number(box.homeScore) !== Number(box.awayScore);
 }
