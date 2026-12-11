@@ -3,6 +3,7 @@ const path = require("node:path");
 const cheerio = require("cheerio");
 const fixture = require("../data/lab/labSchedule.json");
 const { isAdministrativeForfeit } = require("./lab-match-classification.cjs");
+const { scheduleRetry, clearRetry, isRetryDue } = require("./lab-boxscore-retry.cjs");
 
 const TARGET_ARG = process.argv.find(arg => arg.startsWith("--match="));
 const TARGET = TARGET_ARG ? TARGET_ARG.slice("--match=".length) : null;
@@ -10,6 +11,8 @@ const ALL_FINISHED = process.argv.includes("--all-finished");
 const RECENT = process.argv.includes("--recent");
 const PAUSE_MS = 900;
 const OUTPUT = path.join(__dirname, "../data/lab/labBoxscores.json");
+const RETRY_STATE_PATH = path.join(__dirname, "../data/lab/labBoxscoreRetryState.json");
+const FORCE_RETRY = process.argv.includes("--force-retry");
 const UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/130 Safari/537.36";
 
 function parseFirstObject(call) {
@@ -213,7 +216,7 @@ async function main() {
   let imported = 0, notFinal = 0, incomplete = 0, errors = 0;
   for (const [index, match] of matches.entries()) {
     try {
-      if (!match.officialUrl) { incomplete++; continue; }
+      if (!match.officialUrl) {\n        incomplete++;\n        scheduleRetry(retryState, match.id, "missing_url", new Date());\n        continue;\n      }
       const result = await fetchOfficialPage(match);
       if (!result.final) { notFinal++; console.log("TODAVÍA NO FINAL", match.id, result.statusText || "(sin estado)"); }
       else if (result.reason) { incomplete++; console.log("FINAL, PLANILLA PENDIENTE", match.id, result.reason); }
@@ -230,7 +233,7 @@ async function main() {
         imported++;
         console.log("LAB BOX SCORE PUBLICABLE", match.homeTeam.name, result.homeScore, "-", result.awayScore, match.awayTeam.name, "jugadores:", result.players.length);
       }
-    } catch (error) { errors++; console.log("ERROR LAB", match.id, error.message); }
+    } catch (error) {\n      errors++;\n      scheduleRetry(retryState, match.id, "error", new Date());\n      console.log("ERROR LAB", match.id, error.message);\n    }
     if (index < matches.length - 1) await new Promise(resolve => setTimeout(resolve, PAUSE_MS));
   }
   // Publicar el histórico de forma atómica: nunca dejar el archivo principal truncado
