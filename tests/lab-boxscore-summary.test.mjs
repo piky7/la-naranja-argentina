@@ -184,3 +184,70 @@ test("la auditoría vincula marcador, jugadores y comparativa al mismo boxscore 
   assert.throws(() => validateLabStatistics({ ...input, boxes: { "SOURCE-1": { ...box, players: [{ id: 101, teamId: 11, points: 39 }, ...box.players.slice(1)] } } }), /suma de puntos individuales/);
   assert.throws(() => validateLabStatistics({ ...input, summary: { "FIXTURE-1": { ...summary["FIXTURE-1"], teamComparison: { ...comparison(), home: { ...comparison().home, assists: 99 } } } } }), /comparativa colectiva no corresponden/);
 });
+
+test("la auditoría final incluye score_available histórico, excluye suspendidos y acepta prórrogas", () => {
+  const { validateLabStatistics } = require("../scripts/validate-lab-statistics.cjs");
+  const overtime = {
+    id: "OT-1", date: "2026-12-01", status: "finished", homeScore: 102, awayScore: 100,
+    homeTeam: { teamId: 11 }, awayTeam: { teamId: 22 }
+  };
+  const admin = {
+    id: "ADMIN-1", date: "2026-11-20", status: "score_available", resultType: "administrative_forfeit",
+    homeScore: 0, awayScore: 20, homeTeam: { teamId: 33 }, awayTeam: { teamId: 44 }
+  };
+  const suspended = {
+    id: "SUSP-1", date: "2026-11-21", status: "suspended", homeScore: 35, awayScore: 32,
+    homeTeam: { teamId: 55 }, awayTeam: { teamId: 66 }
+  };
+  const players = [
+    ...[22, 20, 20, 20, 20].map((points, i) => ({ id: 101 + i, teamId: 11, points, minutes: "45:00" })),
+    ...[20, 20, 20, 20, 20].map((points, i) => ({ id: 201 + i, teamId: 22, points, minutes: "45:00" }))
+  ];
+  const box = {
+    status: "finished", date: overtime.date, homeTeamId: 11, awayTeamId: 22,
+    homeScore: 102, awayScore: 100, players, teamComparison: comparison()
+  };
+  const fixture = { matches: [overtime, admin, suspended] };
+  const summary = { "OT-1": { sourceBoxscoreId: "BOX-OT", teamComparison: comparison(), mvpPlayerIds: [101] } };
+  const rosters = {
+    matchedFixtureMatches: 1,
+    teams: { 11: { players: [{ id: 101, gamesPlayed: 1, appearances: 1, games: [{ matchId: "OT-1", minutes: "45:00" }] }] } }
+  };
+  const input = { fixture, summary, rosters, boxes: { "BOX-OT": box }, today: "2026-12-11" };
+  const result = validateLabStatistics(input);
+  assert.equal(result.finalesFixture, 2);
+  assert.equal(result.partidosConEstadísticas, 1);
+  assert.equal(result.finalesSinBoxscore, 0);
+  assert.equal(result.partidosAdministrativos, 1);
+});
+
+test("la auditoría falla si falta un boxscore final o si el forfeit contamina planteles", () => {
+  const { validateLabStatistics } = require("../scripts/validate-lab-statistics.cjs");
+  const match = {
+    id: "FINAL-1", date: "2026-12-01", status: "finished", homeScore: 80, awayScore: 70,
+    homeTeam: { teamId: 11 }, awayTeam: { teamId: 22 }
+  };
+  const admin = {
+    id: "ADMIN-1", date: "2026-11-20", status: "score_available", resultType: "administrative_forfeit",
+    homeScore: 0, awayScore: 20, homeTeam: { teamId: 33 }, awayTeam: { teamId: 44 }
+  };
+  const rowPlayers = [
+    ...[40, 40].map((points, i) => ({ id: 101 + i, teamId: 11, points, minutes: "20:00" })),
+    ...[35, 35].map((points, i) => ({ id: 201 + i, teamId: 22, points, minutes: "20:00" }))
+  ];
+  const box = { status: "finished", date: match.date, homeTeamId: 11, awayTeamId: 22,
+    homeScore: 80, awayScore: 70, players: rowPlayers, teamComparison: comparison() };
+  const summary = { "FINAL-1": { sourceBoxscoreId: "BOX-1", teamComparison: comparison(), mvpPlayerIds: [101] } };
+  const rosters = { matchedFixtureMatches: 1, teams: { 11: { players: [
+    { id: 101, gamesPlayed: 1, appearances: 1, games: [{ matchId: "FINAL-1", minutes: "20:00" }] }
+  ] } } };
+  const input = { fixture: { matches: [match, admin] }, summary, rosters, boxes: { "BOX-1": box }, today: "2026-12-11" };
+  assert.throws(() => validateLabStatistics({ ...input, summary: {} }), /finalizados sin estadísticas/);
+  assert.throws(() => validateLabStatistics({
+    ...input,
+    rosters: { ...rosters, teams: { 11: { players: [{
+      id: 101, gamesPlayed: 2, appearances: 2,
+      games: [{ matchId: "FINAL-1", minutes: "20:00" }, { matchId: "ADMIN-1", minutes: "20:00" }]
+    }] } } }
+  }), /partido administrativo contaminó/);
+});
