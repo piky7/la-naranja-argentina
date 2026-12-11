@@ -10,8 +10,11 @@ on:
       - "src/pages/LigaArgentinaEstadisticas.jsx"
       - "tests/lab-boxscore-loading.test.mjs"
       - "tests/lab-history-persistence.test.mjs"
-      - "scripts/sync-lab-boxscores.cjs"\n      - "scripts/lab-poll-window.cjs"\n      - "scripts/lab-boxscore-retry.cjs"
-      - "scripts/merge-lab-boxscore-history.cjs"\n      - "scripts/correct-lab-boxscore.cjs"
+      - "scripts/sync-lab-boxscores.cjs"
+      - "scripts/lab-poll-window.cjs"
+      - "scripts/lab-boxscore-retry.cjs"
+      - "scripts/merge-lab-boxscore-history.cjs"
+      - "scripts/correct-lab-boxscore.cjs"
       - "data/lab/labBoxscoreSummary.json"
       - "data/lab/labSchedule.json"
       - "scripts/build-lab-boxscore-summary.cjs"
@@ -21,6 +24,7 @@ on:
       - ".github/workflows/actualizar-lna-completo.yml"
       - ".github/workflows/prueba-boxscore-lab.yml"
       - ".github/workflows/republicar-partidos-pendientes.yml"
+      - ".github/workflows/publicar-estadisticas-partido.yml"
   workflow_dispatch:
 
 permissions:
