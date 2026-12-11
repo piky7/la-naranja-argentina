@@ -185,29 +185,9 @@ jobs:
           node --check scripts/sync-lab-boxscores.cjs
           node --check scripts/publish-lab-results.cjs
           node --check scripts/build-lab-rosters.cjs
-      - name: Validar integridad de los datos LAB
+      - name: Validar integridad histórica completa de LAB
         if: steps.window.outputs.run == 'true'
-        run: |
-          node --input-type=module -e '
-            import fs from "node:fs";
-            import { createRequire } from "node:module";
-            const require = createRequire(import.meta.url);
-            const fixture=JSON.parse(fs.readFileSync("data/lab/labSchedule.json","utf8"));
-            const boxes=JSON.parse(fs.readFileSync("data/lab/labBoxscores.json","utf8"));
-            const rosters=JSON.parse(fs.readFileSync("data/lab/labRosters.json","utf8"));
-            const { isAdministrativeForfeit } = require("./scripts/lab-match-classification.cjs");
-            const finals=fixture.matches.filter(m=>m.status==="finished" && !isAdministrativeForfeit(m));
-            for (const match of finals) {
-              const box=boxes[match.id];
-              if (!box || box.status!=="finished" || !box.players?.length || !box.teamComparison?.home || !box.teamComparison?.away)
-                throw new Error("Final LAB sin boxscore completo: "+match.id);
-              if (Number(match.homeScore)!==Number(box.homeScore) || Number(match.awayScore)!==Number(box.awayScore))
-                throw new Error("Marcador y boxscore no coinciden: "+match.id);
-            }
-            if (!Array.isArray(fixture.teams) || fixture.teams.length<30 || !rosters.teams)
-              throw new Error("Fixture o planteles LAB incompletos.");
-            console.log("LAB validada:",fixture.matches.length,"partidos;",finals.length,"finales con boxscore;",Object.keys(rosters.teams).length,"equipos.");
-          '
+        run: node scripts/validate-lab-statistics.cjs
       - name: Guardar datos LAB para publicación coordinada
         if: steps.window.outputs.run == 'true'
         uses: actions/upload-artifact@v4
