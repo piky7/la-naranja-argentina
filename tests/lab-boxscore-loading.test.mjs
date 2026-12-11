@@ -81,11 +81,15 @@ test("Los partidos administrativos LAB se preservan en el fixture y nunca dispar
 });
 
 test("LAB team season aggregates are centralized across home, team detail and rankings", async () => {
-  const engine = await readFile(new URL("../src/utils/labTeamStats.js", import.meta.url), "utf8");\n  const core = await readFile(new URL("../src/utils/labTeamStatsCore.js", import.meta.url), "utf8");
+  const engine = await readFile(new URL("../src/utils/labTeamStats.js", import.meta.url), "utf8");
+  const core = await readFile(new URL("../src/utils/labTeamStatsCore.js", import.meta.url), "utf8");
   const statsPage = await readFile(new URL("../src/pages/LigaArgentinaEstadisticas.jsx", import.meta.url), "utf8");
   assert.match(engine, /export function getLabTeamSeasonStats/);
-  assert.match(engine, /getLabTeamComparison\(match\.id\)/);
-  assert.match(engine, /const denominator = games \|\| 1/);
+  assert.match(engine, /aggregateLabTeamSeasonStats/);
+  assert.match(engine, /getLabTeamComparison,/);
+  assert.match(core, /hasCompleteComparisonRow/);
+  assert.match(core, /TEAM_TOTAL_KEYS\.every/);
+  assert.doesNotMatch(core, /Number\(row\[key\]\) \|\| 0/);
   assert.match(home, /getLabTeamSeasonStats\(teamId,completed\)/);
   assert.match(home, /getLabTeamSeasonStats\(selectedTeamId,games\)/);
   assert.match(teams, /getLabTeamSeasonStats\(team\.teamId,games\)/);
