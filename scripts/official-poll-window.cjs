@@ -1,5 +1,5 @@
 const fs = require("node:fs");
-const { isRetryDue } = require("./official-retry-state.cjs");
+const { isRetryDue, retryKey } = require("./official-retry-state.cjs");
 
 function argentinaDate(now) {
   return new Date(now.getTime() - 3 * 3600000).toISOString().slice(0, 10);
@@ -35,7 +35,7 @@ function pollDecision(fixture, history, event, schedule, now = new Date(), reque
         Array.isArray(record[record.awayTeam]) && record[record.awayTeam].length > 0)
       .map(record => record.officialUrl))
     : new Set(history.matches.map(m => m.officialUrl));
-  return { run: fixture.matches.some(m => !processed.has(m.officialUrl) && isCandidate(m, now, true) && isRetryDue(retryState, m.officialUrl, now)), mode: "recent" };
+  return { run: fixture.matches.some(m => !processed.has(m.officialUrl) && isCandidate(m, now, true) && isRetryDue(retryState, retryKey(m.officialUrl), now)), mode: "recent" };
 }
 
 if (require.main === module) {
