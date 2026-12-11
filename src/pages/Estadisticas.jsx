@@ -3,11 +3,9 @@ import { useMemo, useState } from "react";
 import { players } from "../data/players";
 import { teams, teamMatchColors } from "../data/teams";
 import { playerStats } from "../data/stats";
-import { isPlayerAppearance } from "../utils/playerAppearance";
 import "./Estadisticas.css";
 import { matches as baseMatches } from "../data/matches";
 import { matchResults } from "../data/matchResults";
-import { matchPlayerStats } from "../data/matchStats";
 import { getMatchStats } from "../utils/getMatchStats";
 import PlayerModal from "../components/PlayerModal";
 import TeamRankings from "../components/TeamRankings";
@@ -46,35 +44,7 @@ function Estadisticas() {
     return teams.find((team) => team.id === teamId);
   };
 
-  const valuationAverages = useMemo(() => {
-    const totals = new Map();
-    const seen = new Set();
-    for (const [key, record] of Object.entries(matchPlayerStats)) {
-      if (!/^2026-(09|10|11|12)-|^2027-(0[1-6])-/.test(key)) continue;
-      if (record?.source !== "Liga Nacional" ||
-          !record.officialUrl?.startsWith("https://www.laliganacional.com.ar/laliga/partido/")) continue;
-      if (seen.has(record.officialUrl)) continue;
-      seen.add(record.officialUrl);
-      for (const teamId of [record.homeTeam, record.awayTeam]) {
-        if (!Array.isArray(record[teamId])) continue;
-        for (const entry of record[teamId]) {
-          if (!entry.id || !isPlayerAppearance(entry)) continue;
-          const valuation = Number(entry.valuation);
-          if (entry.valuation == null || !Number.isFinite(valuation)) continue;
-          const current = totals.get(entry.id) || { sum: 0, games: 0 };
-          current.sum += valuation;
-          current.games += 1;
-          totals.set(entry.id, current);
-        }
-      }
-    }
-    return new Map([...totals].map(([id, value]) => [id, value.sum / value.games]));
-  }, []);
-
-  const getPlayerStats = (playerId) => {
-    const stats = PLAYER_STATS_BY_ID.get(playerId);
-    return stats ? { ...stats, valuation: valuationAverages.get(playerId) ?? null } : null;
-  };
+  const getPlayerStats = (playerId) => PLAYER_STATS_BY_ID.get(playerId) || null;
 
 
 
@@ -276,7 +246,7 @@ if (!finished) return false;
         leader: findLeader("valuation"),
       },
     ];
-  }, [valuationAverages]);
+  }, []);
 
 
   /*
