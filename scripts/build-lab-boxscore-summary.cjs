@@ -1,5 +1,6 @@
 const fs = require("node:fs");
 const path = require("node:path");
+const { isAdministrativeForfeit } = require("./lab-match-classification.cjs");
 
 function minutesPlayed(value) {
   const parts = String(value || "").trim().split(":").map(Number);
@@ -52,7 +53,7 @@ function buildSummary(sourceFile, outputFile, fixtureFile = path.join(__dirname,
   let matched = 0;
   let missing = 0;
   for (const match of (fixture.matches || [])) {
-    if (!match?.id || !match.homeTeam?.teamId || !match.awayTeam?.teamId) continue;
+    if (!match?.id || !match.homeTeam?.teamId || !match.awayTeam?.teamId || isAdministrativeForfeit(match)) continue;
     if (String(match.season || fixture.season) !== String(fixture.season)) continue;
     const finalByStatus = match.status === "finished" ||
       (match.status === "score_available" && String(match.date || "") < today);
