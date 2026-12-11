@@ -199,3 +199,38 @@ test("una corrección oficial LAB exige motivo y conserva versión anterior y re
     fs.rmSync(dir, { recursive: true, force: true });
   }
 });
+
+
+test("LAB aplica backoff exponencial a planillas pendientes y permite forzar reintento", async () => {
+  const { scheduleRetry, isRetryDue, clearRetry, BASE_DELAYS_MS, MAX_DELAY_MS } =
+    await import("../scripts/lab-boxscore-retry.cjs");
+  const { pollDecision } = await import("../scripts/lab-poll-window.cjs");
+  const state = {};
+  const start = new Date("2026-12-11T12:00:00.000Z");
+  const first = scheduleRetry(state, "match-x", "incomplete", start);
+  assert.equal(first.attempts, 1);
+  assert.equal(Date.parse(first.nextRetryAt) - start.getTime(), BASE_DELAYS_MS.incomplete);
+  assert.equal(isRetryDue(state, "match-x", start), false);
+  const second = scheduleRetry(state, "match-x", "incomplete", new Date(start.getTime() + 1000));
+  assert.equal(second.attempts, 2);
+  assert.equal(Date.parse(second.nextRetryAt) - (start.getTime() + 1000), BASE_DELAYS_MS.incomplete * 2);
+  for (let i = 0; i < 8; i++) scheduleRetry(state, "match-x", "incomplete", new Date(start.getTime() + 2000 + i));
+  assert.ok(Date.parse(state["match-x"].nextRetryAt) - (start.getTime() + 2000 + 7) <= MAX_DELAY_MS);
+  assert.equal(isRetryDue(state, "match-x", new Date(state["match-x"].nextRetryAt).getTime() - 1), false);
+  assert.equal(isRetryDue(state, "match-x", new Date(state["match-x"].nextRetryAt).getTime() + 1), true);
+  clearRetry(state, "match-x");
+  assert.equal(state["match-x"], undefined);
+
+  const fixture = JSON.parse(fs.readFileSync(new URL("../data/lab/labSchedule.json", import.meta.url), "utf8"));
+  const cooldown = Object.fromEntries(fixture.matches.map(match => [match.id, {
+    attempts: 1, lastOutcome: "incomplete", nextRetryAt: "2026-12-12T00:00:00.000Z"
+  }]));
+  const duringCooldown = pollDecision(
+    "schedule", "*/10 * * * *", "", new Date("2026-12-11T16:00:00.000Z"), cooldown
+  );
+  assert.equal(duringCooldown.run, false);
+  const manualBackfill = pollDecision(
+    "workflow_dispatch", "", "backfill", new Date("2026-12-11T16:00:00.000Z"), cooldown
+  );
+  assert.equal(manualBackfill.run, true);
+});
