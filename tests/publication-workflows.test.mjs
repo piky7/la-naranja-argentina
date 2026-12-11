@@ -119,3 +119,12 @@ test("los workflows de sincronización y publicación informan fallos con un res
   const unified = read("../.github/workflows/actualizar-lna-completo.yml");
   assert.equal((unified.match(/id: (?:lnb_|lab_|publicador_)/g) || []).length, 11);
 });
+
+test("cada job del workflow unificado emite un único reporte de fallo", () => {
+  const workflow = read("../.github/workflows/actualizar-lna-completo.yml");
+  const jobs = workflow.split(/^  (?:sincronizar-lnb|sincronizar-lab|publicar):/m).slice(1);
+  assert.equal(jobs.length, 3);
+  for (const job of jobs) {
+    assert.equal((job.match(/run: node scripts\\/report-workflow-failure\\.cjs/g) || []).length, 1);
+  }
+});
