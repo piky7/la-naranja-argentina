@@ -1,6 +1,7 @@
 import { isValidStatValue } from "../utils/statValue";
 import { isPlayerAppearance } from "../utils/playerAppearance";
 import { sortLnbStandings } from "../utils/lnbStandings";
+import { buildLnbStandingsRows } from "../utils/lnbStandingsRows";
 
 import { useLiveSnapshot } from "../hooks/useLiveSnapshot";
 import LiveLedScore, { LiveLedPeriod } from "../components/LiveLedScore";
@@ -763,38 +764,9 @@ const standingsMatches = useMemo(() => {
 }, [lnbLiveMatches, liveDate]);
   const standings = useMemo(() => {
     const finished = standingsMatches.filter(match => isMatchFinished(match));
-    const byTeam = new Map(teams.map(team => [team.id, []]));
-    for (const match of finished) {
-      byTeam.get(match.homeTeam)?.push(match);
-      if (match.awayTeam !== match.homeTeam) byTeam.get(match.awayTeam)?.push(match);
-    }
-    const rows = teams.map((team) => {
-        const teamMatches = byTeam.get(team.id) || [];
-        let wins = 0, losses = 0, pointsFor = 0, pointsAgainst = 0;
-        teamMatches.forEach((match) => {
-          const isHome = match.homeTeam === team.id;
-          const teamScore = Number(isHome ? match.homeScore : match.awayScore);
-          const opponentScore = Number(isHome ? match.awayScore : match.homeScore);
-          if (!Number.isFinite(teamScore) || !Number.isFinite(opponentScore)) return;
-          pointsFor += teamScore;
-          pointsAgainst += opponentScore;
-          if (teamScore > opponentScore) wins++;
-          if (teamScore < opponentScore) losses++;
-        });
-        return {
-          ...team,
-          gamesPlayed: teamMatches.length,
-          wins,
-          losses,
-          pointsFor,
-          pointsAgainst,
-          difference: pointsFor - pointsAgainst,
-        };
-      });
+    const rows = buildLnbStandingsRows(teams, standingsMatches, isMatchFinished);
     return sortLnbStandings(rows, finished);
-
-
-  }, [lnbLiveMatches, liveDate]);
+  }, [standingsMatches, lnbLiveMatches, liveDate]);
 
   const selectedDayMatches = useMemo(() => {
     return matches
