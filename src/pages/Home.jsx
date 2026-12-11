@@ -1,5 +1,3 @@
-import { isValidStatValue } from "../utils/statValue";
-import { isPlayerAppearance } from "../utils/playerAppearance";
 import { sortLnbStandings } from "../utils/lnbStandings";
 import { buildLnbStandingsRows } from "../utils/lnbStandingsRows";
 
@@ -82,6 +80,9 @@ const matches = baseMatches.map((match) => {
   const result = matchResults[key] ?? matchResults[match.id];
   return result ? { ...match, ...result } : match;
 });
+
+// Una sola fuente para PJ y promedios individuales: el agregador oficial de stats.js.
+const PLAYER_STATS_BY_ID = new Map(playerStats.map(stats => [stats.playerId, stats]));
 
 
 
@@ -360,48 +361,9 @@ const lnbLiveMatches = liveMatches.filter((liveMatch) => liveMatch.competition !
     return positionIndex + 1;
   };
 
-  const getPlayerStats = (playerId) => {
-    const saved = playerStats.find((stats) => stats.playerId === playerId);
-    const player = players.find((item) => item.id === playerId);
-    if (!player?.teamId) return saved;
+  const getPlayerStats = playerId => PLAYER_STATS_BY_ID.get(playerId) || null;
 
-    // Calcular los promedios con los mismos partidos oficiales que alimentan
-    // la ficha de los últimos encuentros. Evita PJ 0 con partidos disponibles.
-    const fields = ["points", "rebounds", "assists"];
-    const totals = Object.fromEntries(fields.map(field => [field, 0]));
-    const samples = Object.fromEntries(fields.map(field => [field, 0]));
-    let gamesPlayed = 0;
-    const seen = new Set();
-    for (const match of matches) {
-      if (!isMatchFinished(match)) continue;
-      if (match.homeTeam !== player.teamId && match.awayTeam !== player.teamId) continue;
-      if (!/^2026-(09|10|11|12)-|^2027-(0[1-6])-/.test(match.date || "")) continue;
-      const key = `${match.date}-${match.homeTeam}-${match.awayTeam}`;
-      if (seen.has(key)) continue;
-      const record = matchPlayerStats[match.id] || matchPlayerStats[key];
-      if (record?.source !== "Liga Nacional" ||
-          !record.officialUrl?.startsWith("https://www.laliganacional.com.ar/laliga/partido/")) continue;
-      const stat = record[player.teamId]?.find((item) => item.id === playerId);
-      if (!stat || !isPlayerAppearance(stat)) continue;
-      seen.add(key);
-      gamesPlayed++;
-      for (const field of fields) {
-        if (!isValidStatValue(stat[field])) continue;
-        totals[field] += Number(stat[field]);
-        samples[field]++;
-      }
-    }
-    if (!gamesPlayed) return saved;
-    return {
-      ...saved,
-      playerId,
-      gamesPlayed,
-      points: samples.points ? totals.points / samples.points : null,
-      rebounds: samples.rebounds ? totals.rebounds / samples.rebounds : null,
-      assists: samples.assists ? totals.assists / samples.assists : null,
-    };
-  };
-const getPlayerLastMatches = (player) => {
+  const getPlayerLastMatches = (player) => {
   if (!player) return [];
 
   return matches
@@ -796,70 +758,15 @@ const standingsMatches = useMemo(() => {
   }, [selectedDate]);
 
   const topScorers = useMemo(() => {
-    // En móvil no recorrer todas las planillas mientras la pestaña Posiciones está activa.
+    // Home y Estadísticas consumen el mismo agregado oficial por jugador.
     if (homeStatsTab !== "anotadores" && !desktopScorersVisible) return [];
-    // Un único recorrido de planillas oficiales para todos los jugadores.
-    // Mantener los mismos filtros y el mismo criterio de partidos únicos
-    // que getPlayerStats, usado por las fichas de jugadores.
-    const totalsByPlayer = new Map();
-    const seenByPlayer = new Map();
-    const playersByTeam = new Map();
-    for (const player of players) {
-      if (!player.teamId) continue;
-      if (!playersByTeam.has(player.teamId)) playersByTeam.set(player.teamId, new Set());
-      playersByTeam.get(player.teamId).add(player.id);
-    }
-
-    for (const match of matches) {
-      if (!isMatchFinished(match)) continue;
-      if (!/^2026-(09|10|11|12)-|^2027-(0[1-6])-/.test(match.date || "")) continue;
-      const key = `${match.date}-${match.homeTeam}-${match.awayTeam}`;
-      const record = matchPlayerStats[match.id] || matchPlayerStats[key];
-      if (record?.source !== "Liga Nacional" ||
-          !record.officialUrl?.startsWith("https://www.laliganacional.com.ar/laliga/partido/")) continue;
-      for (const teamId of new Set([match.homeTeam, match.awayTeam])) {
-        const eligible = playersByTeam.get(teamId);
-        if (!eligible) continue;
-        for (const stat of record[teamId] || []) {
-          if (!eligible.has(stat.id) || !isPlayerAppearance(stat)) continue;
-          if (!seenByPlayer.has(stat.id)) seenByPlayer.set(stat.id, new Set());
-          const seen = seenByPlayer.get(stat.id);
-          if (seen.has(key)) continue;
-          seen.add(key);
-          const totals = totalsByPlayer.get(stat.id) || {
-            gamesPlayed: 0, points: 0, pointsGames: 0,
-            rebounds: 0, reboundsGames: 0, assists: 0, assistsGames: 0
-          };
-          totals.gamesPlayed++;
-          for (const field of ["points", "rebounds", "assists"]) {
-            if (!isValidStatValue(stat[field])) continue;
-            totals[field] += Number(stat[field]);
-            totals[field + "Games"]++;
-          }
-          totalsByPlayer.set(stat.id, totals);
-        }
-      }
-    }
-
-    const savedByPlayer = new Map(playerStats.map(stats => [stats.playerId, stats]));
     const teamById = new Map(teams.map(team => [team.id, team]));
     return players
       .map(player => {
-        const saved = savedByPlayer.get(player.id);
-        const totals = totalsByPlayer.get(player.id);
-        const stats = totals?.gamesPlayed
-          ? {
-              ...saved,
-              playerId: player.id,
-              gamesPlayed: totals.gamesPlayed,
-              points: totals.pointsGames ? totals.points / totals.pointsGames : null,
-              rebounds: totals.reboundsGames ? totals.rebounds / totals.reboundsGames : null,
-              assists: totals.assistsGames ? totals.assists / totals.assistsGames : null,
-            }
-          : saved;
+        const stats = PLAYER_STATS_BY_ID.get(player.id);
         return { ...player, team: teamById.get(player.teamId), stats, points: stats?.points ?? null };
       })
-      .filter(player => player.stats?.gamesPlayed > 0)
+      .filter(player => player.stats?.gamesPlayed > 0 && player.points != null)
       .sort((a, b) => b.points - a.points || a.name.localeCompare(b.name, "es"))
       .slice(0, 10);
   }, [homeStatsTab, desktopScorersVisible]);
