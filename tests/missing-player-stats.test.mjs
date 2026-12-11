@@ -130,10 +130,36 @@ test("el agregado publicado LNB conserva el denominador real de cada estadístic
   assert.equal(new Set(officialUrls).size, officialUrls.length, "no debe haber boxscores oficiales duplicados");
   const totals = aggregatePlayerStats(matchPlayerStats);
   const published = new Map(playerStats.map(player => [player.playerId, player]));
+  const expectedValuation = new Map();
+  const expectedMvps = new Map();
+  for (const record of official) {
+    const appearances = [record.homeTeam, record.awayTeam]
+      .flatMap(teamId => Array.isArray(record[teamId]) ? record[teamId] : [])
+      .filter(entry => entry.minutes !== "DNP" && entry.minutes !== "DNS" && entry.dnp !== true && entry.didNotPlay !== true && entry.played !== false);
+    for (const entry of appearances) {
+      if (!entry.id || entry.valuation == null || entry.valuation === "" || !Number.isFinite(Number(entry.valuation))) continue;
+      const current = expectedValuation.get(entry.id) || { sum: 0, games: 0 };
+      current.sum += Number(entry.valuation);
+      current.games++;
+      expectedValuation.set(entry.id, current);
+    }
+    if (appearances.length && appearances.every(entry =>
+      entry.valuation != null && entry.valuation !== "" && Number.isFinite(Number(entry.valuation))
+    )) {
+      const top = Math.max(...appearances.map(entry => Number(entry.valuation)));
+      for (const entry of appearances.filter(item => Number(item.valuation) === top)) {
+        expectedMvps.set(entry.id, (expectedMvps.get(entry.id) || 0) + 1);
+      }
+    }
+  }
   for (const [playerId, value] of Object.entries(totals)) {
     const row = published.get(playerId);
     assert.ok(row, "falta promedio publicado para " + playerId);
     assert.equal(row.gamesPlayed, value.gamesPlayed);
+    const valuation = expectedValuation.get(Number(playerId)) || { sum: 0, games: 0 };
+    assert.equal(row.valuationGames, valuation.games, "muestras de valoración incorrectas para " + playerId);
+    assert.equal(row.valuation, valuation.games ? valuation.sum / valuation.games : null, "promedio de valoración incorrecto para " + playerId);
+    assert.equal(row.mvpAwards, expectedMvps.get(Number(playerId)) || 0, "MVP oficiales incorrectos para " + playerId);
     for (const field of ["points", "rebounds", "assists"]) {
       assert.equal(row[field + "Games"], value[field + "Games"], field + " muestras publicadas incorrectas para " + playerId);
       const expected = value[field + "Games"] ? value[field] / value[field + "Games"] : null;
