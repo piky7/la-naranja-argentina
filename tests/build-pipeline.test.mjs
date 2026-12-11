@@ -7,6 +7,8 @@ const pkg = JSON.parse(fs.readFileSync(new URL("../package.json", import.meta.ur
 test("la preparación de datos queda separada de la compilación", () => {
   assert.match(pkg.scripts.build, /npm run prepare:data && npm run build:ci/);
   assert.match(pkg.scripts["prepare:data"], /npm run prepare:assets && npm run prepare:lab-data && node scripts\/validate-lab-statistics\.cjs/);
+  assert.match(pkg.scripts["prepare:lab-data"], /build-lab-rosters/);
+  assert.doesNotMatch(pkg.scripts["prepare:assets"], /labBoxscore|lab-rosters|validate-lab/);
   assert.match(pkg.scripts["prepare:assets"], /optimize-logo\.mjs/);
   assert.match(pkg.scripts["prepare:assets"], /optimize-team-logos\.mjs/);
   assert.match(pkg.scripts["prepare:assets"], /optimize-lab-logos\.mjs/);
