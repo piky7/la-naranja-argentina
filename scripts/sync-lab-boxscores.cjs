@@ -101,7 +101,15 @@ function parseOfficialTeamComparison($) {
     const right = cols.eq(2).text().replace(/\s+/g, " ").trim();
     const parseValue = value => {
       const shot = value.match(/(\d+)\s*\/\s*(\d+)\s*(?:([\d.,]+)\s*%)?/);
-      if (shot) return { made: Number(shot[1]), attempted: Number(shot[2]), percentage: Number(String(shot[3] || "0").replace(",", ".")) };
+      if (shot) {
+        const made = Number(shot[1]), attempted = Number(shot[2]);
+        const suppliedPercentage = shot[3] == null ? null : Number(String(shot[3]).replace(",", "."));
+        const percentage = suppliedPercentage != null
+          ? suppliedPercentage
+          : attempted > 0 ? Math.round((100 * made / attempted) * 10) / 10
+          : made === 0 ? 0 : null;
+        return { made, attempted, percentage };
+      }
       const numeric = value.match(/-?\d+/);
       return numeric ? Number(numeric[0]) : null;
     };
@@ -153,8 +161,8 @@ function validateCompletedBoxscore(match, statusText, homeScore, awayScore, play
   if (home.reduce((sum,p)=>sum+p.points,0) !== homeScore ||
       away.reduce((sum,p)=>sum+p.points,0) !== awayScore)
     return "La suma de puntos de jugadores no coincide con el marcador oficial.";
-  if (!teamComparison?.home || !teamComparison?.away)
-    return "La comparativa colectiva oficial todavía no está completa.";
+  if (!isCompleteTeamComparison(teamComparison))
+    return "La comparativa colectiva oficial todavía está incompleta o contiene valores inconsistentes.";
   return null;
 }
 
