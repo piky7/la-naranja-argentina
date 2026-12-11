@@ -65,9 +65,9 @@ function mergeHistory(existingPath, incomingPath, options = {}) {
   // completa existente. Validar todo antes de tocar cualquiera de los archivos
   // evita que un ID inexistente/incompleto termine agregado sin auditoría.
   if (correctionIds.size > 0) {
-    if (!correctionReason || !correctionAuthority || !correctionReference) {
-      throw new Error("Una corrección oficial requiere motivo, autoridad y referencia.");
-    }
+    if (!correctionReason) throw new Error("Una corrección oficial requiere --correction-reason.");
+    if (!correctionAuthority) throw new Error("Una corrección oficial requiere --correction-authority.");
+    if (!correctionReference) throw new Error("Una corrección oficial requiere --correction-reference.");
     for (const matchId of correctionIds) {
       if (!Object.prototype.hasOwnProperty.call(existing, matchId)) {
         throw new Error("No existe una versión histórica previa para corregir: " + matchId);
