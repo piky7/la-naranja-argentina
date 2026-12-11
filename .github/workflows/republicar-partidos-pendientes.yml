@@ -122,6 +122,7 @@ jobs:
           git add -f data/lab/labBoxscoreSummary.json
           if [ -f data/lab/labBoxscoreCorrections.json ]; then git add data/lab/labBoxscoreCorrections.json; fi
           git add liga-history.json
+          if [ -f officialRetryState.json ]; then git add officialRetryState.json; fi
           if git diff --cached --quiet; then
             echo "::error::No hay cambios para publicar; revisar la extracción de ambos partidos."
             exit 1
