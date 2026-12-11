@@ -109,3 +109,9 @@ test("La vista legacy /liga usa el agregador colectivo validado y no convierte c
   assert.doesNotMatch(legacy, /boxscores\?\.\[g\.id\]\?\.teamComparison/);
   assert.doesNotMatch(legacy, /totals\[k\]\+=Number\(cmp\[k\]\)\|\|0/);
 });
+
+test("la comparativa histórica del popup LAB consume el resumen compacto oficial", () => {
+  const home = fs.readFileSync(new URL("../src/pages/HomeLigaArgentina.jsx", import.meta.url), "utf8");
+  assert.match(home, /getLabTeamComparison\(match\.id\)/);
+  assert.doesNotMatch(home, /const teamComparison = box\?\.teamComparison/);
+});
