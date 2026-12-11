@@ -64,3 +64,43 @@ test("El resumen estadístico LAB excluye partidos administrativos", async () =>
   const summaryBuilder = fs.readFileSync(new URL("../scripts/build-lab-boxscore-summary.cjs", import.meta.url), "utf8");
   assert.match(summaryBuilder, /isAdministrativeForfeit\(match\)/);
 });
+
+test("Una corrección oficial completa requiere autorización y deja auditoría", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "lab-correction-"));
+  try {
+    const existingPath = path.join(dir, "existing.json");
+    const incomingPath = path.join(dir, "incoming.json");
+    const oldBox = {
+      status: "finished", players: [{ id: 1, points: 20 }],
+      teamComparison: { home: { rebounds: 22 }, away: { rebounds: 19 } },
+      importedAt: "2026-12-01T00:00:00.000Z"
+    };
+    const correctedBox = {
+      status: "finished", players: [{ id: 1, points: 21 }],
+      teamComparison: { home: { rebounds: 23 }, away: { rebounds: 19 } },
+      importedAt: "2026-12-11T00:00:00.000Z"
+    };
+    fs.writeFileSync(existingPath, JSON.stringify({ matchA: oldBox }));
+    fs.writeFileSync(incomingPath, JSON.stringify({ matchA: correctedBox }));
+
+    const protectedResult = mergeHistory(existingPath, incomingPath);
+    assert.equal(protectedResult.corrected, 0);
+    assert.deepEqual(JSON.parse(fs.readFileSync(existingPath, "utf8")).matchA, oldBox);
+
+    const correctedResult = mergeHistory(existingPath, incomingPath, {
+      allowCorrections: ["matchA"],
+      reason: "Corrección publicada por la fuente oficial",
+      auditPath: path.join(dir, "labBoxscoreCorrections.json")
+    });
+    assert.equal(correctedResult.corrected, 1);
+    assert.deepEqual(JSON.parse(fs.readFileSync(existingPath, "utf8")).matchA, correctedBox);
+    const audit = JSON.parse(fs.readFileSync(path.join(dir, "labBoxscoreCorrections.json"), "utf8"));
+    assert.equal(audit.length, 1);
+    assert.equal(audit[0].matchId, "matchA");
+    assert.equal(audit[0].reason, "Corrección publicada por la fuente oficial");
+    assert.deepEqual(audit[0].previous, oldBox);
+    assert.deepEqual(audit[0].replacement, correctedBox);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
