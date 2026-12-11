@@ -63,8 +63,8 @@ test("Jugadores y rankings LNB conservan los datos ausentes como faltantes", () 
   assert.match(playersPage, /value == null \|\| !Number\.isFinite\(Number\(value\)\)/);
   assert.match(statsPage, /const aMissing = a\.value == null/);
   assert.match(statsPage, /const bMissing = b\.value == null/);
+  assert.match(ligaPage, /if \(\["points", "rebounds", "assists"\]\.includes\(field\)\)/);
   assert.match(ligaPage, /PLAYER_STATS_BY_ID\.get\(player\.id\)/);
-  assert.doesNotMatch(ligaPage, /const old = totals\.get\(entry\.id\)/);
 });
 
 
