@@ -1,6 +1,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const { isUsableBox, isBoxscoreForMatch } = require("./lab-roster-validation.cjs");
+const { parseOfficialStatValue } = require("./official-stat-value.cjs");
 const fixture = require("../data/lab/labSchedule.json");
 const boxPath = path.join(__dirname, "../data/lab/labBoxscores.json");
 const outPath = path.join(__dirname, "../data/lab/labRosters.json");
@@ -108,17 +109,18 @@ for (const match of fixture.matches) {
       const value = p[key];
       // Los promedios individuales deben usar solo partidos realmente disputados.
       // Las filas con 00:00 son jugadores convocados que no ingresaron (DNP).
-      if (seconds > 0 && value != null && Number.isFinite(Number(value))) {
-        player.totals[key] += Number(value);
+      const statValue = parseOfficialStatValue(value);
+      if (seconds > 0 && statValue != null) {
+        player.totals[key] += statValue;
         player.statSamples[key]++;
       }
     }
     for (const key of ["twoPointers","threePointers","freeThrows"]) {
       const made = p[key]?.made, attempted = p[key]?.attempted;
-      if (seconds > 0 && made != null && attempted != null &&
-          Number.isFinite(Number(made)) && Number.isFinite(Number(attempted))) {
-        player[key].made += Number(made);
-        player[key].attempted += Number(attempted);
+      const madeValue = parseOfficialStatValue(made), attemptedValue = parseOfficialStatValue(attempted);
+      if (seconds > 0 && madeValue != null && attemptedValue != null) {
+        player[key].made += madeValue;
+        player[key].attempted += attemptedValue;
         player[key].samples++;
       }
     }
