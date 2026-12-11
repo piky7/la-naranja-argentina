@@ -185,8 +185,8 @@ async function fetchOfficialPage(match) {
 async function main() {
   const importedAtStart = fs.existsSync(OUTPUT) && fs.readFileSync(OUTPUT, "utf8").trim()
     ? JSON.parse(fs.readFileSync(OUTPUT, "utf8")) : {};
-// Normalizar el histórico a JSON compacto en cada ejecución, incluso si no hay partidos nuevos.
-fs.writeFileSync(OUTPUT, JSON.stringify(importedAtStart) + "\n");
+// No reescribir el histórico al iniciar: una interrupción durante la truncación
+// podía dejar el archivo vacío o incompleto. Solo se publica al terminar, de forma atómica.
   const now = new Date();
   const today = new Intl.DateTimeFormat("en-CA", {timeZone:"America/Argentina/Buenos_Aires",year:"numeric",month:"2-digit",day:"2-digit"}).format(now);
   const yesterday = new Intl.DateTimeFormat("en-CA", {timeZone:"America/Argentina/Buenos_Aires",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(now.getTime()-86400000));
@@ -233,8 +233,11 @@ fs.writeFileSync(OUTPUT, JSON.stringify(importedAtStart) + "\n");
     } catch (error) { errors++; console.log("ERROR LAB", match.id, error.message); }
     if (index < matches.length - 1) await new Promise(resolve => setTimeout(resolve, PAUSE_MS));
   }
-  // Guardar una sola vez al finalizar: evita reescribir decenas de MB por cada boxscore.
-  fs.writeFileSync(OUTPUT, JSON.stringify(output) + "\n");
+  // Publicar el histórico de forma atómica: nunca dejar el archivo principal truncado
+  // si el proceso se interrumpe durante la escritura.
+  const temporaryOutput = OUTPUT + ".tmp";
+  fs.writeFileSync(temporaryOutput, JSON.stringify(output) + "\n");
+  fs.renameSync(temporaryOutput, OUTPUT);
   console.log("RESUMEN LAB", JSON.stringify({consultados:matches.length,importados:imported,noFinal:notFinal,planillaPendiente:incomplete,errores:errors,totalBase:Object.keys(output).length}));
 }
 if (require.main === module) main().catch(error => { console.error(error); process.exitCode = 1; });
