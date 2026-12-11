@@ -17,9 +17,9 @@ test("Workbox excluye del precache los shards JSON públicos de LAB", () => {
 });
 
 test("Workbox aplica runtime caching a los JSON LAB reales y no a los JS inexistentes", () => {
-  assert.match(vite, /urlPattern:\s*\/\\\/lab-boxscores\\\/\[\^\/\]\+\\\.json\$\//);
+  assert.ok(vite.includes(String.raw`urlPattern: /\\/lab-boxscores\\/[^/]+\\.json$/`));
   assert.match(vite, /cacheName: "lna-lab-boxscores-json-v2"/);
   assert.match(vite, /handler: "NetworkFirst"/);
-  assert.doesNotMatch(vite, /urlPattern:\s*\/\\\/assets\\\/labBoxscores-/);
-  assert.match(headers, /\/lab-boxscores\/\*[\s\S]*?Cache-Control: no-store, no-cache, must-revalidate/);
+  assert.ok(!vite.includes(String.raw`urlPattern: /\\/assets\\/labBoxscores-`));
+  assert.match(headers, /\\/lab-boxscores\\/\\*[\\s\\S]*?Cache-Control: no-store, no-cache, must-revalidate/);
 });
