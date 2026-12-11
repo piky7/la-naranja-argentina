@@ -14,9 +14,8 @@ test("Los 18 escudos de LNA se importan como WebP manteniendo sus identificadore
 });
 
 test("Las versiones nuevas se generan antes del build y el modo desarrollo", () => {
-  for (const scriptName of ["prepare:data", "predev"]) {
-    assert.match(pkg.scripts[scriptName], /node scripts\/optimize-team-logos\.mjs/);
-  }
+  assert.match(pkg.scripts["prepare:data"], /node scripts\/optimize-team-logos\.mjs/);
+  assert.match(pkg.scripts.predev, /npm run prepare:data/);
   assert.match(script, /quality: 88/);
   assert.match(script, /alphaQuality: 95/);
   assert.match(script, /converted !== 18/);
@@ -28,7 +27,7 @@ test("Las versiones nuevas se generan antes del build y el modo desarrollo", () 
 test("Los escudos de LAB se convierten a WebP local antes del build y desarrollo", () => {
   const home = readFileSync(new URL("../src/pages/HomeLigaArgentina.jsx", import.meta.url), "utf8");
   assert.ok(pkg.scripts["prepare:data"].includes("node scripts/optimize-lab-logos.mjs"));
-  assert.ok(pkg.scripts.predev.includes("node scripts/optimize-lab-logos.mjs"));
+  assert.match(pkg.scripts.predev, /npm run prepare:data/);
   assert.ok(home.includes("/lab-team-logos/"));
   assert.ok(home.includes("labCrest(match.homeTeam)"));
   assert.ok(home.includes("labCrest(match.awayTeam)"));
