@@ -1,4 +1,4 @@
-import { isValidStatValue } from "../utils/statValue";
+import { hasCompleteTeamStatsRow } from "../utils/statValue";
 import { isPlayerAppearance } from "../utils/playerAppearance";
 import { sortLnbStandings } from "../utils/lnbStandings";
 
@@ -107,10 +107,7 @@ function getUpcomingOfficialCollective(teamId) {
     const record = matchPlayerStats[match.id] || matchPlayerStats[matchKey];
     if (record?.source !== "Liga Nacional" || !record.officialUrl?.startsWith("https://www.laliganacional.com.ar/laliga/partido/")) continue;
     const collective = record.teamStats?.[teamId];
-    if (!collective || !keys.every(key => isValidStatValue(collective[key])) ||
-      !shooting.every(key => isValidStatValue(collective[key]?.made) &&
-        isValidStatValue(collective[key]?.attempted) &&
-        Number(collective[key].attempted) >= Number(collective[key].made))) continue;
+    if (!hasCompleteTeamStatsRow(collective)) continue;
     const score = match.homeTeam === teamId ? match.homeScore : match.awayScore;
     const conceded = match.homeTeam === teamId ? match.awayScore : match.homeScore;
     if (score == null || conceded == null || !Number.isFinite(Number(score)) || !Number.isFinite(Number(conceded))) continue;
