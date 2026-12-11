@@ -87,7 +87,7 @@ test("LAB separa PJ oficiales del fixture y PJ estadísticos con boxscore", () =
   assert.match(statsPage, /scoringGames:overall\.games/);
   assert.match(statsPage, /teamGamesForMetric[\s\S]*row\.scoringGames/);
   assert.match(rosterBuilder, /player\.appearances\+\+/);
-  assert.match(rosterBuilder, /if \(seconds > 0\) player\.gamesPlayed\+\+/);
+  assert.match(rosterBuilder, /if \(seconds != null && seconds > 0\) player\.gamesPlayed\+\+/);
   assert.match(rosterBuilder, /usedBoxIds\.add\(sourceBoxId\)/);
 });
 
