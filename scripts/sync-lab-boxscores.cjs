@@ -197,6 +197,38 @@ async function fetchOfficialPage(match) {
   };
 }
 
+function selectImportCandidates(fixtureMatches, importedAtStart = {}, retryState = {}, now = new Date(), options = {}) {
+  const target = options.target ?? TARGET;
+  const allFinished = options.allFinished ?? ALL_FINISHED;
+  const recent = options.recent ?? RECENT;
+  const forceRetry = options.forceRetry ?? FORCE_RETRY;
+  const today = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "America/Argentina/Buenos_Aires", year: "numeric", month: "2-digit", day: "2-digit"
+  }).format(now);
+  const yesterday = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "America/Argentina/Buenos_Aires", year: "numeric", month: "2-digit", day: "2-digit"
+  }).format(new Date(now.getTime() - 86400000));
+  return (fixtureMatches || []).filter(match => {
+    if (isAdministrativeForfeit(match)) return false;
+    if (target && match.id !== target) return false;
+    const date = String(match.date || "");
+    if (recent && (date < yesterday || date > today)) return false;
+    if (!allFinished && !recent && date > today) return false;
+    if (allFinished) {
+      const hasFixtureScore = match.homeScore != null && match.awayScore != null &&
+        (Number(match.homeScore) !== 0 || Number(match.awayScore) !== 0);
+      if (!hasFixtureScore) return false;
+    }
+    if (recent && /^\\d{2}:\\d{2}$/.test(match.time || "")) {
+      const start = Date.parse(`${date}T${match.time}:00-03:00`);
+      if (Number.isFinite(start) && start > now.getTime()) return false;
+    }
+    if (!shouldImportBoxscore(importedAtStart[match.id])) return false;
+    if (!forceRetry && !isRetryDue(retryState, match.id, now)) return false;
+    return true;
+  });
+}
+
 async function main() {
   const importedAtStart = fs.existsSync(OUTPUT) && fs.readFileSync(OUTPUT, "utf8").trim()
     ? JSON.parse(fs.readFileSync(OUTPUT, "utf8")) : {};
@@ -207,25 +239,8 @@ async function main() {
   const now = new Date();
   const today = new Intl.DateTimeFormat("en-CA", {timeZone:"America/Argentina/Buenos_Aires",year:"numeric",month:"2-digit",day:"2-digit"}).format(now);
   const yesterday = new Intl.DateTimeFormat("en-CA", {timeZone:"America/Argentina/Buenos_Aires",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(now.getTime()-86400000));
-  const matches = fixture.matches.filter(match => {
-    if (isAdministrativeForfeit(match)) return false;
-    if (TARGET && match.id !== TARGET) return false;
-    const date = String(match.date || "");
-    if (RECENT && (date < yesterday || date > today)) return false;
-    if (!ALL_FINISHED && !RECENT && date > today) return false;
-    if (ALL_FINISHED) {
-      const hasFixtureScore = match.homeScore != null && match.awayScore != null &&
-        (Number(match.homeScore) !== 0 || Number(match.awayScore) !== 0);
-      if (!hasFixtureScore) return false;
-    }
-    if (RECENT && /^\\d{2}:\\d{2}$/.test(match.time || "")) {
-      const start = Date.parse(`${date}T${match.time}:00-03:00`);
-      if (Number.isFinite(start) && start > now.getTime()) return false;
-    }
-    const existing = importedAtStart[match.id];
-    if (!shouldImportBoxscore(existing)) return false;
-    if (!FORCE_RETRY && !isRetryDue(retryState, match.id, now)) return false;
-    return true;
+  const matches = selectImportCandidates(fixture.matches, importedAtStart, retryState, now, {
+    target: TARGET, allFinished: ALL_FINISHED, recent: RECENT, forceRetry: FORCE_RETRY
   });
   if (!matches.length) { console.log("LAB: no hay partidos pendientes para consultar."); return; }
   const output = importedAtStart;
@@ -280,4 +295,4 @@ async function main() {
   }));
 }
 if (require.main === module) main().catch(error => { console.error(error); process.exitCode = 1; });
-module.exports = { isOfficialFinal, parseScore, normalizePlayer, validateCompletedBoxscore, parseOfficialTeamComparison, isCompleteBoxscore, shouldImportBoxscore, fetchOfficialPage };
+module.exports = { isOfficialFinal, parseScore, normalizePlayer, validateCompletedBoxscore, parseOfficialTeamComparison, isCompleteBoxscore, shouldImportBoxscore, selectImportCandidates, fetchOfficialPage };
