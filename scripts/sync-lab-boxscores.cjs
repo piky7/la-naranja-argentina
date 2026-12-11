@@ -191,7 +191,7 @@ fs.writeFileSync(OUTPUT, JSON.stringify(importedAtStart) + "\n");
   const today = new Intl.DateTimeFormat("en-CA", {timeZone:"America/Argentina/Buenos_Aires",year:"numeric",month:"2-digit",day:"2-digit"}).format(now);
   const yesterday = new Intl.DateTimeFormat("en-CA", {timeZone:"America/Argentina/Buenos_Aires",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(now.getTime()-86400000));
   const matches = fixture.matches.filter(match => {
-    if (TARGET) return match.id === TARGET;
+    if (TARGET && match.id !== TARGET) return false;
     const date = String(match.date || "");
     if (RECENT && (date < yesterday || date > today)) return false;
     if (!ALL_FINISHED && !RECENT && date > today) return false;
