@@ -82,7 +82,7 @@ function validateLabStatistics({ fixture, summary, rosters, boxes, today }) {
           gamesPlayed: 0,
           totals: Object.fromEntries(playerStatFields.map(field => [field, 0])),
           samples: Object.fromEntries(playerStatFields.map(field => [field, 0])),
-          shots: Object.fromEntries(shotFields.map(field => [field, { made: 0, attempted: 0, samples: 0 }])
+          shots: Object.fromEntries(shotFields.map(field => [field, { made: 0, attempted: 0, samples: 0 }]))
         };
         expected.gamesPlayed++;
         for (const field of playerStatFields) {
@@ -101,7 +101,8 @@ function validateLabStatistics({ fixture, summary, rosters, boxes, today }) {
         }
         expectedPlayerStats.set(playerKey, expected);
       }
-      if (player.points == null || player.points === "" || !Number.isInteger(Number(player.points)) || Number(player.points) < 0) {        throw new Error("Puntos individuales inválidos en el boxscore " + matchId + ": " + player.id);
+      if (player.points == null || player.points === "" || !Number.isInteger(Number(player.points)) || Number(player.points) < 0) {
+        throw new Error("Puntos individuales inválidos en el boxscore " + matchId + ": " + player.id);
       }
       points[side] += Number(player.points);
     }
@@ -145,6 +146,40 @@ function validateLabStatistics({ fixture, summary, rosters, boxes, today }) {
       if (new Set(ids).size !== ids.length) {
         throw new Error("Partidos duplicados en el historial del jugador " + player.id);
       }
+    }
+  }
+  const rosterByKey = new Map();
+  for (const [teamId, team] of Object.entries(rosters.teams || {})) {
+    for (const player of team.players || []) rosterByKey.set(Number(teamId) + ":" + Number(player.id), player);
+  }
+  for (const [key, expected] of expectedPlayerStats) {
+    const player = rosterByKey.get(key);
+    if (!player) throw new Error("Jugador con minutos en planilla oficial ausente del roster generado: " + key);
+    if (Number(player.gamesPlayed) !== expected.gamesPlayed) throw new Error("PJ del roster no coincide con minutos positivos de planillas: " + key);
+    for (const field of playerStatFields) {
+      const samples = Number(player.statSamples?.[field] || 0);
+      const total = Number(player.totals?.[field] || 0);
+      const average = expected.samples[field] ? Number((expected.totals[field] / expected.samples[field]).toFixed(1)) : null;
+      if (samples !== expected.samples[field] || total !== expected.totals[field] ||
+          (average == null ? player.averages?.[field] != null : Number(player.averages?.[field]) !== average)) {
+        throw new Error("Denominador, total o promedio individual desactualizado para " + field + " del jugador " + key);
+      }
+    }
+    for (const field of shotFields) {
+      const actual = player[field] || {};
+      const wanted = expected.shots[field];
+      const percentage = wanted.samples && wanted.attempted ? Number((100 * wanted.made / wanted.attempted).toFixed(1)) : null;
+      const actualPercentage = field === "twoPointers" ? player.twoPointersPct : field === "threePointers" ? player.threePointersPct : player.freeThrowsPct;
+      if (Number(actual.made || 0) !== wanted.made || Number(actual.attempted || 0) !== wanted.attempted ||
+          Number(actual.samples || 0) !== wanted.samples ||
+          (percentage == null ? actualPercentage != null : Number(actualPercentage) !== percentage)) {
+        throw new Error("Totales, muestras o porcentaje de tiro desactualizados para " + field + " del jugador " + key);
+      }
+    }
+  }
+  for (const [key, player] of rosterByKey) {
+    if (!expectedPlayerStats.has(key) && Number(player.gamesPlayed || 0) !== 0) {
+      throw new Error("El roster registra PJ sin minutos positivos en las planillas oficiales: " + key);
     }
   }
   return {
