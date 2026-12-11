@@ -32,11 +32,11 @@ function Jugadores() {
   };
 
   const formatAverage = (value, gamesPlayed) => {
-    if (!gamesPlayed) {
+    if (!gamesPlayed || value == null || !Number.isFinite(Number(value))) {
       return "—";
     }
 
-    return Number(value ?? 0).toFixed(1);
+    return Number(value).toFixed(1);
   };
 
   const positions = useMemo(() => {
