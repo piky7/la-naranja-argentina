@@ -33,3 +33,19 @@ test("mantiene la clasificación de un 0-0 final como PJ sin inventar ganador", 
   assert.equal(rows.a.wins, 0);
   assert.equal(rows.b.losses, 0);
 });
+
+test("las vistas de ficha y ranking obtienen el mismo récord general y separado local/visitante", () => {
+  const results = [
+    game("a", "b", 82, 70),
+    game("c", "a", 65, 71),
+    game("b", "c", 90, 88),
+  ];
+  const overall = byId(buildLnbStandingsRows(teams, results));
+  const home = byId(buildLnbStandingsRows(teams, results.filter(match => match.homeTeam === "a")));
+  const away = byId(buildLnbStandingsRows(teams, results.filter(match => match.awayTeam === "a")));
+  assert.deepEqual([overall.a.gamesPlayed, overall.a.wins, overall.a.losses], [2, 2, 0]);
+  assert.deepEqual([home.a.gamesPlayed, home.a.wins, home.a.losses], [1, 1, 0]);
+  assert.deepEqual([away.a.gamesPlayed, away.a.wins, away.a.losses], [1, 1, 0]);
+  assert.equal(home.a.pointsFor + away.a.pointsFor, overall.a.pointsFor);
+  assert.equal(home.a.pointsAgainst + away.a.pointsAgainst, overall.a.pointsAgainst);
+});
