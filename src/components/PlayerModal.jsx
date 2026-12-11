@@ -103,6 +103,10 @@ export default function PlayerModal({
     };
   });
   const mean = (field) => {
+    // PTS/REB/AST y sus denominadores provienen del agregado compartido.
+    if (saved && ["points", "rebounds", "assists"].includes(field)) {
+      return average(saved[field]);
+    }
     const available = games.map(game => game[field])
       .filter(value => value != null && Number.isFinite(Number(value)));
     return available.length
@@ -140,9 +144,11 @@ export default function PlayerModal({
     const parts = typeof game.minutes === "string" ? game.minutes.match(/^(\d+):(\d{2})$/) : null;
     return parts && Number(parts[2]) < 60 ? Number(parts[1]) * 60 + Number(parts[2]) : null;
   }).filter(value => value !== null);
-  const avgMinuteSeconds = minuteValues.length
-    ? minuteValues.reduce((sum, value) => sum + value, 0) / minuteValues.length
-    : null;
+  const avgMinuteSeconds = saved?.minutes != null
+    ? saved.minutes * 60
+    : minuteValues.length
+      ? minuteValues.reduce((sum, value) => sum + value, 0) / minuteValues.length
+      : null;
   const formattedMinutes = avgMinuteSeconds == null ? "—"
     : `${String(Math.floor(Math.round(avgMinuteSeconds) / 60)).padStart(2, "0")}:${String(Math.round(avgMinuteSeconds) % 60).padStart(2, "0")}`;
   const valued = games.filter((game) => typeof game.valuation === "number" && Number.isFinite(game.valuation));
@@ -291,7 +297,7 @@ export default function PlayerModal({
 
           <div className="home-player-modal-stats">
             <div>
-              <strong>{games.length}</strong>
+              <strong>{saved?.gamesPlayed ?? games.length}</strong>
               <span>PJ</span>
             </div>
             <div>
