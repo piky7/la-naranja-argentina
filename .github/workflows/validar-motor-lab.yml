@@ -1,0 +1,40 @@
+name: Validar motor estadístico LAB
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "src/utils/labTeamStats.js"
+      - "src/pages/HomeLigaArgentina.jsx"
+      - "src/pages/LigaArgentinaEquipos.jsx"
+      - "src/pages/LigaArgentinaEstadisticas.jsx"
+      - "tests/lab-boxscore-loading.test.mjs"
+      - "data/lab/labBoxscoreSummary.json"
+      - "data/lab/labSchedule.json"
+      - "scripts/build-lab-boxscore-summary.cjs"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/validar-motor-lab.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validar-motor-lab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Instalar dependencias
+        run: npm ci
+      - name: Ejecutar suite completa
+        run: npm test
+      - name: Ejecutar build de producción
+        run: npm run build
