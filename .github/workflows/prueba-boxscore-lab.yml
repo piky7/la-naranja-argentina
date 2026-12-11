@@ -38,7 +38,7 @@ jobs:
         run: |
           git config user.name github-actions[bot]
           git config user.email 41898282+github-actions[bot]@users.noreply.github.com
-          git add data/lab/labBoxscores.json data/lab/labRosters.json
+          git add data/lab/labBoxscores.json data/lab/labRosters.json\n          git add -f data/lab/labBoxscoreSummary.json
           git diff --cached --quiet || git commit -m 'Importar box scores históricos oficiales LAB'
           git pull --rebase origin main
           git push
