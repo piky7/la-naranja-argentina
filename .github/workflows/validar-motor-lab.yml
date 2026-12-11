@@ -8,6 +8,8 @@ on:
       - "tests/build-pipeline.test.mjs"
       - "tests/lab-sync.test.mjs"
       - "tests/publication-workflows.test.mjs"
+      - "tests/report-workflow-failure.test.mjs"
+      - "scripts/report-workflow-failure.cjs"
       - "tests/lna-sync-schedule.test.mjs"
       - "scripts/sync-lab-boxscores.cjs"
       - "src/utils/labTeamStats.js"
