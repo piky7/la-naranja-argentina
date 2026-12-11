@@ -1,5 +1,6 @@
 const fs = require("node:fs");
 const path = require("node:path");
+const crypto = require("node:crypto");
 
 function publicFilename(matchId) {
   return String(matchId).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "") + ".json";
@@ -69,13 +70,17 @@ function splitBoxscores(sourceFile, outputDir, publicDir = null, fixtureFile = p
   const entries = Object.entries(boxes);
   const aliases = buildAliases(boxes, fixtureFile);
   const nextFiles = new Set();
+  const shardVersions = {};
   fs.mkdirSync(outputDir, { recursive: true });
   if (publicDir) fs.mkdirSync(publicDir, { recursive: true });
   for (const [matchId, box] of entries) {
     if (!matchId || !box || typeof box !== "object") throw new Error("Boxscore inválido: " + matchId);
     const filename = "labBoxscores-" + encodeURIComponent(String(matchId)) + ".json";
-    fs.writeFileSync(path.join(outputDir, filename), JSON.stringify(box) + "\n");
-    if (publicDir) fs.writeFileSync(path.join(publicDir, publicFilename(matchId)), JSON.stringify(box) + "\n");
+    const serializedBox = JSON.stringify(box) + "\n";
+    const version = crypto.createHash("sha256").update(serializedBox).digest("hex").slice(0, 16);
+    shardVersions[String(matchId)] = version;
+    fs.writeFileSync(path.join(outputDir, filename), serializedBox);
+    if (publicDir) fs.writeFileSync(path.join(publicDir, publicFilename(matchId)), serializedBox);
     nextFiles.add(filename);
   }
   // No borrar shards históricos por diferencias con una copia incompleta.
@@ -87,6 +92,7 @@ function splitBoxscores(sourceFile, outputDir, publicDir = null, fixtureFile = p
     // Así una ejecución con datos parciales no destruye archivos históricos.
     fs.writeFileSync(path.join(publicDir, "index.json"), JSON.stringify({
       matchIds: entries.map(([matchId]) => String(matchId)),
+      shardVersions,
       aliases
     }) + "\n");
   }
