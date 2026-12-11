@@ -37,7 +37,7 @@ export default function FinishedMatchModal({
     return `${weekdays[fecha.getDay()]} ${day}/${month}`;
   };
 
-  const formatStat = (value) => value == null ? "0" : value;
+  const formatStat = (value) => value == null ? "—" : value;
 
   // Adjuntar la planilla de este partido a la ficha del jugador. No altera
   // el perfil ni sus promedios, y solo se usa desde partidos finalizados.
