@@ -32,6 +32,27 @@ for (const [id, box] of Object.entries(boxes)) {
     map.get(key).push([id, box]);
   }
 }
+function isUsableBox(box) {
+  return box?.status === "finished" && Array.isArray(box.players) && box.players.length > 0 &&
+    box.homeTeamId != null && box.awayTeamId != null;
+}
+
+// El proveedor puede conservar varias capturas oficiales del mismo partido con
+// IDs distintos. No descartarlas por ambigüedad: elegir la planilla más completa
+// y, ante igualdad, la importación más reciente.
+function selectBestBox(candidates) {
+  return [...(candidates || [])].sort((a, b) => {
+    const boxA = a[1], boxB = b[1];
+    const score = box => (isUsableBox(box) ? 100000 : 0) +
+      (box?.teamComparison?.home && box?.teamComparison?.away ? 10000 : 0) +
+      (Array.isArray(box?.players) ? box.players.length : 0);
+    const quality = score(boxB) - score(boxA);
+    if (quality) return quality;
+    const imported = String(boxB?.importedAt || "").localeCompare(String(boxA?.importedAt || ""));
+    return imported || String(a[0]).localeCompare(String(b[0]));
+  })[0] || null;
+}
+
 const argentinaToday = new Intl.DateTimeFormat("en-CA", {
   timeZone: "America/Argentina/Buenos_Aires", year: "numeric", month: "2-digit", day: "2-digit"
 }).format(new Date());
@@ -46,10 +67,15 @@ for (const match of fixture.matches) {
   if (!finalByStatus || !hasValidScore || countedMatches.has(String(match.id))) continue;
 
   let box = boxes[match.id];
-  if (!box) {
+  if (!isUsableBox(box)) {
     const exact = boxesByScore.get(scoreKey(match)) || [];
-    const candidates = exact.length === 1 ? exact : (boxesByTeamsDate.get(teamsDateKey(match)) || []);
-    if (candidates.length === 1) box = candidates[0][1];
+    const candidates = exact.length
+      ? exact
+      : (boxesByTeamsDate.get(teamsDateKey(match)) || []).filter(([, candidate]) =>
+          Number(candidate.homeScore) === Number(match.homeScore) &&
+          Number(candidate.awayScore) === Number(match.awayScore)
+        );
+    box = selectBestBox(candidates)?.[1] || null;
   }
   if (box?.status !== "finished" || !Array.isArray(box.players) || !box.players.length ||
       Number(box.homeTeamId) !== Number(match.homeTeam.teamId) ||
