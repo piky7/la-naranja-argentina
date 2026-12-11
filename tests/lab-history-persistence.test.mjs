@@ -431,3 +431,25 @@ test("una corrección oficial sin autoridad o referencia se rechaza sin alterar 
     fs.rmSync(dir, { recursive: true, force: true });
   }
 });
+
+
+test("los PJ de planteles LAB solo cuentan boxscores completos, de la fecha correcta y no administrativos", async () => {
+  const { isBoxscoreForMatch } = await import("../scripts/lab-roster-validation.cjs");
+  const match = {
+    id: "match-roster", date: "2026-12-01", status: "finished", homeScore: 80, awayScore: 75,
+    homeTeam: { teamId: 1 }, awayTeam: { teamId: 2 }
+  };
+  const box = {
+    status: "finished", date: "2026-12-01", homeTeamId: 1, awayTeamId: 2,
+    homeScore: 80, awayScore: 75, players: [{ id: 10, teamId: 1, minutes: "10:00" }],
+    teamComparison: { home: {}, away: {} }
+  };
+  assert.equal(isBoxscoreForMatch(match, box), true);
+  assert.equal(isBoxscoreForMatch({ ...match, resultType: "administrative_forfeit" }, box), false);
+  assert.equal(isBoxscoreForMatch(match, { ...box, date: "2026-11-30" }), false);
+  assert.equal(isBoxscoreForMatch(match, { ...box, teamComparison: null }), false);
+  assert.equal(isBoxscoreForMatch(match, { ...box, homeScore: null }), false);
+  const builder = fs.readFileSync(new URL("../scripts/build-lab-rosters.cjs", import.meta.url), "utf8");
+  assert.match(builder, /usedBoxIds\.has\(sourceId\)/);
+  assert.match(builder, /usedBoxIds\.add\(sourceBoxId\)/);
+});
