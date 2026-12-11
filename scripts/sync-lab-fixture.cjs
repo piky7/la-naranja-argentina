@@ -89,6 +89,7 @@ async function main() {
       box.teamComparison?.home && box.teamComparison?.away &&
       Number(box.homeTeamId) === Number(match.homeTeam.teamId) &&
       Number(box.awayTeamId) === Number(match.awayTeam.teamId) &&
+      box.homeScore != null && box.awayScore != null &&
       Number.isFinite(Number(box.homeScore)) && Number.isFinite(Number(box.awayScore)) &&
       !(Number(box.homeScore) === 0 && Number(box.awayScore) === 0) &&
       Number(box.homeScore) !== Number(box.awayScore);
