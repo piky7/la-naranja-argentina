@@ -5,13 +5,13 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "npm test && node scripts/check-player-roster.mjs && node scripts/generate-published-matches.cjs && node scripts/generate-voting-fixture.mjs && vite build",
+    "build": "npm run prepare:data && npm run build:ci",
     "lint": "eslint .",
     "preview": "vite preview",
     "test": "node --test tests/*.test.mjs",
-    "predev": "node scripts/optimize-logo.mjs && node scripts/optimize-team-logos.mjs && node scripts/optimize-lab-logos.mjs && node scripts/split-lab-boxscores.cjs && node scripts/build-lab-boxscore-summary.cjs && node scripts/build-lab-rosters.cjs && node scripts/validate-lab-statistics.cjs",
-    "prebuild": "node scripts/optimize-logo.mjs && node scripts/optimize-team-logos.mjs && node scripts/optimize-lab-logos.mjs && node scripts/split-lab-boxscores.cjs && node scripts/build-lab-boxscore-summary.cjs && node scripts/build-lab-rosters.cjs && node scripts/validate-lab-statistics.cjs",
-    "postbuild": "node scripts/optimize-legacy-logo.mjs && node scripts/preload-home-logos.mjs"
+    "predev": "npm run prepare:data",
+    "prepare:data": "node scripts/optimize-logo.mjs && node scripts/optimize-team-logos.mjs && node scripts/optimize-lab-logos.mjs && node scripts/split-lab-boxscores.cjs && node scripts/build-lab-boxscore-summary.cjs && node scripts/build-lab-rosters.cjs && node scripts/validate-lab-statistics.cjs",
+    "build:ci": "npm test && node scripts/check-player-roster.mjs && node scripts/generate-published-matches.cjs && node scripts/generate-voting-fixture.mjs && vite build && node scripts/optimize-legacy-logo.mjs && node scripts/preload-home-logos.mjs"
   },
   "dependencies": {
     "cheerio": "^1.2.0",
