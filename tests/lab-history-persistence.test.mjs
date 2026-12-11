@@ -190,6 +190,8 @@ test("una corrección oficial LAB exige motivo y conserva versión anterior y re
     );
     const result = await correctLabBoxscore({
       matchId: "match-1", reason: "La fuente oficial corrigió el tanteador y la planilla.",
+      authority: "Liga Argentina",
+      reference: "https://official.example/match-1/correction",
       fixture, historyPath, correctionAuditPath: auditPath,
       fetchPage: async () => officialResult, rebuildDerived: false
     });
@@ -201,6 +203,9 @@ test("una corrección oficial LAB exige motivo y conserva versión anterior y re
     assert.deepEqual(audit[0].previous, previous);
     assert.deepEqual(audit[0].replacement, updated);
     assert.match(audit[0].reason, /fuente oficial corrigió/);
+    assert.equal(audit[0].authority, "Liga Argentina");
+    assert.equal(audit[0].reference, "https://official.example/match-1/correction");
+    assert.equal(audit[0].status, "applied");
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }
