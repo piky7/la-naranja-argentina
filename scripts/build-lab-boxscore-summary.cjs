@@ -62,7 +62,8 @@ function buildSummary(sourceFile, outputFile, fixtureFile = path.join(__dirname,
     if (!finalByStatus || !validScore) continue;
 
     let selected = boxes[match.id] && isUsableBox(boxes[match.id]) &&
-      String(boxes[match.id].date || "") === String(match.date || "") &&\n      Number(boxes[match.id].homeTeamId) === Number(match.homeTeam.teamId) &&
+      String(boxes[match.id].date || "") === String(match.date || "") &&
+      Number(boxes[match.id].homeTeamId) === Number(match.homeTeam.teamId) &&
       Number(boxes[match.id].awayTeamId) === Number(match.awayTeam.teamId) &&
       Number(boxes[match.id].homeScore) === Number(match.homeScore) &&
       Number(boxes[match.id].awayScore) === Number(match.awayScore)
