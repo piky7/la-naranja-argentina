@@ -12,6 +12,11 @@ const { pollDecision } = require("../scripts/lab-poll-window.cjs");
 const { parseFixtureRows } = require("../scripts/parse-fixture-lab.cjs");
 const { preserveHistoricalResult, isAdministrativeForfeit: syncFixtureIsAdministrativeForfeit } = require("../scripts/sync-lab-fixture.cjs");
 
+test("LAB permite refresco completo del fixture en un pedido explícito por push", () => {
+  const result = pollDecision("push", "*/10 * * * *", "full", new Date("2026-12-11T16:00:00Z"));
+  assert.deepEqual(result, { run: true, mode: "full" });
+});
+
 test("LAB reconoce únicamente estados oficiales de partido finalizado", () => {
   assert.equal(isOfficialFinal("Finalizado"), true);
   assert.equal(isOfficialFinal("FINAL"), true);
