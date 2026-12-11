@@ -1,4 +1,5 @@
 name: Validar motor estadístico LAB
+# La suite también verifica que marcador, jugadores y comparativa provengan del mismo boxscore histórico.
 
 on:
   push:
