@@ -160,16 +160,16 @@ test("la auditoría vincula marcador, jugadores y comparativa al mismo boxscore 
     status: "finished", date: "2026-12-01", homeTeamId: 11, awayTeamId: 22,
     homeScore: 80, awayScore: 70,
     players: [
-      { id: 101, teamId: 11, points: 40 },
-      { id: 102, teamId: 11, points: 40 },
-      { id: 201, teamId: 22, points: 35 },
-      { id: 202, teamId: 22, points: 35 }
+      { id: 101, teamId: 11, points: 40, minutes: "20:00" },
+      { id: 102, teamId: 11, points: 40, minutes: "20:00" },
+      { id: 201, teamId: 22, points: 35, minutes: "20:00" },
+      { id: 202, teamId: 22, points: 35, minutes: "20:00" }
     ],
     teamComparison: comparison()
   };
   const fixture = { matches: [match] };
   const summary = { "FIXTURE-1": { sourceBoxscoreId: "SOURCE-1", teamComparison: comparison(), mvpPlayerIds: [101] } };
-  const rosters = { matchedFixtureMatches: 1, teams: { 11: { players: [{ id: 101, gamesPlayed: 1, appearances: 1, games: [{ matchId: "FIXTURE-1" }] }] } } };
+  const rosters = { matchedFixtureMatches: 1, teams: { 11: { players: [{ id: 101, gamesPlayed: 1, appearances: 1, games: [{ matchId: "FIXTURE-1", minutes: "20:00" }] }] } } };
   const boxes = { "SOURCE-1": box };
   const input = { fixture, summary, rosters, boxes, today: "2026-12-11" };
   assert.equal(validateLabStatistics(input).partidosConEstadísticas, 1);
