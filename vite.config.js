@@ -87,7 +87,7 @@ export default defineConfig({
           {
             // Cache LRU acotada para planillas visitadas: evita guardar los 8.000+
             // shards, pero conserva un conjunto útil para consultas recientes/offline.
-            urlPattern: /\/lab-boxscores\/[^/]+\.json$/,
+            urlPattern: /\/lab-boxscores\/[^/]+\.json(?:\?.*)?$/,
             handler: "NetworkFirst",
             options: {
               cacheName: "lna-lab-boxscores-shards-v3",
