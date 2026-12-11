@@ -70,9 +70,14 @@ test("la sincronización unificada publica el backoff LNB fusionándolo contra m
 test("los publicadores LNB incluyen el estado persistente de reintentos", () => {
   const unified = read("../.github/workflows/actualizar-lna-completo.yml");
   const punctual = read("../.github/workflows/publicar-estadisticas-partido.yml");
-  const recovery = read("../.github/workflows/republicar-partidos-pendientes.yml");
   assert.ok(unified.includes("officialRetryState.json"));
   assert.ok(unified.includes("merge-official-retry-state.cjs"));
   assert.ok(punctual.includes("git add officialRetryState.json"));
-  assert.ok(recovery.includes("git add officialRetryState.json"));
+});
+
+test("el workflow puntual obsoleto no se dispara al editarse y deriva al flujo unificado", () => {
+  const recovery = read("../.github/workflows/republicar-partidos-pendientes.yml");
+  assert.match(recovery, /^on:\n  workflow_dispatch:/m);
+  assert.doesNotMatch(recovery, /^  push:/m);
+  assert.ok(recovery.includes("actualizar-lna-completo.yml"));
 });
