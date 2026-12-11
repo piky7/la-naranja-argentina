@@ -75,8 +75,8 @@ test("el radar usa el agregado compartido para PTS/REB/AST y muestras válidas p
   assert.match(source, /stat\.pointsGames >= 3/);
   assert.match(source, /stat\.reboundsGames >= 3/);
   assert.match(source, /stat\.assistsGames >= 3/);
-  assert.match(source, /isValidStatValue\(player\.steals\)/);
-  assert.doesNotMatch(source, /Number\(player\[field\]\) \|\| 0/);
+  assert.match(source, /stat\.stealsGames >= 3/);
+  assert.doesNotMatch(source, /matchPlayerStats|isPlayerAppearance|isValidStatValue/);
 });
 
 
@@ -120,6 +120,17 @@ test("Estadísticas, Liga, PlayerModal y ranking MVP consumen valoración y prem
   assert.match(playerModal, /const valuation = saved\?\.valuation != null/);
   assert.match(mvpRanking, /stat\.mvpAwards/);
   assert.doesNotMatch(mvpRanking, /matchPlayerStats|isPlayerAppearance/);
+});
+
+test("radar de robos y ranking de triples consumen el agregado oficial compartido", () => {
+  const radar = fs.readFileSync(new URL("../src/utils/seasonRadar.js", import.meta.url), "utf8");
+  const triples = fs.readFileSync(new URL("../src/components/TripleRankings.jsx", import.meta.url), "utf8");
+  assert.match(radar, /import \{ playerStats \} from "\.\.\/data\/stats"/);
+  assert.match(radar, /stat\.stealsGames >= 3/);
+  assert.doesNotMatch(radar, /matchPlayerStats/);
+  assert.match(triples, /import \{ playerStats \} from "\.\.\/data\/stats"/);
+  assert.match(triples, /threePointersMade/);
+  assert.doesNotMatch(triples, /matchPlayerStats/);
 });
 
 test("el agregado publicado LNB conserva el denominador real de cada estadística y Home comparte la misma fuente", () => {
