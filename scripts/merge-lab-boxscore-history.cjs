@@ -7,6 +7,19 @@ function isComplete(box) {
     box.teamComparison?.home && box.teamComparison?.away);
 }
 
+function boxQuality(box) {
+  if (!box || typeof box !== "object") return 0;
+  let quality = 0;
+  if (box.status === "finished") quality += 10;
+  if (Array.isArray(box.players)) quality += Math.min(box.players.length, 30);
+  if (box.players?.length) quality += 20;
+  if (box.homeTeamId != null && box.awayTeamId != null) quality += 10;
+  if (box.homeScore != null && box.awayScore != null) quality += 5;
+  if (box.teamComparison?.home) quality += 15;
+  if (box.teamComparison?.away) quality += 15;
+  return quality;
+}
+
 function mergeHistory(existingPath, incomingPath) {
   if (!fs.existsSync(incomingPath)) throw new Error("No existe el histórico LAB entrante: " + incomingPath);
   const incoming = JSON.parse(fs.readFileSync(incomingPath, "utf8"));
@@ -23,16 +36,27 @@ function mergeHistory(existingPath, incomingPath) {
 
   // El histórico publicado es la fuente de verdad. Los IDs existentes son
   // inmutables: ni siquiera una planilla entrante completa puede reemplazarlos.
-  const merged = { ...existing, ...incoming };
+  const merged = { ...incoming, ...existing };
   let restored = 0;
   let protectedImmutable = 0;
+  let preservedHigherQuality = 0;
   let added = 0;
 
   for (const [matchId, oldBox] of Object.entries(existing)) {
-    if (!Object.prototype.hasOwnProperty.call(incoming, matchId)) restored++;
-    else if (isComplete(oldBox)) {
+    if (!Object.prototype.hasOwnProperty.call(incoming, matchId)) {
+      merged[matchId] = oldBox;
+      restored++;
+      continue;
+    }
+    const newBox = incoming[matchId];
+    if (isComplete(oldBox)) {
       merged[matchId] = oldBox;
       protectedImmutable++;
+    } else if (boxQuality(oldBox) >= boxQuality(newBox)) {
+      merged[matchId] = oldBox;
+      preservedHigherQuality++;
+    } else {
+      merged[matchId] = newBox;
     }
   }
   for (const matchId of Object.keys(incoming)) {
@@ -62,7 +86,8 @@ function mergeHistory(existingPath, incomingPath) {
     final: Object.keys(merged).length,
     added,
     restored,
-    protectedImmutable
+    protectedImmutable,
+    preservedHigherQuality
   };
   console.log("HISTÓRICO LAB INMUTABLE", JSON.stringify(result));
   return result;
@@ -82,4 +107,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { mergeHistory, isComplete };
+module.exports = { mergeHistory, isComplete, boxQuality };
