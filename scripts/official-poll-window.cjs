@@ -18,9 +18,12 @@ function isCandidate(match, now = new Date(), recent = false) {
 }
 
 function pollDecision(fixture, history, event, schedule, now = new Date(), requestedMode = "", statsByMatch = null, retryState = {}) {
+  const manualFull = event === "workflow_dispatch" && requestedMode === "full";
+  const scheduledFull = event === "schedule" && schedule !== "*/10 * * * *" ||
+    event === "workflow_dispatch" && requestedMode === "scheduled-full";
   const recent = event === "schedule" && schedule === "*/10 * * * *" ||
     event === "workflow_dispatch" && requestedMode === "recent";
-  if (!recent) return { run: true, mode: "full" };
+  if (manualFull) return { run: true, mode: "full" };
   if (fixture.source !== "Liga Nacional" || history.source !== "Liga Nacional" ||
       !Array.isArray(fixture.matches) || !Array.isArray(history.matches)) {
     throw new Error("Fixture o historial oficial inválido");
@@ -35,6 +38,14 @@ function pollDecision(fixture, history, event, schedule, now = new Date(), reque
         Array.isArray(record[record.awayTeam]) && record[record.awayTeam].length > 0)
       .map(record => record.officialUrl))
     : new Set(history.matches.map(m => m.officialUrl));
+  if (scheduledFull) {
+    const run = fixture.matches.some(m =>
+      !processed.has(m.officialUrl) && isCandidate(m, now, false) &&
+      isRetryDue(retryState, retryKey(m.officialUrl), now)
+    );
+    return { run, mode: "scheduled-full" };
+  }
+  if (!recent) return { run: true, mode: "full" };
   return { run: fixture.matches.some(m => !processed.has(m.officialUrl) && isCandidate(m, now, true) && isRetryDue(retryState, retryKey(m.officialUrl), now)), mode: "recent" };
 }
 
@@ -46,7 +57,9 @@ if (require.main === module) {
       JSON.parse(fs.readFileSync("liga-history.json", "utf8")),
       process.env.GITHUB_EVENT_NAME, process.env.OFFICIAL_SCHEDULE,
       new Date(), process.env.OFFICIAL_REQUESTED_MODE,
-      statsModule.matchPlayerStats
+      statsModule.matchPlayerStats,
+      fs.existsSync("data/officialRetryState.json")
+        ? JSON.parse(fs.readFileSync("data/officialRetryState.json", "utf8")) : {}
     );
     const output = `run=${decision.run}\nmode=${decision.mode}\n`;
     console.log(output);
