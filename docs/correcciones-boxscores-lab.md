@@ -48,3 +48,10 @@ Corregir una planilla cuando la fuente oficial publica una rectificación sin so
 - Si la fuente oficial todavía no ofrece la corrección completa, detenerse; no completar estadísticas a mano ni sustituir valores faltantes por cero.
 - Si el push es rechazado porque `main` avanzó, no forzar. Actualizar el checkout y repetir la revisión desde el principio; nunca publicar una copia antigua del histórico.
 - La corrección se considera terminada recién cuando tests, build, revisión del diff y publicación quedan confirmados.
+
+
+## Reintentos automáticos de planillas pendientes
+
+El importador guarda `data/lab/labBoxscoreRetryState.json` con el último intento, el resultado y la próxima fecha habilitada. Los intervalos iniciales son 30 minutos para errores de consulta, 60 minutos cuando el partido todavía no figura finalizado, 2 horas si el partido está finalizado pero la planilla está incompleta y 24 horas si falta la URL oficial. Los intentos repetidos del mismo tipo duplican el intervalo hasta un máximo de 24 horas. Una importación completa elimina el estado de reintento de ese partido.
+
+La sincronización programada consulta este estado y no inicia otro backfill antes de la fecha indicada. Los backfills solicitados manualmente pueden usar `--force-retry`; los pedidos explícitos para un ID puntual también pueden reintentarse inmediatamente. No usar `--force-retry` en la tarea programada.
