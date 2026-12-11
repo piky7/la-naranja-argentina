@@ -23,19 +23,26 @@ const shootingKeys = [["fieldGoals","Tiros de campo"],["twoPointers","Tiros de 2
 function TeamStats({ team, games, scores, boxes }) {
  const totals = {rebounds:0,assists:0,steals:0,blocks:0,turnovers:0,fouls:0};
  const shots = {fieldGoals:{made:0,attempted:0},twoPointers:{made:0,attempted:0},threePointers:{made:0,attempted:0},freeThrows:{made:0,attempted:0}};
- let available=0;
+ let available=0, scored=0, conceded=0;
+ // Las estadísticas de equipo se promedian exclusivamente sobre partidos con
+ // comparativa oficial. Un 20-0 administrativo permanece en resultados/PJ,
+ // pero al no tener boxscore no puede sumar puntos ni entrar en el denominador.
  for (const match of games) {
-  const box=boxes[match.id], comparison=box?.teamComparison;
+  const box=boxes?.[match.id], comparison=box?.teamComparison;
   if(!comparison) continue;
   const side=Number(match.homeTeam.teamId)===Number(team.teamId)?"home":"away";
   const row=comparison[side]; if(!row) continue;
+  const hasCollectiveData = Object.keys(totals).some(key => Number.isFinite(Number(row[key]))) ||
+   Object.keys(shots).some(key => Number.isFinite(Number(row[key]?.made)) && Number.isFinite(Number(row[key]?.attempted)));
+  if(!hasCollectiveData) continue;
   available++;
+  const isHome=side==="home";
+  scored+=Number(isHome?match.homeScore:match.awayScore);
+  conceded+=Number(isHome?match.awayScore:match.homeScore);
   for(const key of Object.keys(totals)) totals[key]+=Number(row[key]||0);
   for(const key of Object.keys(shots)){shots[key].made+=Number(row[key]?.made||0);shots[key].attempted+=Number(row[key]?.attempted||0);}
  }
- const scored=scores.reduce((a,m)=>a+(Number(m.homeTeam.teamId)===Number(team.teamId)?Number(m.homeScore):Number(m.awayScore)),0);
- const conceded=scores.reduce((a,m)=>a+(Number(m.homeTeam.teamId)===Number(team.teamId)?Number(m.awayScore):Number(m.homeScore)),0);
- const values={points: scores.length?fmt(scored/scores.length):"—",pointsAgainst:scores.length?fmt(conceded/scores.length):"—"};
+ const values={points: available?fmt(scored/available):"—",pointsAgainst:available?fmt(conceded/available):"—"};
  for(const key of Object.keys(totals)) values[key]=available?fmt(totals[key]/available):"—";
  for(const key of Object.keys(shots)){const s=shots[key];values[key]=s.attempted?((100*s.made/s.attempted).toFixed(1)+"%"):"—";}
  return <section className="team-season-stats team-season-stats-sport">
