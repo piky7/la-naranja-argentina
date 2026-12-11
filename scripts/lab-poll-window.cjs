@@ -3,6 +3,9 @@ const fixture = JSON.parse(fs.readFileSync("data/lab/labSchedule.json", "utf8"))
 const { isAdministrativeForfeit } = require("./lab-match-classification.cjs");
 const boxPath = "data/lab/labBoxscores.json";
 const boxes = fs.existsSync(boxPath) && fs.readFileSync(boxPath, "utf8").trim() ? JSON.parse(fs.readFileSync(boxPath, "utf8")) : {};
+const retryPath = "data/lab/labBoxscoreRetryState.json";
+const retryState = fs.existsSync(retryPath) && fs.readFileSync(retryPath, "utf8").trim() ? JSON.parse(fs.readFileSync(retryPath, "utf8")) : {};
+const { isRetryDue } = require("./lab-boxscore-retry.cjs");
 function argentinaDate(date) {
   return new Intl.DateTimeFormat("en-CA", {timeZone:"America/Argentina/Buenos_Aires",year:"numeric",month:"2-digit",day:"2-digit"}).format(date);
 }
@@ -22,7 +25,7 @@ function hasFixtureScore(match) {
     (Number(match.homeScore) !== 0 || Number(match.awayScore) !== 0) &&
     Number(match.homeScore) !== Number(match.awayScore);
 }
-function pollDecision(event, schedule, requestedMode = "", now = new Date()) {
+function pollDecision(event, schedule, requestedMode = "", now = new Date(), retries = retryState) {
   if (fixture.competition !== "Liga Argentina" || !Array.isArray(fixture.matches)) throw new Error("Fixture LAB inválido");
   if (["workflow_dispatch","push"].includes(event) && requestedMode === "backfill") return {run:true,mode:"backfill"};
   // Los pushes de código no disparan backfills históricos.
@@ -32,12 +35,12 @@ function pollDecision(event, schedule, requestedMode = "", now = new Date()) {
   if (event === "schedule") {
     const today = argentinaDate(now);
     const historicalFinalsMissingBoxscore = fixture.matches.some(match =>
-      !isAdministrativeForfeit(match) && match.date <= today && hasFixtureScore(match) && !hasCompleteBoxscore(boxes[match.id])
+      !isAdministrativeForfeit(match) && match.date <= today && hasFixtureScore(match) && !hasCompleteBoxscore(boxes[match.id]) && isRetryDue(retries, match.id, now)
     );
     // Recupera planillas históricas con marcador ya publicado, sin reconsultar partidos futuros.
     if (historicalFinalsMissingBoxscore) return {run:true,mode:"backfill"};
   }
-  const pending = fixture.matches.some(match => !isAdministrativeForfeit(match) && !hasCompleteBoxscore(boxes[match.id]) && isRecentCandidate(match, now));
+  const pending = fixture.matches.some(match => !isAdministrativeForfeit(match) && !hasCompleteBoxscore(boxes[match.id]) && isRecentCandidate(match, now) && isRetryDue(retries, match.id, now));
   return {run:pending,mode:"recent"};
 }
 if (require.main === module) {
