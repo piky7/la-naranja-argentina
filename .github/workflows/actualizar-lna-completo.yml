@@ -223,7 +223,7 @@ jobs:
 
   publicar:
     needs: [sincronizar-lnb, sincronizar-lab]
-    if: always() && (needs.sincronizar-lnb.outputs.run == 'true' || needs.sincronizar-lab.outputs.run == 'true')
+    if: always() && ((needs.sincronizar-lnb.result == 'success' && needs.sincronizar-lnb.outputs.run == 'true') || (needs.sincronizar-lab.result == 'success' && needs.sincronizar-lab.outputs.run == 'true'))
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -233,13 +233,13 @@ jobs:
           ref: main
           fetch-depth: 0
       - name: Descargar datos LNB
-        if: needs.sincronizar-lnb.outputs.run == 'true'
+        if: needs.sincronizar-lnb.result == 'success' && needs.sincronizar-lnb.outputs.run == 'true'
         uses: actions/download-artifact@v4
         with:
           name: datos-lnb
           path: artefactos/lnb
       - name: Descargar datos LAB
-        if: needs.sincronizar-lab.outputs.run == 'true'
+        if: needs.sincronizar-lab.result == 'success' && needs.sincronizar-lab.outputs.run == 'true'
         uses: actions/download-artifact@v4
         with:
           name: datos-lab
@@ -253,8 +253,8 @@ jobs:
         run: npm ci
       - name: Integrar datos, compilar y publicar una sola vez
         env:
-          PUBLICAR_LNB: ${{ needs.sincronizar-lnb.outputs.run }}
-          PUBLICAR_LAB: ${{ needs.sincronizar-lab.outputs.run }}
+          PUBLICAR_LNB: ${{ needs.sincronizar-lnb.result == 'success' && needs.sincronizar-lnb.outputs.run == 'true' }}
+          PUBLICAR_LAB: ${{ needs.sincronizar-lab.result == 'success' && needs.sincronizar-lab.outputs.run == 'true' }}
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
