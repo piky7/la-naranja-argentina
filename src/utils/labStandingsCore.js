@@ -75,3 +75,37 @@ export function getLabStandings({
 
   return { standings, finishedMatches };
 }
+
+/**
+ * Proyecta récords general/local/visitante para todas las pantallas LAB.
+ * Los partidos válidos y los resultados administrativos se resuelven en
+ * getLabStandings; las planillas colectivas conservan su denominador propio.
+ */
+export function getLabTeamRecordRows(options = {}) {
+  const teams = options.teams || [];
+  const matches = options.matches || [];
+  const overallResult = getLabStandings(options);
+  const overallById = new Map(overallResult.standings.map(row => [String(row.teamId), row]));
+
+  return teams.map(team => {
+    const teamId = String(team.teamId);
+    const homeMatches = matches.filter(match => String(match.homeTeam?.teamId) === teamId);
+    const awayMatches = matches.filter(match => String(match.awayTeam?.teamId) === teamId);
+    const homeResult = getLabStandings({ ...options, matches: homeMatches });
+    const awayResult = getLabStandings({ ...options, matches: awayMatches });
+    const home = homeResult.standings.find(row => String(row.teamId) === teamId);
+    const away = awayResult.standings.find(row => String(row.teamId) === teamId);
+    const overall = overallById.get(teamId);
+    return {
+      team,
+      overall: overall || { played: 0, wins: 0, losses: 0, pointsFor: 0, pointsAgainst: 0, diff: 0 },
+      home: home || { played: 0, wins: 0, losses: 0, pointsFor: 0, pointsAgainst: 0, diff: 0 },
+      away: away || { played: 0, wins: 0, losses: 0, pointsFor: 0, pointsAgainst: 0, diff: 0 },
+      matches: overallResult.finishedMatches.filter(match =>
+        String(match.homeTeam.teamId) === teamId || String(match.awayTeam.teamId) === teamId
+      ),
+      homeMatches: homeResult.finishedMatches,
+      awayMatches: awayResult.finishedMatches,
+    };
+  });
+}
