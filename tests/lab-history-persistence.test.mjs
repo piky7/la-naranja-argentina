@@ -104,3 +104,20 @@ test("Una corrección oficial completa requiere autorización y deja auditoría"
     fs.rmSync(dir, { recursive: true, force: true });
   }
 });
+
+
+test("el workflow manual de LAB fusiona contra main y nunca rebasea un histórico completo antiguo", () => {
+  const workflow = fs.readFileSync(new URL("../.github/workflows/prueba-boxscore-lab.yml", import.meta.url), "utf8");
+  assert.match(workflow, /merge-lab-boxscore-history\.cjs/);
+  assert.match(workflow, /git fetch origin main/);
+  assert.match(workflow, /git reset --hard origin\/main/);
+  assert.match(workflow, /git push origin HEAD:main/);
+  assert.doesNotMatch(workflow, /git pull --rebase/);
+});
+
+test("el importador LAB no trunca el histórico al iniciar y escribe el resultado atómicamente", () => {
+  const importer = fs.readFileSync(new URL("../scripts/sync-lab-boxscores.cjs", import.meta.url), "utf8");
+  assert.doesNotMatch(importer, /fs\.writeFileSync\(OUTPUT,/);
+  assert.match(importer, /const temporaryOutput = OUTPUT \+ "\.tmp"/);
+  assert.match(importer, /fs\.renameSync\(temporaryOutput, OUTPUT\)/);
+});
