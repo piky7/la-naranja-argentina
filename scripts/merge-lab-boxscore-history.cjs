@@ -1,5 +1,6 @@
 const fs = require("node:fs");
 const path = require("node:path");
+const { isCompleteTeamComparison } = require("./build-lab-boxscore-summary.cjs");
 
 function isComplete(box) {
   return Boolean(box && box.status === "finished" &&
