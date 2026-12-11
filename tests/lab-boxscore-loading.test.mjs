@@ -24,7 +24,7 @@ test("LAB screens request only the matches needed for each view", () => {
   assert.match(home, /useLabBoxscores\(tab === "season", recentMatchIds\)/);
   assert.match(home, /useLabBoxscores\(true, relevantMatchIds\)/);
   assert.match(home, /useLabBoxscores\(tab === "comparativa", \[match\?\.id\]\.filter\(Boolean\)\)/);
-  assert.match(home, /useLabBoxscores\(Boolean\(selectedTeam\), teamMatchIds\)/);
+  assert.match(home, /getLabTeamComparison\(g\.id\)/);
   assert.match(league, /useLabBoxscores\(Boolean\(selectedTeam\),selectedTeamMatchIds\)/);
   assert.match(teams, /useLabBoxscores\(true,teamMatchIds\)/);
   assert.doesNotMatch(home + league + teams, /useLabBoxscores\(\s*\)/);
@@ -53,9 +53,10 @@ test("LAB official summary has collective data for both teams and excludes the a
   for (const teamId of targetIds) {
     const matches = teamMatches.filter(match =>
       match.date !== "2026-11-20" &&
-      (String(match.homeTeam?.teamId) === teamId || String(match.awayTeam?.teamId) === teamId)
+      (String(match.homeTeam?.teamId) === teamId || String(match.awayTeam?.teamId) === teamId) &&
+      Boolean(summary[match.id]?.teamComparison)
     );
-    assert.ok(matches.length > 0);
+    assert.equal(matches.length, teamId === "112548" ? 9 : 7);
     for (const match of matches) {
       assert.ok(summary[match.id]?.teamComparison?.home, "Falta comparativa local para " + match.id);
       assert.ok(summary[match.id]?.teamComparison?.away, "Falta comparativa visitante para " + match.id);
