@@ -364,7 +364,7 @@ test("la fusión de fixture conserva resultados históricos, administrativos y p
   const fixtureSync = fs.readFileSync(new URL("../scripts/sync-lab-fixture.cjs", import.meta.url), "utf8");
   assert.match(fixtureSync, /!isAdministrativeForfeit\(match\)/);
   assert.match(fixtureSync, /box\.homeScore != null && box\.awayScore != null/);
-  assert.match(fixtureSync, /old\.resultType === "administrative_forfeit"[\s\S]*old\.homeScore != null[\s\S]*old\.awayScore != null/);
+  assert.match(fixtureSync, /old\?\.resultType === "administrative_forfeit"[\s\S]*old\.homeScore != null[\s\S]*old\.awayScore != null/);
 });
 
 test("el publicador de resultados LAB ignora administrativos y boxscores de otra fecha", async () => {
