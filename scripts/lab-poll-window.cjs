@@ -6,6 +6,7 @@ const boxes = fs.existsSync(boxPath) && fs.readFileSync(boxPath, "utf8").trim() 
 const retryPath = "data/lab/labBoxscoreRetryState.json";
 const retryState = fs.existsSync(retryPath) && fs.readFileSync(retryPath, "utf8").trim() ? JSON.parse(fs.readFileSync(retryPath, "utf8")) : {};
 const { isRetryDue } = require("./lab-boxscore-retry.cjs");
+const { isCompleteTeamComparison } = require("./build-lab-boxscore-summary.cjs");
 function argentinaDate(date) {
   return new Intl.DateTimeFormat("en-CA", {timeZone:"America/Argentina/Buenos_Aires",year:"numeric",month:"2-digit",day:"2-digit"}).format(date);
 }
