@@ -150,8 +150,6 @@ function LigaArgentinaEstadisticas(){
   const teamGamesForMetric=row=>{
     if(teamMetric==="homeWins") return row.homeGames;
     if(teamMetric==="awayWins") return row.awayGames;
-    if(teamMetric==="homeWins") return row.homeGames;
-    if(teamMetric==="awayWins") return row.awayGames;
     return scope==="home"?row.homeScoringGames:scope==="away"?row.awayScoringGames:row.scoringGames;
   };
   const fixedTeamScope=teamMetric==="homeWins"||teamMetric==="awayWins";
