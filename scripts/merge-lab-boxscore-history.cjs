@@ -23,7 +23,7 @@ function mergeHistory(existingPath, incomingPath) {
 
   // El histórico publicado es la fuente de verdad. Los IDs existentes son
   // inmutables: ni siquiera una planilla entrante completa puede reemplazarlos.
-  const merged = { ...incoming, ...existing };
+  const merged = { ...existing, ...incoming };\n  // Reaplicar por encima los boxscores completos para que solo los incompletos\n  // puedan ser completados por una nueva importación.
   let restored = 0;
   let protectedImmutable = 0;
   let added = 0;
