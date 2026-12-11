@@ -20,7 +20,7 @@ function boxQuality(box) {
   return quality;
 }
 
-function mergeHistory(existingPath, incomingPath) {
+function mergeHistory(existingPath, incomingPath, options = {}) {
   if (!fs.existsSync(incomingPath)) throw new Error("No existe el histórico LAB entrante: " + incomingPath);
   const incoming = JSON.parse(fs.readFileSync(incomingPath, "utf8"));
   if (!incoming || typeof incoming !== "object" || Array.isArray(incoming)) {
@@ -40,7 +40,15 @@ function mergeHistory(existingPath, incomingPath) {
   let restored = 0;
   let protectedImmutable = 0;
   let preservedHigherQuality = 0;
+  let corrected = 0;
   let added = 0;
+  const correctionIds = new Set(options.allowCorrections || []);
+  const correctionReason = String(options.reason || "").trim();
+  const correctionAuditPath = options.auditPath || path.join(path.dirname(existingPath), "labBoxscoreCorrections.json");
+  const correctionAudit = fs.existsSync(correctionAuditPath)
+    ? JSON.parse(fs.readFileSync(correctionAuditPath, "utf8"))
+    : [];
+  if (!Array.isArray(correctionAudit)) throw new Error("El registro de correcciones LAB no es válido.");
 
   for (const [matchId, oldBox] of Object.entries(existing)) {
     if (!Object.prototype.hasOwnProperty.call(incoming, matchId)) {
@@ -50,8 +58,22 @@ function mergeHistory(existingPath, incomingPath) {
     }
     const newBox = incoming[matchId];
     if (isComplete(oldBox)) {
-      merged[matchId] = oldBox;
-      protectedImmutable++;
+      if (correctionIds.has(matchId)) {
+        if (!correctionReason) throw new Error("Una corrección oficial requiere --correction-reason.");
+        if (!isComplete(newBox)) throw new Error("La corrección oficial entrante no es un boxscore completo: " + matchId);
+        merged[matchId] = newBox;
+        correctionAudit.push({
+          matchId,
+          correctedAt: new Date().toISOString(),
+          reason: correctionReason,
+          previous: oldBox,
+          replacement: newBox
+        });
+        corrected++;
+      } else {
+        merged[matchId] = oldBox;
+        protectedImmutable++;
+      }
     } else if (boxQuality(oldBox) >= boxQuality(newBox)) {
       merged[matchId] = oldBox;
       preservedHigherQuality++;
@@ -79,6 +101,11 @@ function mergeHistory(existingPath, incomingPath) {
   const temporaryPath = existingPath + ".tmp";
   fs.writeFileSync(temporaryPath, JSON.stringify(merged) + "\n");
   fs.renameSync(temporaryPath, existingPath);
+  if (corrected > 0) {
+    const auditTemporaryPath = correctionAuditPath + ".tmp";
+    fs.writeFileSync(auditTemporaryPath, JSON.stringify(correctionAudit, null, 2) + "\\n");
+    fs.renameSync(auditTemporaryPath, correctionAuditPath);
+  }
 
   const result = {
     previous: Object.keys(existing).length,
@@ -87,7 +114,8 @@ function mergeHistory(existingPath, incomingPath) {
     added,
     restored,
     protectedImmutable,
-    preservedHigherQuality
+    preservedHigherQuality,
+    corrected
   };
   console.log("HISTÓRICO LAB INMUTABLE", JSON.stringify(result));
   return result;
@@ -100,7 +128,11 @@ if (require.main === module) {
     process.exit(2);
   }
   try {
-    mergeHistory(path.resolve(existingPath), path.resolve(incomingPath));
+    const allowCorrections = process.argv.filter(arg => arg.startsWith("--allow-correction="))
+      .map(arg => arg.slice("--allow-correction=".length)).filter(Boolean);
+    const reasonArg = process.argv.find(arg => arg.startsWith("--correction-reason="));
+    const reason = reasonArg ? reasonArg.slice("--correction-reason=".length) : "";
+    mergeHistory(path.resolve(existingPath), path.resolve(incomingPath), { allowCorrections, reason });
   } catch (error) {
     console.error("ERROR AL PROTEGER HISTÓRICO LAB:", error.message);
     process.exit(1);
