@@ -22,7 +22,7 @@ test("LAB screens request only the matches needed for each view", () => {
   assert.match(home, /rosterPlayer\.averages\?\.\[key\]/);
   assert.match(home, /rosterPlayer\.games\|\|\[\]\)\.slice\(-5\)/);
   assert.match(home, /useLabBoxscores\(tab === "season", recentMatchIds\)/);
-  assert.match(home, /useLabBoxscores\(true, relevantMatchIds\)/);
+  assert.doesNotMatch(home, /useLabBoxscores\(true, relevantMatchIds\)/);
   assert.match(home, /useLabBoxscores\(tab === "comparativa", \[match\?\.id\]\.filter\(Boolean\)\)/);
   assert.match(home, /getLabTeamSeasonStats\(teamId,completed\)/);
   assert.match(league, /getLabTeamSeasonStats\(Number\(selectedTeam\.teamId\),games\)/);
