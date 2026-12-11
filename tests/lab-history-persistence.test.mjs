@@ -442,7 +442,18 @@ test("los PJ de planteles LAB solo cuentan boxscores completos, de la fecha corr
   const box = {
     status: "finished", date: "2026-12-01", homeTeamId: 1, awayTeamId: 2,
     homeScore: 80, awayScore: 75, players: [{ id: 10, teamId: 1, minutes: "10:00" }],
-    teamComparison: { home: {}, away: {} }
+    teamComparison: {
+      home: { rebounds: 30, assists: 18, steals: 7, blocks: 4, turnovers: 12, fouls: 20,
+        fieldGoals: { made: 30, attempted: 60, percentage: 50 },
+        twoPointers: { made: 20, attempted: 35, percentage: 57.1 },
+        threePointers: { made: 10, attempted: 25, percentage: 40 },
+        freeThrows: { made: 15, attempted: 20, percentage: 75 } },
+      away: { rebounds: 29, assists: 17, steals: 6, blocks: 3, turnovers: 11, fouls: 19,
+        fieldGoals: { made: 29, attempted: 60, percentage: 48.3 },
+        twoPointers: { made: 19, attempted: 35, percentage: 54.3 },
+        threePointers: { made: 10, attempted: 25, percentage: 40 },
+        freeThrows: { made: 15, attempted: 20, percentage: 75 } }
+    }
   };
   assert.equal(isBoxscoreForMatch(match, box), true);
   assert.equal(isBoxscoreForMatch({ ...match, resultType: "administrative_forfeit" }, box), false);
