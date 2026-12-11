@@ -81,3 +81,11 @@ test("el workflow puntual obsoleto no se dispara al editarse y deriva al flujo u
   assert.doesNotMatch(recovery, /^  push:/m);
   assert.ok(recovery.includes("actualizar-lna-completo.yml"));
 });
+
+test("el respaldo automático usa scheduled-full y no fuerza el backoff LNB", () => {
+  const worker = read("../worker/lna-sync/src/index.js");
+  const workflow = read("../.github/workflows/actualizar-lna-completo.yml");
+  assert.ok(worker.includes('return "scheduled-full"'));
+  assert.ok(workflow.includes("- scheduled-full"));
+  assert.ok(workflow.includes("inputs.mode == 'scheduled-full' && 'full'"));
+});
