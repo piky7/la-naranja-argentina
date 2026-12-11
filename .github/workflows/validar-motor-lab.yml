@@ -12,6 +12,8 @@ on:
       - "src/pages/LigaArgentinaEstadisticas.jsx"
       - "tests/lab-boxscore-loading.test.mjs"
       - "tests/lab-history-persistence.test.mjs"
+      - "tests/lab-boxscore-summary.test.mjs"
+      - "scripts/validate-lab-statistics.cjs"
       - "scripts/sync-lab-boxscores.cjs"
       - "scripts/lab-poll-window.cjs"
       - "scripts/lab-boxscore-retry.cjs"
