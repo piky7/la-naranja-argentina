@@ -175,13 +175,13 @@ jobs:
           else
             node scripts/sync-lab-boxscores.cjs --recent
           fi
-      - name: Consolidar resultados y planteles LAB
+      - name: Generar datos derivados LAB
         if: steps.window.outputs.run == 'true'
         run: |
           node scripts/publish-lab-results.cjs
-          # Regenerar siempre los planteles: el generador puede corregirse
-          # aunque los boxscores no cambien (por ejemplo, para reparar PJ).
-          npm run prepare:data
+          # Genera shards, resumen estadístico y planteles LAB sin tocar
+          # los recursos visuales generales de la aplicación.
+          npm run prepare:lab-data
           node --check scripts/sync-lab-boxscores.cjs
           node --check scripts/publish-lab-results.cjs
           node --check scripts/build-lab-rosters.cjs
