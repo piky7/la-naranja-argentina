@@ -6,10 +6,13 @@ const pkg = JSON.parse(fs.readFileSync(new URL("../package.json", import.meta.ur
 
 test("la preparación de datos queda separada de la compilación", () => {
   assert.match(pkg.scripts.build, /npm run prepare:data && npm run build:ci/);
-  assert.match(pkg.scripts["prepare:data"], /split-lab-boxscores/);
-  assert.match(pkg.scripts["prepare:data"], /build-lab-boxscore-summary/);
-  assert.match(pkg.scripts["prepare:data"], /build-lab-rosters/);
-  assert.match(pkg.scripts["prepare:data"], /validate-lab-statistics/);
+  assert.match(pkg.scripts["prepare:data"], /npm run prepare:assets && npm run prepare:lab-data && node scripts\/validate-lab-statistics\.cjs/);
+  assert.match(pkg.scripts["prepare:assets"], /optimize-logo\.mjs/);
+  assert.match(pkg.scripts["prepare:assets"], /optimize-team-logos\.mjs/);
+  assert.match(pkg.scripts["prepare:assets"], /optimize-lab-logos\.mjs/);
+  assert.match(pkg.scripts["prepare:lab-data"], /split-lab-boxscores/);
+  assert.match(pkg.scripts["prepare:lab-data"], /build-lab-boxscore-summary/);
+  assert.match(pkg.scripts["prepare:lab-data"], /build-lab-rosters/);
   assert.doesNotMatch(pkg.scripts["build:ci"], /prepare:data|split-lab-boxscores|build-lab-rosters|build-lab-boxscore-summary/);
   assert.match(pkg.scripts["build:ci"], /vite build/);
   assert.match(pkg.scripts.predev, /npm run prepare:data/);
