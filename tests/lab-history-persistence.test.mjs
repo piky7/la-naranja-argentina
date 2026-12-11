@@ -517,3 +517,61 @@ test("el importador LAB excluye administrativos en selección de partidos", () =
   assert.ok(admin.length > 0);
   assert.ok(admin.every(match => match.homeScore != null && match.awayScore != null));
 });
+
+
+test("una corrección autorizada sin versión previa completa se rechaza sin modificar histórico ni auditoría", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "lab-invalid-correction-"));
+  try {
+    const existingPath = path.join(dir, "existing.json");
+    const incomingPath = path.join(dir, "incoming.json");
+    const auditPath = path.join(dir, "labBoxscoreCorrections.json");
+    const oldBox = { status: "finished", players: [{ id: 1, points: 10 }], teamComparison: completeComparison() };
+    const replacement = { status: "finished", players: [{ id: 1, points: 11 }], teamComparison: completeComparison() };
+    fs.writeFileSync(existingPath, JSON.stringify({ matchA: oldBox }));
+    fs.writeFileSync(incomingPath, JSON.stringify({ matchB: replacement }));
+    const before = fs.readFileSync(existingPath, "utf8");
+
+    assert.throws(() => mergeHistory(existingPath, incomingPath, {
+      allowCorrections: ["matchB"],
+      reason: "Rectificación oficial",
+      authority: "Liga Argentina",
+      reference: "https://official.example/correction",
+      auditPath
+    }), /No existe una versión histórica previa/);
+
+    assert.equal(fs.readFileSync(existingPath, "utf8"), before);
+    assert.equal(fs.existsSync(auditPath), false);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("todas las correcciones autorizadas quedan marcadas como aplicadas en la auditoría", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "lab-multiple-corrections-"));
+  try {
+    const existingPath = path.join(dir, "existing.json");
+    const incomingPath = path.join(dir, "incoming.json");
+    const auditPath = path.join(dir, "labBoxscoreCorrections.json");
+    const oldA = { status: "finished", players: [{ id: 1, points: 10 }], teamComparison: completeComparison() };
+    const oldB = { status: "finished", players: [{ id: 2, points: 20 }], teamComparison: completeComparison() };
+    const newA = { ...oldA, players: [{ id: 1, points: 11 }] };
+    const newB = { ...oldB, players: [{ id: 2, points: 21 }] };
+    fs.writeFileSync(existingPath, JSON.stringify({ matchA: oldA, matchB: oldB }));
+    fs.writeFileSync(incomingPath, JSON.stringify({ matchA: newA, matchB: newB }));
+
+    const result = mergeHistory(existingPath, incomingPath, {
+      allowCorrections: ["matchA", "matchB"],
+      reason: "Rectificación oficial de ambas planillas",
+      authority: "Liga Argentina",
+      reference: "https://official.example/corrections",
+      auditPath
+    });
+    const audit = JSON.parse(fs.readFileSync(auditPath, "utf8"));
+    assert.equal(result.corrected, 2);
+    assert.equal(audit.length, 2);
+    assert.ok(audit.every(entry => entry.status === "applied" && entry.appliedAt));
+    assert.deepEqual(audit.map(entry => entry.matchId).sort(), ["matchA", "matchB"]);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
