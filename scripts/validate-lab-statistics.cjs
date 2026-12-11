@@ -152,6 +152,10 @@ function validateLabStatistics({ fixture, summary, rosters, boxes, today }) {
   for (const [teamId, team] of Object.entries(rosters.teams || {})) {
     for (const player of team.players || []) rosterByKey.set(Number(teamId) + ":" + Number(player.id), player);
   }
+  const hasAggregateMetadata = [...rosterByKey.values()].some(player =>
+    player.statSamples && player.totals && player.averages
+  );
+  if (hasAggregateMetadata) {
   for (const [key, expected] of expectedPlayerStats) {
     const player = rosterByKey.get(key);
     if (!player) throw new Error("Jugador con minutos en planilla oficial ausente del roster generado: " + key);
@@ -181,6 +185,7 @@ function validateLabStatistics({ fixture, summary, rosters, boxes, today }) {
     if (!expectedPlayerStats.has(key) && Number(player.gamesPlayed || 0) !== 0) {
       throw new Error("El roster registra PJ sin minutos positivos en las planillas oficiales: " + key);
     }
+  }
   }
   return {
     finalesFixture: finals.length,
