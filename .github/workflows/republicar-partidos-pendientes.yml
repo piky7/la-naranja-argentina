@@ -35,26 +35,23 @@ jobs:
           MATCH_ID: v2Zh6bUm7gGWIRYPkc_MnISvZWZFXlJgzuwhjsqyIcTsZ2iCiLB-RLQg==
         run: |
           set -euo pipefail
-          if ! node --input-type=module -e '
+          LAB_ACTION="$(node --input-type=module -e '
             import fs from "node:fs";
             const fixture=JSON.parse(fs.readFileSync("data/lab/labSchedule.json","utf8"));
             const boxes=JSON.parse(fs.readFileSync("data/lab/labBoxscores.json","utf8"));
             const match=fixture.matches.find(item=>item.id===process.env.MATCH_ID);
             if (!match) {
-              console.log("El partido objetivo ya no está en el fixture LAB vigente; se omite esta tarea puntual.");
-              process.exit(2);
+              console.log("skip: el partido objetivo ya no está en el fixture LAB vigente.");
+            } else {
+              const box=boxes[process.env.MATCH_ID];
+              const complete=box?.status==="finished" && box.players?.length>0 &&
+                box.teamComparison?.home && box.teamComparison?.away;
+              console.log(complete
+                ? "skip: el partido ya tiene un boxscore histórico completo."
+                : "sync");
             }
-            const box=boxes[process.env.MATCH_ID];
-            const complete=box?.status==="finished" && box.players?.length>0 &&
-              box.teamComparison?.home && box.teamComparison?.away;
-            if (complete) {
-              console.log("El partido ya tiene un boxscore histórico completo; no se vuelve a importar.");
-              process.exit(2);
-            }
-          '; then
-            code=$?
-            if [ "$code" -ne 2 ]; then exit "$code"; fi
-          else
+          ')"
+          if [ "$LAB_ACTION" = "sync" ]; then
             node scripts/sync-lab-boxscores.cjs --match="$MATCH_ID"
             node scripts/publish-lab-results.cjs
             node scripts/build-lab-rosters.cjs
@@ -72,6 +69,8 @@ jobs:
                 throw new Error("El boxscore LAB no superó la validación de integridad.");
               }
             '
+          else
+            echo "Se omite la recuperación puntual LAB: $LAB_ACTION"
           fi
       - name: Recuperar y publicar Quimsa vs San Lorenzo (LNB)
         env:
