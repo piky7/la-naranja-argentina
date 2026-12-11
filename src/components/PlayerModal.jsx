@@ -151,9 +151,8 @@ export default function PlayerModal({
       : null;
   const formattedMinutes = avgMinuteSeconds == null ? "—"
     : `${String(Math.floor(Math.round(avgMinuteSeconds) / 60)).padStart(2, "0")}:${String(Math.round(avgMinuteSeconds) % 60).padStart(2, "0")}`;
-  const valued = games.filter((game) => typeof game.valuation === "number" && Number.isFinite(game.valuation));
-  const valuation = valued.length
-    ? average(valued.reduce((sum, game) => sum + game.valuation, 0) / valued.length)
+  const valuation = saved?.valuation != null
+    ? average(saved.valuation)
     : "—";
   const latest = games.length ? games.slice(0, 2) : recentMatches.map((game) => ({
     ...game,
