@@ -10,6 +10,8 @@ const { mergeHistory } = require("./merge-lab-boxscore-history.cjs");
 async function correctLabBoxscore({
   matchId,
   reason,
+  authority,
+  reference,
   fixture = fixtureDefault,
   historyPath = path.join(__dirname, "../data/lab/labBoxscores.json"),
   correctionAuditPath = path.join(__dirname, "../data/lab/labBoxscoreCorrections.json"),
@@ -17,9 +19,13 @@ async function correctLabBoxscore({
   rebuildDerived = true
 }) {
   const id = String(matchId || "").trim();
-  const correctionReason = String(reason || "").trim();\n  const correctionAuthority = String(authority || "").trim();\n  const correctionReference = String(reference || "").trim();
+  const correctionReason = String(reason || "").trim();
+  const correctionAuthority = String(authority || "").trim();
+  const correctionReference = String(reference || "").trim();\n  const correctionAuthority = String(authority || "").trim();\n  const correctionReference = String(reference || "").trim();
   if (!id) throw new Error("Falta --match=<ID>.");
-  if (!correctionReason) throw new Error("La corrección requiere --reason con el motivo oficial.");\n  if (!correctionAuthority) throw new Error("La corrección requiere --authority con la fuente que autorizó la rectificación.");\n  if (!correctionReference) throw new Error("La corrección requiere --reference con la URL o referencia oficial.");
+  if (!correctionReason) throw new Error("La corrección requiere --reason con el motivo oficial.");
+  if (!correctionAuthority) throw new Error("La corrección requiere --authority con el organismo que publicó la rectificación.");
+  if (!correctionReference) throw new Error("La corrección requiere --reference con el enlace o identificador de la fuente oficial.");\n  if (!correctionAuthority) throw new Error("La corrección requiere --authority con la fuente que autorizó la rectificación.");\n  if (!correctionReference) throw new Error("La corrección requiere --reference con la URL o referencia oficial.");
   const match = (fixture.matches || []).find(item => String(item.id) === id);
   if (!match) throw new Error("El partido no existe en el fixture LAB vigente: " + id);
   if (isAdministrativeForfeit(match)) throw new Error("No se puede corregir un boxscore de un partido administrativo.");
@@ -55,6 +61,8 @@ async function correctLabBoxscore({
     const mergeResult = mergeHistory(historyPath, incomingPath, {
       allowCorrections: [id],
       reason: correctionReason,
+      authority: correctionAuthority,
+      reference: correctionReference,
       auditPath: correctionAuditPath
     });
     if (mergeResult.corrected !== 1) throw new Error("El merge no registró exactamente una corrección autorizada.");
