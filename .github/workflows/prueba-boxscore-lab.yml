@@ -60,7 +60,7 @@ jobs:
             node scripts/validate-lab-statistics.cjs
             npm run build
 
-            git add data/lab/labBoxscores.json data/lab/labRosters.json public/lab-boxscores
+            git add data/lab/labBoxscores.json data/lab/labRosters.json data/lab/labBoxscoreRetryState.json public/lab-boxscores
             git add -f data/lab/labBoxscoreSummary.json
             if git diff --cached --quiet; then
               echo "El histórico vigente ya contiene todos los datos; no hay cambios."
