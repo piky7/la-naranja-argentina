@@ -3,7 +3,7 @@
   "season": "2026-2027",
   "source": "Liga Nacional oficial",
   "sourceUrl": "https://www.laliganacional.com.ar/laligaargentina/fixture?handler=ProximosPartidos&fechaInicio=2026-09-01&fechaFin=2027-06-30",
-  "importedAt": "2026-12-11T01:44:31.894Z",
+  "importedAt": "2026-12-11T01:58:22.074Z",
   "range": {
     "start": "2026-09-01",
     "end": "2027-06-30"
@@ -5410,12 +5410,13 @@
         "url": "https://www.laliganacional.com.ar/laligaargentina/equipo/1883/114369/independiente-sde/inicio",
         "crestUrl": "https://www.laliganacional.com.ar/escudos/1883/114369"
       },
-      "homeScore": 9,
-      "awayScore": 10,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "homeScore": 76,
+      "awayScore": 71,
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2LcJGsrurjOTYSWxz2UfSy5fMvtPOgQsW5GR2A3Ysw24fobBJUrtLDA==/santa-paula-g-vs-independiente-sde",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-11T01:58:20.608Z"
     },
     {
       "id": "v2uf31vPenCOAN0OjNaIME4DevFUITKObeu0kxDpajcTN8A0ju3HVZng==",
@@ -16459,6 +16460,6 @@
       "source": "Liga Nacional oficial"
     }
   ],
-  "finished": 4,
-  "pending": 535
+  "finished": 5,
+  "pending": 534
 }
