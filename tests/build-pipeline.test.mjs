@@ -42,5 +42,5 @@ test("la sincronización LAB genera solo sus datos derivados y no ejecuta optimi
   const labSync = workflow.split("name: Generar datos derivados LAB")[1]?.split("name: Validar integridad histórica completa de LAB")[0] || "";
   assert.match(labSync, /npm run prepare:lab-data/);
   assert.doesNotMatch(labSync, /npm run prepare:data/);
-  assert.match(workflow, /name: Integrar datos, compilar y publicar una sola vez[\\s\\S]*?npm run prepare:data[\\s\\S]*?npm run build:ci/);
+  assert.match(workflow, /name: Integrar datos, compilar y publicar una sola vez[\s\S]*?npm run prepare:data[\s\S]*?npm run build:ci/);
 });
