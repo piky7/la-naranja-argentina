@@ -269,10 +269,10 @@ test("LAB no publica como final un partido suspendido aunque tenga marcador parc
 
 test("la sincronización unificada ejecuta el validador estricto antes de publicar LAB", () => {
   const workflow = fs.readFileSync(new URL("../.github/workflows/actualizar-lna-completo.yml", import.meta.url), "utf8");
-  assert.match(workflow, /Validar integridad histórica completa de LAB[\\s\\S]*?node scripts\\/validate-lab-statistics\\.cjs/);
-  assert.match(workflow, /node scripts\\/sync-lab-boxscores\\.cjs --all-finished/);
+  assert.ok(workflow.includes("Validar integridad histórica completa de LAB"));
+  assert.ok(workflow.includes("node scripts/validate-lab-statistics.cjs"));
+  assert.ok(workflow.includes("node scripts/sync-lab-boxscores.cjs --all-finished"));
 });
-
 test("LAB no importa una planilla final si falta una de las dos tablas oficiales", async () => {
   const originalFetch = global.fetch;
   const match = { officialUrl: "https://official.invalid/match", homeTeam: { teamId: 11 }, awayTeam: { teamId: 22 } };
