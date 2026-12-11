@@ -29,6 +29,8 @@ function hasFixtureScore(match) {
 function pollDecision(event, schedule, requestedMode = "", now = new Date(), retries = retryState) {
   if (fixture.competition !== "Liga Argentina" || !Array.isArray(fixture.matches)) throw new Error("Fixture LAB inválido");
   if (["workflow_dispatch","push"].includes(event) && requestedMode === "backfill") return {run:true,mode:"backfill"};
+  // Un pedido explícito de actualización completa también debe refrescar el fixture en pushes controlados.
+  if (["workflow_dispatch","push"].includes(event) && requestedMode === "full") return {run:true,mode:"full"};
   // Los pushes de código no disparan backfills históricos.
   if (event === "push") return {run:true,mode:"recent"};
   if (event === "schedule" && schedule !== "*/10 * * * *") return {run:true,mode:"full"};
