@@ -104,6 +104,8 @@ on:
       - "src/components/CategoryBalance.jsx"
       - "src/components/TripleRankings.jsx"
       - "src/components/TeamRankings.jsx"
+      - "src/utils/lnbTeamRankingRecords.js"
+      - "tests/lnb-team-ranking-records.test.mjs"
       - "src/components/MatchVote.jsx"
       - "src/components/MatchStatsTabs.jsx"
       - "src/components/FinishedMatchModal.jsx"
