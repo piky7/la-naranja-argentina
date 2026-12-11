@@ -38,14 +38,12 @@ function calculateRankings() {
   }
 
   const overallRows = buildLnbStandingsRows(teams, seasonResults);
-  const homeRows = buildLnbStandingsRows(teams, seasonResults.filter(match => teams.some(team => team.id === match.homeTeam)));
-  const awayRows = buildLnbStandingsRows(teams, seasonResults.filter(match => teams.some(team => team.id === match.awayTeam)));
   const byId = rows => new Map(rows.map(row => [row.id, row]));
-  const overallById = byId(overallRows), homeById = byId(homeRows), awayById = byId(awayRows);
+  const overallById = byId(overallRows);
   const records = teams.map(team => {
     const overall = overallById.get(team.id);
-    const home = homeById.get(team.id);
-    const away = awayById.get(team.id);
+    const home = byId(buildLnbStandingsRows(teams, seasonResults.filter(match => match.homeTeam === team.id))).get(team.id);
+    const away = byId(buildLnbStandingsRows(teams, seasonResults.filter(match => match.awayTeam === team.id))).get(team.id);
     return {
       team,
       overall: { games: overall.gamesPlayed, wins: overall.wins, points: overall.pointsFor, pointsAgainst: overall.pointsAgainst, rebounds: 0, assists: 0, collectiveGames: 0 },
