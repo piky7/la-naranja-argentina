@@ -42,6 +42,7 @@ async function main() {
   const partidos = fixture.matches || [];
   const now = new Date();
   const recent = process.env.OFFICIAL_SYNC_MODE === "recent";
+  const scheduledFull = process.env.OFFICIAL_SYNC_MODE === "scheduled-full";
 
   const historial = fs.existsSync(OUTPUT)
     ? leerJSON(OUTPUT)
@@ -114,7 +115,9 @@ async function main() {
       console.log("URL recibida desactualizada; se usará la URL vigente del fixture: " + porSlug[0].officialUrl);
     }
   } else {
-    partidosAConsultar = recent ? pendientesRecientes : partidos;
+    partidosAConsultar = scheduledFull
+      ? partidos.filter(partido => isRetryDue(retryState, retryKey(partido.officialUrl), now))
+      : recent ? pendientesRecientes : partidos;
   }
 
   let agregados = 0;
@@ -330,9 +333,9 @@ async function main() {
 
   // Evitar que los parciales históricos retrasen la publicación rápida.
   // Se completan en sincronizaciones full.
-  const parcialesAConsultar = recent ? [] : pendientes.slice(0, 6);
-  if (recent && pendientes.length) {
-    console.log(`Modo recent: revisión de ${pendientes.length} partidos sin parciales completos pospuesta.`);
+  const parcialesAConsultar = recent || scheduledFull ? [] : pendientes.slice(0, 6);
+  if ((recent || scheduledFull) && pendientes.length) {
+    console.log(`Modo ${scheduledFull ? "scheduled-full" : "recent"}: revisión de ${pendientes.length} partidos sin parciales completos pospuesta.`);
   }
   for (const registro of parcialesAConsultar) {
     if (!registro.officialUrl?.startsWith("https://www.laliganacional.com.ar/laliga/partido/")) continue;
