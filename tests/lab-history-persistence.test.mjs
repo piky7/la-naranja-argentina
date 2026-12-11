@@ -475,3 +475,32 @@ test("los PJ de planteles LAB solo cuentan boxscores completos, de la fecha corr
   assert.match(builder, /usedBoxIds\.has\(sourceId\)/);
   assert.match(builder, /usedBoxIds\.add\(sourceBoxId\)/);
 });
+
+
+test("un boxscore con objetos colectivos vacíos sigue incompleto y puede recuperarse", async () => {
+  const { hasCompleteBoxscore } = await import("../scripts/lab-poll-window.cjs");
+  const partial = {
+    status: "finished", players: [{ id: 1, points: 20 }],
+    teamComparison: { home: {}, away: {} }
+  };
+  assert.equal(shouldImportBoxscore(partial), true);
+  assert.equal(hasCompleteBoxscore(partial), false);
+
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "lab-partial-recovery-"));
+  try {
+    const existingPath = path.join(dir, "existing.json");
+    const incomingPath = path.join(dir, "incoming.json");
+    const recovered = {
+      status: "finished", players: [{ id: 1, points: 20 }],
+      teamComparison: completeComparison()
+    };
+    fs.writeFileSync(existingPath, JSON.stringify({ matchA: partial }));
+    fs.writeFileSync(incomingPath, JSON.stringify({ matchA: recovered }));
+    const result = mergeHistory(existingPath, incomingPath);
+    assert.equal(result.protectedImmutable, 0);
+    assert.equal(result.preservedHigherQuality, 1);
+    assert.deepEqual(JSON.parse(fs.readFileSync(existingPath, "utf8")).matchA, recovered);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
