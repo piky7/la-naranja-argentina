@@ -42,8 +42,16 @@ function normalizeName(value) {
     .replace(/\s+/g, " ");
 }
 
+function statValue(value) {
+  if (value == null || value === "") return null;
+  const parsed = Number(value);
+  return Number.isFinite(parsed) ? parsed : null;
+}
+
 function sumPoints(team) {
-  return team.players.reduce((sum, player) => sum + Number(player.points || 0), 0);
+  const points = team.players.map(player => statValue(player.points));
+  if (points.some(value => value == null || !Number.isInteger(value) || value < 0)) return null;
+  return points.reduce((sum, value) => sum + value, 0);
 }
 
 async function main() {
@@ -196,16 +204,16 @@ async function main() {
       return {
         id: found.id,
         name: found.name,
-        points: Number(player.points || 0),
-        rebounds: Number(player.rebounds || 0),
-        assists: Number(player.assists || 0),
+        points: statValue(player.points),
+        rebounds: statValue(player.rebounds),
+        assists: statValue(player.assists),
         minutes: player.minutes ?? null,
         dnp: player.dnp === true || player.didNotPlay === true,
         valuation: player.valuation ?? null,
-        steals: Number(player.steals || 0),
-        turnovers: Number(player.turnovers || 0),
-        offensiveRebounds: Number(player.offensiveRebounds || 0),
-        defensiveRebounds: Number(player.defensiveRebounds || 0),
+        steals: statValue(player.steals),
+        turnovers: statValue(player.turnovers),
+        offensiveRebounds: statValue(player.offensiveRebounds),
+        defensiveRebounds: statValue(player.defensiveRebounds),
         blocks: player.blocks == null ? null : Number(player.blocks),
         fouls: player.fouls == null ? null : Number(player.fouls),
         twoPointers: player.twoPointers ?? null,
