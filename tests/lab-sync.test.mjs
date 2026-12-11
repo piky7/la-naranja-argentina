@@ -61,7 +61,14 @@ test("LAB solo valida una planilla completa con ambos equipos y puntos consisten
     ...Array.from({length:5},(_,i)=>({teamId:11,points:2,minutes:"10:00"})),
     ...Array.from({length:5},(_,i)=>({teamId:22,points:3,minutes:"10:00"}))
   ];
-  const comparison = {home:{},away:{}};
+  const row = {
+    rebounds: 0, assists: 0, steals: 0, blocks: 0, turnovers: 0, fouls: 0,
+    fieldGoals: { made: 0, attempted: 0, percentage: 0 },
+    twoPointers: { made: 0, attempted: 0, percentage: 0 },
+    threePointers: { made: 0, attempted: 0, percentage: 0 },
+    freeThrows: { made: 0, attempted: 0, percentage: 0 }
+  };
+  const comparison = { home: row, away: { ...row } };
   assert.equal(validateCompletedBoxscore(match,"Finalizado",10,15,players,comparison),null);
   assert.match(validateCompletedBoxscore(match,"En juego",10,15,players,comparison),/FINAL/);
   assert.match(validateCompletedBoxscore(match,"Finalizado",11,15,players,comparison),/suma de puntos/);
