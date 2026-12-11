@@ -13,7 +13,7 @@ Corregir una planilla cuando la fuente oficial publica una rectificación sin so
    git checkout main
    git pull --ff-only origin main
    npm ci
-   node scripts/correct-lab-boxscore.cjs --match="ID_DEL_PARTIDO" --reason="Rectificación publicada por la fuente oficial: describir el cambio"
+   node scripts/correct-lab-boxscore.cjs --match="ID_DEL_PARTIDO" --reason="Describir el cambio oficial" --authority="Liga Argentina" --reference="URL_O_IDENTIFICADOR_DE_LA_RECTIFICACION"
    ```
 
 3. El script vuelve a consultar la URL oficial guardada en el fixture y exige:
@@ -23,7 +23,7 @@ Corregir una planilla cuando la fuente oficial publica una rectificación sin so
    - comparativa colectiva oficial completa;
    - motivo explícito de la corrección.
 
-4. Si la validación pasa, el script autoriza la sustitución de ese único ID con `merge-lab-boxscore-history.cjs`. El histórico anterior y el reemplazo quedan registrados en `data/lab/labBoxscoreCorrections.json`, junto con fecha, ID y motivo. Los demás partidos se preservan.
+4. Si la validación pasa, el script autoriza la sustitución de ese único ID con `merge-lab-boxscore-history.cjs`. El histórico anterior y el reemplazo quedan registrados en `data/lab/labBoxscoreCorrections.json`, junto con fecha, ID, motivo, autoridad y referencia oficial. El evento se guarda como preparado antes de sustituir el boxscore y luego se marca aplicado. Los demás partidos se preservan.
 5. El script regenera resultados, planteles, resumen estadístico compacto y shards públicos. Después ejecutar:
 
    ```bash
