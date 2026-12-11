@@ -1,3 +1,4 @@
+import { isValidStatValue } from "../utils/statValue.js";
 import { isPlayerAppearance } from "../utils/playerAppearance.js";
 import { players } from "./players.js";
 import { matchPlayerStats } from "./matchStats.js";
@@ -29,9 +30,8 @@ export function aggregatePlayerStats(matchesByKey) {
         totals.gamesPlayed += 1;
         for (const stat of ["points", "rebounds", "assists"]) {
           const raw = player[stat];
-          if (raw == null || raw === "") continue;
+          if (!isValidStatValue(raw)) continue;
           const value = Number(raw);
-          if (!Number.isFinite(value)) continue;
           totals[stat] += value;
           totals[stat + "Games"] += 1;
         }
