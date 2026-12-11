@@ -17,6 +17,8 @@ on:
       - "tests/official-team-stats.test.cjs"
       - "src/pages/Liga.jsx"
       - "src/pages/Home.jsx"
+      - "src/utils/lnbStandingsRows.js"
+      - "tests/lnb-standings-rows.test.mjs"
       - "src/pages/HomeLigaArgentina.jsx"
       - "src/pages/Equipo.css"
       - "tests/lab-modal-loading.test.mjs"
