@@ -30,6 +30,8 @@ import { playerStats } from "../data/stats";
 import { matchPlayerStats } from "../data/matchStats";
 import { getMatchStats } from "../utils/getMatchStats";
 import { getLnbTeamSeasonStats } from "../utils/lnbTeamStats";
+import { buildLnbStandingsRows } from "../utils/lnbStandingsRows";
+import { sortLnbStandings } from "../utils/lnbStandings";
 
 // Índice de estadísticas: conserva la primera coincidencia de la búsqueda original.
 const PLAYER_STATS_BY_ID = new Map();
@@ -229,73 +231,18 @@ function isHome(match, teamId) {
 }
 
 
+// Récord y posición salen del mismo cálculo y desempate que Home/Liga.
+const TEAM_RESULT_ROWS = buildLnbStandingsRows(teams, matches);
+const TEAM_STANDINGS = sortLnbStandings(TEAM_RESULT_ROWS, matches);
+const TEAM_RESULT_BY_ID = new Map(TEAM_RESULT_ROWS.map(row => [row.id, row]));
+
 function getTeamRecord(teamId) {
-  const finishedMatches =
-    matches.filter(
-      (match) =>
-        match.status === "finished" &&
-        (
-          match.homeTeam === teamId ||
-          match.awayTeam === teamId
-        )
-    );
-
-  let wins = 0;
-  let losses = 0;
-
-  finishedMatches.forEach(
-    (match) => {
-      const home =
-        match.homeTeam === teamId;
-
-      const teamScore = home
-        ? match.homeScore
-        : match.awayScore;
-
-      const opponentScore = home
-        ? match.awayScore
-        : match.homeScore;
-
-      if (
-        teamScore !== null &&
-        opponentScore !== null
-      ) {
-        if (teamScore > opponentScore) {
-          wins++;
-        }
-
-        if (teamScore < opponentScore) {
-          losses++;
-        }
-      }
-    }
-  );
-
-  return {
-    wins,
-    losses,
-  };
+  const row = TEAM_RESULT_BY_ID.get(teamId);
+  return { wins: row?.wins ?? 0, losses: row?.losses ?? 0 };
 }
 
-
 function getTeamPosition(teamId) {
-  const standings = teams
-    .map((team) => ({
-      id: team.id,
-      ...getTeamRecord(team.id),
-    }))
-    .sort((a, b) => {
-      if (b.wins !== a.wins) {
-        return b.wins - a.wins;
-      }
-
-      return a.losses - b.losses;
-    });
-
-  const index = standings.findIndex(
-    (team) => team.id === teamId
-  );
-
+  const index = TEAM_STANDINGS.findIndex(team => team.id === teamId);
   return index === -1 ? null : index + 1;
 }
 
