@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
     paths:
+      - "tests/lab-sync.test.mjs"
+      - "scripts/sync-lab-boxscores.cjs"
       - "src/utils/labTeamStats.js"
       - "src/utils/labTeamStatsCore.js"
       - "tests/lab-team-stats-core.test.mjs"
