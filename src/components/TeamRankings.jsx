@@ -1,3 +1,4 @@
+import { isValidStatValue } from "../utils/statValue";
 import { useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { teams, teamMatchColors } from "../data/teams";
@@ -16,7 +17,6 @@ const metrics = [
 ];
 
 const gameKey = (game) => `${game.date}-${game.homeTeam}-${game.awayTeam}`;
-const validNumber = (value) => value !== null && value !== undefined && value !== "" && Number.isFinite(Number(value));
 
 function calculateRankings() {
   const records = new Map(teams.map((team) => [team.id, {
@@ -32,7 +32,7 @@ function calculateRankings() {
     if (seen.has(key)) continue;
     seen.add(key);
     const result = matchResults[key] ?? matchResults[match.id];
-    if (result?.status !== "finished" || !validNumber(result.homeScore) || !validNumber(result.awayScore)) continue;
+    if (result?.status !== "finished" || !isValidStatValue(result.homeScore) || !isValidStatValue(result.awayScore)) continue;
     // Solo temporada 2026/27.
     if (!/^2026-(09|10|11|12)-|^2027-(0[1-6])-/.test(match.date || "")) continue;
     const home = records.get(match.homeTeam);
@@ -53,7 +53,7 @@ function calculateRankings() {
         bucket.points += scored;
         bucket.pointsAgainst += conceded;
         const collective = isOfficial ? stats.teamStats?.[teamId] : null;
-        if (collective && validNumber(collective.rebounds) && validNumber(collective.assists)) {
+        if (collective && isValidStatValue(collective.rebounds) && isValidStatValue(collective.assists)) {
           bucket.rebounds += Number(collective.rebounds);
           bucket.assists += Number(collective.assists);
           bucket.collectiveGames += 1;
