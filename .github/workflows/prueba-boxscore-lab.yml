@@ -25,19 +25,24 @@ jobs:
       - name: Instalar dependencias
         run: npm ci
       - name: Validar fixture oficial LAB
+        id: lab_probe_fixture
         run: |
           node scripts/probe-lab-fixture.cjs
           node scripts/parse-fixture-lab.cjs --summary
       - name: Inspeccionar pestaña Estadísticas del box score oficial
+        id: lab_probe_boxscore
         run: node scripts/probe-lab-boxscore.cjs
       - name: Importar todos los box scores oficiales pendientes
+        id: lab_import_all_boxscores
         run: node scripts/sync-lab-boxscores.cjs --all-finished --refresh-comparison --force-retry
       - name: Consolidar estadísticas y validar el histórico LAB
+        id: lab_rebuild_validate
         run: |
           node scripts/build-lab-rosters.cjs
           node scripts/build-lab-boxscore-summary.cjs
           node scripts/validate-lab-statistics.cjs
       - name: Fusionar con el histórico vigente y publicar sin pérdida
+        id: lab_merge_publish
         run: |
           set -euo pipefail
           git config user.name github-actions[bot]
@@ -78,3 +83,10 @@ jobs:
 
           echo "::error::No se pudo publicar el histórico LAB después de tres intentos."
           exit 1
+
+      - name: Informar fallo con pasos identificados
+        if: failure()
+        env:
+          STEPS_JSON: ${{ toJSON(steps) }}
+          GITHUB_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: node scripts/report-workflow-failure.cjs
