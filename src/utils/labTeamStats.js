@@ -28,9 +28,9 @@ export function getLabTeamSeasonStats(teamId, matches = []) {
     const comparison = getLabTeamComparison(match.id);
     const row = comparison?.[side];
     if (!row) continue;
-    const hasCollectiveData = TEAM_TOTAL_KEYS.some(key => Number.isFinite(Number(row[key]))) ||
-      SHOOTING_KEYS.some(key => Number.isFinite(Number(row[key]?.made)) &&
-        Number.isFinite(Number(row[key]?.attempted)));
+    const hasCollectiveData = TEAM_TOTAL_KEYS.some(key => row[key] != null && Number.isFinite(Number(row[key]))) ||
+      SHOOTING_KEYS.some(key => row[key]?.made != null && row[key]?.attempted != null &&
+        Number.isFinite(Number(row[key].made)) && Number.isFinite(Number(row[key].attempted)));
     if (!hasCollectiveData) continue;
 
     games++;
