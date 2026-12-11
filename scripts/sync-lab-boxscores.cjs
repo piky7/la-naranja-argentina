@@ -219,7 +219,7 @@ function selectImportCandidates(fixtureMatches, importedAtStart = {}, retryState
         (Number(match.homeScore) !== 0 || Number(match.awayScore) !== 0);
       if (!hasFixtureScore) return false;
     }
-    if (recent && /^\\d{2}:\\d{2}$/.test(match.time || "")) {
+    if (recent && /^\d{2}:\d{2}$/.test(match.time || "")) {
       const start = Date.parse(`${date}T${match.time}:00-03:00`);
       if (Number.isFinite(start) && start > now.getTime()) return false;
     }
