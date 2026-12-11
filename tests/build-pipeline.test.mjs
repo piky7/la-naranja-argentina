@@ -27,6 +27,7 @@ test("los procesos de sincronización y publicación preparan los datos y assets
   const unified = fs.readFileSync(new URL("../.github/workflows/actualizar-lna-completo.yml", import.meta.url), "utf8");
   const punctual = fs.readFileSync(new URL("../.github/workflows/publicar-estadisticas-partido.yml", import.meta.url), "utf8");
   assert.match(unified, /npm run prepare:data/);
-  assert.match(unified, /aplicar_datos\s+npm run prepare:data\s+npm run build:ci/);
+  const publishStep = unified.split("name: Integrar datos, compilar y publicar una sola vez")[1] || "";
+  assert.match(publishStep, /aplicar_datos[\s\S]*?npm run prepare:data[\s\S]*?npm run build:ci/);
   assert.match(punctual, /npm run prepare:data/);
 });
