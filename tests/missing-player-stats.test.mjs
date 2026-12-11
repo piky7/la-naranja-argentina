@@ -56,6 +56,18 @@ test("PlayerModal deduplica por URL oficial y no filtra boxscores por estado del
   assert.doesNotMatch(modal, /Number\(entry\.(points|rebounds|assists)\) \|\| 0/);
 });
 
+test("Jugadores y rankings LNB conservan los datos ausentes como faltantes", () => {
+  const playersPage = fs.readFileSync(new URL("../src/pages/Jugadores.jsx", import.meta.url), "utf8");
+  const statsPage = fs.readFileSync(new URL("../src/pages/Estadisticas.jsx", import.meta.url), "utf8");
+  const ligaPage = fs.readFileSync(new URL("../src/pages/Liga.jsx", import.meta.url), "utf8");
+  assert.match(playersPage, /value == null \|\| !Number\.isFinite\(Number\(value\)\)/);
+  assert.match(statsPage, /const aMissing = a\.value == null/);
+  assert.match(statsPage, /const bMissing = b\.value == null/);
+  assert.match(ligaPage, /PLAYER_STATS_BY_ID\.get\(player\.id\)/);
+  assert.doesNotMatch(ligaPage, /const old = totals\.get\(entry\.id\)/);
+});
+
+
 test("el agregado publicado LNB conserva el denominador real de cada estadística y Home comparte la misma fuente", () => {
   const official = Object.values(matchPlayerStats).filter(record =>
     record?.source === "Liga Nacional" &&
