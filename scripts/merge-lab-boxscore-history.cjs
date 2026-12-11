@@ -17,7 +17,7 @@ function boxQuality(box) {
   if (box.homeTeamId != null && box.awayTeamId != null) quality += 10;
   if (box.homeScore != null && box.awayScore != null) quality += 5;
   if (box.teamComparison?.home) quality += 15;
-  if (box.teamComparison?.away) quality += 15;
+  if (box.teamComparison?.away) quality += 15;\n  if (isCompleteTeamComparison(box.teamComparison)) quality += 50;
   return quality;
 }
 
