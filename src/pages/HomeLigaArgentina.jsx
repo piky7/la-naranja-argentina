@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { loadLabBoxscores, useLabBoxscores } from "../utils/labData";
+import { getLabTeamComparison } from "../utils/labTeamStats";
 import { createPortal } from "react-dom";
 import MatchStatsTabs from "../components/MatchStatsTabs";
 import { Link } from "react-router-dom";
@@ -479,15 +480,6 @@ function HomeLigaArgentina() {
   const [selectedUpcomingMatch, setSelectedUpcomingMatch] = useState(null);
   const [selectedLiveMatch, setSelectedLiveMatch] = useState(null);
   const [selectedTeam, setSelectedTeam] = useState(null);
-  const teamMatchIds = selectedTeam ? fixture.matches
-    .filter(game =>
-      String(game.season || fixture.season) === String(fixture.season) &&
-      isLabMatchFinished(game) &&
-      (Number(game.homeTeam.teamId) === Number(selectedTeam.teamId) ||
-       Number(game.awayTeam.teamId) === Number(selectedTeam.teamId))
-    )
-    .map(game => String(game.id)) : [];
-  const boxscores = useLabBoxscores(Boolean(selectedTeam), teamMatchIds);
 
   const data = useMemo(() => {
     const table = new Map(fixture.teams.map(team => [team.teamId, {
@@ -744,12 +736,11 @@ function HomeLigaArgentina() {
           let n=0;
           games.forEach(g=>{
             const home=Number(g.homeTeam.teamId)===selectedTeamId;
-            const box=boxscores?.[String(g.id)];
-            const cmp=box?.teamComparison?.[home?"home":"away"];
-            // El 20-0 administrativo no tiene boxscore y nunca aporta al promedio.
-            if(!cmp||box?.status!=="finished"||Number(box.homeTeamId)!==Number(g.homeTeam.teamId)||
-              Number(box.awayTeamId)!==Number(g.awayTeam.teamId)||
-              Number(box.homeScore)!==Number(g.homeScore)||Number(box.awayScore)!==Number(g.awayScore)) return;
+            const comparison=getLabTeamComparison(g.id);
+            const cmp=comparison?.[home?"home":"away"];
+            // Solo el resumen oficial validado habilita estadísticas; el 20-0 administrativo
+            // no tiene entrada y queda fuera del promedio.
+            if(!cmp) return;
             n++;
             totals.points+=Number(home?g.homeScore:g.awayScore)||0;
             totals.pointsAgainst+=Number(home?g.awayScore:g.homeScore)||0;
@@ -757,7 +748,6 @@ function HomeLigaArgentina() {
             Object.keys(shots).forEach(k=>{shots[k][0]+=Number(cmp[k]?.made)||0;shots[k][1]+=Number(cmp[k]?.attempted)||0;});
           });
           const metrics=[["PTS/P","points"],["REC/P","pointsAgainst"],["REB/P","rebounds"],["AST/P","assists"],["RECUP/P","steals"],["TAP/P","blocks"],["PÉRD/P","turnovers"],["FALTAS/P","fouls"]];
-          if(boxscores===null)return <section className="team-v2-section team-v2-collective-section lab-team-stats-loading-section"><div className="lab-team-stats-loading" role="status" aria-live="polite"><span className="lab-match-opening-spinner" aria-hidden="true"/><strong>CARGANDO ESTADÍSTICAS</strong><small>Preparando los promedios oficiales del equipo…</small></div></section>;
           return <section className="team-v2-section team-v2-collective-section"><div className="team-v2-section-head"><h3>ESTADÍSTICAS COLECTIVAS</h3><span className="team-v2-official-count">{n} PJ con datos</span></div><div className="team-v2-collective-grid">{metrics.map(([l,k])=><div className="team-v2-collective-item" key={k}><span>{l}</span><strong>{n?(totals[k]/n).toFixed(1):"—"}</strong></div>)}</div><div className="team-v2-collective-shooting">{[["TC","fieldGoals"],["T2","twoPointers"],["T3","threePointers"],["TL","freeThrows"]].map(([l,k])=><div className="team-v2-collective-item" key={k}><span>{l}</span><strong>{shots[k][1]?(100*shots[k][0]/shots[k][1]).toFixed(1)+"%":"—"}</strong></div>)}</div></section>;
         })()}
         {(()=>{const m=classified.filter(g=>g.status!=="finished"&&(g.homeTeam.teamId===selectedTeam.teamId||g.awayTeam.teamId===selectedTeam.teamId)&&g.date>=today).sort((a,b)=>(a.date+" "+(a.time||"")).localeCompare(b.date+" "+(b.time||"")))[0];return m?<section className="team-v2-section"><div className="team-v2-section-head"><h3>PRÓXIMO PARTIDO</h3><Link to="/liga" onClick={()=>setSelectedTeam(null)}>Ver fixture completo →</Link></div><button type="button" className="team-v2-next" onClick={()=>{setSelectedTeam(null);setSelectedUpcomingMatch(m);}}><div><img src={labCrest(m.homeTeam)} alt=""/><strong>{displayName(m.homeTeam.name)}</strong></div><div className="team-v2-next-center"><span>{formatDay(m.date)}</span><strong>{m.time||"A confirmar"}</strong></div><div><img src={labCrest(m.awayTeam)} alt=""/><strong>{displayName(m.awayTeam.name)}</strong></div></button></section>:null;})()}
