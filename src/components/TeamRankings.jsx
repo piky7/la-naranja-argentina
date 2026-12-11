@@ -1,4 +1,4 @@
-import { isValidStatValue } from "../utils/statValue";
+import { hasCompleteTeamStatsRow, isValidStatValue } from "../utils/statValue";
 import { useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { teams, teamMatchColors } from "../data/teams";
@@ -53,7 +53,7 @@ function calculateRankings() {
         bucket.points += scored;
         bucket.pointsAgainst += conceded;
         const collective = isOfficial ? stats.teamStats?.[teamId] : null;
-        if (collective && isValidStatValue(collective.rebounds) && isValidStatValue(collective.assists)) {
+        if (hasCompleteTeamStatsRow(collective)) {
           bucket.rebounds += Number(collective.rebounds);
           bucket.assists += Number(collective.assists);
           bucket.collectiveGames += 1;
