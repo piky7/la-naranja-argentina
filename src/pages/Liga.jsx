@@ -55,6 +55,7 @@ import { players } from "../data/players";
 import { playerStats } from "../data/stats";
 import { getOfficialValuation } from "../utils/getOfficialValuation";
 import { sortLnbStandings } from "../utils/lnbStandings";
+import { buildLnbStandingsRows } from "../utils/lnbStandingsRows";
 import "./Liga.css";
 import "./Home.css";
 const formatLeagueCardWeekday = (date) => new Intl.DateTimeFormat("es-AR", { weekday: "short" })
@@ -266,55 +267,10 @@ const getPlayerLastMatches = (player) => {
   };
 
   const getTeamStats = (teamId) => {
-    const teamMatches = matches.filter(
-      (match) =>
-        (match.homeTeam === teamId ||
-          match.awayTeam === teamId) &&
-        match.status === "finished"
-    );
-
-    let gamesPlayed = teamMatches.length;
-    let wins = 0;
-    let losses = 0;
-    let pointsFor = 0;
-    let pointsAgainst = 0;
-
-    teamMatches.forEach((match) => {
-      const isHome = match.homeTeam === teamId;
-
-      const teamScore = isHome
-        ? match.homeScore
-        : match.awayScore;
-
-      const opponentScore = isHome
-        ? match.awayScore
-        : match.homeScore;
-
-      if (
-        teamScore === null ||
-        opponentScore === null
-      ) {
-        return;
-      }
-
-      pointsFor += teamScore;
-      pointsAgainst += opponentScore;
-
-      if (teamScore > opponentScore) {
-        wins++;
-      } else if (teamScore < opponentScore) {
-        losses++;
-      }
-    });
-
-    return {
-      gamesPlayed,
-      wins,
-      losses,
-      pointsFor,
-      pointsAgainst,
-      difference: pointsFor - pointsAgainst,
-    };
+    const row = buildLnbStandingsRows(teams, matches).find(team => team.id === teamId);
+    if (!row) return { gamesPlayed: 0, wins: 0, losses: 0, pointsFor: 0, pointsAgainst: 0, difference: 0 };
+    const { gamesPlayed, wins, losses, pointsFor, pointsAgainst, difference } = row;
+    return { gamesPlayed, wins, losses, pointsFor, pointsAgainst, difference };
   };
 
   const getTeamAverages = (teamId) => {
@@ -398,13 +354,8 @@ const getHighlightedPlayers = (teamId, stat) => {
 
 
   const standings = useMemo(() => {
-    const rows = teams.map((team) => ({
-      ...team,
-      ...getTeamStats(team.id),
-    }));
+    const rows = buildLnbStandingsRows(teams, matches);
     return sortLnbStandings(rows, matches);
-
-
   }, [matches]);
 
   /*
