@@ -22,6 +22,8 @@ function validateLabStatistics({ fixture, summary, rosters, boxes, today }) {
   const extra = summaryIds.filter(id => !finalIds.has(id));
   const missing = statisticalFinals.filter(match => !Object.prototype.hasOwnProperty.call(summary, String(match.id)));
   if (extra.length) throw new Error("El resumen LAB contiene partidos que no pertenecen al fixture final actual: " + extra.slice(0, 5).join(", "));
+  if (missing.length) throw new Error("Hay partidos oficiales finalizados sin estadísticas históricas completas: " +
+    missing.slice(0, 10).map(match => match.id).join(", "));
   if (summaryIds.length !== Number(rosters.matchedFixtureMatches)) {
     throw new Error("El resumen LAB y los planteles no coinciden: resumen=" + summaryIds.length +
       ", partidos vinculados=" + rosters.matchedFixtureMatches);
@@ -75,6 +77,15 @@ function validateLabStatistics({ fixture, summary, rosters, boxes, today }) {
     }
     if (!Array.isArray(item.mvpPlayerIds) || item.mvpPlayerIds.some(id => !Number.isInteger(Number(id)) || Number(id) <= 0)) {
       throw new Error("MVP inválido para el partido " + matchId);
+    }
+  }
+
+  const administrativeIds = new Set(administrativeForfeits.map(match => String(match.id)));
+  for (const team of Object.values(rosters.teams || {})) {
+    for (const player of team.players || []) {
+      const leaked = (player.games || []).find(game => administrativeIds.has(String(game.matchId)));
+      if (leaked) throw new Error("Un partido administrativo contaminó el historial estadístico del jugador " +
+        player.id + ": " + leaked.matchId);
     }
   }
 
