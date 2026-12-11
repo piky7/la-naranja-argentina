@@ -116,7 +116,11 @@ test("Estadísticas, Liga, PlayerModal y ranking MVP consumen valoración y prem
   const mvpRanking = fs.readFileSync(new URL("../src/components/MvpRankings.jsx", import.meta.url), "utf8");
   assert.match(statsPage, /PLAYER_STATS_BY_ID\.get\(playerId\) \|\| null/);
   assert.doesNotMatch(statsPage, /valuationAverages|Object\.entries\(matchPlayerStats\)/);
+  const teamPage = fs.readFileSync(new URL("../src/pages/Equipo.jsx", import.meta.url), "utf8");
   assert.match(leaguePage, /player\.stats\?\.valuationGames > 0/);
+  assert.match(teamPage, /stats\?\.valuation == null/);
+  assert.match(teamPage, /player\.stats\?\.\[sampleField\] > 0/);
+  assert.doesNotMatch(teamPage, /getOfficialValuation\(match, player\.teamId, player\.id\)/);
   assert.match(playerModal, /const valuation = saved\?\.valuation != null/);
   assert.match(mvpRanking, /stat\.mvpAwards/);
   assert.doesNotMatch(mvpRanking, /matchPlayerStats|isPlayerAppearance/);
