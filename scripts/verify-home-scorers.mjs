@@ -5,7 +5,7 @@ import { createServer } from "vite";
 
 const vite = await createServer({ server: { middlewareMode: true }, appType: "custom" });
 try {
-  const [{ matches: baseMatches }, { matchResults }, { players }, { playerStats }, { matchPlayerStats }, { teams }, { isPlayerAppearance }] = await Promise.all([
+  const [{ matches: baseMatches }, { matchResults }, { players }, { playerStats }, { matchPlayerStats }, { teams }, { isPlayerAppearance }, { isValidStatValue }] = await Promise.all([
     vite.ssrLoadModule("/src/data/matches.js"),
     vite.ssrLoadModule("/src/data/matchResults.js"),
     vite.ssrLoadModule("/src/data/players.js"),
@@ -13,6 +13,7 @@ try {
     vite.ssrLoadModule("/src/data/matchStats.js"),
     vite.ssrLoadModule("/src/data/teams.js"),
     vite.ssrLoadModule("/src/utils/playerAppearance.js"),
+    vite.ssrLoadModule("/src/utils/statValue.js"),
   ]);
   const matches = baseMatches.map(match => {
     const key = `${match.date}-${match.homeTeam}-${match.awayTeam}`;
@@ -26,7 +27,7 @@ try {
   const newEnd = source.indexOf("  // Módulos editoriales", newStart);
   assert.ok(oldStart >= 0 && oldEnd > oldStart && newStart >= 0 && newEnd > newStart, "No se encuentran los cálculos de Home");
   const context = vm.createContext({
-    matches, players, playerStats, matchPlayerStats, teams, isPlayerAppearance,
+    matches, players, playerStats, matchPlayerStats, teams, isPlayerAppearance, isValidStatValue,
     isMatchFinished: match => match?.status === "finished" || (match?.homeScore != null && match?.homeScore !== "" && match?.awayScore != null && match?.awayScore !== ""),
     getTeam: id => teams.find(team => team.id === id),
     useMemo: fn => fn(),
