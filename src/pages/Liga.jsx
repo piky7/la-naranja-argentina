@@ -49,6 +49,7 @@ import { matches as baseMatches } from "../data/matches";
 import { matchResults } from "../data/matchResults";
 import { matchPlayerStats } from "../data/matchStats";
 import { getMatchStats } from "../utils/getMatchStats";
+import { getLnbTeamSeasonStats } from "../utils/lnbTeamStats";
 import { indexFinishedLiveMatches, getFinishedLiveMatch } from "../utils/indexFinishedLiveMatches";
 import { players } from "../data/players";
 import { playerStats } from "../data/stats";
@@ -74,42 +75,8 @@ const publishedMatches = baseMatches.map((match) => {
   return result ? { ...match, ...result } : match;
 });
 function getUpcomingOfficialCollective(teamId) {
-  const keys = ["rebounds", "assists", "steals", "blocks", "turnovers", "fouls"];
-  const shooting = ["fieldGoals", "twoPointers", "threePointers", "freeThrows"];
-  const totals = Object.fromEntries(keys.map(key => [key, 0]));
-  const shots = Object.fromEntries(shooting.map(key => [key, { made: 0, attempted: 0 }]));
-  const seen = new Set();
-  let games = 0, points = 0, pointsAgainst = 0;
-  for (const match of publishedMatches) {
-    if (match.status !== "finished" || !/^2026-(09|10|11|12)-|^2027-(0[1-6])-/.test(match.date || "")) continue;
-    if (match.homeTeam !== teamId && match.awayTeam !== teamId) continue;
-    const matchKey = `${match.date}-${match.homeTeam}-${match.awayTeam}`;
-    if (seen.has(matchKey)) continue;
-    const record = matchPlayerStats[match.id] || matchPlayerStats[matchKey];
-    if (record?.source !== "Liga Nacional" || !record.officialUrl?.startsWith("https://www.laliganacional.com.ar/laliga/partido/")) continue;
-    const collective = record.teamStats?.[teamId];
-    if (!collective || !keys.every(key => Number.isFinite(Number(collective[key]))) ||
-      !shooting.every(key => Number.isFinite(Number(collective[key]?.made)) &&
-        Number.isFinite(Number(collective[key]?.attempted)) &&
-        Number(collective[key].attempted) >= Number(collective[key].made))) continue;
-    const score = match.homeTeam === teamId ? match.homeScore : match.awayScore;
-    const conceded = match.homeTeam === teamId ? match.awayScore : match.homeScore;
-    if (score == null || conceded == null || !Number.isFinite(Number(score)) || !Number.isFinite(Number(conceded))) continue;
-    seen.add(matchKey);
-    games++;
-    points += Number(score);
-    pointsAgainst += Number(conceded);
-    keys.forEach(key => { totals[key] += Number(collective[key]); });
-    shooting.forEach(key => {
-      shots[key].made += Number(collective[key].made);
-      shots[key].attempted += Number(collective[key].attempted);
-    });
-  }
-  if (!games) return { games: 0, values: {} };
-  const values = { points: points / games, pointsAgainst: pointsAgainst / games };
-  keys.forEach(key => { values[key] = totals[key] / games; });
-  shooting.forEach(key => { values[key] = shots[key].attempted ? 100 * shots[key].made / shots[key].attempted : null; });
-  return { games, values };
+  const stats = getLnbTeamSeasonStats(teamId, publishedMatches);
+  return stats.games ? { games: stats.games, values: stats.values } : { games: 0, values: {} };
 }
 
 const UPCOMING_COLLECTIVE_STATS = [
