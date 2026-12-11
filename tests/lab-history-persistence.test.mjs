@@ -143,7 +143,6 @@ test("el importador LAB no trunca el histórico al iniciar y escribe el resultad
 test("los publicadores automáticos LAB parten del main vigente y protegen el histórico", () => {
   const puntual = fs.readFileSync(new URL("../.github/workflows/publicar-estadisticas-partido.yml", import.meta.url), "utf8");
   const unificado = fs.readFileSync(new URL("../.github/workflows/actualizar-lna-completo.yml", import.meta.url), "utf8");
-  const republicacion = fs.readFileSync(new URL("../.github/workflows/republicar-partidos-pendientes.yml", import.meta.url), "utf8");
 
   // Publicación puntual: cada reintento vuelve a extraer sobre el último main.
   assert.match(puntual, /for intento in 1 2 3/);
@@ -156,12 +155,11 @@ test("los publicadores automáticos LAB parten del main vigente y protegen el hi
   assert.match(unificado, /git fetch origin main[\s\S]*git reset --hard origin\/main/);
   assert.match(unificado, /for intento in 1 2 3/);
 
-  // La republicación excepcional es serializada con los demás publicadores y
-  // extrae desde el checkout actual, sin descargar ni restaurar un artefacto viejo.
-  assert.match(republicacion, /group: lna-publicacion-datos-main/);
-  assert.match(republicacion, /actions\/checkout@v4[\s\S]*ref: main/);
-  assert.match(republicacion, /sync-lab-boxscores\.cjs --match=/);
-  assert.doesNotMatch(republicacion, /git pull --rebase|labBoxscores\.incoming\.json/);
+  // El workflow excepcional con IDs fijos fue retirado para evitar re-publicaciones obsoletas.
+  const republicacion = fs.readFileSync(new URL("../.github/workflows/republicar-partidos-pendientes.yml", import.meta.url), "utf8");
+  assert.match(republicacion, /workflow_dispatch/);
+  assert.match(republicacion, /fue retirado/);
+  assert.doesNotMatch(republicacion, /repository_dispatch|schedule|^  push:/m);
 });
 
 
@@ -261,8 +259,7 @@ test("LAB aplica backoff exponencial a planillas pendientes y permite forzar rei
 test("los flujos que importan LAB persisten el backoff solo si existe el archivo", () => {
   for (const path of [
     "../.github/workflows/publicar-estadisticas-partido.yml",
-    "../.github/workflows/prueba-boxscore-lab.yml",
-    "../.github/workflows/republicar-partidos-pendientes.yml"
+    "../.github/workflows/prueba-boxscore-lab.yml"
   ]) {
     const workflow = fs.readFileSync(new URL(path, import.meta.url), "utf8");
     assert.match(workflow, /if \[ -f data\/lab\/labBoxscoreRetryState\.json \]; then git add data\/lab\/labBoxscoreRetryState\.json; fi/);
@@ -327,10 +324,13 @@ test("la sincronización paralela LAB fusiona el backoff con main y no reemplaza
 test("los eventos automáticos respetan cooldown y solo los backfills manuales fuerzan reintentos", () => {
   const importer = fs.readFileSync(new URL("../scripts/sync-lab-boxscores.cjs", import.meta.url), "utf8");
   const puntual = fs.readFileSync(new URL("../.github/workflows/publicar-estadisticas-partido.yml", import.meta.url), "utf8");
+  const manual = fs.readFileSync(new URL("../.github/workflows/prueba-boxscore-lab.yml", import.meta.url), "utf8");
   const republicar = fs.readFileSync(new URL("../.github/workflows/republicar-partidos-pendientes.yml", import.meta.url), "utf8");
   assert.match(importer, /if \(!FORCE_RETRY && !isRetryDue\(retryState, match\.id, now\)\)/);
   assert.doesNotMatch(puntual, /--force-retry/);
-  assert.match(republicar, /--force-retry/);
+  assert.match(manual, /--all-finished --refresh-comparison --force-retry/);
+  assert.match(republicar, /fue retirado/);
+  assert.doesNotMatch(republicar, /--force-retry/);
 });
 
 
