@@ -7,6 +7,8 @@ on:
       - "publish-official-stats.cjs"
       - "merge-liga-events.cjs"
       - "scripts/official-final.cjs"
+      - "scripts/official-retry-state.cjs"
+      - "scripts/merge-official-retry-state.cjs"
       - "scripts/parse-official-final.cjs"
       - "scripts/generate-published-matches.cjs"
       - "scripts/official-team-stats.cjs"
@@ -14,6 +16,7 @@ on:
       - "src/data/matchStats.js"
       - "src/data/matchResults.js"
       - "tests/official-sync.test.cjs"
+      - "tests/official-retry-state.test.mjs"
       - "package.json"
       - "package-lock.json"
   push:
