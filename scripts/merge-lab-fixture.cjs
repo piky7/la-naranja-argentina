@@ -24,6 +24,7 @@ function isVerifiedHistorical(match, today) {
 function isCompleteBox(box) {
   return box?.status === "finished" && Array.isArray(box.players) && box.players.length > 0 &&
     box.teamComparison?.home && box.teamComparison?.away &&
+    box.homeScore != null && box.awayScore != null &&
     Number.isFinite(Number(box.homeScore)) && Number.isFinite(Number(box.awayScore)) &&
     Number(box.homeScore) !== Number(box.awayScore);
 }
