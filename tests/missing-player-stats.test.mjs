@@ -42,3 +42,12 @@ test("Home y LiveRosters calculan promedios por estadística con datos presentes
   assert.match(liveRosters, /current\[field \+ "Games"\]\+\+/);
   assert.doesNotMatch(liveRosters, /Number\(stat\.(points|rebounds|assists)\) \|\| 0/);
 });
+
+
+test("PlayerModal no convierte valores ausentes en cero ni los incluye en el denominador", () => {
+  const modal = fs.readFileSync(new URL("../src/components/PlayerModal.jsx", import.meta.url), "utf8");
+  assert.match(modal, /entry\.rebounds == null/);
+  assert.match(modal, /const available = games\.map\(game => game\[field\]\)/);
+  assert.doesNotMatch(modal, /Number\(entry\.(points|rebounds|assists)\) \|\| 0/);
+  assert.match(modal, /match\.rebounds \?\? "—"/);
+});
