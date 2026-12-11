@@ -19,6 +19,27 @@ function sameMatch(a, b) {
     Number(a?.awayTeam?.teamId) === Number(b?.awayTeam?.teamId);
 }
 
+function findPreviousMatch(match, previousMatches) {
+  const exact = previousMatches.find(old => old.id === match.id);
+  if (exact) return exact;
+  const candidates = previousMatches.filter(old => sameMatch(old, match));
+  return candidates.length === 1 ? candidates[0] : null;
+}
+
+function preserveAdministrativeClassification(match, previousMatches) {
+  const old = findPreviousMatch(match, previousMatches);
+  if (old?.resultType !== "administrative_forfeit") return false;
+  Object.assign(match, {
+    resultType: old.resultType,
+    ...(old.resultNote ? { resultNote: old.resultNote } : {}),
+    ...(old.status ? { status: old.status } : {}),
+    ...(old.homeScore != null ? { homeScore: old.homeScore } : {}),
+    ...(old.awayScore != null ? { awayScore: old.awayScore } : {}),
+    ...(old.statusSource ? { statusSource: old.statusSource } : {})
+  });
+  return true;
+}
+
 function preserveHistoricalResult(match, previousMatches, today = argentinaToday()) {
   if (hasValidScore(match)) return false;
   const byId = previousMatches.find(old => old.id === match.id && sameMatch(old, match));
@@ -78,18 +99,12 @@ async function main() {
     ? JSON.parse(fs.readFileSync(existingPath, "utf8")) : null;
   const previousMatches = previous?.matches || [];
   let preservedHistorical = 0;
+  let preservedAdministrative = 0;
   for (const match of matches) {
     const box = boxes[match.id];
-    const old = previousMatches.find(item => item.id === match.id && sameMatch(item, match));
-    // Conservar la clasificación administrativa aunque la fuente regenere el fixture.
-    if (old?.resultType === "administrative_forfeit") {
-      match.resultType = old.resultType;
-      if (old.resultNote) match.resultNote = old.resultNote;
-      if (old.status) match.status = old.status;
-      if (old.homeScore != null) match.homeScore = old.homeScore;
-      if (old.awayScore != null) match.awayScore = old.awayScore;
-      if (old.statusSource) match.statusSource = old.statusSource;
-    }
+    // La fuente puede regenerar el ID de un partido. Para los resultados
+    // administrativos, usar ID exacto o una única coincidencia por fecha/equipos.
+    if (preserveAdministrativeClassification(match, previousMatches)) preservedAdministrative++;
     const valid = !isAdministrativeForfeit(match) && box?.status === "finished" && Array.isArray(box.players) && box.players.length > 0 &&
       box.teamComparison?.home && box.teamComparison?.away &&
       Number(box.homeTeamId) === Number(match.homeTeam.teamId) &&
@@ -129,8 +144,8 @@ async function main() {
     withScore: matches.filter(m => m.homeScore !== null && m.awayScore !== null).length,
     upcoming: matches.filter(m => m.homeScore === null && m.awayScore === null).length,
     partial: matches.filter(m => m.status === "needs_review").length,
-    preservedHistorical,
+    preservedHistorical, preservedAdministrative,
   }, null, 2));
 }
 if (require.main === module) main().catch(error => { console.error(error); process.exitCode = 1; });
-module.exports = { hasValidScore, sameMatch, preserveHistoricalResult, isAdministrativeForfeit };
+module.exports = { hasValidScore, sameMatch, findPreviousMatch, preserveAdministrativeClassification, preserveHistoricalResult, isAdministrativeForfeit };
