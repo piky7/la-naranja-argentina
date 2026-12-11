@@ -19,6 +19,7 @@ on:
       - "package-lock.json"
       - ".github/workflows/validar-motor-lab.yml"
       - ".github/workflows/actualizar-lna-completo.yml"
+      - ".github/workflows/prueba-boxscore-lab.yml"
       - ".github/workflows/republicar-partidos-pendientes.yml"
   workflow_dispatch:
 
