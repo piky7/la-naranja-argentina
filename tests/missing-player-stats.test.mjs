@@ -133,6 +133,26 @@ test("radar de robos y ranking de triples consumen el agregado oficial compartid
   assert.doesNotMatch(triples, /matchPlayerStats/);
 });
 
+test("el agregado conserva muestras de robos y totales de triples por jugador", () => {
+  const match = {
+    source: "Liga Nacional",
+    officialUrl: "https://www.laliganacional.com.ar/laliga/partido/test/shooting",
+    homeTeam: 1, awayTeam: 2,
+    1: [
+      { id: 9201, minutes: "10:00", points: 8, rebounds: 2, assists: 1, steals: 2, threePointers: { made: 3, attempted: 5 } },
+      { id: 9202, minutes: "10:00", points: 4, rebounds: 2, assists: 1, steals: null, threePointers: { made: 1, attempted: 3 } }
+    ],
+    2: []
+  };
+  const totals = aggregatePlayerStats({ "2026-12-01-1-2": match });
+  assert.equal(totals[9201].stealsGames, 1);
+  assert.equal(totals[9201].steals, 2);
+  assert.equal(totals[9201].threePointersGames, 1);
+  assert.equal(totals[9201].threePointersMade, 3);
+  assert.equal(totals[9202].stealsGames, 0);
+  assert.equal(totals[9202].threePointersMade, 1);
+});
+
 test("el agregado publicado LNB conserva el denominador real de cada estadística y Home comparte la misma fuente", () => {
   const official = Object.values(matchPlayerStats).filter(record =>
     record?.source === "Liga Nacional" &&
