@@ -1346,5 +1346,21 @@ export const matchResults = {
       "type": "official-final-status",
       "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2qGkgDbmt3RqbZhNR4rvSgd-VB9HKbbF_7671AnRndIkZc7eDDCHcYg==/regatas-c-vs-atenas-c"
     }
+  },
+  "2026-12-10-obera-olimpico": {
+    "status": "finished",
+    "homeScore": 85,
+    "awayScore": 86,
+    "time": "21:00",
+    "homeTeam": "obera",
+    "awayTeam": "olimpico",
+    "venue": null,
+    "tv": [],
+    "source": "Liga Nacional",
+    "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2AhiZ7jbxpWigAXi76WYROd-Cymv3xAmqjt0cN6Y5A3abUcdwID-GIg==/obera-vs-olimpico-lb",
+    "finalEvidence": {
+      "type": "official-final-status",
+      "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2AhiZ7jbxpWigAXi76WYROd-Cymv3xAmqjt0cN6Y5A3abUcdwID-GIg==/obera-vs-olimpico-lb"
+    }
   }
 };
