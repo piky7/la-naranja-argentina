@@ -117,7 +117,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add src/data/players.js src/data/matchStats.js src/data/matchResults.js public/published-matches.json
-          git add data/lab/labSchedule.json data/lab/labBoxscores.json data/lab/labRosters.json public/lab-boxscores
+          git add data/lab/labSchedule.json data/lab/labBoxscores.json data/lab/labRosters.json data/lab/labBoxscoreRetryState.json public/lab-boxscores
           git add -f data/lab/labBoxscoreSummary.json
           if [ -f data/lab/labBoxscoreCorrections.json ]; then git add data/lab/labBoxscoreCorrections.json; fi
           git add liga-history.json
