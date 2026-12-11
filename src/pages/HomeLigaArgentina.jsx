@@ -282,13 +282,6 @@ export function LabUpcomingMatchModal({match,onClose,onNavigateTeam}) {
   const completed=fixture.matches.filter(game =>
     String(game.season || fixture.season) === String(fixture.season) && isLabMatchFinished(game)
   );
-  const relevantMatchIds=completed
-    .filter(game => {
-      const homeId=Number(game.homeTeam.teamId), awayId=Number(game.awayTeam.teamId);
-      return [Number(match.homeTeam.teamId),Number(match.awayTeam.teamId)].some(id => homeId===id || awayId===id);
-    })
-    .map(game => String(game.id));
-  const boxscores = useLabBoxscores(true, relevantMatchIds);
   const home={...match.homeTeam,name:displayName(match.homeTeam.name),shortName:displayName(match.homeTeam.name),logo:labCrest(match.homeTeam)};
   const away={...match.awayTeam,name:displayName(match.awayTeam.name),shortName:displayName(match.awayTeam.name),logo:labCrest(match.awayTeam)};
   const date=(()=>{const [y,m,d]=String(match.date).split("-").map(Number);return new Intl.DateTimeFormat("es-AR",{weekday:"short",day:"2-digit",month:"2-digit",timeZone:"UTC"}).format(new Date(Date.UTC(y,m-1,d,12))).replace(/\./g,"").toUpperCase()})();
@@ -332,11 +325,7 @@ export function LabUpcomingMatchModal({match,onClose,onNavigateTeam}) {
         <button type="button" role="tab" aria-selected={tab==="jugadores"} className={tab==="jugadores"?"is-active":""} onClick={()=>setTab("jugadores")}>♟ Jugadores</button>
       </div>
       {tab==="comparativa"&&<section className="upcoming-tab-panel lab-upcoming-comparison">
-        {boxscores === null ? <div className="lna-player-season-loading lab-upcoming-season-loading" role="status" aria-live="polite">
-          <span className="match-modal-loading-spinner" aria-hidden="true"/>
-          <strong>CARGANDO PROMEDIOS DE TEMPORADA</strong>
-          <small>Estamos reuniendo las planillas oficiales para completar la comparativa…</small>
-        </div> : <div className="upcoming-team-comparison upcoming-official-comparison lab-upcoming-team-comparison" style={{"--lab-home-color":homeColor,"--lab-away-color":awayColor,"background":`linear-gradient(110deg,${hexRgba(homeColor,.24)},#0d1b2a 48%,${hexRgba(awayColor,.24)})`}}>
+        <div className="upcoming-team-comparison upcoming-official-comparison lab-upcoming-team-comparison" style={{"--lab-home-color":homeColor,"--lab-away-color":awayColor,"background":`linear-gradient(110deg,${hexRgba(homeColor,.24)},#0d1b2a 48%,${hexRgba(awayColor,.24)})`}}>
           <span className="upcoming-comparison-label">COMPARATIVA COLECTIVA · 2026/27</span>
           <div className="lab-upcoming-team-head"><span><img src={home.logo} alt=""/>{home.name}</span><b>VS</b><span><img src={away.logo} alt=""/>{away.name}</span></div>
           <p className="upcoming-collective-source">Promedios de temporada · {Math.round(homeStats.games)} / {Math.round(awayStats.games)} partidos</p>
@@ -355,7 +344,7 @@ export function LabUpcomingMatchModal({match,onClose,onNavigateTeam}) {
               </div>)}
             </div>
           </div>
-        </div>}
+        </div>
       </section>}
       {tab==="jugadores"&&<section className="upcoming-tab-panel upcoming-players-comparison lab-upcoming-players">
         <div className="match-highlighted-title"><h3>JUGADORES DESTACADOS</h3><span className="upcoming-highlighted-subtitle">PROMEDIOS DE TEMPORADA 2026/27</span></div>
