@@ -148,3 +148,36 @@ test("el resumen no publica estadísticas cuando una comparativa oficial está i
     fs.rmSync(root, { recursive: true, force: true });
   }
 });
+
+
+test("la auditoría vincula marcador, jugadores y comparativa al mismo boxscore histórico", () => {
+  const { validateLabStatistics } = require("../scripts/validate-lab-statistics.cjs");
+  const match = {
+    id: "FIXTURE-1", date: "2026-12-01", status: "finished", homeScore: 80, awayScore: 70,
+    homeTeam: { teamId: 11 }, awayTeam: { teamId: 22 }
+  };
+  const box = {
+    status: "finished", date: "2026-12-01", homeTeamId: 11, awayTeamId: 22,
+    homeScore: 80, awayScore: 70,
+    players: [
+      { id: 101, teamId: 11, points: 40 },
+      { id: 102, teamId: 11, points: 40 },
+      { id: 201, teamId: 22, points: 35 },
+      { id: 202, teamId: 22, points: 35 }
+    ],
+    teamComparison: comparison()
+  };
+  const fixture = { matches: [match] };
+  const summary = { "FIXTURE-1": { sourceBoxscoreId: "SOURCE-1", teamComparison: comparison(), mvpPlayerIds: [101] } };
+  const rosters = { matchedFixtureMatches: 1, teams: { 11: { players: [{ id: 101 }] } } };
+  const boxes = { "SOURCE-1": box };
+  const input = { fixture, summary, rosters, boxes, today: "2026-12-11" };
+  assert.equal(validateLabStatistics(input).partidosConEstadísticas, 1);
+
+  assert.throws(() => validateLabStatistics({ ...input, boxes: {} }), /boxscore histórico inexistente/);
+  assert.throws(() => validateLabStatistics({ ...input, boxes: { "SOURCE-1": { ...box, date: "2026-12-02" } } }), /fecha, equipos y marcador/);
+  assert.throws(() => validateLabStatistics({ ...input, boxes: { "SOURCE-1": { ...box, awayScore: 71 } } }), /fecha, equipos y marcador/);
+  assert.throws(() => validateLabStatistics({ ...input, boxes: { "SOURCE-1": { ...box, players: [...box.players, { id: 303, teamId: 33, points: 1 }] } } }), /tercer equipo/);
+  assert.throws(() => validateLabStatistics({ ...input, boxes: { "SOURCE-1": { ...box, players: [{ id: 101, teamId: 11, points: 39 }, ...box.players.slice(1)] } } }), /suma de puntos individuales/);
+  assert.throws(() => validateLabStatistics({ ...input, summary: { "FIXTURE-1": { ...summary["FIXTURE-1"], teamComparison: { ...comparison(), home: { ...comparison().home, assists: 99 } } } } }), /comparativa colectiva no corresponden/);
+});
