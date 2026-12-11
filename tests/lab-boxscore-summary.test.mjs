@@ -100,7 +100,7 @@ test("el resumen conserva los MVP empatados y excluye jugadores sin minutos", ()
 test("un boxscore completo nunca vuelve a importarse, aunque se active refresh", () => {
   const complete = {
     status: "finished", players: [{ id: 1, minutes: "20:00" }],
-    teamComparison: { home: {}, away: {} }
+    teamComparison: comparison()
   };
   assert.equal(shouldImportBoxscore(complete), false);
   assert.equal(shouldImportBoxscore({ status: "finished", players: [], teamComparison: {} }), true);
