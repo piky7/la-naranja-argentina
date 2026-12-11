@@ -62,7 +62,7 @@ function buildSummary(sourceFile, outputFile, fixtureFile = path.join(__dirname,
     if (!finalByStatus || !validScore) continue;
 
     let selected = boxes[match.id] && isUsableBox(boxes[match.id]) &&
-      Number(boxes[match.id].homeTeamId) === Number(match.homeTeam.teamId) &&
+      String(boxes[match.id].date || "") === String(match.date || "") &&\n      Number(boxes[match.id].homeTeamId) === Number(match.homeTeam.teamId) &&
       Number(boxes[match.id].awayTeamId) === Number(match.awayTeam.teamId) &&
       Number(boxes[match.id].homeScore) === Number(match.homeScore) &&
       Number(boxes[match.id].awayScore) === Number(match.awayScore)
@@ -75,7 +75,7 @@ function buildSummary(sourceFile, outputFile, fixtureFile = path.join(__dirname,
           Number(box.awayScore) === Number(match.awayScore));
       selected = selectBestBox(candidates.filter(([id, box]) => !usedBoxIds.has(id) && isUsableBox(box)));
     }
-    if (!selected || !isUsableBox(selected[1])) { missing++; continue; }
+    if (!selected || !isUsableBox(selected[1]) || usedBoxIds.has(selected[0])) { missing++; continue; }
     const [sourceId, box] = selected;
     if (usedBoxIds.has(sourceId)) { missing++; continue; }
     if (Number(box.homeTeamId) !== Number(match.homeTeam.teamId) ||
