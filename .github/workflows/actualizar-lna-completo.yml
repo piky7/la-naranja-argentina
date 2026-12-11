@@ -106,12 +106,6 @@ jobs:
             data/officialRetryState.json
           if-no-files-found: error
           retention-days: 2
-      - name: Informar fallo con pasos identificados
-        if: failure()
-        env:
-          STEPS_JSON: ${{ toJSON(steps) }}
-        run: node scripts/report-workflow-failure.cjs
-
       - name: Guardar diagnóstico LNB
         if: always() && steps.window.outputs.run == 'true'
         uses: actions/upload-artifact@v4
@@ -123,6 +117,13 @@ jobs:
             liga-events-preview.json
           if-no-files-found: ignore
           retention-days: 2
+
+      - name: Informar fallo con pasos identificados
+        if: failure()
+        env:
+          STEPS_JSON: ${{ toJSON(steps) }}
+        run: node scripts/report-workflow-failure.cjs
+
 
   sincronizar-lab:
     runs-on: ubuntu-latest
@@ -212,6 +213,13 @@ jobs:
             data/lab/labBoxscoreRetryState.json
           if-no-files-found: error
           retention-days: 2
+
+      - name: Informar fallo con pasos identificados
+        if: failure()
+        env:
+          STEPS_JSON: ${{ toJSON(steps) }}
+        run: node scripts/report-workflow-failure.cjs
+
 
   publicar:
     needs: [sincronizar-lnb, sincronizar-lab]
@@ -329,3 +337,10 @@ jobs:
             echo "- Modo solicitado: ${{ github.event_name == 'push' && 'backfill' || inputs.mode }}"
             echo "- Publicación: un único commit coordinado"
           } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Informar fallo con pasos identificados
+        if: failure()
+        env:
+          STEPS_JSON: ${{ toJSON(steps) }}
+        run: node scripts/report-workflow-failure.cjs
+
