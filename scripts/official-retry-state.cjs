@@ -5,6 +5,16 @@ const BASE_DELAYS_MS = {
 };
 const MAX_DELAY_MS = 24 * 60 * 60 * 1000;
 
+function retryKey(value) {
+  const raw = String(value || "").trim();
+  try {
+    const slug = new URL(raw).pathname.split("/").filter(Boolean).at(-1);
+    return slug ? slug.toLowerCase() : raw;
+  } catch {
+    return raw;
+  }
+}
+
 function scheduleRetry(state, matchId, outcome, now = new Date()) {
   const previous = state[matchId];
   const attempts = previous?.lastOutcome === outcome ? Number(previous.attempts || 0) + 1 : 1;
@@ -28,4 +38,4 @@ function isRetryDue(state, matchId, now = new Date()) {
   return !Number.isFinite(next) || next <= now.getTime();
 }
 
-module.exports = { BASE_DELAYS_MS, MAX_DELAY_MS, scheduleRetry, clearRetry, isRetryDue };
+module.exports = { BASE_DELAYS_MS, MAX_DELAY_MS, retryKey, scheduleRetry, clearRetry, isRetryDue };
