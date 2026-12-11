@@ -1,44 +1,20 @@
 import { useMemo, useState } from "react";
 import { players } from "../data/players";
 import { teams, teamMatchColors } from "../data/teams";
-import { matchPlayerStats } from "../data/matchStats";
+import { playerStats } from "../data/stats";
 import "./TripleRankings.css";
 
 const positions = ["Todas", "Base", "Escolta", "Alero", "Ala-pívot", "Pívot"];
-const validMade = (shot) => {
-  const value = shot?.made ?? shot?.Aciertos;
-  return value !== null && value !== undefined && value !== "" && Number.isInteger(Number(value)) && Number(value) >= 0 ? Number(value) : null;
-};
-
 function calculateTriples() {
-  const totals = new Map();
-  // Los registros publicados por el sincronizador oficial ya fueron validados
-  // contra resultados finales. No depender del estado del fixture, que puede
-  // conservar un estado anterior, ni de IDs diferentes para un mismo partido.
-  const seen = new Set();
-  for (const [recordKey, record] of Object.entries(matchPlayerStats)) {
-    if (!/^2026-(09|10|11|12)-|^2027-(0[1-6])-/.test(recordKey)) continue;
-    if (record?.source !== "Liga Nacional" || !record.officialUrl?.startsWith("https://www.laliganacional.com.ar/laliga/partido/")) continue;
-    const uniqueMatch = record.officialUrl;
-    if (seen.has(uniqueMatch)) continue;
-    seen.add(uniqueMatch);
-    for (const teamId of [record.homeTeam, record.awayTeam]) {
-      if (!Array.isArray(record[teamId])) continue;
-      for (const entry of record[teamId]) {
-        if (!entry.id) continue;
-        const made = validMade(entry.threePointers);
-        if (made === null) continue;
-        const current = totals.get(entry.id) || { made: 0, games: 0 };
-        current.made += made;
-        current.games += 1;
-        totals.set(entry.id, current);
-      }
-    }
-  }
-  return players.filter(player => totals.has(player.id)).map(player => ({
-    ...player, ...totals.get(player.id),
-    team: teams.find(team => team.id === player.teamId),
-  })).sort((a, b) => b.made - a.made || a.name.localeCompare(b.name, "es"));
+  const statsById = new Map(playerStats.map(stat => [stat.playerId, stat]));
+  return players.filter(player => (statsById.get(player.id)?.threePointersGames || 0) > 0)
+    .map(player => ({
+      ...player,
+      made: statsById.get(player.id).threePointersMade,
+      games: statsById.get(player.id).threePointersGames,
+      team: teams.find(team => team.id === player.teamId),
+    }))
+    .sort((a, b) => b.made - a.made || a.name.localeCompare(b.name, "es"));
 }
 const ranking = calculateTriples();
 
