@@ -5,6 +5,8 @@ on:
   push:
     branches: [main]
     paths:
+      - "tests/stat-value.test.mjs"
+      - "src/utils/statValue.js"
       - "src/data/stats.js"
       - "scripts/official-team-stats.cjs"
       - "tests/missing-player-stats.test.mjs"
