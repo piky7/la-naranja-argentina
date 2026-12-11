@@ -1,5 +1,5 @@
 {
   "matchId": "v21vQVWl-hWjq8XLvvoV1kOj0l9vy1Hlb3Vli8sLbMJrbo6gO5C4AqJg==",
-  "reason": "Reintento de validación full: preservar administrative_forfeit tras refrescar el fixture oficial.",
-  "requestedAt": "2026-12-11T19:07:00Z"
+  "reason": "Reintento final tras corregir la preservación por ID regenerado y el merge semántico de fixture.",
+  "requestedAt": "2026-12-11T19:11:45Z"
 }
