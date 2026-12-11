@@ -1,5 +1,6 @@
 import { buildLnbStandingsRows } from "./lnbStandingsRows.js";
 
+// Construye la misma base de récords que consume el ranking, sin acoplar el cálculo a React.
 const isSeasonMatch = match => /^2026-(09|10|11|12)-|^2027-(0[1-6])-/.test(match?.date || "");
 const gameKey = game => `${game.date}-${game.homeTeam}-${game.awayTeam}`;
 
