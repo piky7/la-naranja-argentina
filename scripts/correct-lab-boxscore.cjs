@@ -17,9 +17,9 @@ async function correctLabBoxscore({
   rebuildDerived = true
 }) {
   const id = String(matchId || "").trim();
-  const correctionReason = String(reason || "").trim();
+  const correctionReason = String(reason || "").trim();\n  const correctionAuthority = String(authority || "").trim();\n  const correctionReference = String(reference || "").trim();
   if (!id) throw new Error("Falta --match=<ID>.");
-  if (!correctionReason) throw new Error("La corrección requiere --reason con el motivo oficial.");
+  if (!correctionReason) throw new Error("La corrección requiere --reason con el motivo oficial.");\n  if (!correctionAuthority) throw new Error("La corrección requiere --authority con la fuente que autorizó la rectificación.");\n  if (!correctionReference) throw new Error("La corrección requiere --reference con la URL o referencia oficial.");
   const match = (fixture.matches || []).find(item => String(item.id) === id);
   if (!match) throw new Error("El partido no existe en el fixture LAB vigente: " + id);
   if (isAdministrativeForfeit(match)) throw new Error("No se puede corregir un boxscore de un partido administrativo.");
@@ -83,7 +83,7 @@ async function correctLabBoxscore({
 
 if (require.main === module) {
   const matchArg = process.argv.find(arg => arg.startsWith("--match="));
-  const reasonArg = process.argv.find(arg => arg.startsWith("--reason="));
+  const reasonArg = process.argv.find(arg => arg.startsWith("--reason="));\n  const authorityArg = process.argv.find(arg => arg.startsWith("--authority="));\n  const referenceArg = process.argv.find(arg => arg.startsWith("--reference="));
   correctLabBoxscore({
     matchId: matchArg?.slice("--match=".length),
     reason: reasonArg?.slice("--reason=".length)
