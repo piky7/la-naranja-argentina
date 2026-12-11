@@ -35,7 +35,7 @@ test("LAB collective team stats use the build-generated official summary in both
   assert.match(teamStats, /labBoxscoreSummary\.json/);
   assert.match(teamStats, /summary\?\.\[String\(matchId\)\]\?\.teamComparison/);
   assert.match(home, /getLabTeamComparison\(g\.id\)/);
-  assert.match(teams, /getLabTeamSeasonStats\(team\.teamId, games\)/);
+  assert.match(teams, /getLabTeamSeasonStats\\(team\\.teamId,games\\)/);
   assert.doesNotMatch(home, /const box=boxscores\?\.\[String\(g\.id\)\]/);
   assert.doesNotMatch(teams, /const box=boxes\?\.\[match\.id\]/);
 });
