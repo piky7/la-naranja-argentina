@@ -84,6 +84,10 @@ async function main() {
     if (old?.resultType === "administrative_forfeit") {
       match.resultType = old.resultType;
       if (old.resultNote) match.resultNote = old.resultNote;
+      if (old.status) match.status = old.status;
+      if (old.homeScore != null) match.homeScore = old.homeScore;
+      if (old.awayScore != null) match.awayScore = old.awayScore;
+      if (old.statusSource) match.statusSource = old.statusSource;
     }
     const valid = !isAdministrativeForfeit(match) && box?.status === "finished" && Array.isArray(box.players) && box.players.length > 0 &&
       box.teamComparison?.home && box.teamComparison?.away &&
