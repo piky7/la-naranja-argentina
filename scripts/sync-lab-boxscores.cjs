@@ -188,8 +188,10 @@ async function fetchOfficialPage(match) {
 async function main() {
   const importedAtStart = fs.existsSync(OUTPUT) && fs.readFileSync(OUTPUT, "utf8").trim()
     ? JSON.parse(fs.readFileSync(OUTPUT, "utf8")) : {};
-// No reescribir el histórico al iniciar: una interrupción durante la truncación
-// podía dejar el archivo vacío o incompleto. Solo se publica al terminar, de forma atómica.
+  const retryState = fs.existsSync(RETRY_STATE_PATH) && fs.readFileSync(RETRY_STATE_PATH, "utf8").trim()
+    ? JSON.parse(fs.readFileSync(RETRY_STATE_PATH, "utf8")) : {};
+  // No reescribir el histórico al iniciar: una interrupción durante la truncación
+  // podía dejar el archivo vacío o incompleto. Solo se publica al terminar, de forma atómica.
   const now = new Date();
   const today = new Intl.DateTimeFormat("en-CA", {timeZone:"America/Argentina/Buenos_Aires",year:"numeric",month:"2-digit",day:"2-digit"}).format(now);
   const yesterday = new Intl.DateTimeFormat("en-CA", {timeZone:"America/Argentina/Buenos_Aires",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(now.getTime()-86400000));
@@ -204,23 +206,35 @@ async function main() {
         (Number(match.homeScore) !== 0 || Number(match.awayScore) !== 0);
       if (!hasFixtureScore) return false;
     }
-    if (RECENT && /^\d{2}:\d{2}$/.test(match.time || "")) {
+    if (RECENT && /^\\d{2}:\\d{2}$/.test(match.time || "")) {
       const start = Date.parse(`${date}T${match.time}:00-03:00`);
       if (Number.isFinite(start) && start > now.getTime()) return false;
     }
     const existing = importedAtStart[match.id];
-    return shouldImportBoxscore(existing);
+    if (!shouldImportBoxscore(existing)) return false;
+    if (!TARGET && !FORCE_RETRY && !isRetryDue(retryState, match.id, now)) return false;
+    return true;
   });
   if (!matches.length) { console.log("LAB: no hay partidos pendientes para consultar."); return; }
   const output = importedAtStart;
   let imported = 0, notFinal = 0, incomplete = 0, errors = 0;
   for (const [index, match] of matches.entries()) {
     try {
-      if (!match.officialUrl) {\n        incomplete++;\n        scheduleRetry(retryState, match.id, "missing_url", new Date());\n        continue;\n      }
+      if (!match.officialUrl) {
+        incomplete++;
+        scheduleRetry(retryState, match.id, "missing_url", new Date());
+        continue;
+      }
       const result = await fetchOfficialPage(match);
-      if (!result.final) { notFinal++; console.log("TODAVÍA NO FINAL", match.id, result.statusText || "(sin estado)"); }
-      else if (result.reason) { incomplete++; console.log("FINAL, PLANILLA PENDIENTE", match.id, result.reason); }
-      else {
+      if (!result.final) {
+        notFinal++;
+        scheduleRetry(retryState, match.id, "not_final", new Date());
+        console.log("TODAVÍA NO FINAL", match.id, result.statusText || "(sin estado)");
+      } else if (result.reason) {
+        incomplete++;
+        scheduleRetry(retryState, match.id, "incomplete", new Date());
+        console.log("FINAL, PLANILLA PENDIENTE", match.id, result.reason);
+      } else {
         output[match.id] = {
           matchId: match.id, status: "finished", officialStatus: result.statusText,
           date: match.date, season: match.season || "2026-2027",
@@ -230,18 +244,28 @@ async function main() {
           importedAt: new Date().toISOString(), players: result.players,
           teamComparison: result.teamComparison
         };
+        clearRetry(retryState, match.id);
         imported++;
         console.log("LAB BOX SCORE PUBLICABLE", match.homeTeam.name, result.homeScore, "-", result.awayScore, match.awayTeam.name, "jugadores:", result.players.length);
       }
-    } catch (error) {\n      errors++;\n      scheduleRetry(retryState, match.id, "error", new Date());\n      console.log("ERROR LAB", match.id, error.message);\n    }
+    } catch (error) {
+      errors++;
+      scheduleRetry(retryState, match.id, "error", new Date());
+      console.log("ERROR LAB", match.id, error.message);
+    }
     if (index < matches.length - 1) await new Promise(resolve => setTimeout(resolve, PAUSE_MS));
   }
-  // Publicar el histórico de forma atómica: nunca dejar el archivo principal truncado
-  // si el proceso se interrumpe durante la escritura.
   const temporaryOutput = OUTPUT + ".tmp";
-  fs.writeFileSync(temporaryOutput, JSON.stringify(output) + "\n");
+  fs.writeFileSync(temporaryOutput, JSON.stringify(output) + "\\n");
   fs.renameSync(temporaryOutput, OUTPUT);
-  console.log("RESUMEN LAB", JSON.stringify({consultados:matches.length,importados:imported,noFinal:notFinal,planillaPendiente:incomplete,errores:errors,totalBase:Object.keys(output).length}));
+  const temporaryRetryState = RETRY_STATE_PATH + ".tmp";
+  fs.writeFileSync(temporaryRetryState, JSON.stringify(retryState, null, 2) + "\\n");
+  fs.renameSync(temporaryRetryState, RETRY_STATE_PATH);
+  console.log("RESUMEN LAB", JSON.stringify({
+    consultados: matches.length, importados: imported, noFinal: notFinal,
+    planillaPendiente: incomplete, errores: errors,
+    totalBase: Object.keys(output).length, reintentosEnEspera: Object.keys(retryState).length
+  }));
 }
 if (require.main === module) main().catch(error => { console.error(error); process.exitCode = 1; });
 module.exports = { isOfficialFinal, parseScore, validateCompletedBoxscore, parseOfficialTeamComparison, isCompleteBoxscore, shouldImportBoxscore, fetchOfficialPage };
