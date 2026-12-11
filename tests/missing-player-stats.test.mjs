@@ -34,23 +34,26 @@ test("el promedio de una estadística sin datos permanece null y el popup no lo 
 });
 
 
-test("Home y LiveRosters calculan promedios por estadística con datos presentes", () => {
+test("Home y LiveRosters comparten el agregado oficial de jugadores", () => {
   const home = fs.readFileSync(new URL("../src/pages/Home.jsx", import.meta.url), "utf8");
   const liveRosters = fs.readFileSync(new URL("../src/components/LiveRosters.jsx", import.meta.url), "utf8");
   assert.match(home, /PLAYER_STATS_BY_ID/);
   assert.match(home, /const getPlayerStats = playerId => PLAYER_STATS_BY_ID\.get\(playerId\)/);
+  assert.match(liveRosters, /import \{ playerStats \} from "\.\.\/data\/stats"/);
+  assert.match(liveRosters, /PLAYER_STATS_BY_ID\.get\(player\.id\)/);
+  assert.doesNotMatch(liveRosters, /matchPlayerStats|current\[field \+ "Games"\]/);
   assert.doesNotMatch(home, /Number\(stat\[field\]\) \|\| 0/);
-  assert.match(liveRosters, /current\[field \+ "Games"\]\+\+/);
-  assert.doesNotMatch(liveRosters, /Number\(stat\.(points|rebounds|assists)\) \|\| 0/);
 });
 
 
-test("PlayerModal no convierte valores ausentes en cero ni los incluye en el denominador", () => {
+test("PlayerModal deduplica por URL oficial y no filtra boxscores por estado del fixture", () => {
   const modal = fs.readFileSync(new URL("../src/components/PlayerModal.jsx", import.meta.url), "utf8");
-  assert.match(modal, /entry\.rebounds == null/);
+  assert.match(modal, /const seenOfficialUrls = new Set\(\)/);
+  assert.match(modal, /seenOfficialUrls\.has\(record\.officialUrl\)/);
+  assert.match(modal, /seenOfficialUrls\.add\(record\.officialUrl\)/);
+  assert.doesNotMatch(modal, /match\.status !== "finished"/);
   assert.match(modal, /const available = games\.map\(game => game\[field\]\)/);
   assert.doesNotMatch(modal, /Number\(entry\.(points|rebounds|assists)\) \|\| 0/);
-  assert.match(modal, /match\.rebounds \?\? "—"/);
 });
 
 test("el agregado publicado LNB conserva el denominador real de cada estadística y Home comparte la misma fuente", () => {
