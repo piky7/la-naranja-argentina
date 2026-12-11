@@ -1,5 +1,6 @@
 const fs = require("node:fs");
 const { isAdministrativeForfeit } = require("./lab-match-classification.cjs");
+const { isCompleteTeamComparison } = require("./build-lab-boxscore-summary.cjs");
 
 const fixture = JSON.parse(fs.readFileSync("data/lab/labSchedule.json", "utf8"));
 const summary = JSON.parse(fs.readFileSync("data/lab/labBoxscoreSummary.json", "utf8"));
@@ -27,7 +28,7 @@ if (summaryIds.length !== Number(rosters.matchedFixtureMatches)) {
 for (const match of statisticalFinals) {
   const item = summary[String(match.id)];
   if (!item) continue; // Un final sin boxscore se informa en el resumen, no se inventan estadísticas.
-  if (!item.teamComparison?.home || !item.teamComparison?.away || !Array.isArray(item.mvpPlayerIds)) {
+  if (!isCompleteTeamComparison(item.teamComparison) || !Array.isArray(item.mvpPlayerIds)) {
     throw new Error("Resumen estadístico incompleto para el partido " + match.id);
   }
 }
