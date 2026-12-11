@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { useLabBoxscores } from "../utils/labData";
 import fixture from "../../data/lab/labSchedule.json";
 import rosters from "../../data/lab/labRosters.json";
 import boxscoreSummary from "../../data/lab/labBoxscoreSummary.json";
@@ -52,39 +53,6 @@ function calculateMvpCounts() {
 }
 const mvpCounts = calculateMvpCounts();
 
-const teamRows = (() => {
-  const map = new Map(teams.map(team => [Number(team.teamId), {
-    team, games:0,homeGames:0,awayGames:0,wins:0,losses:0,
-    points:0,pointsAgainst:0,homePoints:0,homePointsAgainst:0,awayPoints:0,awayPointsAgainst:0,
-    homeWins:0,awayWins:0,
-    rebounds:0,assists:0,collectiveGames:0,
-    homeRebounds:0,homeAssists:0,homeCollectiveGames:0,
-    awayRebounds:0,awayAssists:0,awayCollectiveGames:0
-  }]));
-  for (const match of (Array.isArray(fixture?.matches) ? fixture.matches : [])) {
-    if (!match?.homeTeam?.teamId || !match?.awayTeam?.teamId || !isLabMatchFinished(match)) continue;
-    const home = map.get(Number(match.homeTeam.teamId)), away = map.get(Number(match.awayTeam.teamId));
-    if (!home || !away) continue;
-    const hs=number(match.homeScore), as=number(match.awayScore);
-    home.games++; home.homeGames++; away.games++; away.awayGames++;
-    home.points+=hs; home.pointsAgainst+=as; away.points+=as; away.pointsAgainst+=hs;
-    home.homePoints+=hs; home.homePointsAgainst+=as;
-    away.awayPoints+=as; away.awayPointsAgainst+=hs;
-    if (hs>as) {home.wins++;away.losses++;home.homeWins++;}
-    else if(as>hs) {away.wins++;home.losses++;away.awayWins++;}
-    const comparison=boxscoreSummary?.[match.id]?.teamComparison;
-    if (comparison?.home && comparison?.away) {
-      const hr=number(comparison.home.rebounds), ha=number(comparison.home.assists);
-      const ar=number(comparison.away.rebounds), aa=number(comparison.away.assists);
-      home.rebounds+=hr; home.assists+=ha; home.collectiveGames++;
-      away.rebounds+=ar; away.assists+=aa; away.collectiveGames++;
-      home.homeRebounds+=hr; home.homeAssists+=ha; home.homeCollectiveGames++;
-      away.awayRebounds+=ar; away.awayAssists+=aa; away.awayCollectiveGames++;
-    }
-  }
-  return [...map.values()];
-})();
-
 const teamMetrics=[
   ["points","PTS","Puntos por partido"],["pointsAgainst","PTS REC","Puntos recibidos"],
   ["rebounds","REB","Rebotes"],["assists","AST","Asistencias"],
@@ -98,7 +66,7 @@ const valueForTeam=(row,key,scope="overall")=>{
     const total=scope==="home"?(key==="rebounds"?row.homeRebounds:row.homeAssists):scope==="away"?(key==="rebounds"?row.awayRebounds:row.awayAssists):row[key];
     return totalGames ? total/totalGames : null;
   }
-  const totalGames=scope==="home"?row.homeGames:scope==="away"?row.awayGames:row.games;
+  const totalGames=scope==="home"?row.homeScoringGames:scope==="away"?row.awayScoringGames:row.scoringGames;
   const total=scope==="home"?(key==="points"?row.homePoints:row.homePointsAgainst):scope==="away"?(key==="points"?row.awayPoints:row.awayPointsAgainst):row[key];
   return totalGames ? total/totalGames : null;
 };
@@ -133,6 +101,56 @@ function LigaArgentinaEstadisticas(){
   const [selectedPlayer,setSelectedPlayer]=useState(null);
   const normalized=search.trim().toLocaleLowerCase("es");
 
+  // Las comparativas colectivas se leen de los boxscores históricos publicados
+  // (shards), no del resumen compacto, que puede regenerarse sin conservarlos.
+  const teamMatchIds=useMemo(()=> (Array.isArray(fixture?.matches)?fixture.matches:[])
+    .filter(match=>match && String(match.season || fixture.season)===String(fixture.season) &&
+      match.homeTeam?.teamId && match.awayTeam?.teamId && isLabMatchFinished(match))
+    .map(match=>String(match.id)),[]);
+  const teamBoxscores=useLabBoxscores(mode==="teams",teamMatchIds);
+  const teamRows=useMemo(()=>{
+    const map=new Map(teams.map(team=>[Number(team.teamId),{
+      team,games:0,homeGames:0,awayGames:0,wins:0,losses:0,
+      points:0,pointsAgainst:0,homePoints:0,homePointsAgainst:0,awayPoints:0,awayPointsAgainst:0,
+      scoringGames:0,homeScoringGames:0,awayScoringGames:0,
+      homeWins:0,awayWins:0,
+      rebounds:0,assists:0,collectiveGames:0,
+      homeRebounds:0,homeAssists:0,homeCollectiveGames:0,
+      awayRebounds:0,awayAssists:0,awayCollectiveGames:0
+    }]));
+    for(const match of (Array.isArray(fixture?.matches)?fixture.matches:[])){
+      if(!match?.homeTeam?.teamId||!match?.awayTeam?.teamId||!isLabMatchFinished(match)) continue;
+      const home=map.get(Number(match.homeTeam.teamId)),away=map.get(Number(match.awayTeam.teamId));
+      if(!home||!away) continue;
+      const hs=number(match.homeScore),as=number(match.awayScore);
+      // PJ oficial y victorias conservan el resultado administrativo 20-0.
+      home.games++;home.homeGames++;away.games++;away.awayGames++;
+      if(hs>as){home.wins++;away.losses++;home.homeWins++;}
+      else if(as>hs){away.wins++;home.losses++;away.awayWins++;}
+
+      const box=teamBoxscores?.[String(match.id)];
+      const comparison=box?.teamComparison;
+      const hasRealBox=box?.status==="finished" && Array.isArray(box.players) && box.players.length>0 &&
+        comparison?.home && comparison?.away &&
+        Number(box.homeTeamId)===Number(match.homeTeam.teamId) &&
+        Number(box.awayTeamId)===Number(match.awayTeam.teamId) &&
+        Number(box.homeScore)===hs && Number(box.awayScore)===as;
+      // Promedios de producción y comparativas: solo partidos con boxscore real.
+      // Un 20-0 administrativo queda en PJ/victorias, pero no en estos denominadores.
+      if(!hasRealBox) continue;
+      home.scoringGames++;home.homeScoringGames++;away.scoringGames++;away.awayScoringGames++;
+      home.points+=hs;home.pointsAgainst+=as;home.homePoints+=hs;home.homePointsAgainst+=as;
+      away.points+=as;away.pointsAgainst+=hs;away.awayPoints+=as;away.awayPointsAgainst+=hs;
+      const hr=number(comparison.home.rebounds),ha=number(comparison.home.assists);
+      const ar=number(comparison.away.rebounds),aa=number(comparison.away.assists);
+      home.rebounds+=hr;home.assists+=ha;home.collectiveGames++;
+      away.rebounds+=ar;away.assists+=aa;away.collectiveGames++;
+      home.homeRebounds+=hr;home.homeAssists+=ha;home.homeCollectiveGames++;
+      away.awayRebounds+=ar;away.awayAssists+=aa;away.awayCollectiveGames++;
+    }
+    return [...map.values()];
+  },[teamBoxscores]);
+
   const playerRows=useMemo(()=>allPlayers.filter(player=>
     (!normalized||player.name.toLocaleLowerCase("es").includes(normalized)) &&
     (selectedTeam==="all"||String(player.teamId)===selectedTeam) &&
@@ -153,10 +171,15 @@ function LigaArgentinaEstadisticas(){
     .sort((a,b)=>b.triplesMade-a.triplesMade||a.name.localeCompare(b.name,"es")).slice(0,20),[]);
   const mvpPlayers=useMemo(()=>allPlayers.map(p=>({...p,mvps:mvpCounts.get(Number(p.id))||0}))
     .filter(p=>p.mvps>0).sort((a,b)=>b.mvps-a.mvps||a.name.localeCompare(b.name,"es")).slice(0,20),[]);
-  const teamGamesForMetric=row=>teamMetric==="homeWins"?row.homeGames:teamMetric==="awayWins"?row.awayGames:scope==="home"?row.homeGames:scope==="away"?row.awayGames:row.games;
+  const teamGamesForMetric=row=>{
+    if(teamMetric==="homeWins") return row.homeGames;
+    if(teamMetric==="awayWins") return row.awayGames;
+    if(teamMetric==="rebounds"||teamMetric==="assists") return scope==="home"?row.homeCollectiveGames:scope==="away"?row.awayCollectiveGames:row.collectiveGames;
+    return scope==="home"?row.homeScoringGames:scope==="away"?row.awayScoringGames:row.scoringGames;
+  };
   const fixedTeamScope=teamMetric==="homeWins"||teamMetric==="awayWins";
   const orderedTeams=useMemo(()=>teamRows.map(row=>({...row,value:valueForTeam(row,teamMetric,scope)}))
-    .filter(row=>(teamMetric==="homeWins"?row.homeGames:teamMetric==="awayWins"?row.awayGames:scope==="home"?row.homeGames:scope==="away"?row.awayGames:row.games)>0)
+    .filter(row=>teamGamesForMetric(row)>0)
     .sort((a,b)=>{
       if(a.value==null)return 1;if(b.value==null)return -1;
       const lowerBetter=teamMetric==="pointsAgainst";
@@ -205,9 +228,9 @@ function LigaArgentinaEstadisticas(){
         <div className="team-ranking-metrics">{teamMetrics.map(([key,label])=><button type="button" key={key} className={teamMetric===key?"active":""} onClick={()=>setTeamMetric(key)}>{label}</button>)}</div>
         <div className="team-ranking-tools"><div className="team-ranking-heading"><span className="team-ranking-eyebrow">RANKING DE EQUIPOS · 2026/27</span><h2>{teamMetrics.find(m=>m[0]===teamMetric)?.[2]}</h2><p>{fixedTeamScope?(teamMetric==="homeWins"?"Victorias acumuladas como local":"Victorias acumuladas como visitante"):scope==="overall"?"Todos los partidos":scope==="home"?"Partidos como local":"Partidos como visitante"}</p></div>
           <div className="team-ranking-controls"><label>ORDENAR<select value={teamDirection} onChange={e=>setTeamDirection(e.target.value)}><option value="best">Mejor a peor</option><option value="worst">Peor a mejor</option></select></label></div></div>
-        <div className="team-ranking-list"><div className="team-ranking-listhead"><span>POS. · EQUIPO</span><span>{teamMetrics.find(m=>m[0]===teamMetric)?.[1]} / PJ</span></div>
+        {teamBoxscores===null?<p className="triple-empty">Cargando comparativas históricas oficiales…</p>:<div className="team-ranking-list"><div className="team-ranking-listhead"><span>POS. · EQUIPO</span><span>{teamMetrics.find(m=>m[0]===teamMetric)?.[1]} / PJ</span></div>
           {orderedTeams.map((row,i)=><div className="team-ranking-row" key={row.team?.teamId} style={{"--ranking-team-color":labMatchColor(row.team)}}><span className="team-ranking-position">{i+1}.</span><img className="team-ranking-logo" src={labCrest(row.team)} alt=""/><span className="team-ranking-name">{row.team?.name || "Equipo sin identificar"}<small>{teamGamesForMetric(row)} PJ</small></span><span className="team-ranking-track"><span style={{width:`${row.value==null?0:Math.max(4,100*row.value/maxTeamValue)}%`}}/></span><strong className="team-ranking-value">{row.value==null?"—":fmt(row.value)}</strong></div>)}
-        </div><p className="team-ranking-note">Puntos y victorias se calculan con resultados finales. Rebotes y asistencias utilizan únicamente partidos con comparativa colectiva oficial.</p>
+        </div>}<p className="team-ranking-note">PJ y victorias conservan los resultados oficiales. Promedios de puntos, rebotes y asistencias utilizan únicamente partidos con boxscore real; los 20-0 administrativos no generan estadísticas.</p>
       </div>}
 
       {mode==="triples"&&<section className="triple-ranking lab-triple-ranking">
