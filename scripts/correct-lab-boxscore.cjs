@@ -6,6 +6,7 @@ const fixtureDefault = require("../data/lab/labSchedule.json");
 const { isAdministrativeForfeit } = require("./lab-match-classification.cjs");
 const { fetchOfficialPage } = require("./sync-lab-boxscores.cjs");
 const { mergeHistory } = require("./merge-lab-boxscore-history.cjs");
+const { isCompleteTeamComparison } = require("./build-lab-boxscore-summary.cjs");
 
 async function correctLabBoxscore({
   matchId,
@@ -35,7 +36,7 @@ async function correctLabBoxscore({
   if (!result?.final) throw new Error("La fuente oficial no confirma que el partido esté finalizado.");
   if (result.reason) throw new Error("La planilla oficial no está completa: " + result.reason);
   if (!Array.isArray(result.players) || !result.players.length ||
-      !result.teamComparison?.home || !result.teamComparison?.away) {
+      !isCompleteTeamComparison(result.teamComparison)) {
     throw new Error("La nueva planilla no contiene estadísticas individuales y colectivas completas.");
   }
 
