@@ -10,9 +10,10 @@
     "preview": "vite preview",
     "test": "node --test tests/*.test.mjs",
     "predev": "npm run prepare:data",
-    "prepare:data": "node scripts/optimize-logo.mjs && node scripts/optimize-team-logos.mjs && node scripts/optimize-lab-logos.mjs && node scripts/split-lab-boxscores.cjs && node scripts/build-lab-boxscore-summary.cjs && node scripts/build-lab-rosters.cjs && node scripts/validate-lab-statistics.cjs",
+    "prepare:data": "npm run prepare:assets && npm run prepare:lab-data && node scripts/validate-lab-statistics.cjs",
     "build:ci": "npm test && node scripts/check-player-roster.mjs && node scripts/generate-published-matches.cjs && node scripts/generate-voting-fixture.mjs && vite build && node scripts/optimize-legacy-logo.mjs && node scripts/preload-home-logos.mjs",
-    "prepare:lab-data": "node scripts/split-lab-boxscores.cjs && node scripts/build-lab-boxscore-summary.cjs && node scripts/build-lab-rosters.cjs"
+    "prepare:lab-data": "node scripts/split-lab-boxscores.cjs && node scripts/build-lab-boxscore-summary.cjs && node scripts/build-lab-rosters.cjs",
+    "prepare:assets": "node scripts/optimize-logo.mjs && node scripts/optimize-team-logos.mjs && node scripts/optimize-lab-logos.mjs"
   },
   "dependencies": {
     "cheerio": "^1.2.0",
