@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 const BASE_URL = import.meta.env.BASE_URL || "/";
 const loadedBoxscores = new Map();
 const pendingBoxscores = new Map();
-const BOXSCORE_BATCH_SIZE = 8;
+const BOXSCORE_BATCH_SIZE = 4;
 
 const publicFilename = id => String(id).split("+").join("-").split("/").join("_").replace(/=+$/g, "") + ".json";
 let publishedMatchIndexPromise = null;
@@ -33,12 +33,22 @@ async function loadOne(matchId) {
   if (pendingBoxscores.has(id)) return pendingBoxscores.get(id);
 
   const filename = publicFilename(id);
-  const request = fetch(`${BASE_URL}lab-boxscores/${filename}`, { cache: "no-store" })
-    .then(async response => {
-      if (response.status === 404) return null;
-      if (!response.ok) throw new Error("No se pudo cargar la planilla LAB " + id + " (HTTP " + response.status + ").");
-      return response.json();
-    })
+  const request = (async () => {
+    let lastError;
+    // Los shards estáticos pueden responder transitoriamente con error durante
+    // una publicación. Reintentar evita que una demora puntual deje al equipo sin datos.
+    for (let attempt = 0; attempt < 3; attempt++) {
+      try {
+        const response = await fetch(`${BASE_URL}lab-boxscores/${filename}`, { cache: "no-store" });
+        if (response.status === 404) return null;
+        if (!response.ok) throw new Error("No se pudo cargar la planilla LAB " + id + " (HTTP " + response.status + ").");
+        return await response.json();
+      } catch (error) {
+        lastError = error;
+      }
+    }
+    throw lastError;
+  })()
     .then(box => {
       if (box) loadedBoxscores.set(id, box);
       pendingBoxscores.delete(id);
