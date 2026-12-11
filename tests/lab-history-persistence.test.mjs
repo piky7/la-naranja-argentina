@@ -234,3 +234,15 @@ test("LAB aplica backoff exponencial a planillas pendientes y permite forzar rei
   );
   assert.equal(manualBackfill.run, true);
 });
+
+
+test("los flujos que importan LAB persisten el backoff solo si existe el archivo", () => {
+  for (const path of [
+    "../.github/workflows/publicar-estadisticas-partido.yml",
+    "../.github/workflows/prueba-boxscore-lab.yml",
+    "../.github/workflows/republicar-partidos-pendientes.yml"
+  ]) {
+    const workflow = fs.readFileSync(new URL(path, import.meta.url), "utf8");
+    assert.match(workflow, /if \[ -f data\/lab\/labBoxscoreRetryState\.json \]; then git add data\/lab\/labBoxscoreRetryState\.json; fi/);
+  }
+});
