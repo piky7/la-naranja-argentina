@@ -186,7 +186,9 @@ export function LabHomeBoxscore({match, onClose}) {
   const matchForTabs = { ...match, homeTeam: String(match.homeTeam.teamId), awayTeam: String(match.awayTeam.teamId) };
   const mvp = players.slice().sort((a,b) => Number(b.valuation || 0)-Number(a.valuation || 0) || Number(b.points || 0)-Number(a.points || 0))[0];
   const mvpTeam = mvp && (Number(mvp.teamId) === Number(match.homeTeam.teamId) ? homeTeam : awayTeam);
-  const teamComparison = box?.teamComparison || null;
+  // La comparativa histórica se consume desde el resumen compacto validado,
+  // igual que los promedios colectivos de temporada.
+  const teamComparison = getLabTeamComparison(match.id);
   const [selectedPlayer,setSelectedPlayer]=useState(null);
   const [dateYear,dateMonth,dateDay] = String(match.date).split("-").map(Number);
   const dateObject = new Date(dateYear,dateMonth-1,dateDay);
