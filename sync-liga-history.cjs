@@ -10,7 +10,7 @@ const INPUT = "liga-events.json";
 const OUTPUT = "liga-history.json";
 const TEMP = "liga-match-temp.json";
 const RETRY_STATE = "data/officialRetryState.json";
-const { scheduleRetry, clearRetry } = require("./scripts/official-retry-state.cjs");
+const { scheduleRetry, clearRetry, isRetryDue } = require("./scripts/official-retry-state.cjs");
 
 const ESPERA_MS = 1500;
 
@@ -71,7 +71,7 @@ async function main() {
   // el extractor sigue siendo quien confirma el final oficial.
   const pendientesRecientes = recent
     ? partidos
-        .filter((p) => !urlsProcesadas.has(p.officialUrl) && isCandidate(p, now, true))
+        .filter((p) => !urlsProcesadas.has(p.officialUrl) && isCandidate(p, now, true) && isRetryDue(retryState, p.officialUrl, now))
         .sort((a, b) => {
           const inicio = (p) => /^\d{2}:\d{2}$/.test(p.time || "")
             ? Date.parse(`${p.date}T${p.time}:00-03:00`)
