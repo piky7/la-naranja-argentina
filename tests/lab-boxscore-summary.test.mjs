@@ -59,7 +59,7 @@ test("el resumen no asigna el mismo boxscore a dos partidos distintos", () => {
   const box = {
     status: "finished", date: "2026-12-01", homeTeamId: 11, awayTeamId: 22, homeScore: 80, awayScore: 70,
     players: [{ id: 10, teamId: 11, minutes: "30:00", valuation: 25 }],
-    teamComparison: { home: { rebounds: 31 }, away: { rebounds: 29 } }
+    teamComparison: comparison()
   };
   const fixture = { season: "2026-2027", matches: [1, 2].map(n => ({
     id: "FIXTURE-" + n, season: "2026-2027", date: "2026-12-01", status: "finished",
