@@ -92,8 +92,10 @@ for (const match of fixture.matches) {
     const roster = teams.get(teamId);
     if (!roster.has(playerId)) roster.set(playerId, {
       id: playerId, teamId, name: p.name, number: p.number, appearances: 0, gamesPlayed: 0,
-      totalSeconds: 0, lastSeen: box.date, games: [], totals: Object.fromEntries(fields.map(k=>[k,0])),
-      twoPointers:{made:0,attempted:0},threePointers:{made:0,attempted:0},freeThrows:{made:0,attempted:0}
+      totalSeconds: 0, lastSeen: box.date, games: [],
+      totals: Object.fromEntries(fields.map(k=>[k,0])),
+      statSamples: Object.fromEntries(fields.map(k=>[k,0])),
+      twoPointers:{made:0,attempted:0,samples:0},threePointers:{made:0,attempted:0,samples:0},freeThrows:{made:0,attempted:0,samples:0}
     });
     const player = roster.get(playerId);
     player.appearances++;
@@ -102,10 +104,21 @@ for (const match of fixture.matches) {
     if (seconds > 0) player.gamesPlayed++;
     if (box.date >= player.lastSeen) { player.lastSeen = box.date; player.name = p.name; player.number = p.number; }
     player.games.push({matchId:String(match.id),sourceMatchId:box.matchId || null,date:box.date,minutes:p.minutes,points:p.points});
-    for (const key of fields) player.totals[key] += Number(p[key] || 0);
+    for (const key of fields) {
+      const value = p[key];
+      if (value != null && Number.isFinite(Number(value))) {
+        player.totals[key] += Number(value);
+        player.statSamples[key]++;
+      }
+    }
     for (const key of ["twoPointers","threePointers","freeThrows"]) {
-      player[key].made += Number(p[key]?.made || 0);
-      player[key].attempted += Number(p[key]?.attempted || 0);
+      const made = p[key]?.made, attempted = p[key]?.attempted;
+      if (made != null && attempted != null &&
+          Number.isFinite(Number(made)) && Number.isFinite(Number(attempted))) {
+        player[key].made += Number(made);
+        player[key].attempted += Number(attempted);
+        player[key].samples++;
+      }
     }
   }
 }
@@ -116,12 +129,12 @@ const result = {
   matchedFixtureMatches: countedMatches.size,
   teams: Object.fromEntries([...teamInfo.entries()].map(([id, info]) => {
     const players = [...(teams.get(id)?.values() || [])].map(p => {
-      const avg = Object.fromEntries(fields.map(k => [k, p.gamesPlayed ? +(p.totals[k]/p.gamesPlayed).toFixed(1) : 0]));
+      const avg = Object.fromEntries(fields.map(k => [k, p.statSamples[k] ? +(p.totals[k]/p.statSamples[k]).toFixed(1) : null]));
       return {...p, minutesTotal:fmt(p.totalSeconds), minutesAverage:fmt(p.gamesPlayed ? p.totalSeconds/p.gamesPlayed : 0), averages:avg,
         threePointersMade:p.threePointers.made,
-        twoPointersPct:p.twoPointers.attempted?+(100*p.twoPointers.made/p.twoPointers.attempted).toFixed(1):0,
-        threePointersPct:p.threePointers.attempted?+(100*p.threePointers.made/p.threePointers.attempted).toFixed(1):0,
-        freeThrowsPct:p.freeThrows.attempted?+(100*p.freeThrows.made/p.freeThrows.attempted).toFixed(1):0
+        twoPointersPct:p.twoPointers.samples && p.twoPointers.attempted?+(100*p.twoPointers.made/p.twoPointers.attempted).toFixed(1):null,
+        threePointersPct:p.threePointers.samples && p.threePointers.attempted?+(100*p.threePointers.made/p.threePointers.attempted).toFixed(1):null,
+        freeThrowsPct:p.freeThrows.samples && p.freeThrows.attempted?+(100*p.freeThrows.made/p.freeThrows.attempted).toFixed(1):null
       };
     }).sort((a,b)=>b.gamesPlayed-a.gamesPlayed || b.totals.points-a.totals.points || a.name.localeCompare(b.name,"es"));
     return [id,{teamId:id,name:info.name,clubId:info.clubId,crestUrl:info.crestUrl,url:info.url,playersCount:players.length,players}];
