@@ -4,7 +4,7 @@ const WORKFLOW = "actualizar-lna-completo.yml";
 const REPOSITORY = "piky7/la-naranja-argentina";
 const REF = "main";
 
-function requestedMode(date) {
+export function requestedMode(date) {
   const hour = date.getUTCHours();
   const minute = date.getUTCMinutes();
 
