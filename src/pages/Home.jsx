@@ -1,4 +1,4 @@
-import { hasCompleteTeamStatsRow } from "../utils/statValue";
+import { hasCompleteTeamStatsRow, isValidStatValue } from "../utils/statValue";
 import { isPlayerAppearance } from "../utils/playerAppearance";
 import { sortLnbStandings } from "../utils/lnbStandings";
 
@@ -396,7 +396,9 @@ const lnbLiveMatches = liveMatches.filter((liveMatch) => liveMatch.competition !
 
     // Calcular los promedios con los mismos partidos oficiales que alimentan
     // la ficha de los últimos encuentros. Evita PJ 0 con partidos disponibles.
-    const totals = { points: 0, rebounds: 0, assists: 0 };
+    const fields = ["points", "rebounds", "assists"];
+    const totals = Object.fromEntries(fields.map(field => [field, 0]));
+    const samples = Object.fromEntries(fields.map(field => [field, 0]));
     let gamesPlayed = 0;
     const seen = new Set();
     for (const match of matches) {
@@ -412,8 +414,10 @@ const lnbLiveMatches = liveMatches.filter((liveMatch) => liveMatch.competition !
       if (!stat || !isPlayerAppearance(stat)) continue;
       seen.add(key);
       gamesPlayed++;
-      for (const field of Object.keys(totals)) {
-        totals[field] += Number(stat[field]) || 0;
+      for (const field of fields) {
+        if (!isValidStatValue(stat[field])) continue;
+        totals[field] += Number(stat[field]);
+        samples[field]++;
       }
     }
     if (!gamesPlayed) return saved;
@@ -421,9 +425,9 @@ const lnbLiveMatches = liveMatches.filter((liveMatch) => liveMatch.competition !
       ...saved,
       playerId,
       gamesPlayed,
-      points: totals.points / gamesPlayed,
-      rebounds: totals.rebounds / gamesPlayed,
-      assists: totals.assists / gamesPlayed,
+      points: samples.points ? totals.points / samples.points : null,
+      rebounds: samples.rebounds ? totals.rebounds / samples.rebounds : null,
+      assists: samples.assists ? totals.assists / samples.assists : null,
     };
   };
 const getPlayerLastMatches = (player) => {
@@ -880,10 +884,15 @@ const standingsMatches = useMemo(() => {
           const seen = seenByPlayer.get(stat.id);
           if (seen.has(key)) continue;
           seen.add(key);
-          const totals = totalsByPlayer.get(stat.id) || { gamesPlayed: 0, points: 0, rebounds: 0, assists: 0 };
+          const totals = totalsByPlayer.get(stat.id) || {
+            gamesPlayed: 0, points: 0, pointsGames: 0,
+            rebounds: 0, reboundsGames: 0, assists: 0, assistsGames: 0
+          };
           totals.gamesPlayed++;
           for (const field of ["points", "rebounds", "assists"]) {
-            totals[field] += Number(stat[field]) || 0;
+            if (!isValidStatValue(stat[field])) continue;
+            totals[field] += Number(stat[field]);
+            totals[field + "Games"]++;
           }
           totalsByPlayer.set(stat.id, totals);
         }
@@ -901,9 +910,9 @@ const standingsMatches = useMemo(() => {
               ...saved,
               playerId: player.id,
               gamesPlayed: totals.gamesPlayed,
-              points: totals.points / totals.gamesPlayed,
-              rebounds: totals.rebounds / totals.gamesPlayed,
-              assists: totals.assists / totals.gamesPlayed,
+              points: totals.pointsGames ? totals.points / totals.pointsGames : null,
+              rebounds: totals.reboundsGames ? totals.rebounds / totals.reboundsGames : null,
+              assists: totals.assistsGames ? totals.assists / totals.assistsGames : null,
             }
           : saved;
         return { ...player, team: teamById.get(player.teamId), stats, points: stats?.points ?? null };
