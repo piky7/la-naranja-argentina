@@ -66,3 +66,13 @@ test("la sincronización unificada publica el backoff LNB fusionándolo contra m
   assert.ok(workflow.includes("node scripts/merge-official-retry-state.cjs officialRetryState.json /tmp/officialRetryState.incoming.json"));
   assert.ok(workflow.includes("if [ \"$PUBLICAR_LNB\" = \"true\" ] && [ -f officialRetryState.json ]; then git add officialRetryState.json; fi"));
 });
+
+test("los publicadores LNB incluyen el estado persistente de reintentos", () => {
+  const unified = read("../.github/workflows/actualizar-lna-completo.yml");
+  const punctual = read("../.github/workflows/publicar-estadisticas-partido.yml");
+  const recovery = read("../.github/workflows/republicar-partidos-pendientes.yml");
+  assert.ok(unified.includes("officialRetryState.json"));
+  assert.ok(unified.includes("merge-official-retry-state.cjs"));
+  assert.ok(punctual.includes("git add officialRetryState.json"));
+  assert.ok(recovery.includes("git add officialRetryState.json"));
+});
