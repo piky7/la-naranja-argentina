@@ -120,7 +120,7 @@ function parseOfficialTeamComparison($) {
 }
 function isCompleteBoxscore(box) {
   return Boolean(box && box.status === "finished" && Array.isArray(box.players) && box.players.length > 0 &&
-    box.teamComparison?.home && box.teamComparison?.away);
+    isCompleteTeamComparison(box.teamComparison));
 }
 function shouldImportBoxscore(existingBox) {
   // Los boxscores completos publicados son inmutables. REFRESH no puede
