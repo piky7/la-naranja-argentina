@@ -14,7 +14,7 @@ import "../components/TripleRankings.css";
 import "./LigaArgentinaEstadisticas.css";
 
 const number = value => Number.isFinite(Number(value)) ? Number(value) : 0;
-const fmt = value => Number(value || 0).toFixed(1).replace(".", ",");
+const fmt = value => value == null || value === "" || !Number.isFinite(Number(value)) ? "—" : Number(value).toFixed(1).replace(".", ",");
 const formatPersonName = value => String(value || "").toLocaleLowerCase("es").replace(/(^|[\s'’\-])([a-záéíóúüñ])/gu, (_, sep, letter) => sep + letter.toLocaleUpperCase("es"));
 const teams = (Array.isArray(fixture?.teams) ? fixture.teams : []).filter(team => team && team.teamId != null);
 const teamFor = id => teams.find(team => team && Number(team.teamId) === Number(id));
@@ -27,7 +27,7 @@ const allPlayers = Object.values(rosters?.teams || {}).filter(roster => roster &
   }))
 ).filter(player => player.gamesPlayed > 0);
 
-const teamColors = player => player.team ? labMatchColor(player.team) : "#315a7b";
+const teamColors = player => player?.team ? labMatchColor(player.team) : "#315a7b";
 const playerStats = ["points","rebounds","assists","valuation"];
 const minutesInSeconds = value => { const parts=String(value||"").split(":").map(Number); return parts.length===3?parts[0]*3600+parts[1]*60+parts[2]:parts.length===2?parts[0]*60+parts[1]:number(value)*60; };
 
@@ -125,7 +125,11 @@ function LigaArgentinaEstadisticas(){
     (selectedTeam==="all"||String(player.teamId)===selectedTeam) &&
     player.gamesPlayed>=Number(minGames)
   ).sort((a,b)=>{
-    const av=sortBy==="gamesPlayed"?number(a.gamesPlayed):number(a.averages?.[sortBy]),bv=sortBy==="gamesPlayed"?number(b.gamesPlayed):number(b.averages?.[sortBy]);
+    const av=sortBy==="gamesPlayed"?number(a.gamesPlayed):(a.averages?.[sortBy]==null?null:number(a.averages[sortBy]));
+    const bv=sortBy==="gamesPlayed"?number(b.gamesPlayed):(b.averages?.[sortBy]==null?null:number(b.averages[sortBy]));
+    if(av==null&&bv==null)return a.name.localeCompare(b.name,"es");
+    if(av==null)return 1;
+    if(bv==null)return -1;
     return (sortDir==="desc"?bv-av:av-bv)||a.name.localeCompare(b.name,"es");
   }),[normalized,selectedTeam,minGames,sortBy,sortDir]);
 
@@ -134,8 +138,12 @@ function LigaArgentinaEstadisticas(){
     ["rebounds","MÁXIMO REBOTEADOR","REB / PARTIDO"],
     ["assists","MÁXIMO ASISTIDOR","AST / PARTIDO"],
     ["valuation","MEJOR VALORACIÓN","VAL / PARTIDO"]
-  ].map(([key,title,unit])=>({key,title,unit,player:[...allPlayers].sort((a,b)=>number(b.averages?.[key])-number(a.averages?.[key]))[0]})),[]);
-
+  ].map(([key,title,unit])=>({
+    key,title,unit,
+    player:[...allPlayers]
+      .filter(p=>p.averages?.[key]!=null&&Number.isFinite(Number(p.averages[key])))
+      .sort((a,b)=>Number(b.averages[key])-Number(a.averages[key]))[0]||null
+  })),[]);
   const triplePlayers=useMemo(()=>[...allPlayers].filter(p=>p.triplesMade>0)
     .sort((a,b)=>b.triplesMade-a.triplesMade||a.name.localeCompare(b.name,"es")).slice(0,20),[]);
   const mvpPlayers=useMemo(()=>allPlayers.map(p=>({...p,mvps:mvpCounts.get(Number(p.id))||0}))
@@ -176,9 +184,10 @@ function LigaArgentinaEstadisticas(){
           <label>EQUIPO<select value={selectedTeam} onChange={e=>setSelectedTeam(e.target.value)}><option value="all">Todos los equipos</option>{teams.map(t=><option key={t.teamId} value={String(t.teamId)}>{t.name}</option>)}</select></label>
           <label>MÍN. PJ<select value={minGames} onChange={e=>setMinGames(e.target.value)}><option value="0">Todos</option><option value="2">2 partidos</option><option value="3">3 partidos</option><option value="5">5 partidos</option></select></label>
         </div>
-        <div className="stats-leaders lab-stats-leaders">{leaders.map(({key,title,unit,player})=><button type="button" className="stats-leader-card lab-stats-leader" key={key} style={{"--stats-team-color":teamColors(player)}} onClick={()=>setSelectedPlayer(player)}>
-          <span className="stats-leader-title">{title}</span><div className="stats-leader-value"><strong>{fmt(player.averages?.[key])}</strong><span>{unit}</span></div>
-          {player.team&&<img src={labCrest(player.team)} alt=""/>}<strong className="lab-stats-leader-name">{formatPersonName(player.name)}</strong>
+        <div className="stats-leaders lab-stats-leaders">{leaders.map(({key,title,unit,player})=><button type="button" className="stats-leader-card lab-stats-leader" key={key} disabled={!player} style={{"--stats-team-color":teamColors(player)}} onClick={()=>player&&setSelectedPlayer(player)}>
+          <span className="stats-leader-title">{title}</span>
+          {player?<><div className="stats-leader-value"><strong>{fmt(player.averages?.[key])}</strong><span>{unit}</span></div>
+          {player.team&&<img src={labCrest(player.team)} alt=""/>}<strong className="lab-stats-leader-name">{formatPersonName(player.name)}</strong></>:<strong className="lab-stats-leader-name">Sin datos disponibles</strong>}
         </button>)}</div>
         <div className="lab-stats-table-wrap"><table className="stats-table lab-player-ranking"><thead><tr>
           <th>JUGADOR</th><th>EQUIPO</th><th><button onClick={()=>toggleSort("gamesPlayed")}>PJ ↕</button></th>
