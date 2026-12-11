@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - "src/utils/labTeamStats.js"
+      - "src/utils/labTeamStatsCore.js"
+      - "tests/lab-team-stats-core.test.mjs"
       - "src/pages/HomeLigaArgentina.jsx"
       - "src/pages/LigaArgentinaEquipos.jsx"
       - "src/pages/LigaArgentinaEstadisticas.jsx"
