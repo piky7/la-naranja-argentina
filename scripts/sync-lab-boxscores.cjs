@@ -2,6 +2,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const cheerio = require("cheerio");
 const fixture = require("../data/lab/labSchedule.json");
+const { isAdministrativeForfeit } = require("./lab-match-classification.cjs");
 
 const TARGET_ARG = process.argv.find(arg => arg.startsWith("--match="));
 const TARGET = TARGET_ARG ? TARGET_ARG.slice("--match=".length) : null;
@@ -191,6 +192,7 @@ fs.writeFileSync(OUTPUT, JSON.stringify(importedAtStart) + "\n");
   const today = new Intl.DateTimeFormat("en-CA", {timeZone:"America/Argentina/Buenos_Aires",year:"numeric",month:"2-digit",day:"2-digit"}).format(now);
   const yesterday = new Intl.DateTimeFormat("en-CA", {timeZone:"America/Argentina/Buenos_Aires",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(now.getTime()-86400000));
   const matches = fixture.matches.filter(match => {
+    if (isAdministrativeForfeit(match)) return false;
     if (TARGET && match.id !== TARGET) return false;
     const date = String(match.date || "");
     if (RECENT && (date < yesterday || date > today)) return false;
