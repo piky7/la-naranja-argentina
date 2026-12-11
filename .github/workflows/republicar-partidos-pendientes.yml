@@ -30,28 +30,49 @@ jobs:
           cache: npm
       - name: Instalar dependencias
         run: npm ci
-      - name: Recuperar y publicar Regatas (SN) vs Pergamino (LAB)
+      - name: Recuperar y publicar Regatas (SN) vs Pergamino (LAB), si sigue pendiente
         env:
           MATCH_ID: v2Zh6bUm7gGWIRYPkc_MnISvZWZFXlJgzuwhjsqyIcTsZ2iCiLB-RLQg==
         run: |
           set -euo pipefail
-          node scripts/sync-lab-boxscores.cjs --match="$MATCH_ID"
-          node scripts/publish-lab-results.cjs
-          node scripts/build-lab-rosters.cjs
-          node scripts/build-lab-boxscore-summary.cjs
-          node --input-type=module -e '
+          if ! node --input-type=module -e '
             import fs from "node:fs";
             const fixture=JSON.parse(fs.readFileSync("data/lab/labSchedule.json","utf8"));
             const boxes=JSON.parse(fs.readFileSync("data/lab/labBoxscores.json","utf8"));
             const match=fixture.matches.find(item=>item.id===process.env.MATCH_ID);
-            const box=boxes[process.env.MATCH_ID];
-            if (!match || !box || box.status!=="finished" || !box.players?.length ||
-                !box.teamComparison?.home || !box.teamComparison?.away ||
-                Number(match.homeScore)!==Number(box.homeScore) ||
-                Number(match.awayScore)!==Number(box.awayScore)) {
-              throw new Error("El boxscore de Regatas no superó la validación de integridad.");
+            if (!match) {
+              console.log("El partido objetivo ya no está en el fixture LAB vigente; se omite esta tarea puntual.");
+              process.exit(2);
             }
-          '
+            const box=boxes[process.env.MATCH_ID];
+            const complete=box?.status==="finished" && box.players?.length>0 &&
+              box.teamComparison?.home && box.teamComparison?.away;
+            if (complete) {
+              console.log("El partido ya tiene un boxscore histórico completo; no se vuelve a importar.");
+              process.exit(2);
+            }
+          '; then
+            code=$?
+            if [ "$code" -ne 2 ]; then exit "$code"; fi
+          else
+            node scripts/sync-lab-boxscores.cjs --match="$MATCH_ID"
+            node scripts/publish-lab-results.cjs
+            node scripts/build-lab-rosters.cjs
+            node scripts/build-lab-boxscore-summary.cjs
+            node --input-type=module -e '
+              import fs from "node:fs";
+              const fixture=JSON.parse(fs.readFileSync("data/lab/labSchedule.json","utf8"));
+              const boxes=JSON.parse(fs.readFileSync("data/lab/labBoxscores.json","utf8"));
+              const match=fixture.matches.find(item=>item.id===process.env.MATCH_ID);
+              const box=boxes[process.env.MATCH_ID];
+              if (!match || !box || box.status!=="finished" || !box.players?.length ||
+                  !box.teamComparison?.home || !box.teamComparison?.away ||
+                  Number(match.homeScore)!==Number(box.homeScore) ||
+                  Number(match.awayScore)!==Number(box.awayScore)) {
+                throw new Error("El boxscore LAB no superó la validación de integridad.");
+              }
+            '
+          fi
       - name: Recuperar y publicar Quimsa vs San Lorenzo (LNB)
         env:
           OFFICIAL_MATCH_URL: https://www.laliganacional.com.ar/laliga/partido/v2T_4NO8Fg-fMb8_Iiry96BkKdxjlxsDEV00uUxpQ3pUvQhinudwHfCg==/quimsa-vs-san-lorenzo
