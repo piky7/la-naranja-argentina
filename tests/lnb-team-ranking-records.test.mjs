@@ -6,7 +6,7 @@ const teams = [{ id: "a", name: "Alfa" }, { id: "b", name: "Beta" }, { id: "c", 
 const matches = [
   { id: "m1", date: "2026-12-01", homeTeam: "a", awayTeam: "b" },
   { id: "m2", date: "2026-12-02", homeTeam: "c", awayTeam: "a" },
-  { id: "m3", date: "2026-12-03", homeTeam: "a", awayTeam: "b" },
+  { id: "m3", date: "2026-12-01", homeTeam: "a", awayTeam: "b" },
   { id: "m4", date: "2027-07-01", homeTeam: "a", awayTeam: "c" },
   { id: "m5", date: "2026-12-04", homeTeam: "b", awayTeam: "c" },
 ];
@@ -29,8 +29,8 @@ function build(statsFor) {
 test("el ranking comparte récord y puntos con la clasificación general/local/visitante", () => {
   const records = build(() => ({ games: 0, totals: { rebounds: 0, assists: 0 } }));
   const alfa = records.find(row => row.team.id === "a");
-  assert.deepEqual([alfa.overall.games, alfa.overall.wins, alfa.overall.points, alfa.overall.pointsAgainst], [3, 3, 247, 205]);
-  assert.deepEqual([alfa.home.games, alfa.home.wins, alfa.home.points, alfa.home.pointsAgainst], [2, 2, 164, 140]);
+  assert.deepEqual([alfa.overall.games, alfa.overall.wins, alfa.overall.points, alfa.overall.pointsAgainst], [2, 2, 153, 135]);
+  assert.deepEqual([alfa.home.games, alfa.home.wins, alfa.home.points, alfa.home.pointsAgainst], [1, 1, 82, 70]);
   assert.deepEqual([alfa.away.games, alfa.away.wins, alfa.away.points, alfa.away.pointsAgainst], [1, 1, 71, 65]);
   assert.equal(alfa.home.games + alfa.away.games, alfa.overall.games);
   assert.equal(alfa.home.points + alfa.away.points, alfa.overall.points);
@@ -49,7 +49,7 @@ test("PJ de clasificación y PJ colectivos permanecen separados en cada ámbito"
     totals: { rebounds: 10, assists: 5 },
   }));
   const alfa = records.find(row => row.team.id === "a");
-  assert.deepEqual([alfa.overall.games, alfa.overall.collectiveGames, alfa.overall.rebounds], [3, 1, 10]);
-  assert.deepEqual([alfa.home.games, alfa.home.collectiveGames], [2, 1]);
+  assert.deepEqual([alfa.overall.games, alfa.overall.collectiveGames, alfa.overall.rebounds], [2, 1, 10]);
+  assert.deepEqual([alfa.home.games, alfa.home.collectiveGames], [1, 1]);
   assert.deepEqual([alfa.away.games, alfa.away.collectiveGames], [1, 0]);
 });
