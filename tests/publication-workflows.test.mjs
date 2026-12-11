@@ -76,6 +76,7 @@ test("los publicadores LNB incluyen el estado persistente de reintentos", () => 
 });
 
 test("el workflow puntual obsoleto no se dispara al editarse y deriva al flujo unificado", () => {
+  const recovery = read("../.github/workflows/republicar-partidos-pendientes.yml");
   assert.match(recovery, /^on:\n  workflow_dispatch:/m);
   assert.doesNotMatch(recovery, /^  push:/m);
   assert.ok(recovery.includes("actualizar-lna-completo.yml"));
