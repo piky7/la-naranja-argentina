@@ -22,11 +22,14 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Importar fixture oficial LAB
+        id: lab_fixture_import
         run: node scripts/sync-lab-fixture.cjs
       - name: Validar JSON generado
+        id: lab_fixture_validate
         run: |
           node -e "const d=require('./data/lab/labSchedule.json'); if (!d.total || d.total !== d.matches.length || !d.teams.length) process.exit(1); console.log('LAB:', d.total, 'partidos;', d.teams.length, 'equipos')"
       - name: Guardar actualización
+        id: lab_fixture_publish
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -37,3 +40,10 @@ jobs:
             git commit -m "chore(lab): actualizar fixture oficial"
             git push
           fi
+
+      - name: Informar fallo con pasos identificados
+        if: failure()
+        env:
+          STEPS_JSON: ${{ toJSON(steps) }}
+          GITHUB_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: node scripts/report-workflow-failure.cjs
