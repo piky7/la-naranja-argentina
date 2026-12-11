@@ -56,7 +56,10 @@ test("el workflow unificado ejecuta el validador histórico estricto antes de pu
 test("el paso de publicación unificada separa la fusión del fixture de sus comentarios", () => {
   const workflow = read("../.github/workflows/actualizar-lna-completo.yml");
   assert.match(workflow, /node scripts\/merge-lab-fixture\.cjs data\/lab\/labSchedule\.json \/tmp\/labSchedule\.incoming\.json data\/lab\/labBoxscores\.json\n/);
-  assert.match(workflow, /npm run prepare:data/);
+  assert.match(workflow, /node scripts\/publish-lab-results\.cjs/);
+  assert.match(workflow, /npm run prepare:lab-data/);
+  assert.match(workflow, /node scripts\/validate-lab-statistics\.cjs/);
+  assert.match(workflow, /npm run prepare:assets/);
   assert.doesNotMatch(workflow, /labBoxscores\.json\\n/);
 });
 
