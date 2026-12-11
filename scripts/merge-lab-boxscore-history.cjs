@@ -92,7 +92,7 @@ function mergeHistory(existingPath, incomingPath, options = {}) {
     if (!Object.prototype.hasOwnProperty.call(merged, matchId)) {
       throw new Error("El merge eliminaría el partido histórico " + matchId + "; publicación cancelada.");
     }
-    if (isComplete(oldBox) && JSON.stringify(merged[matchId]) !== JSON.stringify(oldBox)) {
+    if (isComplete(oldBox) && !correctionIds.has(matchId) && JSON.stringify(merged[matchId]) !== JSON.stringify(oldBox)) {
       throw new Error("El merge intentó modificar el boxscore inmutable " + matchId + "; publicación cancelada.");
     }
   }
