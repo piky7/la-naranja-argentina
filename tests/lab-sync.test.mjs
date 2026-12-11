@@ -10,11 +10,32 @@ const { isAdministrativeForfeit } = require("../scripts/lab-match-classification
 const { isBoxscoreForMatch } = require("../scripts/lab-roster-validation.cjs");
 const { pollDecision } = require("../scripts/lab-poll-window.cjs");
 const { parseFixtureRows } = require("../scripts/parse-fixture-lab.cjs");
-const { preserveHistoricalResult, isAdministrativeForfeit: syncFixtureIsAdministrativeForfeit } = require("../scripts/sync-lab-fixture.cjs");
+const { preserveHistoricalResult, preserveAdministrativeClassification, isAdministrativeForfeit: syncFixtureIsAdministrativeForfeit } = require("../scripts/sync-lab-fixture.cjs");
 
 test("LAB permite refresco completo del fixture en un pedido explícito por push", () => {
   const result = pollDecision("push", "*/10 * * * *", "full", new Date("2026-12-11T16:00:00Z"));
   assert.deepEqual(result, { run: true, mode: "full" });
+});
+
+test("LAB conserva la clasificación administrativa aunque la fuente regenere el ID del partido", () => {
+  const previous = [{
+    id: "old-official-id", date: "2026-11-20", status: "score_available",
+    resultType: "administrative_forfeit",
+    resultNote: "Resultado adjudicado administrativamente 0-20; no hubo partido disputado ni estadísticas de juego.",
+    homeScore: 0, awayScore: 20,
+    homeTeam: { teamId: 112548, name: "COMUNICACIONES", slug: "comunicaciones" },
+    awayTeam: { teamId: 114446, name: "SAN ISIDRO", slug: "san-isidro" }
+  }];
+  const refreshed = {
+    id: "new-official-id", date: "2026-11-20", status: "score_available",
+    statusSource: "score_presence_only", homeScore: 0, awayScore: 20,
+    homeTeam: { teamId: 112548, name: "COMUNICACIONES", slug: "comunicaciones" },
+    awayTeam: { teamId: 114446, name: "SAN ISIDRO", slug: "san-isidro" }
+  };
+  assert.equal(preserveAdministrativeClassification(refreshed, previous), true);
+  assert.equal(refreshed.resultType, "administrative_forfeit");
+  assert.match(refreshed.resultNote, /no hubo partido disputado/);
+  assert.equal(syncFixtureIsAdministrativeForfeit(refreshed), true);
 });
 
 test("LAB reconoce únicamente estados oficiales de partido finalizado", () => {
