@@ -103,7 +103,7 @@ function mergeHistory(existingPath, incomingPath, options = {}) {
   fs.renameSync(temporaryPath, existingPath);
   if (corrected > 0) {
     const auditTemporaryPath = correctionAuditPath + ".tmp";
-    fs.writeFileSync(auditTemporaryPath, JSON.stringify(correctionAudit, null, 2) + "\\n");
+    fs.writeFileSync(auditTemporaryPath, JSON.stringify(correctionAudit, null, 2) + "\n");
     fs.renameSync(auditTemporaryPath, correctionAuditPath);
   }
 
