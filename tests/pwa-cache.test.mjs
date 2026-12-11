@@ -13,7 +13,10 @@ test("Workbox excluye del precache los shards JSON públicos de LAB", () => {
   assert.match(splitter, /const filename = "labBoxscores-" \+ encodeURIComponent\(String\(matchId\)\) \+ "\.json"/);
   assert.match(splitter, /path\.join\(publicDir, publicFilename\(matchId\)\)/);
   assert.match(loader, /lab-boxscores\/index\.json/);
-  assert.match(loader, /lab-boxscores\/\$\{filename\}/);
+  assert.match(loader, /lab-boxscores\/\$\{filename\}\$\{versionQuery\}/);
+  assert.match(loader, /index\.shardVersions\[sourceId\]/);
+  assert.match(splitter, /createHash\("sha256"\)/);
+  assert.match(splitter, /shardVersions,/);
 });
 
 test("Workbox separa índice LAB y shards con caché acotada y actualizable", () => {
