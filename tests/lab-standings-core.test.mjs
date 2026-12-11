@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { getLabStandings } from "../src/utils/labStandingsCore.js";
+import { getLabStandings, getLabTeamRecordRows } from "../src/utils/labStandingsCore.js";
 
 const teams = [
   { teamId: 1, name: "Alfa", slug: "alfa" },
@@ -41,4 +41,20 @@ test("los resultados LIVE finalizados válidos se incorporan sin aceptar scores 
   const gamma = standings.find(team => team.teamId === 3);
   assert.equal(gamma.played, 2);
   assert.equal(gamma.wins, 2);
+});
+
+test("Home, estadísticas y directorio de equipos pueden proyectar récords desde el mismo núcleo LAB", () => {
+  const rows = getLabTeamRecordRows({
+    teams, matches, today: "2026-12-31",
+    isLabMatchFinished: isFinished,
+    hasValidLabFinalScore: validFinal,
+  });
+  const beta = rows.find(row => row.team.teamId === 2);
+  const gamma = rows.find(row => row.team.teamId === 3);
+  assert.deepEqual([beta.overall.played, beta.overall.wins, beta.overall.losses], [2, 0, 2]);
+  assert.deepEqual([beta.home.played, beta.home.losses], [1, 1]);
+  assert.deepEqual([beta.away.played, beta.away.losses], [1, 1]);
+  assert.deepEqual([gamma.overall.played, gamma.overall.wins], [1, 1]);
+  assert.equal(rows.reduce((sum, row) => sum + row.overall.played, 0), 6);
+  assert.equal(beta.matches.length, 2);
 });
