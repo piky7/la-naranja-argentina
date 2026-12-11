@@ -90,6 +90,8 @@ test("Una corrección oficial completa requiere autorización y deja auditoría"
     const correctedResult = mergeHistory(existingPath, incomingPath, {
       allowCorrections: ["matchA"],
       reason: "Corrección publicada por la fuente oficial",
+      authority: "Liga Argentina",
+      reference: "https://fuente-oficial.example/partido/matchA",
       auditPath: path.join(dir, "labBoxscoreCorrections.json")
     });
     assert.equal(correctedResult.corrected, 1);
@@ -98,6 +100,10 @@ test("Una corrección oficial completa requiere autorización y deja auditoría"
     assert.equal(audit.length, 1);
     assert.equal(audit[0].matchId, "matchA");
     assert.equal(audit[0].reason, "Corrección publicada por la fuente oficial");
+    assert.equal(audit[0].authority, "Liga Argentina");
+    assert.equal(audit[0].reference, "https://fuente-oficial.example/partido/matchA");
+    assert.equal(audit[0].status, "applied");
+    assert.ok(audit[0].appliedAt);
     assert.deepEqual(audit[0].previous, oldBox);
     assert.deepEqual(audit[0].replacement, correctedBox);
   } finally {
@@ -393,4 +399,30 @@ test("el publicador de resultados LAB ignora administrativos y boxscores de otra
   assert.equal(byId.moved.homeScore, 0);
   assert.equal(byId.valid.homeScore, 90);
   assert.equal(result.published, 1);
+});
+
+
+test("una corrección oficial sin autoridad o referencia se rechaza sin alterar el histórico", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "lab-correction-guard-"));
+  try {
+    const existingPath = path.join(dir, "existing.json");
+    const incomingPath = path.join(dir, "incoming.json");
+    const oldBox = {
+      status: "finished", players: [{ id: 1, points: 20 }],
+      teamComparison: { home: { rebounds: 22 }, away: { rebounds: 19 } }
+    };
+    const correctedBox = {
+      status: "finished", players: [{ id: 1, points: 21 }],
+      teamComparison: { home: { rebounds: 23 }, away: { rebounds: 19 } }
+    };
+    fs.writeFileSync(existingPath, JSON.stringify({ matchA: oldBox }));
+    fs.writeFileSync(incomingPath, JSON.stringify({ matchA: correctedBox }));
+    assert.throws(() => mergeHistory(existingPath, incomingPath, {
+      allowCorrections: ["matchA"], reason: "Corrección oficial"
+    }), /correction-authority/);
+    assert.deepEqual(JSON.parse(fs.readFileSync(existingPath, "utf8")).matchA, oldBox);
+    assert.equal(fs.existsSync(path.join(dir, "labBoxscoreCorrections.json")), false);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
 });
