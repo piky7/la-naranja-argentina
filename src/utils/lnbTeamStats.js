@@ -11,6 +11,7 @@ export function getLnbTeamSeasonStats(teamId, matches = []) {
   return aggregateTeamSeasonStats({
     teamId,
     matches: (matches || []).filter(isSeasonMatch),
+    getMatchId: match => `${match.date}-${match.homeTeam}-${match.awayTeam}`,
     getComparison: (match, _side, id) => {
       const record = getMatchStats(match);
       return isOfficialLnbRecord(record) ? record.teamStats?.[id] : null;
