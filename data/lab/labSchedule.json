@@ -3,7 +3,7 @@
   "season": "2026-2027",
   "source": "Liga Nacional oficial",
   "sourceUrl": "https://www.laliganacional.com.ar/laligaargentina/fixture?handler=ProximosPartidos&fechaInicio=2026-09-01&fechaFin=2027-06-30",
-  "importedAt": "2026-12-11T00:06:12.731Z",
+  "importedAt": "2026-12-11T01:44:31.894Z",
   "range": {
     "start": "2026-09-01",
     "end": "2027-06-30"
@@ -5440,12 +5440,13 @@
         "url": "https://www.laliganacional.com.ar/laligaargentina/equipo/1937/115445/ciclista-j/inicio",
         "crestUrl": "https://www.laliganacional.com.ar/escudos/1937/115445"
       },
-      "homeScore": 9,
-      "awayScore": 11,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "homeScore": 73,
+      "awayScore": 65,
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2uf31vPenCOAN0OjNaIME4DevFUITKObeu0kxDpajcTN8A0ju3HVZng==/dep-viedma-vs-ciclista-j",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-11T01:44:30.571Z"
     },
     {
       "id": "v2rlwQr5gIN8go0B0bvJCys0IbewjMklWq217yEdDrJzfflZWERUglaw==",
@@ -16458,6 +16459,6 @@
       "source": "Liga Nacional oficial"
     }
   ],
-  "finished": 3,
-  "pending": 536
+  "finished": 4,
+  "pending": 535
 }
