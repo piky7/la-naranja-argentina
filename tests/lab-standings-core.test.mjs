@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import fs from "node:fs";
 import { getLabStandings, getLabTeamRecordRows } from "../src/utils/labStandingsCore.js";
 
 const teams = [
@@ -43,7 +44,7 @@ test("los resultados LIVE finalizados válidos se incorporan sin aceptar scores 
   assert.equal(gamma.wins, 2);
 });
 
-test("Home, estadísticas y directorio de equipos pueden proyectar récords desde el mismo núcleo LAB", () => {
+test("el helper LAB proyecta récords general/local/visitante y conserva los forfeit", () => {
   const rows = getLabTeamRecordRows({
     teams, matches, today: "2026-12-31",
     isLabMatchFinished: isFinished,
@@ -57,4 +58,11 @@ test("Home, estadísticas y directorio de equipos pueden proyectar récords desd
   assert.deepEqual([gamma.overall.played, gamma.overall.wins], [1, 1]);
   assert.equal(rows.reduce((sum, row) => sum + row.overall.played, 0), 4);
   assert.equal(beta.matches.length, 2);
+});
+
+test("el directorio y la ficha de equipos LAB consumen el helper compartido", () => {
+  const page = fs.readFileSync(new URL("../src/pages/LigaArgentinaEquipos.jsx", import.meta.url), "utf8");
+  assert.match(page, /getLabTeamRecordRows/);
+  assert.match(page, /LAB_TEAM_RECORDS_BY_ID/);
+  assert.match(page, /LAB_TEAM_RECORDS\.map/);
 });
