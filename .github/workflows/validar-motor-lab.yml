@@ -22,6 +22,8 @@ on:
       - "data/lab/labBoxscoreSummary.json"
       - "data/lab/labSchedule.json"
       - "scripts/build-lab-boxscore-summary.cjs"
+      - "scripts/build-lab-rosters.cjs"
+      - "scripts/lab-roster-validation.cjs"
       - "scripts/publish-lab-results.cjs"
       - "scripts/sync-lab-fixture.cjs"
       - "package.json"
