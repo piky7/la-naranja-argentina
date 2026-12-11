@@ -30,7 +30,8 @@ test("los procesos de sincronización y publicación preparan los datos y assets
   const unified = fs.readFileSync(new URL("../.github/workflows/actualizar-lna-completo.yml", import.meta.url), "utf8");
   const punctual = fs.readFileSync(new URL("../.github/workflows/publicar-estadisticas-partido.yml", import.meta.url), "utf8");
   const publishStep = unified.split("name: Integrar datos, compilar y publicar una sola vez")[1] || "";
-  assert.match(publishStep, /aplicar_datos[\\s\\S]*?node scripts\\/publish-lab-results\\.cjs[\\s\\S]*?npm run prepare:lab-data[\\s\\S]*?node scripts\\/validate-lab-statistics\\.cjs[\\s\\S]*?npm run prepare:assets[\\s\\S]*?npm run build:ci/);
+  const publishOrder = ["aplicar_datos", "node scripts/publish-lab-results.cjs", "npm run prepare:lab-data", "node scripts/validate-lab-statistics.cjs", "npm run prepare:assets", "npm run build:ci"].map(stage => publishStep.indexOf(stage));
+  assert.ok(publishOrder.every((position, index) => position >= 0 && (index === 0 || position > publishOrder[index - 1])));
   assert.doesNotMatch(publishStep, /npm run prepare:data/);
   assert.match(punctual, /npm run prepare:data/);
 });
@@ -46,5 +47,6 @@ test("la sincronización LAB genera solo sus datos derivados y no ejecuta optimi
   assert.match(labSync, /npm run prepare:lab-data/);
   assert.doesNotMatch(labSync, /npm run prepare:data/);
   const publisher = workflow.split("name: Integrar datos, compilar y publicar una sola vez")[1] || "";
-  assert.match(publisher, /npm run prepare:lab-data[\\s\\S]*?npm run prepare:assets[\\s\\S]*?npm run build:ci/);
+  const publisherOrder = ["npm run prepare:lab-data", "npm run prepare:assets", "npm run build:ci"].map(stage => publisher.indexOf(stage));
+  assert.ok(publisherOrder.every((position, index) => position >= 0 && (index === 0 || position > publisherOrder[index - 1])));
 });
