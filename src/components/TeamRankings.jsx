@@ -5,6 +5,7 @@ import { teams, teamMatchColors } from "../data/teams";
 import { matches } from "../data/matches";
 import { matchResults } from "../data/matchResults";
 import { getLnbTeamSeasonStats } from "../utils/lnbTeamStats";
+import { buildLnbStandingsRows } from "../utils/lnbStandingsRows";
 import "./TeamRankings.css";
 
 const metrics = [
@@ -24,48 +25,42 @@ function calculateRankings() {
     const result = matchResults[key] ?? matchResults[match.id];
     return result ? { ...match, ...result } : match;
   });
-  const records = new Map(teams.map((team) => [team.id, {
-    team,
-    overall: { games: 0, wins: 0, points: 0, pointsAgainst: 0, rebounds: 0, assists: 0, collectiveGames: 0 },
-    home: { games: 0, wins: 0, points: 0, pointsAgainst: 0, rebounds: 0, assists: 0, collectiveGames: 0 },
-    away: { games: 0, wins: 0, points: 0, pointsAgainst: 0, rebounds: 0, assists: 0, collectiveGames: 0 },
-  }]));
+  const seasonResults = [];
   const seen = new Set();
-
   for (const match of completedMatches) {
     const key = gameKey(match);
     if (seen.has(key)) continue;
     seen.add(key);
     const result = matchResults[key] ?? matchResults[match.id];
     if (result?.status !== "finished" || !isValidStatValue(result.homeScore) || !isValidStatValue(result.awayScore)) continue;
-    // Solo temporada 2026/27.
     if (!/^2026-(09|10|11|12)-|^2027-(0[1-6])-/.test(match.date || "")) continue;
-    const home = records.get(match.homeTeam);
-    const away = records.get(match.awayTeam);
-    if (!home || !away) continue;
-    const homePoints = Number(result.homeScore);
-    const awayPoints = Number(result.awayScore);
-
-    for (const [entry, side, scored, conceded, won] of [
-      [home, "home", homePoints, awayPoints, homePoints > awayPoints],
-      [away, "away", awayPoints, homePoints, awayPoints > homePoints],
-    ]) {
-      for (const bucket of [entry.overall, entry[side]]) {
-        bucket.games += 1;
-        bucket.wins += Number(won);
-        bucket.points += scored;
-        bucket.pointsAgainst += conceded;
-      }
-    }
+    seasonResults.push({ ...match, status: "finished", homeScore: result.homeScore, awayScore: result.awayScore });
   }
+
+  const overallRows = buildLnbStandingsRows(teams, seasonResults);
+  const homeRows = buildLnbStandingsRows(teams, seasonResults.filter(match => teams.some(team => team.id === match.homeTeam)));
+  const awayRows = buildLnbStandingsRows(teams, seasonResults.filter(match => teams.some(team => team.id === match.awayTeam)));
+  const byId = rows => new Map(rows.map(row => [row.id, row]));
+  const overallById = byId(overallRows), homeById = byId(homeRows), awayById = byId(awayRows);
+  const records = teams.map(team => {
+    const overall = overallById.get(team.id);
+    const home = homeById.get(team.id);
+    const away = awayById.get(team.id);
+    return {
+      team,
+      overall: { games: overall.gamesPlayed, wins: overall.wins, points: overall.pointsFor, pointsAgainst: overall.pointsAgainst, rebounds: 0, assists: 0, collectiveGames: 0 },
+      home: { games: home.gamesPlayed, wins: home.wins, points: home.pointsFor, pointsAgainst: home.pointsAgainst, rebounds: 0, assists: 0, collectiveGames: 0 },
+      away: { games: away.gamesPlayed, wins: away.wins, points: away.pointsFor, pointsAgainst: away.pointsAgainst, rebounds: 0, assists: 0, collectiveGames: 0 },
+    };
+  });
 
   // El motor compartido valida y agrega las planillas completas por equipo
   // y ámbito. PJ de clasificación sigue siendo independiente de PJ estadístico.
-  for (const record of records.values()) {
+  for (const record of records) {
     const scopes = {
-      overall: completedMatches,
-      home: completedMatches.filter(match => match.homeTeam === record.team.id),
-      away: completedMatches.filter(match => match.awayTeam === record.team.id),
+      overall: seasonResults,
+      home: seasonResults.filter(match => match.homeTeam === record.team.id),
+      away: seasonResults.filter(match => match.awayTeam === record.team.id),
     };
     for (const [scope, scopedMatches] of Object.entries(scopes)) {
       const collective = getLnbTeamSeasonStats(record.team.id, scopedMatches);
@@ -75,7 +70,7 @@ function calculateRankings() {
     }
   }
 
-  return [...records.values()];
+  return records;
 }
 
 const rankingData = calculateRankings();
