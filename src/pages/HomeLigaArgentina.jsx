@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { loadLabBoxscores, useLabBoxscores } from "../utils/labData";
-import { getLabTeamComparison } from "../utils/labTeamStats";
+import { getLabTeamComparison, getLabTeamSeasonStats } from "../utils/labTeamStats";
 import { createPortal } from "react-dom";
 import MatchStatsTabs from "../components/MatchStatsTabs";
 import { Link } from "react-router-dom";
@@ -294,37 +294,8 @@ export function LabUpcomingMatchModal({match,onClose,onNavigateTeam}) {
   const date=(()=>{const [y,m,d]=String(match.date).split("-").map(Number);return new Intl.DateTimeFormat("es-AR",{weekday:"short",day:"2-digit",month:"2-digit",timeZone:"UTC"}).format(new Date(Date.UTC(y,m-1,d,12))).replace(/\./g,"").toUpperCase()})();
   const metrics=[["Puntos","points"],["Puntos recibidos","pointsAgainst"],["Rebotes","rebounds"],["Asistencias","assists"],["Recuperaciones","steals"],["Tapones","blocks"],["Pérdidas","turnovers"],["Faltas","fouls"],["Dobles","twoPointersPct"],["Triples","threePointersPct"],["Libres","freeThrowsPct"]];
   const aggregate=teamId=>{
-    const totals={games:0,points:0,pointsAgainst:0,rebounds:0,assists:0,steals:0,blocks:0,turnovers:0,fouls:0,twoPointersMade:0,twoPointersAttempted:0,threePointersMade:0,threePointersAttempted:0,freeThrowsMade:0,freeThrowsAttempted:0};
-    completed.forEach(game=>{
-      const side=Number(game.homeTeam.teamId)===Number(teamId)?"home":Number(game.awayTeam.teamId)===Number(teamId)?"away":null;
-      if(!side)return;
-      const box=boxscores?.[game.id];
-      if(!box?.players?.length)return;
-      const teamPlayers=box.players.filter(player=>Number(player.teamId)===Number(teamId));
-      if(!teamPlayers.length)return;
-      totals.games++;
-      totals.points+=Number(side==="home"?game.homeScore:game.awayScore)||0;
-      totals.pointsAgainst+=Number(side==="home"?game.awayScore:game.homeScore)||0;
-      const official=box.teamComparison?.[side];
-      const sum=key=>teamPlayers.reduce((n,p)=>n+(Number(p[key])||0),0);
-      ["rebounds","assists","steals","blocks","turnovers","fouls"].forEach(key=>{
-        totals[key]+=official?.[key]!=null?Number(official[key]):sum(key);
-      });
-      for(const [key,stat] of [["twoPointers","twoPointers"],["threePointers","threePointers"],["freeThrows","freeThrows"]]){
-        totals[key+"Made"]+=official?.[stat]?.made!=null?Number(official[stat].made):teamPlayers.reduce((n,p)=>n+(Number(p[stat]?.made)||0),0);
-        totals[key+"Attempted"]+=official?.[stat]?.attempted!=null?Number(official[stat].attempted):teamPlayers.reduce((n,p)=>n+(Number(p[stat]?.attempted)||0),0);
-      }
-    });
-    const games=Math.max(1,totals.games);
-    return {
-      games:totals.games,
-      points:totals.points/games,pointsAgainst:totals.pointsAgainst/games,
-      rebounds:totals.rebounds/games,assists:totals.assists/games,steals:totals.steals/games,
-      blocks:totals.blocks/games,turnovers:totals.turnovers/games,fouls:totals.fouls/games,
-      twoPointersPct:totals.twoPointersAttempted?100*totals.twoPointersMade/totals.twoPointersAttempted:0,
-      threePointersPct:totals.threePointersAttempted?100*totals.threePointersMade/totals.threePointersAttempted:0,
-      freeThrowsPct:totals.freeThrowsAttempted?100*totals.freeThrowsMade/totals.freeThrowsAttempted:0
-    };
+    const stats=getLabTeamSeasonStats(teamId,completed);
+    return {games:stats.games,...stats.values};
   };
   const homeStats=aggregate(home.teamId),awayStats=aggregate(away.teamId);
   const colorFor=team=>labMatchColor(team);
@@ -727,28 +698,12 @@ function HomeLigaArgentina() {
        <div className="team-v2-body">
         {(()=>{
           const selectedTeamId=Number(selectedTeam.teamId);
-          // Usar el estado normalizado del fixture: muchos partidos históricos conservan
-          // status=score_available aunque isLabMatchFinished los reconoce como finalizados.
           const games=classified.filter(m=>m.status==="finished"&&
             (Number(m.homeTeam.teamId)===selectedTeamId||Number(m.awayTeam.teamId)===selectedTeamId));
-          const totals={points:0,pointsAgainst:0,rebounds:0,assists:0,steals:0,blocks:0,turnovers:0,fouls:0};
-          const shots={fieldGoals:[0,0],twoPointers:[0,0],threePointers:[0,0],freeThrows:[0,0]};
-          let n=0;
-          games.forEach(g=>{
-            const home=Number(g.homeTeam.teamId)===selectedTeamId;
-            const comparison=getLabTeamComparison(g.id);
-            const cmp=comparison?.[home?"home":"away"];
-            // Solo el resumen oficial validado habilita estadísticas; el 20-0 administrativo
-            // no tiene entrada y queda fuera del promedio.
-            if(!cmp) return;
-            n++;
-            totals.points+=Number(home?g.homeScore:g.awayScore)||0;
-            totals.pointsAgainst+=Number(home?g.awayScore:g.homeScore)||0;
-            Object.keys(totals).filter(k=>!["points","pointsAgainst"].includes(k)).forEach(k=>totals[k]+=Number(cmp[k])||0);
-            Object.keys(shots).forEach(k=>{shots[k][0]+=Number(cmp[k]?.made)||0;shots[k][1]+=Number(cmp[k]?.attempted)||0;});
-          });
+          const stats=getLabTeamSeasonStats(selectedTeamId,games);
           const metrics=[["PTS/P","points"],["REC/P","pointsAgainst"],["REB/P","rebounds"],["AST/P","assists"],["RECUP/P","steals"],["TAP/P","blocks"],["PÉRD/P","turnovers"],["FALTAS/P","fouls"]];
-          return <section className="team-v2-section team-v2-collective-section"><div className="team-v2-section-head"><h3>ESTADÍSTICAS COLECTIVAS</h3><span className="team-v2-official-count">{n} PJ con datos</span></div><div className="team-v2-collective-grid">{metrics.map(([l,k])=><div className="team-v2-collective-item" key={k}><span>{l}</span><strong>{n?(totals[k]/n).toFixed(1):"—"}</strong></div>)}</div><div className="team-v2-collective-shooting">{[["TC","fieldGoals"],["T2","twoPointers"],["T3","threePointers"],["TL","freeThrows"]].map(([l,k])=><div className="team-v2-collective-item" key={k}><span>{l}</span><strong>{shots[k][1]?(100*shots[k][0]/shots[k][1]).toFixed(1)+"%":"—"}</strong></div>)}</div></section>;
+          const display=value=>value==null?"—":Number(value).toFixed(1);
+          return <section className="team-v2-section team-v2-collective-section"><div className="team-v2-section-head"><h3>ESTADÍSTICAS COLECTIVAS</h3><span className="team-v2-official-count">{stats.games} PJ con datos</span></div><div className="team-v2-collective-grid">{metrics.map(([label,key])=><div className="team-v2-collective-item" key={key}><span>{label}</span><strong>{display(stats.values[key])}</strong></div>)}</div><div className="team-v2-collective-shooting">{[["TC","fieldGoals"],["T2","twoPointers"],["T3","threePointers"],["TL","freeThrows"]].map(([label,key])=><div className="team-v2-collective-item" key={key}><span>{label}</span><strong>{stats.values[key]==null?"—":display(stats.values[key])+"%"}</strong></div>)}</div></section>;
         })()}
         {(()=>{const m=classified.filter(g=>g.status!=="finished"&&(g.homeTeam.teamId===selectedTeam.teamId||g.awayTeam.teamId===selectedTeam.teamId)&&g.date>=today).sort((a,b)=>(a.date+" "+(a.time||"")).localeCompare(b.date+" "+(b.time||"")))[0];return m?<section className="team-v2-section"><div className="team-v2-section-head"><h3>PRÓXIMO PARTIDO</h3><Link to="/liga" onClick={()=>setSelectedTeam(null)}>Ver fixture completo →</Link></div><button type="button" className="team-v2-next" onClick={()=>{setSelectedTeam(null);setSelectedUpcomingMatch(m);}}><div><img src={labCrest(m.homeTeam)} alt=""/><strong>{displayName(m.homeTeam.name)}</strong></div><div className="team-v2-next-center"><span>{formatDay(m.date)}</span><strong>{m.time||"A confirmar"}</strong></div><div><img src={labCrest(m.awayTeam)} alt=""/><strong>{displayName(m.awayTeam.name)}</strong></div></button></section>:null;})()}
         <section className="team-v2-section"><div className="team-v2-section-head"><h3>ÚLTIMOS 2 PARTIDOS</h3><Link to={"/equipos/"+selectedTeam.teamId} onClick={()=>setSelectedTeam(null)}>Ver todos →</Link></div><div className="team-v2-recent">{classified.filter(g=>g.status==="finished"&&(g.homeTeam.teamId===selectedTeam.teamId||g.awayTeam.teamId===selectedTeam.teamId)).sort((a,b)=>(b.date+" "+(b.time||"")).localeCompare(a.date+" "+(a.time||""))).slice(0,2).map(g=>{const home=g.homeTeam.teamId===selectedTeam.teamId,won=Number(home?g.homeScore:g.awayScore)>Number(home?g.awayScore:g.homeScore);return <button type="button" key={g.id} onClick={()=>{setSelectedTeam(null);openFinishedMatch(g);}}><span className="team-v2-date">{formatDay(g.date)}</span><div className="team-v2-result"><img src={labCrest(g.homeTeam)} alt=""/><strong>{g.homeScore} - {g.awayScore}</strong><img src={labCrest(g.awayTeam)} alt=""/></div><span className={won?"team-v2-win":"team-v2-loss"}>{won?"VICTORIA":"DERROTA"}</span></button>;})}</div></section>
