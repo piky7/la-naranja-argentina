@@ -117,7 +117,7 @@ jobs:
             if [ "$COMPETITION" = "LAB" ]; then
               # El resumen se genera localmente y está excluido por .gitignore;
               # forzar su inclusión para publicar estadísticas colectivas y MVP.
-              git add data/lab/labSchedule.json data/lab/labBoxscores.json data/lab/labRosters.json public/lab-boxscores
+              git add data/lab/labSchedule.json data/lab/labBoxscores.json data/lab/labRosters.json data/lab/labBoxscoreRetryState.json public/lab-boxscores
               git add -f data/lab/labBoxscoreSummary.json
             else
               git add liga-history.json
