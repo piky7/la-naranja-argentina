@@ -114,7 +114,17 @@ function parseOfficialTeamComparison($) {
     }, home, away
   };
 }
-function isCompleteBoxscore(box) {\n  return Boolean(box && box.status === "finished" && Array.isArray(box.players) && box.players.length > 0 &&\n    box.teamComparison?.home && box.teamComparison?.away);\n}\nfunction shouldImportBoxscore(existingBox) {\n  // Los boxscores completos publicados son inmutables. REFRESH no puede\n  // reabrirlos: solo se consultan IDs nuevos o registros incompletos.\n  return !isCompleteBoxscore(existingBox);\n}\n\nfunction isCompleteBoxscore(box) {\n  return Boolean(box && box.status === "finished" && Array.isArray(box.players) && box.players.length > 0 &&\n    box.teamComparison?.home && box.teamComparison?.away);\n}\nfunction shouldImportBoxscore(existingBox) {\n  // Los boxscores completos publicados son inmutables. REFRESH no puede\n  // reabrirlos: solo se consultan IDs nuevos o registros incompletos.\n  return !isCompleteBoxscore(existingBox);\n}\n\nfunction validateCompletedBoxscore(match, statusText, homeScore, awayScore, players, teamComparison) {
+function isCompleteBoxscore(box) {
+  return Boolean(box && box.status === "finished" && Array.isArray(box.players) && box.players.length > 0 &&
+    box.teamComparison?.home && box.teamComparison?.away);
+}
+function shouldImportBoxscore(existingBox) {
+  // Los boxscores completos publicados son inmutables. REFRESH no puede
+  // reabrirlos: solo se consultan IDs nuevos o registros incompletos.
+  return !isCompleteBoxscore(existingBox);
+}
+
+function validateCompletedBoxscore(match, statusText, homeScore, awayScore, players, teamComparison) {
   if (!isOfficialFinal(statusText)) return "El estado oficial todavía no confirma FINAL.";
   if (homeScore == null || awayScore == null || (homeScore === 0 && awayScore === 0) || homeScore === awayScore)
     return "Marcador oficial incompleto o inválido.";
