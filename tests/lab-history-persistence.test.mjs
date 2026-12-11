@@ -335,7 +335,6 @@ test("la fusión de fixture conserva resultados históricos, administrativos y p
     ]
   };
   const boxes = {
-    "old-1": complete("2026-10-01", 1, 2, 88, 80),
     "admin-1": complete("2026-10-02", 1, 2, 20, 0),
     "new-1": complete("2026-12-11", 2, 3, 91, 85)
   };
@@ -353,6 +352,8 @@ test("la fusión de fixture conserva resultados históricos, administrativos y p
   assert.equal(stats.preservedAdministrative, 1);
   assert.equal(stats.appliedBoxscores, 1);
   assert.equal(stats.restoredMissing, 1);
+  const fixtureSync = fs.readFileSync(new URL("../scripts/sync-lab-fixture.cjs", import.meta.url), "utf8");
+  assert.match(fixtureSync, /!isAdministrativeForfeit\(match\)/);
 });
 
 test("el publicador de resultados LAB ignora administrativos y boxscores de otra fecha", async () => {
