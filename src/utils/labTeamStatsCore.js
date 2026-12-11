@@ -1,18 +1,9 @@
-import { isValidStatValue } from "./statValue.js";
+import { hasCompleteTeamStatsRow } from "./statValue.js";
 const TEAM_TOTAL_KEYS = ["rebounds", "assists", "steals", "blocks", "turnovers", "fouls"];
 const SHOOTING_KEYS = ["fieldGoals", "twoPointers", "threePointers", "freeThrows"];
 
 export function hasCompleteComparisonRow(row) {
-  if (!row || typeof row !== "object") return false;
-  const totalsComplete = TEAM_TOTAL_KEYS.every(key =>
-    isValidStatValue(row[key])
-  );
-  const shootingComplete = SHOOTING_KEYS.every(key =>
-    isValidStatValue(row[key]?.made) &&
-    isValidStatValue(row[key]?.attempted) &&
-    isValidStatValue(row[key]?.percentage)
-  );
-  return totalsComplete && shootingComplete;
+  return hasCompleteTeamStatsRow(row);
 }
 
 export function aggregateLabTeamSeasonStats(teamId, matches = [], getComparison = () => null, isFinished = () => true) {
