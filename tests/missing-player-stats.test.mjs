@@ -93,6 +93,7 @@ test("el agregado publicado LNB conserva el denominador real de cada estadístic
     assert.ok(row, "falta promedio publicado para " + playerId);
     assert.equal(row.gamesPlayed, value.gamesPlayed);
     for (const field of ["points", "rebounds", "assists"]) {
+      assert.equal(row[field + "Games"], value[field + "Games"], field + " muestras publicadas incorrectas para " + playerId);
       const expected = value[field + "Games"] ? value[field] / value[field + "Games"] : null;
       if (expected == null) assert.equal(row[field], null);
       else assert.ok(Math.abs(Number(row[field]) - expected) < 1e-9, field + " no respeta su denominador para " + playerId);
