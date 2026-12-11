@@ -31,3 +31,14 @@ test("el promedio de una estadística sin datos permanece null y el popup no lo 
   assert.match(modal, /const formatStat = \(value\) => value == null \? "—" : value/);
   assert.match(preview, /rebounds: statValue\(player\.rebounds\)/);
 });
+
+
+test("Home y LiveRosters calculan promedios por estadística con datos presentes", () => {
+  const home = fs.readFileSync(new URL("../src/pages/Home.jsx", import.meta.url), "utf8");
+  const liveRosters = fs.readFileSync(new URL("../src/components/LiveRosters.jsx", import.meta.url), "utf8");
+  assert.match(home, /samples\.rebounds \? totals\.rebounds \/ samples\.rebounds : null/);
+  assert.match(home, /totals\.pointsGames \? totals\.points \/ totals\.pointsGames : null/);
+  assert.doesNotMatch(home, /Number\(stat\[field\]\) \|\| 0/);
+  assert.match(liveRosters, /current\[field \+ "Games"\]\+\+/);
+  assert.doesNotMatch(liveRosters, /Number\(stat\.(points|rebounds|assists)\) \|\| 0/);
+});
