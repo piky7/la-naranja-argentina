@@ -354,6 +354,7 @@ test("la fusión de fixture conserva resultados históricos, administrativos y p
   assert.equal(stats.restoredMissing, 1);
   const fixtureSync = fs.readFileSync(new URL("../scripts/sync-lab-fixture.cjs", import.meta.url), "utf8");
   assert.match(fixtureSync, /!isAdministrativeForfeit\(match\)/);
+  assert.match(fixtureSync, /box\.homeScore != null && box\.awayScore != null/);
 });
 
 test("el publicador de resultados LAB ignora administrativos y boxscores de otra fecha", async () => {
@@ -375,7 +376,8 @@ test("el publicador de resultados LAB ignora administrativos y boxscores de otra
     homeTeam: { teamId: 1 }, awayTeam: { teamId: 2 }
   };
   assert.equal(isValidBoxscoreForMatch(admin, box("2026-10-01", 1, 2, 20, 0)), false);
-  assert.equal(isValidBoxscoreForMatch(moved, box("2026-10-01", 1, 2, 80, 75)), false);\n  assert.equal(isValidBoxscoreForMatch(valid, { ...box("2026-10-03", 1, 2, 0, 85), homeScore: null }), false);
+  assert.equal(isValidBoxscoreForMatch(moved, box("2026-10-01", 1, 2, 80, 75)), false);
+  assert.equal(isValidBoxscoreForMatch(valid, { ...box("2026-10-03", 1, 2, 0, 85), homeScore: null }), false);
   const result = publishResults({ matches: [admin, moved, valid] }, {
     admin: box("2026-10-01", 1, 2, 20, 0),
     moved: box("2026-10-01", 1, 2, 80, 75),
