@@ -12,7 +12,7 @@ on:
       - "tests/lab-history-persistence.test.mjs"
       - "scripts/sync-lab-boxscores.cjs"
       - "scripts/lab-poll-window.cjs"
-      - "scripts/lab-boxscore-retry.cjs"
+      - "scripts/lab-boxscore-retry.cjs"\n      - "scripts/merge-lab-boxscore-retry-state.cjs"
       - "scripts/merge-lab-boxscore-history.cjs"
       - "scripts/correct-lab-boxscore.cjs"
       - "data/lab/labBoxscoreSummary.json"
