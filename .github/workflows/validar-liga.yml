@@ -5,6 +5,7 @@ on:
   push:
     branches: [main]
     paths:
+      - "scripts/official-team-stats.cjs"
       - "tests/missing-player-stats.test.mjs"
       - "tests/build-pipeline.test.mjs"
       - "sync-official-stats-preview.cjs"
@@ -129,6 +130,8 @@ jobs:
         run: node scripts/verify-liga-popups.mjs
       - name: Validar notificaciones
         run: node --test tests/notifications.test.mjs
+      - name: Validar extracción y normalización de estadísticas oficiales LNB
+        run: node --test tests/official-team-stats.test.cjs
       - name: Comparar promedios y rankings colectivos originales y optimizados
         run: node scripts/verify-liga-collective.mjs
       - name: Validar fixture separado de Liga Argentina
