@@ -20,6 +20,13 @@ function boxQuality(box) {
   return quality;
 }
 
+function writeAtomic(filePath, value) {
+  fs.mkdirSync(path.dirname(filePath), { recursive: true });
+  const temporaryPath = filePath + ".tmp";
+  fs.writeFileSync(temporaryPath, JSON.stringify(value, null, 2) + "\n");
+  fs.renameSync(temporaryPath, filePath);
+}
+
 function mergeHistory(existingPath, incomingPath, options = {}) {
   if (!fs.existsSync(incomingPath)) throw new Error("No existe el histórico LAB entrante: " + incomingPath);
   const incoming = JSON.parse(fs.readFileSync(incomingPath, "utf8"));
@@ -44,6 +51,8 @@ function mergeHistory(existingPath, incomingPath, options = {}) {
   let added = 0;
   const correctionIds = new Set(options.allowCorrections || []);
   const correctionReason = String(options.reason || "").trim();
+  const correctionAuthority = String(options.authority || "").trim();
+  const correctionReference = String(options.reference || "").trim();
   const correctionAuditPath = options.auditPath || path.join(path.dirname(existingPath), "labBoxscoreCorrections.json");
   const correctionAudit = fs.existsSync(correctionAuditPath)
     ? JSON.parse(fs.readFileSync(correctionAuditPath, "utf8"))
@@ -60,11 +69,16 @@ function mergeHistory(existingPath, incomingPath, options = {}) {
     if (isComplete(oldBox)) {
       if (correctionIds.has(matchId)) {
         if (!correctionReason) throw new Error("Una corrección oficial requiere --correction-reason.");
+        if (!correctionAuthority) throw new Error("Una corrección oficial requiere --correction-authority.");
+        if (!correctionReference) throw new Error("Una corrección oficial requiere --correction-reference.");
         if (!isComplete(newBox)) throw new Error("La corrección oficial entrante no es un boxscore completo: " + matchId);
         merged[matchId] = newBox;
         correctionAudit.push({
           matchId,
           correctedAt: new Date().toISOString(),
+          status: "prepared",
+          authority: correctionAuthority,
+          reference: correctionReference,
           reason: correctionReason,
           previous: oldBox,
           replacement: newBox
@@ -97,14 +111,15 @@ function mergeHistory(existingPath, incomingPath, options = {}) {
     }
   }
 
-  fs.mkdirSync(path.dirname(existingPath), { recursive: true });
-  const temporaryPath = existingPath + ".tmp";
-  fs.writeFileSync(temporaryPath, JSON.stringify(merged) + "\n");
-  fs.renameSync(temporaryPath, existingPath);
+  // Guardar primero el evento preparado: ante una interrupción quedan
+  // registradas la versión anterior y la propuesta de reemplazo.
+  if (corrected > 0) writeAtomic(correctionAuditPath, correctionAudit);
+  writeAtomic(existingPath, merged);
   if (corrected > 0) {
-    const auditTemporaryPath = correctionAuditPath + ".tmp";
-    fs.writeFileSync(auditTemporaryPath, JSON.stringify(correctionAudit, null, 2) + "\n");
-    fs.renameSync(auditTemporaryPath, correctionAuditPath);
+    const latest = correctionAudit[correctionAudit.length - 1];
+    latest.status = "applied";
+    latest.appliedAt = new Date().toISOString();
+    writeAtomic(correctionAuditPath, correctionAudit);
   }
 
   const result = {
@@ -130,9 +145,16 @@ if (require.main === module) {
   try {
     const allowCorrections = process.argv.filter(arg => arg.startsWith("--allow-correction="))
       .map(arg => arg.slice("--allow-correction=".length)).filter(Boolean);
-    const reasonArg = process.argv.find(arg => arg.startsWith("--correction-reason="));
-    const reason = reasonArg ? reasonArg.slice("--correction-reason=".length) : "";
-    mergeHistory(path.resolve(existingPath), path.resolve(incomingPath), { allowCorrections, reason });
+    const argValue = name => {
+      const arg = process.argv.find(value => value.startsWith(name + "="));
+      return arg ? arg.slice(name.length + 1) : "";
+    };
+    mergeHistory(path.resolve(existingPath), path.resolve(incomingPath), {
+      allowCorrections,
+      reason: argValue("--correction-reason"),
+      authority: argValue("--correction-authority"),
+      reference: argValue("--correction-reference")
+    });
   } catch (error) {
     console.error("ERROR AL PROTEGER HISTÓRICO LAB:", error.message);
     process.exit(1);
