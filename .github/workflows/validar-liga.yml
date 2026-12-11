@@ -53,6 +53,8 @@ on:
       - "scripts/build-lab-boxscore-summary.cjs"
       - "src/pages/LigaArgentinaEstadisticas.jsx"
       - "tests/lab-boxscore-summary.test.mjs"
+      - "tests/lab-history-persistence.test.mjs"
+      - "tests/lab-boxscore-history-merge.test.mjs"
       - "tests/lab-boxscore-sharding.test.mjs"
       - "src/pages/LigaArgentinaEquipos.jsx"
       - "src/pages/LigaArgentina.css"
