@@ -100,3 +100,12 @@ test("Las pantallas LAB muestran como sin datos los promedios ausentes y no los 
   assert.match(home, /player\.averages\?\.assists!=null/);
   assert.match(teams, /value == null \|\| value === "" \? "—"/);
 });
+
+
+test("La vista legacy /liga usa el agregador colectivo validado y no convierte campos faltantes en cero", () => {
+  const legacy = fs.readFileSync(new URL("../src/pages/LigaArgentina.jsx", import.meta.url), "utf8");
+  assert.match(legacy, /getLabTeamSeasonStats\(Number\(selectedTeam\.teamId\),games\)/);
+  assert.match(legacy, /stats\.values\[k\]==null\?"—"/);
+  assert.doesNotMatch(legacy, /boxscores\?\.\[g\.id\]\?\.teamComparison/);
+  assert.doesNotMatch(legacy, /totals\[k\]\+=Number\(cmp\[k\]\)\|\|0/);
+});
