@@ -111,6 +111,9 @@ test("un boxscore completo nunca vuelve a importarse, aunque se active refresh",
 test("el resumen rechaza comparativas colectivas parciales para no convertir faltantes en cero", () => {
   const complete = comparison();
   assert.equal(isCompleteTeamComparison(complete), true);
+  const inconsistent = comparison();
+  inconsistent.home.threePointers.percentage = 0;
+  assert.equal(isCompleteTeamComparison(inconsistent), false, "un porcentaje cero no puede contradecir aciertos/intentos");
   const partial = { home: { ...complete.home }, away: { ...complete.away } };
   delete partial.home.assists;
   assert.equal(isCompleteTeamComparison(partial), false);
