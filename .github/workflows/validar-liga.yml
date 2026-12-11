@@ -63,6 +63,7 @@ on:
       - "src/pages/LigaArgentina.jsx"
       - "src/utils/labStandingsCore.js"
       - "tests/lab-standings-core.test.mjs"
+      - "tests/lab-team-stats-core.test.mjs"
       - "src/utils/labData.js"
       - "src/utils/labTeamStats.js"
       - "tests/lab-boxscore-loading.test.mjs"
