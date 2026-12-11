@@ -31,3 +31,16 @@ test("los procesos de sincronización y publicación preparan los datos y assets
   assert.match(publishStep, /aplicar_datos[\s\S]*?npm run prepare:data[\s\S]*?npm run build:ci/);
   assert.match(punctual, /npm run prepare:data/);
 });
+
+
+test("la sincronización LAB genera solo sus datos derivados y no ejecuta optimizadores generales", () => {
+  assert.match(pkg.scripts["prepare:lab-data"], /split-lab-boxscores/);
+  assert.match(pkg.scripts["prepare:lab-data"], /build-lab-boxscore-summary/);
+  assert.match(pkg.scripts["prepare:lab-data"], /build-lab-rosters/);
+  assert.doesNotMatch(pkg.scripts["prepare:lab-data"], /optimize-(?:logo|team-logos|lab-logos)|validate-lab-statistics/);
+  const workflow = fs.readFileSync(new URL("../.github/workflows/actualizar-lna-completo.yml", import.meta.url), "utf8");
+  const labSync = workflow.split("name: Generar datos derivados LAB")[1]?.split("name: Validar integridad histórica completa de LAB")[0] || "";
+  assert.match(labSync, /npm run prepare:lab-data/);
+  assert.doesNotMatch(labSync, /npm run prepare:data/);
+  assert.match(workflow, /name: Integrar datos, compilar y publicar una sola vez[\\s\\S]*?npm run prepare:data[\\s\\S]*?npm run build:ci/);
+});
