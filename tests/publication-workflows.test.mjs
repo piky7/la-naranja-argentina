@@ -62,17 +62,19 @@ test("el paso de publicación unificada separa la fusión del fixture de sus com
 
 test("la sincronización unificada publica el backoff LNB fusionándolo contra main", () => {
   const workflow = read("../.github/workflows/actualizar-lna-completo.yml");
-  assert.ok(workflow.includes("officialRetryState.json"));
-  assert.ok(workflow.includes("node scripts/merge-official-retry-state.cjs officialRetryState.json /tmp/officialRetryState.incoming.json"));
-  assert.ok(workflow.includes("if [ \"$PUBLICAR_LNB\" = \"true\" ] && [ -f officialRetryState.json ]; then git add officialRetryState.json; fi"));
+  assert.ok(workflow.includes("data/officialRetryState.json"));
+  assert.ok(workflow.includes("artefactos/lnb/data/officialRetryState.json"));
+  assert.ok(workflow.includes("node scripts/merge-official-retry-state.cjs data/officialRetryState.json /tmp/officialRetryState.incoming.json"));
+  assert.ok(workflow.includes("if [ \"$PUBLICAR_LNB\" = \"true\" ] && [ -f data/officialRetryState.json ]; then git add data/officialRetryState.json; fi"));
+  assert.doesNotMatch(workflow, /artefactos\/lnb\/officialRetryState\.json/);
 });
 
 test("los publicadores LNB incluyen el estado persistente de reintentos", () => {
   const unified = read("../.github/workflows/actualizar-lna-completo.yml");
   const punctual = read("../.github/workflows/publicar-estadisticas-partido.yml");
-  assert.ok(unified.includes("officialRetryState.json"));
+  assert.ok(unified.includes("data/officialRetryState.json"));
   assert.ok(unified.includes("merge-official-retry-state.cjs"));
-  assert.ok(punctual.includes("git add officialRetryState.json"));
+  assert.ok(punctual.includes("git add data/officialRetryState.json"));
 });
 
 test("el workflow puntual obsoleto no se dispara al editarse y deriva al flujo unificado", () => {
