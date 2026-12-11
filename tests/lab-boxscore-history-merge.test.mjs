@@ -16,11 +16,20 @@ function temp() {
     incoming: path.join(root, "artifact", "labBoxscores.json")
   };
 }
-const complete = points => ({
-  status: "finished",
-  players: [{ id: 1, points }],
-  teamComparison: { home: { rebounds: 20 }, away: { rebounds: 18 } }
-});
+const complete = points => {
+  const row = {
+    rebounds: 30, assists: 18, steals: 7, blocks: 4, turnovers: 12, fouls: 20,
+    fieldGoals: { made: 30, attempted: 60, percentage: 50 },
+    twoPointers: { made: 20, attempted: 35, percentage: 57.1 },
+    threePointers: { made: 10, attempted: 25, percentage: 40 },
+    freeThrows: { made: 15, attempted: 20, percentage: 75 }
+  };
+  return {
+    status: "finished",
+    players: [{ id: 1, points }],
+    teamComparison: { home: { ...row }, away: { ...row } }
+  };
+};
 
 test("el merge restaura partidos históricos ausentes del artefacto de sincronización", () => {
   const t = temp();
