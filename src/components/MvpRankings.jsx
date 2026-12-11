@@ -1,35 +1,18 @@
 import { useMemo, useState } from "react";
 import { players } from "../data/players";
 import { teams, teamMatchColors } from "../data/teams";
-import { matchPlayerStats } from "../data/matchStats";
-import { isPlayerAppearance } from "../utils/playerAppearance";
+import { playerStats } from "../data/stats";
 import "./TripleRankings.css";
 
 const positions = ["Todas", "Base", "Escolta", "Alero", "Ala-pívot", "Pívot"];
 
 function calculateMvps() {
-  const totals = new Map();
-  const seen = new Set();
-  for (const [key, record] of Object.entries(matchPlayerStats)) {
-    if (!/^(2026-(09|10|11|12)|2027-(0[1-6]))-/.test(key)) continue;
-    if (record?.source !== "Liga Nacional" || !record.officialUrl?.startsWith("https://www.laliganacional.com.ar/laliga/partido/")) continue;
-    if (seen.has(record.officialUrl)) continue;
-    seen.add(record.officialUrl);
-    const entries = [record.homeTeam, record.awayTeam].flatMap(teamId => Array.isArray(record[teamId]) ? record[teamId] : []);
-    // Una planilla incompleta no puede determinar un MVP con seguridad.
-    if (!entries.length || entries.some(entry => isPlayerAppearance(entry) && (entry.valuation == null || !Number.isFinite(Number(entry.valuation))))) continue;
-    const eligible = entries.filter(entry => entry.id && isPlayerAppearance(entry) && Number.isFinite(Number(entry.valuation)));
-    if (!eligible.length) continue;
-    const highest = Math.max(...eligible.map(entry => Number(entry.valuation)));
-    // En caso de empate de valoración oficial, ambos reciben un MVP.
-    for (const entry of eligible) {
-      if (Number(entry.valuation) === highest) totals.set(entry.id, (totals.get(entry.id) || 0) + 1);
-    }
-  }
-  return players.filter(player => (totals.get(player.id) || 0) > 0).map(player => ({
-    ...player, mvps: totals.get(player.id),
+  const awardsByPlayer = new Map(playerStats.map(stat => [stat.playerId, stat.mvpAwards || 0]));
+  return players.filter(player => (awardsByPlayer.get(player.id) || 0) > 0).map(player => ({
+    ...player,
+    mvps: awardsByPlayer.get(player.id),
     team: teams.find(team => team.id === player.teamId),
-  })).sort((a,b) => b.mvps - a.mvps || a.name.localeCompare(b.name, "es")).slice(0,10);
+  })).sort((a, b) => b.mvps - a.mvps || a.name.localeCompare(b.name, "es")).slice(0, 10);
 }
 const ranking = calculateMvps();
 
