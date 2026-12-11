@@ -1,5 +1,7 @@
 import { useMemo, useState } from "react";
 import { getLabTeamSeasonStats } from "../utils/labTeamStats";
+import { getLabTeamRecordRows } from "../utils/labStandingsCore";
+import { hasValidLabFinalScore } from "../utils/labMatchStatus";
 import fixture from "../../data/lab/labSchedule.json";
 import rosters from "../../data/lab/labRosters.json";
 import boxscoreSummary from "../../data/lab/labBoxscoreSummary.json";
@@ -97,33 +99,24 @@ function LigaArgentinaEstadisticas(){
   const [selectedPlayer,setSelectedPlayer]=useState(null);
   const normalized=search.trim().toLocaleLowerCase("es");
 
-  // Los promedios colectivos usan el mismo agregador que la ficha de equipo y el inicio.
-  // Los PJ y victorias oficiales se calculan aparte para no mezclar forfeit con PJ estadísticos.
-  const teamRows=useMemo(()=>teams.map(team=>{
+  // Récord y PJ oficiales salen del mismo núcleo que Home y Liga LAB.
+  // Las planillas colectivas mantienen sus PJ separados.
+  const seasonMatches=(Array.isArray(fixture?.matches)?fixture.matches:[])
+    .filter(match=>match && String(match.season || fixture.season)===String(fixture.season));
+  const todayArgentina=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Argentina/Buenos_Aires",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+  const teamRows=useMemo(()=>getLabTeamRecordRows({
+    teams,matches:seasonMatches,today:todayArgentina,isLabMatchFinished,hasValidLabFinalScore
+  }).map(({team,overall,home,away,matches,homeMatches,awayMatches})=>{
     const id=Number(team.teamId);
-    const matches=(Array.isArray(fixture?.matches)?fixture.matches:[])
-      .filter(match=>match && String(match.season || fixture.season)===String(fixture.season) &&
-        isLabMatchFinished(match) &&
-        (Number(match.homeTeam?.teamId)===id || Number(match.awayTeam?.teamId)===id));
-    const homeMatches=matches.filter(match=>Number(match.homeTeam.teamId)===id);
-    const awayMatches=matches.filter(match=>Number(match.awayTeam.teamId)===id);
-    let wins=0,losses=0,homeWins=0,awayWins=0;
-    for(const match of matches){
-      const home=Number(match.homeTeam.teamId)===id;
-      const own=number(home?match.homeScore:match.awayScore);
-      const other=number(home?match.awayScore:match.homeScore);
-      if(own>other){wins++;if(home)homeWins++;else awayWins++;}
-      else if(other>own)losses++;
-    }
-    const overall=getLabTeamSeasonStats(id,matches);
-    const home=getLabTeamSeasonStats(id,homeMatches);
-    const away=getLabTeamSeasonStats(id,awayMatches);
+    const overallStats=getLabTeamSeasonStats(id,matches);
+    const homeStats=getLabTeamSeasonStats(id,homeMatches);
+    const awayStats=getLabTeamSeasonStats(id,awayMatches);
     return {
-      team,games:matches.length,homeGames:homeMatches.length,awayGames:awayMatches.length,
-      wins,losses,homeWins,awayWins,
-      values:overall.values,homeValues:home.values,awayValues:away.values,
-      scoringGames:overall.games,homeScoringGames:home.games,awayScoringGames:away.games,
-      collectiveGames:overall.games,homeCollectiveGames:home.games,awayCollectiveGames:away.games
+      team,games:overall.played,homeGames:home.played,awayGames:away.played,
+      wins:overall.wins,losses:overall.losses,homeWins:home.wins,awayWins:away.wins,
+      values:overallStats.values,homeValues:homeStats.values,awayValues:awayStats.values,
+      scoringGames:overallStats.games,homeScoringGames:homeStats.games,awayScoringGames:awayStats.games,
+      collectiveGames:overallStats.games,homeCollectiveGames:homeStats.games,awayCollectiveGames:awayStats.games
     };
   }),[]);
 
