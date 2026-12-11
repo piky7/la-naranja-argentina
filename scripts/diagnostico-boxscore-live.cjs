@@ -62,3 +62,5 @@ async function get(url, headers={}) {
     sampleActions:actions.slice(0,12).map(a=>({className:a.className,text:a.text,playerObjects:a.playerObjects})),
     tableRows:tables.map(t=>t.rows.length),samplePlayers:tables.map(t=>t.rows.slice(0,3))},null,2));
 })().catch(e=>{console.error(e.stack||e);process.exitCode=1;});
+
+// Disparador de ejecución automática del diagnóstico.
