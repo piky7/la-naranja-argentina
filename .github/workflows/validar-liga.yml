@@ -5,6 +5,7 @@ on:
   push:
     branches: [main]
     paths:
+      - "tests/build-pipeline.test.mjs"
       - "sync-official-stats-preview.cjs"
       - "tests/official-team-stats.test.cjs"
       - "src/pages/Liga.jsx"
