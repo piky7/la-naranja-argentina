@@ -26,7 +26,7 @@ test("LAB screens request only the matches needed for each view", () => {
   assert.match(home, /useLabBoxscores\(tab === "comparativa", \[match\?\.id\]\.filter\(Boolean\)\)/);
   assert.match(home, /getLabTeamComparison\(g\.id\)/);
   assert.match(league, /useLabBoxscores\(Boolean\(selectedTeam\),selectedTeamMatchIds\)/);
-  assert.match(teams, /useLabBoxscores\(true,teamMatchIds\)/);
+  assert.match(teams, /getLabTeamSeasonStats\(team\.teamId,games\)/);
   assert.doesNotMatch(home + league + teams, /useLabBoxscores\(\s*\)/);
 });
 
@@ -35,7 +35,7 @@ test("LAB collective team stats use the build-generated official summary in both
   assert.match(teamStats, /labBoxscoreSummary\.json/);
   assert.match(teamStats, /summary\?\.\[String\(matchId\)\]\?\.teamComparison/);
   assert.match(home, /getLabTeamComparison\(g\.id\)/);
-  assert.match(teams, /getLabTeamSeasonStats\\(team\\.teamId,games\\)/);
+  assert.match(teams, /getLabTeamSeasonStats\(team\.teamId,games\)/);
   assert.doesNotMatch(home, /const box=boxscores\?\.\[String\(g\.id\)\]/);
   assert.doesNotMatch(teams, /const box=boxes\?\.\[match\.id\]/);
 });
