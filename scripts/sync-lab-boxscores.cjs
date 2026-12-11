@@ -241,4 +241,4 @@ async function main() {
   console.log("RESUMEN LAB", JSON.stringify({consultados:matches.length,importados:imported,noFinal:notFinal,planillaPendiente:incomplete,errores:errors,totalBase:Object.keys(output).length}));
 }
 if (require.main === module) main().catch(error => { console.error(error); process.exitCode = 1; });
-module.exports = { isOfficialFinal, parseScore, validateCompletedBoxscore, parseOfficialTeamComparison, isCompleteBoxscore, shouldImportBoxscore };
+module.exports = { isOfficialFinal, parseScore, validateCompletedBoxscore, parseOfficialTeamComparison, isCompleteBoxscore, shouldImportBoxscore, fetchOfficialPage };
