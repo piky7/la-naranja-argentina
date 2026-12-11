@@ -326,7 +326,8 @@ test("los eventos automáticos respetan cooldown y solo los backfills manuales f
   const puntual = fs.readFileSync(new URL("../.github/workflows/publicar-estadisticas-partido.yml", import.meta.url), "utf8");
   const manual = fs.readFileSync(new URL("../.github/workflows/prueba-boxscore-lab.yml", import.meta.url), "utf8");
   const republicar = fs.readFileSync(new URL("../.github/workflows/republicar-partidos-pendientes.yml", import.meta.url), "utf8");
-  assert.match(importer, /if \(!FORCE_RETRY && !isRetryDue\(retryState, match\.id, now\)\)/);
+  assert.match(importer, /function selectImportCandidates/);
+  assert.match(importer, /if \(!forceRetry && !isRetryDue\(retryState, match\.id, now\)\)/);
   assert.doesNotMatch(puntual, /--force-retry/);
   assert.match(manual, /--all-finished --refresh-comparison --force-retry/);
   assert.match(republicar, /fue retirado/);
