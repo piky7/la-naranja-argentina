@@ -8,7 +8,6 @@ const TARGET_ARG = process.argv.find(arg => arg.startsWith("--match="));
 const TARGET = TARGET_ARG ? TARGET_ARG.slice("--match=".length) : null;
 const ALL_FINISHED = process.argv.includes("--all-finished");
 const RECENT = process.argv.includes("--recent");
-const REFRESH = process.argv.includes("--refresh-comparison");
 const PAUSE_MS = 900;
 const OUTPUT = path.join(__dirname, "../data/lab/labBoxscores.json");
 const UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/130 Safari/537.36";
@@ -207,8 +206,7 @@ fs.writeFileSync(OUTPUT, JSON.stringify(importedAtStart) + "\n");
       if (Number.isFinite(start) && start > now.getTime()) return false;
     }
     const existing = importedAtStart[match.id];
-    const complete = existing?.status === "finished" && existing.players?.length && existing.teamComparison?.home && existing.teamComparison?.away;
-    return REFRESH || !complete;
+    return shouldImportBoxscore(existing);
   });
   if (!matches.length) { console.log("LAB: no hay partidos pendientes para consultar."); return; }
   const output = importedAtStart;
