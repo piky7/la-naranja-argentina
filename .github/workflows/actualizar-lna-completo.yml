@@ -265,7 +265,7 @@ jobs:
             fi
             if [ "$PUBLICAR_LAB" = "true" ]; then
               mkdir -p data/lab
-              cp artefactos/lab/labSchedule.json data/lab/labSchedule.json
+              cp artefactos/lab/labSchedule.json /tmp/labSchedule.incoming.json
               # El artefacto se creó en paralelo y puede estar basado en un main
               # anterior. Unirlo con el histórico más reciente, nunca reemplazarlo.
               cp artefactos/lab/labBoxscores.json /tmp/labBoxscores.incoming.json
@@ -277,7 +277,7 @@ jobs:
                 cp artefactos/lab/labBoxscoreRetryState.json /tmp/labBoxscoreRetryState.incoming.json
                 node scripts/merge-lab-boxscore-retry-state.cjs data/lab/labBoxscoreRetryState.json /tmp/labBoxscoreRetryState.incoming.json data/lab/labBoxscores.json
               fi
-              # Los planteles se regeneran en npm run build a partir del histórico unido.
+              node scripts/merge-lab-fixture.cjs data/lab/labSchedule.json /tmp/labSchedule.incoming.json data/lab/labBoxscores.json\n              # Los planteles se regeneran en npm run build a partir del histórico unido.
             fi
           }
 
