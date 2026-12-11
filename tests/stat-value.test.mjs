@@ -21,8 +21,12 @@ test("LNB y LAB utilizan el mismo criterio de valores estadísticos", () => {
   const team = fs.readFileSync(new URL("../src/pages/Equipo.jsx", import.meta.url), "utf8");
   const rankings = fs.readFileSync(new URL("../src/components/TeamRankings.jsx", import.meta.url), "utf8");
   const lab = fs.readFileSync(new URL("../src/utils/labTeamStatsCore.js", import.meta.url), "utf8");
-  assert.match(home, /hasCompleteTeamStatsRow\(collective\)/);
-  assert.match(team, /hasCompleteTeamStatsRow\(collective\)/);
+  const lnb = fs.readFileSync(new URL("../src/utils/lnbTeamStats.js", import.meta.url), "utf8");
+  const core = fs.readFileSync(new URL("../src/utils/teamSeasonStatsCore.js", import.meta.url), "utf8");
+  assert.match(home, /getLnbTeamSeasonStats/);
+  assert.match(team, /getLnbTeamSeasonStats/);
+  assert.match(lnb, /aggregateTeamSeasonStats/);
+  assert.match(core, /hasCompleteTeamStatsRow\(row\)/);
   assert.match(rankings, /hasCompleteTeamStatsRow\(collective\)/);
   assert.match(lab, /hasCompleteTeamStatsRow\(row\)/);
 });
