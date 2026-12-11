@@ -1,4 +1,5 @@
 const { isAdministrativeForfeit } = require("./lab-match-classification.cjs");
+const { isCompleteTeamComparison } = require("./build-lab-boxscore-summary.cjs");
 
 function isUsableBox(box) {
   return Boolean(box?.status === "finished" && Array.isArray(box.players) && box.players.length > 0 &&
