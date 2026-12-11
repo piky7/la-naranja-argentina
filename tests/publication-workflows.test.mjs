@@ -125,6 +125,6 @@ test("cada job del workflow unificado emite un único reporte de fallo", () => {
   const jobs = workflow.split(/^  (?:sincronizar-lnb|sincronizar-lab|publicar):/m).slice(1);
   assert.equal(jobs.length, 3);
   for (const job of jobs) {
-    assert.equal((job.match(/run: node scripts\\/report-workflow-failure\\.cjs/g) || []).length, 1);
+    assert.equal(job.split("run: node scripts/report-workflow-failure.cjs").length - 1, 1);
   }
 });
