@@ -3,7 +3,7 @@
   "season": "2026-2027",
   "source": "Liga Nacional oficial",
   "sourceUrl": "https://www.laliganacional.com.ar/laligaargentina/fixture?handler=ProximosPartidos&fechaInicio=2026-09-01&fechaFin=2027-06-30",
-  "importedAt": "2026-12-11T02:14:34.468Z",
+  "importedAt": "2026-12-11T02:23:41.394Z",
   "range": {
     "start": "2026-09-01",
     "end": "2027-06-30"
@@ -5472,12 +5472,13 @@
         "url": "https://www.laliganacional.com.ar/laligaargentina/equipo/2729/112674/jujuy-basquet/inicio",
         "crestUrl": "https://www.laliganacional.com.ar/escudos/2729/112674"
       },
-      "homeScore": 0,
-      "awayScore": 0,
-      "status": "scheduled",
-      "statusSource": "score_presence_only",
+      "homeScore": 73,
+      "awayScore": 87,
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2rlwQr5gIN8go0B0bvJCys0IbewjMklWq217yEdDrJzfflZWERUglaw==/amancay-lr-vs-jujuy-basquet",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-11T02:23:39.589Z"
     },
     {
       "id": "v2gZiLZqBUqCyPHBziA9bInM50GHxRrNG_PdCN2rgoihiaQn9G6j_JmA==",
@@ -16461,6 +16462,6 @@
       "source": "Liga Nacional oficial"
     }
   ],
-  "finished": 6,
-  "pending": 533
+  "finished": 7,
+  "pending": 532
 }
