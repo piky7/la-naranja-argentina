@@ -37,11 +37,13 @@ test("LAB promedia solo partidos con todos los datos colectivos y marcadores vá
   const full = completeRow();
   const partial = { ...full };
   delete partial.assists;
+  const notFinal = match("not-final", 88, 82);
+  notFinal.status = "scheduled";
   const matches = [
     match("full-1", 90, 80),
     match("partial-1", 70, 65),
     match("missing-score", null, 75),
-    match("not-final", 88, 82)
+    notFinal
   ];
   const comparisons = {
     "full-1": { home: full, away: full },
