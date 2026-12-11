@@ -10,19 +10,26 @@ let publishedMatchIndexPromise = null;
 
 async function getPublishedMatchIndex() {
   if (!publishedMatchIndexPromise) {
-    publishedMatchIndexPromise = fetch(`${BASE_URL}lab-boxscores/index.json`, { cache: "no-store" })
-      .then(response => {
-        if (!response.ok) throw new Error("No se pudo consultar el índice de planillas LAB (HTTP " + response.status + ").");
-        return response.json();
-      })
-      .then(index => ({
-        matchIds: Array.isArray(index?.matchIds) ? index.matchIds.map(String) : [],
-        aliases: index?.aliases && typeof index.aliases === "object" ? index.aliases : {}
-      }))
-      .catch(error => {
-        publishedMatchIndexPromise = null;
-        throw error;
-      });
+    publishedMatchIndexPromise = (async () => {
+      let lastError;
+      for (let attempt = 0; attempt < 3; attempt++) {
+        try {
+          const response = await fetch(`${BASE_URL}lab-boxscores/index.json`, { cache: "no-store" });
+          if (!response.ok) throw new Error("No se pudo consultar el índice de planillas LAB (HTTP " + response.status + ").");
+          const index = await response.json();
+          return {
+            matchIds: Array.isArray(index?.matchIds) ? index.matchIds.map(String) : [],
+            aliases: index?.aliases && typeof index.aliases === "object" ? index.aliases : {}
+          };
+        } catch (error) {
+          lastError = error;
+        }
+      }
+      throw lastError;
+    })().catch(error => {
+      publishedMatchIndexPromise = null;
+      throw error;
+    });
   }
   return publishedMatchIndexPromise;
 }
