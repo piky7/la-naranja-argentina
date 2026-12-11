@@ -216,8 +216,8 @@ test("LAB aplica backoff exponencial a planillas pendientes y permite forzar rei
   assert.equal(Date.parse(second.nextRetryAt) - (start.getTime() + 1000), BASE_DELAYS_MS.incomplete * 2);
   for (let i = 0; i < 8; i++) scheduleRetry(state, "match-x", "incomplete", new Date(start.getTime() + 2000 + i));
   assert.ok(Date.parse(state["match-x"].nextRetryAt) - (start.getTime() + 2000 + 7) <= MAX_DELAY_MS);
-  assert.equal(isRetryDue(state, "match-x", new Date(state["match-x"].nextRetryAt).getTime() - 1), false);
-  assert.equal(isRetryDue(state, "match-x", new Date(state["match-x"].nextRetryAt).getTime() + 1), true);
+  assert.equal(isRetryDue(state, "match-x", new Date(new Date(state["match-x"].nextRetryAt).getTime() - 1)), false);
+  assert.equal(isRetryDue(state, "match-x", new Date(new Date(state["match-x"].nextRetryAt).getTime() + 1)), true);
   clearRetry(state, "match-x");
   assert.equal(state["match-x"], undefined);
 
