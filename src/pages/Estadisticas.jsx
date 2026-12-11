@@ -186,17 +186,19 @@ if (!finished) return false;
       if ((stats?.gamesPlayed || 0) < minGames) return [];
       return [{
         player,
-        value: stats?.gamesPlayed > 0 ? stats[statKey] ?? 0 : 0,
+        value: stats?.gamesPlayed > 0 ? stats[statKey] ?? null : null,
       }];
     });
 
     eligible.sort((a, b) => {
-      if (a.value === b.value) {
-        return a.player.name.localeCompare(b.player.name, "es");
-      }
+      const aMissing = a.value == null || !Number.isFinite(Number(a.value));
+      const bMissing = b.value == null || !Number.isFinite(Number(b.value));
+      if (aMissing !== bMissing) return aMissing ? 1 : -1;
+      if (aMissing) return a.player.name.localeCompare(b.player.name, "es");
+      if (Number(a.value) === Number(b.value)) return a.player.name.localeCompare(b.player.name, "es");
       return !sortBy || sortDirection === "desc"
-        ? b.value - a.value
-        : a.value - b.value;
+        ? Number(b.value) - Number(a.value)
+        : Number(a.value) - Number(b.value);
     });
     return eligible.map(({ player }) => player);
   }, [search, selectedTeam, minGames, sortBy, sortDirection]);
