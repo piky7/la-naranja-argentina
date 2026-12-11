@@ -85,7 +85,7 @@ async function main() {
       match.resultType = old.resultType;
       if (old.resultNote) match.resultNote = old.resultNote;
     }
-    const valid = box?.status === "finished" && Array.isArray(box.players) && box.players.length > 0 &&
+    const valid = !isAdministrativeForfeit(match) && box?.status === "finished" && Array.isArray(box.players) && box.players.length > 0 &&
       box.teamComparison?.home && box.teamComparison?.away &&
       Number(box.homeTeamId) === Number(match.homeTeam.teamId) &&
       Number(box.awayTeamId) === Number(match.awayTeam.teamId) &&
