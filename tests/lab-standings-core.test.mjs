@@ -20,8 +20,8 @@ test("Home LAB y Liga LAB pueden compartir la misma clasificación sin duplicar 
   const { standings, finishedMatches } = getLabStandings({ teams, matches, today: "2026-12-31", isLabMatchFinished: isFinished, hasValidLabFinalScore: validFinal });
   assert.equal(finishedMatches.length, 2);
   assert.deepEqual(standings.map(team => [team.teamId, team.played, team.wins, team.losses, team.pointsFor, team.pointsAgainst, team.diff]), [
-    [1, 1, 1, 0, 80, 70, 10],
     [3, 1, 1, 0, 20, 0, 20],
+    [1, 1, 1, 0, 80, 70, 10],
     [2, 2, 0, 2, 70, 100, -30],
   ]);
 });
