@@ -49,6 +49,8 @@ on:
       - ".github/workflows/republicar-partidos-pendientes.yml"
       - ".github/workflows/actualizar-lna-completo.yml"
       - ".github/workflows/publicar-estadisticas-partido.yml"
+      - ".github/workflows/sync-lab-fixture.yml"
+      - ".github/workflows/prueba-boxscore-lab.yml"
   workflow_dispatch:
 
 permissions:
