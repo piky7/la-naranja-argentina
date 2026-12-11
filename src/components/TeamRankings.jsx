@@ -1,10 +1,8 @@
-import { isValidStatValue } from "../utils/statValue";
 import { useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { teams, teamMatchColors } from "../data/teams";
 import { matches } from "../data/matches";
 import { matchResults } from "../data/matchResults";
-import { getLnbTeamSeasonStats } from "../utils/lnbTeamStats";
 import { buildLnbTeamRankingRecords } from "../utils/lnbTeamRankingRecords";
 import "./TeamRankings.css";
 
