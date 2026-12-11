@@ -26,6 +26,6 @@ test("La precarga se limita al primer encuentro del día, en la fecha local", ()
 });
 
 test("La generación de preloads es parte del build, sin agregar peticiones por cada equipo", () => {
-  assert.match(packageJson.scripts.postbuild, /scripts\/preload-home-logos\.mjs/);
+  assert.match(packageJson.scripts["build:ci"], /scripts\/preload-home-logos\.mjs/);
   assert.doesNotMatch(source, /for \(const team of /);
 });
