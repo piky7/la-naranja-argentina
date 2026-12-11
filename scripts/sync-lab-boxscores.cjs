@@ -38,7 +38,8 @@ function parseFirstObject(call) {
 }
 
 function number(value) {
-  const parsed = Number(String(value ?? "").replace(",", "."));
+  if (value == null || String(value).trim() === "") return null;
+  const parsed = Number(String(value).replace(",", "."));
   return Number.isFinite(parsed) ? parsed : null;
 }
 function parseScore(value) {
