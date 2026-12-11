@@ -242,7 +242,7 @@ test("la auditoría falla si falta un boxscore final o si el forfeit contamina p
     { id: 101, gamesPlayed: 1, appearances: 1, games: [{ matchId: "FINAL-1", minutes: "20:00" }] }
   ] } } };
   const input = { fixture: { matches: [match, admin] }, summary, rosters, boxes: { "BOX-1": box }, today: "2026-12-11" };
-  assert.throws(() => validateLabStatistics({ ...input, summary: {} }), /finalizados sin estadísticas/);
+  assert.throws(() => validateLabStatistics({ ...input, summary: {}, rosters: { ...rosters, matchedFixtureMatches: 0 } }), /finalizados sin estadísticas/);
   assert.throws(() => validateLabStatistics({
     ...input,
     rosters: { ...rosters, teams: { 11: { players: [{
