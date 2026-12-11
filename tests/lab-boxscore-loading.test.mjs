@@ -12,10 +12,10 @@ test("LAB boxscores use small bounded batches, fresh requests and isolated retri
   assert.match(loader, /const BOXSCORE_BATCH_SIZE = 4/);
   assert.match(loader, /start \+= BOXSCORE_BATCH_SIZE/);
   assert.match(loader, /fetch\(\x60\$\{BASE_URL\}lab-boxscores\/index\.json\x60, \{ cache: "no-store" \}\)/);
-  assert.match(loader, /fetch\(\x60\$\{BASE_URL\}lab-boxscores\/\$\{filename\}\x60, \{ cache: "no-store" \}\)/);
+  assert.match(loader, /fetch\(\x60\$\{BASE_URL\}lab-boxscores\/\$\{filename\}\$\{versionQuery\}\x60, \{ cache: "no-store" \}\)/);
   assert.match(loader, /for \(let attempt = 0; attempt < 3; attempt\+\+\)/);
   assert.match(loader, /catch \(error\) \{\s*console\.error\("No se pudo cargar la planilla LAB /);
-  assert.match(loader, /if \(!box && sourceId !== requestedId\) box = await loadOne\(requestedId\)/);
+  assert.match(loader, /if \(!box && sourceId !== requestedId\) \{\s*box = await loadOne\(requestedId, index\.shardVersions\[requestedId\] \|\| ""\);/);
 });
 
 test("LAB screens request only the matches needed for each view", () => {
