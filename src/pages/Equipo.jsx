@@ -113,20 +113,8 @@ function getPlayerStats(playerId) {
 }
 
 function getPlayerValuationAverage(player) {
-  const seen = new Set();
-  let total = 0, games = 0;
-  for (const match of matches) {
-    if (match.status !== "finished" || (match.homeTeam !== player.teamId && match.awayTeam !== player.teamId)) continue;
-    const key = `${match.date}-${match.homeTeam}-${match.awayTeam}`;
-    if (seen.has(key)) continue;
-    seen.add(key);
-    const valuation = getOfficialValuation(match, player.teamId, player.id);
-    const record = matchPlayerStats[match.id] || matchPlayerStats[key];
-    const entry = record?.[player.teamId]?.find((item) => item.id === player.id);
-    if (!entry || !isPlayerAppearance(entry) || valuation == null || !Number.isFinite(Number(valuation))) continue;
-    total += Number(valuation); games++;
-  }
-  return games ? (total / games).toFixed(1) : "—";
+  const stats = getPlayerStats(player.id);
+  return stats?.valuation == null ? "—" : Number(stats.valuation).toFixed(1);
 }
 
 function getPlayerLastMatches(player) {
@@ -652,31 +640,13 @@ const finishedMatches = allFinishedMatches.slice(
 
   const getOfficialPlayerLeaders = (teamId, field) => {
     const cacheKey = `${teamId}|${field}`;
-    if (officialPlayerLeadersCache.has(cacheKey)) {
-      return officialPlayerLeadersCache.get(cacheKey);
-    }
-    const totals = new Map();
-    const seen = new Set();
-    for (const match of matches) {
-      if (match.status !== "finished" || !/^2026-(09|10|11|12)-|^2027-(0[1-6])-/.test(match.date || "")) continue;
-      if (match.homeTeam !== teamId && match.awayTeam !== teamId) continue;
-      const key = `${match.date}-${match.homeTeam}-${match.awayTeam}`;
-      if (seen.has(key)) continue;
-      const record = matchPlayerStats[key] || matchPlayerStats[match.id];
-      if (record?.source !== "Liga Nacional" || !record.officialUrl?.startsWith("https://www.laliganacional.com.ar/laliga/partido/")) continue;
-      const roster = record[teamId];
-      if (!Array.isArray(roster)) continue;
-      seen.add(key);
-      roster.forEach(entry => {
-        const value = Number(entry[field]);
-        if (!entry.id || entry[field] == null || !Number.isFinite(value)) return;
-        const old = totals.get(entry.id) || { sum: 0, games: 0 };
-        totals.set(entry.id, { sum: old.sum + value, games: old.games + 1 });
-      });
-    }
-    const leaders = players.filter(player => player.teamId === teamId && totals.has(player.id))
-      .map(player => ({ ...player, team: getTeam(teamId), stats: { [field]: totals.get(player.id).sum / totals.get(player.id).games } }))
-      .sort((a, b) => b.stats[field] - a.stats[field]).slice(0, 2);
+    if (officialPlayerLeadersCache.has(cacheKey)) return officialPlayerLeadersCache.get(cacheKey);
+    const sampleField = field === "valuation" ? "valuationGames" : `${field}Games`;
+    const leaders = players.filter(player => player.teamId === teamId)
+      .map(player => ({ ...player, team: getTeam(teamId), stats: getPlayerStats(player.id) }))
+      .filter(player => player.stats?.[sampleField] > 0 && player.stats[field] != null)
+      .sort((a, b) => Number(b.stats[field]) - Number(a.stats[field]))
+      .slice(0, 2);
     officialPlayerLeadersCache.set(cacheKey, leaders);
     return leaders;
   };
