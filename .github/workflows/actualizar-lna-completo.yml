@@ -106,6 +106,12 @@ jobs:
             data/officialRetryState.json
           if-no-files-found: error
           retention-days: 2
+      - name: Informar fallo con pasos identificados
+        if: failure()
+        env:
+          STEPS_JSON: ${{ toJSON(steps) }}
+        run: node scripts/report-workflow-failure.cjs
+
       - name: Guardar diagnóstico LNB
         if: always() && steps.window.outputs.run == 'true'
         uses: actions/upload-artifact@v4
@@ -188,6 +194,12 @@ jobs:
       - name: Validar integridad histórica completa de LAB
         if: steps.window.outputs.run == 'true'
         run: node scripts/validate-lab-statistics.cjs
+      - name: Informar fallo con pasos identificados
+        if: failure()
+        env:
+          STEPS_JSON: ${{ toJSON(steps) }}
+        run: node scripts/report-workflow-failure.cjs
+
       - name: Guardar datos LAB para publicación coordinada
         if: steps.window.outputs.run == 'true'
         uses: actions/upload-artifact@v4
@@ -301,6 +313,12 @@ jobs:
           done
           echo "::error::No se pudo publicar después de tres intentos."
           exit 1
+      - name: Informar fallo con pasos identificados
+        if: failure()
+        env:
+          STEPS_JSON: ${{ toJSON(steps) }}
+        run: node scripts/report-workflow-failure.cjs
+
       - name: Resumen de publicación
         if: always()
         run: |
