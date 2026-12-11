@@ -5,7 +5,10 @@ import { isLabMatchFinished } from "../src/utils/labMatchStatus.js";
 import { createRequire } from "node:module";
 
 const require = createRequire(import.meta.url);
-const { isOfficialFinal, parseScore, normalizePlayer, validateCompletedBoxscore } = require("../scripts/sync-lab-boxscores.cjs");
+const { isOfficialFinal, parseScore, normalizePlayer, validateCompletedBoxscore, selectImportCandidates } = require("../scripts/sync-lab-boxscores.cjs");
+const { isAdministrativeForfeit } = require("../scripts/lab-match-classification.cjs");
+const { isBoxscoreForMatch } = require("../scripts/lab-roster-validation.cjs");
+const { pollDecision } = require("../scripts/lab-poll-window.cjs");
 const { parseFixtureRows } = require("../scripts/parse-fixture-lab.cjs");
 const { preserveHistoricalResult } = require("../scripts/sync-lab-fixture.cjs");
 
@@ -141,4 +144,36 @@ test("LAB planteles no promedian campos ausentes como cero", () => {
   assert.match(builder, /statSamples/);
   assert.match(builder, /p\.statSamples\[k\] \? \+\(p\.totals\[k\]\/p\.statSamples\[k\]\)\.toFixed\(1\) : null/);
   assert.match(builder, /value != null && Number\.isFinite\(Number\(value\)\)/);
+});
+
+
+test("el forfeit Comunicaciones–San Isidro queda clasificado y excluido de polling, backfill e importación", () => {
+  const fixture = JSON.parse(fs.readFileSync(new URL("../data/lab/labSchedule.json", import.meta.url), "utf8"));
+  const admin = fixture.matches.find(match => match.date === "2026-11-20" &&
+    match.resultType === "administrative_forfeit");
+  assert.ok(admin, "el resultado administrativo debe conservar su clasificación semántica");
+  assert.equal(admin.homeScore, 0);
+  assert.equal(admin.awayScore, 20);
+  assert.equal(isAdministrativeForfeit(admin), true);
+
+  const ordinary = {
+    ...admin, id: "ordinary-final", resultType: undefined,
+    homeScore: 88, awayScore: 80, status: "finished"
+  };
+  const selected = selectImportCandidates([admin, ordinary], {}, {}, new Date("2026-12-11T16:00:00Z"), {
+    allFinished: true, recent: false, target: null, forceRetry: true
+  });
+  assert.deepEqual(selected.map(match => match.id), ["ordinary-final"]);
+
+  const box = {
+    status: "finished", date: admin.date, homeTeamId: admin.homeTeam.teamId,
+    awayTeamId: admin.awayTeam.teamId, homeScore: 0, awayScore: 20,
+    players: [{ id: 1 }], teamComparison: { home: {}, away: {} }
+  };
+  assert.equal(isBoxscoreForMatch(admin, box), false);
+
+  const retryState = Object.fromEntries(fixture.matches.filter(match => !isAdministrativeForfeit(match))
+    .map(match => [match.id, { nextRetryAt: "2999-01-01T00:00:00.000Z" }]));
+  const polling = pollDecision("schedule", "*/10 * * * *", "", new Date("2026-12-11T16:00:00Z"), retryState);
+  assert.equal(polling.run, false, "el único partido vencido no puede ser el administrativo");
 });
