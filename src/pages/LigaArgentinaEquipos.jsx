@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { useLabBoxscores } from "../utils/labData";
+import { getLabTeamComparison } from "../utils/labTeamStats";
 import { Link, useParams } from "react-router-dom";
 import fixture from "../../data/lab/labSchedule.json";
 import rosters from "../../data/lab/labRosters.json";
@@ -20,7 +21,7 @@ const comparisonKeys = [
 ];
 const shootingKeys = [["fieldGoals","Tiros de campo"],["twoPointers","Tiros de 2"],["threePointers","Triples"],["freeThrows","Tiros libres"]];
 
-function TeamStats({ team, games, scores, boxes }) {
+function TeamStats({ team, games }) {
  const totals = {rebounds:0,assists:0,steals:0,blocks:0,turnovers:0,fouls:0};
  const shots = {fieldGoals:{made:0,attempted:0},twoPointers:{made:0,attempted:0},threePointers:{made:0,attempted:0},freeThrows:{made:0,attempted:0}};
  let available=0, scored=0, conceded=0;
@@ -28,7 +29,7 @@ function TeamStats({ team, games, scores, boxes }) {
  // comparativa oficial. Un 20-0 administrativo permanece en resultados/PJ,
  // pero al no tener boxscore no puede sumar puntos ni entrar en el denominador.
  for (const match of games) {
-  const box=boxes?.[match.id], comparison=box?.teamComparison;
+  const comparison=getLabTeamComparison(match.id);
   if(!comparison) continue;
   const side=Number(match.homeTeam.teamId)===Number(team.teamId)?"home":"away";
   const row=comparison[side]; if(!row) continue;
@@ -102,7 +103,7 @@ function TeamDetail({team}) {
    <div className="team-header-content"><div className="team-main-logo"><img src={team.crestUrl} alt={"Escudo de "+clean(team.name)}/></div><div className="team-header-info"><span className="page-label">LIGA ARGENTINA 2026/27</span><h1>{clean(team.name)} <span className="team-record">({wins}-{losses})</span></h1></div></div>
   </div></section>
   <section className="team-content"><div className="page-container">
-   <TeamStats team={team} games={played} scores={played} boxes={boxscores}/>
+   <TeamStats team={team} games={played}/>
    <div className="lab-team-agenda-grid">
     <section className="team-section"><div className="section-heading-team"><div><span>AGENDA</span><h2>PRÓXIMOS <span>PARTIDOS</span></h2></div><strong>{upcoming.length}</strong></div>{upcoming.length?<div className="team-matches">{upcoming.map(m=><TeamMatchRow key={m.id} match={m} teamId={team.teamId}/>)}</div>:<div className="team-empty"><strong>No hay próximos partidos</strong></div>}</section>
     <section className="team-section"><div className="section-heading-team"><div><span>RESULTADOS</span><h2>ÚLTIMOS <span>PARTIDOS</span></h2></div><strong>{played.length}</strong></div>{results.length?<div className="team-matches">{results.map(m=><TeamMatchRow key={m.id} match={m} teamId={team.teamId} finished onClick={()=>setSelectedMatch(m)}/>)}</div>:<div className="team-empty"><strong>Todavía no hay resultados</strong></div>}</section>
