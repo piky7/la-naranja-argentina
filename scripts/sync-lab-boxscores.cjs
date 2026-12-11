@@ -114,7 +114,7 @@ function parseOfficialTeamComparison($) {
     }, home, away
   };
 }
-function validateCompletedBoxscore(match, statusText, homeScore, awayScore, players, teamComparison) {
+function isCompleteBoxscore(box) {\n  return Boolean(box && box.status === "finished" && Array.isArray(box.players) && box.players.length > 0 &&\n    box.teamComparison?.home && box.teamComparison?.away);\n}\nfunction shouldImportBoxscore(existingBox) {\n  // Los boxscores completos publicados son inmutables. REFRESH no puede\n  // reabrirlos: solo se consultan IDs nuevos o registros incompletos.\n  return !isCompleteBoxscore(existingBox);\n}\n\nfunction validateCompletedBoxscore(match, statusText, homeScore, awayScore, players, teamComparison) {
   if (!isOfficialFinal(statusText)) return "El estado oficial todavía no confirma FINAL.";
   if (homeScore == null || awayScore == null || (homeScore === 0 && awayScore === 0) || homeScore === awayScore)
     return "Marcador oficial incompleto o inválido.";
@@ -228,4 +228,4 @@ fs.writeFileSync(OUTPUT, JSON.stringify(importedAtStart) + "\n");
   console.log("RESUMEN LAB", JSON.stringify({consultados:matches.length,importados:imported,noFinal:notFinal,planillaPendiente:incomplete,errores:errors,totalBase:Object.keys(output).length}));
 }
 if (require.main === module) main().catch(error => { console.error(error); process.exitCode = 1; });
-module.exports = { isOfficialFinal, parseScore, validateCompletedBoxscore, parseOfficialTeamComparison };
+module.exports = { isOfficialFinal, parseScore, validateCompletedBoxscore, parseOfficialTeamComparison, isCompleteBoxscore, shouldImportBoxscore };
