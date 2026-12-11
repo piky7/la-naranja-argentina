@@ -9,6 +9,8 @@ const { spawnSync } = require("node:child_process");
 const INPUT = "liga-events.json";
 const OUTPUT = "liga-history.json";
 const TEMP = "liga-match-temp.json";
+const RETRY_STATE = "data/officialRetryState.json";
+const { scheduleRetry, clearRetry } = require("./scripts/official-retry-state.cjs");
 
 const ESPERA_MS = 1500;
 
@@ -44,6 +46,7 @@ async function main() {
   const historial = fs.existsSync(OUTPUT)
     ? leerJSON(OUTPUT)
     : { source: "Liga Nacional", matches: [] };
+  const retryState = fs.existsSync(RETRY_STATE) ? leerJSON(RETRY_STATE) : {};
 
   // Solo se considera procesado un partido si su planilla oficial ya llegó
   // a matchStats.js. El historial por sí solo puede contener una extracción
@@ -125,6 +128,7 @@ async function main() {
 
   for (const partido of partidosAConsultar) {
     if (urlsProcesadas.has(partido.officialUrl)) {
+      clearRetry(retryState, partido.officialUrl);
       console.log(
         `Planilla oficial ya publicada: ${partido.home.name} - ${partido.away.name}`
       );
@@ -172,12 +176,14 @@ async function main() {
           "Error desconocido"
         }`
       );
+      scheduleRetry(retryState, partido.officialUrl, "error", new Date());
       omitidos++;
       continue;
     }
 
     if (!fs.existsSync(TEMP)) {
       console.log("No se generó el archivo temporal.");
+      scheduleRetry(retryState, partido.officialUrl, "error", new Date());
       omitidos++;
       continue;
     }
@@ -188,6 +194,7 @@ async function main() {
       datos = leerJSON(TEMP);
     } catch (error) {
       console.log(`JSON extraído inválido: ${error.message}`);
+      scheduleRetry(retryState, partido.officialUrl, "error", new Date());
       omitidos++;
       continue;
     }
@@ -201,6 +208,7 @@ async function main() {
     ) {
       sinFinalConfirmado++;
       console.log("Partido sin finalización oficial confirmada.");
+      scheduleRetry(retryState, partido.officialUrl, "not_final", new Date());
       omitidos++;
       continue;
     }
@@ -216,12 +224,14 @@ async function main() {
       (homeScore === 0 && awayScore === 0)
     ) {
       console.log("Marcador oficial inválido.");
+      scheduleRetry(retryState, partido.officialUrl, "incomplete", new Date());
       omitidos++;
       continue;
     }
 
     if (!Array.isArray(datos.teams)) {
       console.log("No se encontraron equipos oficiales.");
+      scheduleRetry(retryState, partido.officialUrl, "incomplete", new Date());
       omitidos++;
       continue;
     }
@@ -242,6 +252,7 @@ async function main() {
       local === visitante
     ) {
       console.log("No coinciden los equipos oficiales.");
+      scheduleRetry(retryState, partido.officialUrl, "incomplete", new Date());
       omitidos++;
       continue;
     }
@@ -254,6 +265,7 @@ async function main() {
       console.log(
         "Los puntos de los jugadores no coinciden con el resultado oficial."
       );
+      scheduleRetry(retryState, partido.officialUrl, "incomplete", new Date());
       omitidos++;
       continue;
     }
@@ -286,6 +298,7 @@ async function main() {
     if (existingIndex >= 0) historial.matches[existingIndex] = registro;
     else historial.matches.push(registro);
     urlsProcesadas.add(partido.officialUrl);
+    clearRetry(retryState, partido.officialUrl);
     agregados++;
 
     fs.writeFileSync(
@@ -354,6 +367,11 @@ async function main() {
     await esperar(ESPERA_MS);
   }
   console.log(`Parciales completados: ${parcialesCompletados}; pendientes revisados sin validación: ${parcialesPendientes}; restantes sin parciales: ${historial.matches.filter(p => !Array.isArray(p.quarterScores) || p.quarterScores.length < 4).length}`);
+
+  const retryTemporary = RETRY_STATE + ".tmp";
+  fs.mkdirSync(require("node:path").dirname(RETRY_STATE), { recursive: true });
+  fs.writeFileSync(retryTemporary, JSON.stringify(retryState, null, 2) + "\n", "utf8");
+  fs.renameSync(retryTemporary, RETRY_STATE);
 
   if (fs.existsSync(TEMP)) {
     fs.unlinkSync(TEMP);
