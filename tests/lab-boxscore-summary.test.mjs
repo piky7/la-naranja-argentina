@@ -118,3 +118,33 @@ test("el resumen rechaza comparativas colectivas parciales para no convertir fal
   delete missingShooting.away.threePointers.percentage;
   assert.equal(isCompleteTeamComparison(missingShooting), false);
 });
+
+
+test("el resumen no publica estadísticas cuando una comparativa oficial está incompleta", () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "lna-lab-summary-partial-"));
+  try {
+    const source = path.join(root, "labBoxscores.json");
+    const fixturePath = path.join(root, "labSchedule.json");
+    const output = path.join(root, "labBoxscoreSummary.json");
+    const partial = comparison();
+    delete partial.home.assists;
+    fs.writeFileSync(source, JSON.stringify({
+      "MATCH-PARTIAL": {
+        status: "finished", date: "2026-12-01", homeTeamId: 11, awayTeamId: 22,
+        homeScore: 80, awayScore: 70, players: [{ id: 10, teamId: 11, minutes: "20:00", valuation: 10 }],
+        teamComparison: partial
+      }
+    }));
+    fs.writeFileSync(fixturePath, JSON.stringify({
+      season: "2026-2027",
+      matches: [{
+        id: "MATCH-PARTIAL", season: "2026-2027", date: "2026-12-01", status: "finished",
+        homeTeam: { teamId: 11 }, awayTeam: { teamId: 22 }, homeScore: 80, awayScore: 70
+      }]
+    }));
+    const summary = buildSummary(source, output, fixturePath);
+    assert.deepEqual(summary, {});
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});
