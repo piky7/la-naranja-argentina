@@ -163,7 +163,7 @@ jobs:
             node scripts/sync-lab-boxscores.cjs --all-finished --force-retry
           elif [ -f data/lab/backfill-request.json ]; then
             MATCH_ID=$(node -p "JSON.parse(require('fs').readFileSync('data/lab/backfill-request.json','utf8')).matchId")
-            node scripts/sync-lab-boxscores.cjs --match="$MATCH_ID"
+            node scripts/sync-lab-boxscores.cjs --match="$MATCH_ID" --force-retry
           elif [ "${{ steps.window.outputs.mode }}" = "backfill" ]; then
             if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
               node scripts/sync-lab-boxscores.cjs --all-finished --force-retry
