@@ -31,6 +31,14 @@ function validateLabStatistics({ fixture, summary, rosters, boxes, today }) {
 
   const fixtureById = new Map((fixture.matches || []).map(match => [String(match.id), match]));
   const usedSourceIds = new Set();
+  const expectedPlayerStats = new Map();
+  const playerStatFields = ["points","rebounds","offensiveRebounds","defensiveRebounds","assists","steals","turnovers","blocks","blocksReceived","fouls","foulsReceived","valuation","plusMinus"];
+  const shotFields = ["twoPointers","threePointers","freeThrows"];
+  const parseStat = value => {
+    if (value == null || value === "" || typeof value === "boolean") return null;
+    const parsed = typeof value === "number" ? value : Number(String(value).trim().replace(",", "."));
+    return Number.isFinite(parsed) ? parsed : null;
+  };
   for (const matchId of summaryIds) {
     const match = fixtureById.get(String(matchId));
     const item = summary[matchId];
@@ -66,9 +74,34 @@ function validateLabStatistics({ fixture, summary, rosters, boxes, today }) {
       if (!Number.isInteger(playerId) || playerId <= 0 || seenPlayers.has(playerTeamId + ":" + playerId)) {
         throw new Error("Jugador inválido o duplicado en el boxscore " + matchId + ": " + player.id);
       }
-      seenPlayers.add(playerTeamId + ":" + playerId);
-      if (player.points == null || player.points === "" || !Number.isInteger(Number(player.points)) || Number(player.points) < 0) {
-        throw new Error("Puntos individuales inválidos en el boxscore " + matchId + ": " + player.id);
+      const playerKey = playerTeamId + ":" + playerId;
+      seenPlayers.add(playerKey);
+      const seconds = minutesPlayed(player.minutes);
+      if (seconds > 0) {
+        const expected = expectedPlayerStats.get(playerKey) || {
+          gamesPlayed: 0,
+          totals: Object.fromEntries(playerStatFields.map(field => [field, 0])),
+          samples: Object.fromEntries(playerStatFields.map(field => [field, 0])),
+          shots: Object.fromEntries(shotFields.map(field => [field, { made: 0, attempted: 0, samples: 0 }])
+        };
+        expected.gamesPlayed++;
+        for (const field of playerStatFields) {
+          const value = parseStat(player[field]);
+          if (value == null) continue;
+          expected.totals[field] += value;
+          expected.samples[field]++;
+        }
+        for (const field of shotFields) {
+          const made = parseStat(player[field]?.made);
+          const attempted = parseStat(player[field]?.attempted);
+          if (made == null || attempted == null || made < 0 || attempted < made) continue;
+          expected.shots[field].made += made;
+          expected.shots[field].attempted += attempted;
+          expected.shots[field].samples++;
+        }
+        expectedPlayerStats.set(playerKey, expected);
+      }
+      if (player.points == null || player.points === "" || !Number.isInteger(Number(player.points)) || Number(player.points) < 0) {        throw new Error("Puntos individuales inválidos en el boxscore " + matchId + ": " + player.id);
       }
       points[side] += Number(player.points);
     }
