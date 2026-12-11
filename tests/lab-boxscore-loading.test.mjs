@@ -77,7 +77,7 @@ test("Los partidos administrativos LAB se preservan en el fixture y nunca dispar
   assert.match(poll, /!isAdministrativeForfeit\(match\)/);
   assert.match(importer, /if \(isAdministrativeForfeit\(match\)\) return false/);
   assert.match(validator, /finals\.filter\(isAdministrativeForfeit\)/);
-  assert.match(syncFixture, /old\?\.resultType === "administrative_forfeit"/);
+  assert.match(syncFixture, /preserveAdministrativeClassification\(match, previousMatches\)/);
 });
 
 test("LAB team season aggregates are centralized across home, team detail and rankings", async () => {
