@@ -1,6 +1,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const { parseFixtureRows } = require("./parse-fixture-lab.cjs");
+const { isAdministrativeForfeit } = require("./lab-match-classification.cjs");
 
 function argentinaToday(now = new Date()) {
   return new Intl.DateTimeFormat("en-CA", { timeZone: "America/Argentina/Buenos_Aires", year: "numeric", month: "2-digit", day: "2-digit" }).format(now);
@@ -132,4 +133,4 @@ async function main() {
   }, null, 2));
 }
 if (require.main === module) main().catch(error => { console.error(error); process.exitCode = 1; });
-module.exports = { hasValidScore, sameMatch, preserveHistoricalResult };
+module.exports = { hasValidScore, sameMatch, preserveHistoricalResult, isAdministrativeForfeit };
