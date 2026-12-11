@@ -16,7 +16,15 @@ const labels = {
   lab_generar_datos: "Generar datos derivados LAB",
   lab_validar_historico: "Validar integridad histórica completa de LAB",
   publicador_integrar_compilar_publicar: "Integrar, compilar y publicar",
-  publicar_partido: "Extraer, validar y publicar partido con reintentos"
+  publicar_partido: "Extraer, validar y publicar partido con reintentos",
+  lab_fixture_import: "Importar fixture oficial LAB",
+  lab_fixture_validate: "Validar JSON generado del fixture LAB",
+  lab_fixture_publish: "Guardar actualización del fixture LAB",
+  lab_probe_fixture: "Validar fixture oficial LAB",
+  lab_probe_boxscore: "Inspeccionar boxscore oficial LAB",
+  lab_import_all_boxscores: "Importar boxscores oficiales pendientes",
+  lab_rebuild_validate: "Consolidar estadísticas y validar histórico LAB",
+  lab_merge_publish: "Fusionar y publicar histórico LAB"
 };
 const failed = Object.entries(steps)
   .filter(([, step]) => step && (step.outcome === "failure" || step.conclusion === "failure"))
