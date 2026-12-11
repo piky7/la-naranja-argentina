@@ -59,6 +59,8 @@ on:
       - "tests/match-stats-shared.test.mjs"
       - "src/App.jsx"
       - "src/pages/LigaArgentina.jsx"
+      - "src/utils/labStandingsCore.js"
+      - "tests/lab-standings-core.test.mjs"
       - "src/utils/labData.js"
       - "src/utils/labTeamStats.js"
       - "tests/lab-boxscore-loading.test.mjs"
