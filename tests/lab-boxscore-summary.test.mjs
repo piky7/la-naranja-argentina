@@ -84,7 +84,7 @@ test("el resumen conserva los MVP empatados y excluye jugadores sin minutos", ()
       { id: 11, teamId: 22, minutes: "28:00", valuation: 25 },
       { id: 12, teamId: 11, minutes: "00:00", valuation: 40 }
     ],
-    teamComparison: { home: { rebounds: 31 }, away: { rebounds: 29 } }
+    teamComparison: comparison()
   }};
   const fixture = { season: "2026-2027", matches: [{
     id: "MATCH-1", season: "2026-2027", date: "2026-12-01", status: "finished",
