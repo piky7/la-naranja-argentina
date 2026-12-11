@@ -1,4 +1,5 @@
 import { isPlayerAppearance } from "../utils/playerAppearance";
+import { isValidStatValue } from "../utils/statValue";
 import { useMemo } from "react";
 import { players } from "../data/players";
 import { matchPlayerStats } from "../data/matchStats";
@@ -28,11 +29,16 @@ function getRoster(teamId, matches) {
     seen.add(key);
     for (const stat of record[teamId]) {
       if (!stat.id || !isPlayerAppearance(stat)) continue;
-      const current = totals.get(stat.id) || { games: 0, points: 0, rebounds: 0, assists: 0, seconds: 0, minutesGames: 0 };
+      const current = totals.get(stat.id) || {
+        games: 0, points: 0, pointsGames: 0, rebounds: 0, reboundsGames: 0,
+        assists: 0, assistsGames: 0, seconds: 0, minutesGames: 0
+      };
       current.games += 1;
-      current.points += Number(stat.points) || 0;
-      current.rebounds += Number(stat.rebounds) || 0;
-      current.assists += Number(stat.assists) || 0;
+      for (const field of ["points", "rebounds", "assists"]) {
+        if (!isValidStatValue(stat[field])) continue;
+        current[field] += Number(stat[field]);
+        current[field + "Games"]++;
+      }
       const seconds = secondsPlayed(stat.minutes);
       if (seconds !== null) { current.seconds += seconds; current.minutesGames += 1; }
       totals.set(stat.id, current);
@@ -54,7 +60,9 @@ function getRoster(teamId, matches) {
   return rosterPlayers.map(player => {
     const t = totals.get(player.id);
     return { ...player, averages: t?.games ? {
-      points: t.points / t.games, rebounds: t.rebounds / t.games, assists: t.assists / t.games,
+      points: t.pointsGames ? t.points / t.pointsGames : null,
+      rebounds: t.reboundsGames ? t.rebounds / t.reboundsGames : null,
+      assists: t.assistsGames ? t.assists / t.assistsGames : null,
       minutes: t.minutesGames ? t.seconds / t.minutesGames : null,
     } : null };
   }).filter(player => Number.isFinite(player.averages?.minutes) && player.averages.minutes > 0)
