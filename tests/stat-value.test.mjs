@@ -12,6 +12,8 @@ test("el validador común acepta cero real y rechaza valores ausentes", () => {
   assert.equal(isValidStatValue(""), false);
   assert.equal(isValidStatValue("  "), false);
   assert.equal(isValidStatValue("no disponible"), false);
+  assert.equal(isValidStatValue(false), false);
+  assert.equal(isValidStatValue({}), false);
 });
 
 test("LNB y LAB utilizan el mismo criterio de valores estadísticos", () => {
@@ -38,4 +40,5 @@ test("LNB y LAB aplican la misma regla de comparativa colectiva completa", () =>
   assert.equal(hasCompleteTeamStatsRow({ ...row, rebounds: null }), false);
   assert.equal(hasCompleteTeamStatsRow({ ...row, fieldGoals: { ...row.fieldGoals, attempted: null } }), false);
   assert.equal(hasCompleteTeamStatsRow({ ...row, threePointers: { made: 4, attempted: 3, percentage: 133.3 } }), false);
+  assert.equal(hasCompleteTeamStatsRow({ ...row, threePointers: { made: 3, attempted: 5, percentage: 0 } }), false);
 });
