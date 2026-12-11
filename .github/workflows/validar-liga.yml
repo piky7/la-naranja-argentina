@@ -102,6 +102,7 @@ on:
       - "src/components/ProdeGroups.jsx"
       - "src/components/ProdeHistoricalRanking.jsx"
       - "vite.config.js"
+      - "tests/pwa-cache.test.mjs"
       - "scripts/verify-stats-chunk.cjs"
       - "eslint.config.js"
       - "src/components/LiveMatchInfo.jsx"
