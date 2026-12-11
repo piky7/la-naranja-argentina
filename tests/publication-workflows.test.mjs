@@ -53,3 +53,9 @@ test("el validador inline LAB del workflow unificado usa CommonJS de forma compa
   assert.match(workflow, /import \\{ createRequire \\} from "node:module"/);
   assert.match(workflow, /const require = createRequire\\(import\\.meta\\.url\\)/);
 });
+
+test("el paso de publicación unificada separa la fusión del fixture de sus comentarios", () => {
+  const workflow = read("../.github/workflows/actualizar-lna-completo.yml");
+  assert.match(workflow, /node scripts\\/merge-lab-fixture\\.cjs data\\/lab\\/labSchedule\\.json \\/tmp\\/labSchedule\\.incoming\\.json data\\/lab\\/labBoxscores\\.json\\n\\s+# Los planteles/);
+  assert.doesNotMatch(workflow, /labBoxscores\\.json\\\\n\\s+# Los planteles/);
+});
