@@ -56,8 +56,9 @@ test("el validador inline LAB del workflow unificado usa CommonJS de forma compa
 
 test("el paso de publicación unificada separa la fusión del fixture de sus comentarios", () => {
   const workflow = read("../.github/workflows/actualizar-lna-completo.yml");
-  assert.ok(workflow.includes("node scripts/merge-lab-fixture.cjs data/lab/labSchedule.json /tmp/labSchedule.incoming.json data/lab/labBoxscores.json\n              # Los planteles"));
-  assert.ok(!workflow.includes("data/lab/labBoxscores.json\\n              # Los planteles"));
+  assert.match(workflow, /node scripts\/merge-lab-fixture\.cjs data\/lab\/labSchedule\.json \/tmp\/labSchedule\.incoming\.json data\/lab\/labBoxscores\.json\n/);
+  assert.match(workflow, /npm run prepare:data/);
+  assert.doesNotMatch(workflow, /labBoxscores\.json\\n/);
 });
 
 test("la sincronización unificada publica el backoff LNB fusionándolo contra main", () => {
