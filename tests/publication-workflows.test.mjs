@@ -98,13 +98,23 @@ test("el respaldo automático usa scheduled-full y no fuerza el backoff LNB", ()
 test("los workflows de sincronización y publicación informan fallos con un resumen identificable", () => {
   for (const path of [
     "../.github/workflows/actualizar-lna-completo.yml",
-    "../.github/workflows/publicar-estadisticas-partido.yml"
+    "../.github/workflows/publicar-estadisticas-partido.yml",
+    "../.github/workflows/sync-lab-fixture.yml",
+    "../.github/workflows/prueba-boxscore-lab.yml"
   ]) {
     const workflow = read(path);
     assert.match(workflow, /if: failure\(\)/);
     assert.match(workflow, /STEPS_JSON: \$\{\{ toJSON\(steps\) \}\}/);
     assert.match(workflow, /node scripts\/report-workflow-failure\.cjs/);
     assert.match(workflow, /GITHUB_RUN_URL: \$\{\{ github\.server_url \}\}\/\$\{\{ github\.repository \}\}\/actions\/runs\/\$\{\{ github\.run_id \}\}/);
+  }
+  for (const path of [
+    "../.github/workflows/sync-lab-fixture.yml",
+    "../.github/workflows/prueba-boxscore-lab.yml"
+  ]) {
+    const workflow = read(path);
+    assert.match(workflow, /id: lab_/);
+    assert.match(workflow, /GITHUB_RUN_URL: \\$\\{\\{ github\\.server_url \\}\\}\\/\\$\\{\\{ github\\.repository \\}\\}\\/actions\\/runs\\/\\$\\{\\{ github\\.run_id \\}\\}/);
   }
   const unified = read("../.github/workflows/actualizar-lna-completo.yml");
   assert.equal((unified.match(/id: (?:lnb_|lab_|publicador_)/g) || []).length, 11);
