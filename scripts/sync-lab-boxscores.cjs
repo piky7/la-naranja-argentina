@@ -256,10 +256,10 @@ async function main() {
     if (index < matches.length - 1) await new Promise(resolve => setTimeout(resolve, PAUSE_MS));
   }
   const temporaryOutput = OUTPUT + ".tmp";
-  fs.writeFileSync(temporaryOutput, JSON.stringify(output) + "\\n");
+  fs.writeFileSync(temporaryOutput, JSON.stringify(output) + "\n");
   fs.renameSync(temporaryOutput, OUTPUT);
   const temporaryRetryState = RETRY_STATE_PATH + ".tmp";
-  fs.writeFileSync(temporaryRetryState, JSON.stringify(retryState, null, 2) + "\\n");
+  fs.writeFileSync(temporaryRetryState, JSON.stringify(retryState, null, 2) + "\n");
   fs.renameSync(temporaryRetryState, RETRY_STATE_PATH);
   console.log("RESUMEN LAB", JSON.stringify({
     consultados: matches.length, importados: imported, noFinal: notFinal,
