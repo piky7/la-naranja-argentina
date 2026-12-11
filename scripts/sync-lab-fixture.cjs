@@ -80,6 +80,11 @@ async function main() {
   for (const match of matches) {
     const box = boxes[match.id];
     const old = previousMatches.find(item => item.id === match.id && sameMatch(item, match));
+    // Conservar la clasificación administrativa aunque la fuente regenere el fixture.
+    if (old?.resultType === "administrative_forfeit") {
+      match.resultType = old.resultType;
+      if (old.resultNote) match.resultNote = old.resultNote;
+    }
     const valid = box?.status === "finished" && Array.isArray(box.players) && box.players.length > 0 &&
       box.teamComparison?.home && box.teamComparison?.away &&
       Number(box.homeTeamId) === Number(match.homeTeam.teamId) &&
