@@ -375,7 +375,7 @@ test("el publicador de resultados LAB ignora administrativos y boxscores de otra
     homeTeam: { teamId: 1 }, awayTeam: { teamId: 2 }
   };
   assert.equal(isValidBoxscoreForMatch(admin, box("2026-10-01", 1, 2, 20, 0)), false);
-  assert.equal(isValidBoxscoreForMatch(moved, box("2026-10-01", 1, 2, 80, 75)), false);
+  assert.equal(isValidBoxscoreForMatch(moved, box("2026-10-01", 1, 2, 80, 75)), false);\n  assert.equal(isValidBoxscoreForMatch(valid, { ...box("2026-10-03", 1, 2, 0, 85), homeScore: null }), false);
   const result = publishResults({ matches: [admin, moved, valid] }, {
     admin: box("2026-10-01", 1, 2, 20, 0),
     moved: box("2026-10-01", 1, 2, 80, 75),
