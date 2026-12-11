@@ -329,7 +329,7 @@ test("la fusión de fixture conserva resultados históricos, administrativos y p
     competition: "Liga Argentina", season: "2026-2027",
     teams: [{ teamId: 3, name: "Nuevo equipo" }],
     matches: [
-      { id: "old-1", date: "2026-10-01", status: "scheduled", homeScore: 0, awayScore: 0, homeTeam: { teamId: 1 }, awayTeam: { teamId: 2 } },
+      { id: "old-1", date: "2026-10-01", status: "finished", homeScore: 90, awayScore: 85, homeTeam: { teamId: 1 }, awayTeam: { teamId: 2 } },
       { id: "admin-1", date: "2026-10-02", status: "scheduled", homeScore: 0, awayScore: 0, homeTeam: { teamId: 1 }, awayTeam: { teamId: 2 } },
       { id: "new-1", date: "2026-12-11", status: "scheduled", homeScore: 0, awayScore: 0, homeTeam: { teamId: 2 }, awayTeam: { teamId: 3 } }
     ]
