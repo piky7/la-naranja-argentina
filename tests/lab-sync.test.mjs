@@ -157,6 +157,8 @@ test("LAB conserva null cuando falta una estadística individual y no lo convier
   assert.equal(player.twoPointers.made, 0);
   assert.equal(player.threePointers.attempted, 3);
   assert.equal(player.freeThrows.attempted, 0);
+  const unknownMinutes = normalizePlayer({ IdJugador: 11, IdClub: 1, IdEquipo: 11 }, {});
+  assert.equal(unknownMinutes.minutes, "", "los minutos ausentes no deben etiquetarse como DNP 00:00");
 });
 
 test("LAB rechaza una planilla si faltan puntos individuales en vez de sumarlos como cero", () => {
