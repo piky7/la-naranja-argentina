@@ -5,7 +5,7 @@ import { isLabMatchFinished } from "../src/utils/labMatchStatus.js";
 import { createRequire } from "node:module";
 
 const require = createRequire(import.meta.url);
-const { isOfficialFinal, parseScore, normalizePlayer, validateCompletedBoxscore, selectImportCandidates, parseOfficialTeamComparison } = require("../scripts/sync-lab-boxscores.cjs");
+const { isOfficialFinal, parseScore, normalizePlayer, validateCompletedBoxscore, selectImportCandidates, parseOfficialTeamComparison, fetchOfficialPage } = require("../scripts/sync-lab-boxscores.cjs");
 const { isAdministrativeForfeit } = require("../scripts/lab-match-classification.cjs");
 const { isBoxscoreForMatch } = require("../scripts/lab-roster-validation.cjs");
 const { pollDecision } = require("../scripts/lab-poll-window.cjs");
@@ -200,6 +200,10 @@ test("el forfeit Comunicaciones–San Isidro queda clasificado y excluido de pol
     allFinished: true, recent: false, target: null, forceRetry: true
   });
   assert.deepEqual(selected.map(match => match.id), ["ordinary-final"]);
+  const backfillSelected = selectImportCandidates([admin, ordinary], {}, {}, new Date("2026-12-11T16:00:00Z"), {
+    allFinished: true, recent: false, target: null, forceRetry: true
+  });
+  assert.deepEqual(backfillSelected.map(match => match.id), ["ordinary-final"], "el backfill completo también excluye el forfeit");
 
   const box = {
     status: "finished", date: admin.date, homeTeamId: admin.homeTeam.teamId,
@@ -227,4 +231,66 @@ test("LAB no inventa porcentaje cero cuando la fuente omite el porcentaje", () =
   assert.equal(comparison.home.twoPointers.percentage, 57.1);
   assert.equal(comparison.home.threePointers.percentage, 40);
   assert.equal(comparison.home.freeThrows.percentage, 75);
+});
+
+test("LAB acepta un boxscore de prórroga sin imponer un límite de puntos o minutos reglamentarios", () => {
+  const match = { homeTeam: { teamId: 11 }, awayTeam: { teamId: 22 } };
+  const players = [
+    ...[22, 20, 20, 20, 20].map(points => ({ teamId: 11, points, minutes: "45:00" })),
+    ...[20, 20, 20, 20, 20].map(points => ({ teamId: 22, points, minutes: "45:00" }))
+  ];
+  const row = {
+    rebounds: 0, assists: 0, steals: 0, blocks: 0, turnovers: 0, fouls: 0,
+    fieldGoals: { made: 30, attempted: 60, percentage: 50 },
+    twoPointers: { made: 20, attempted: 35, percentage: 57.1 },
+    threePointers: { made: 10, attempted: 25, percentage: 40 },
+    freeThrows: { made: 15, attempted: 20, percentage: 75 }
+  };
+  assert.equal(validateCompletedBoxscore(match, "Finalizado", 102, 100, players, { home: row, away: { ...row } }), null);
+});
+
+test("LAB no publica como final un partido suspendido aunque tenga marcador parcial", () => {
+  const match = { homeTeam: { teamId: 11 }, awayTeam: { teamId: 22 } };
+  const players = [
+    ...Array.from({ length: 5 }, () => ({ teamId: 11, points: 2, minutes: "10:00" })),
+    ...Array.from({ length: 5 }, () => ({ teamId: 22, points: 3, minutes: "10:00" }))
+  ];
+  const row = {
+    rebounds: 0, assists: 0, steals: 0, blocks: 0, turnovers: 0, fouls: 0,
+    fieldGoals: { made: 30, attempted: 60, percentage: 50 },
+    twoPointers: { made: 20, attempted: 35, percentage: 57.1 },
+    threePointers: { made: 10, attempted: 25, percentage: 40 },
+    freeThrows: { made: 15, attempted: 20, percentage: 75 }
+  };
+  assert.match(validateCompletedBoxscore(match, "Suspendido", 10, 15, players, { home: row, away: { ...row } }), /FINAL/);
+});
+
+test("LAB no importa una planilla final si falta una de las dos tablas oficiales", async () => {
+  const originalFetch = global.fetch;
+  const match = { officialUrl: "https://official.invalid/match", homeTeam: { teamId: 11 }, awayTeam: { teamId: 22 } };
+  try {
+    global.fetch = async () => ({
+      ok: true, status: 200,
+      text: async () => '<div id="status-partido">Finalizado</div><div id="score-local">80</div><div id="score-visitante">70</div><table class="tabla-estadisticas"></table>'
+    });
+    const result = await fetchOfficialPage(match);
+    assert.equal(result.final, true);
+    assert.match(result.reason, /dos tablas de jugadores/);
+    assert.equal(result.players, undefined);
+  } finally {
+    global.fetch = originalFetch;
+  }
+});
+
+test("LAB acepta una corrección oficial nueva y no conserva encima el marcador histórico anterior", () => {
+  const old = {
+    id: "corrected-match", date: "2026-10-15", status: "finished", homeScore: 80, awayScore: 79,
+    homeTeam: { teamId: 112559 }, awayTeam: { teamId: 114766 }
+  };
+  const corrected = {
+    ...old, homeScore: 81, awayScore: 79, statusSource: "official-correction"
+  };
+  assert.equal(preserveHistoricalResult(corrected, [old], "2026-12-11"), false);
+  assert.equal(corrected.homeScore, 81);
+  assert.equal(corrected.awayScore, 79);
 });
