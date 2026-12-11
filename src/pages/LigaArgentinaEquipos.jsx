@@ -6,12 +6,15 @@ import fixture from "../../data/lab/labSchedule.json";
 import rosters from "../../data/lab/labRosters.json";
 
 import { LabHomeBoxscore, LabPlayerModal, labMatchColor, labCrest } from "./HomeLigaArgentina";
-import { isLabMatchFinished } from "../utils/labMatchStatus";
+import { isLabMatchFinished, hasValidLabFinalScore } from "../utils/labMatchStatus";
+import { getLabTeamRecordRows } from "../utils/labStandingsCore";
 import "./LigaArgentina.css";
 import "./Equipo.css";
 
 const clean = (name = "") => name.replace(/\s*\((MDP|SF|CC|LR|T|VT|J)\)/g, "").trim();
 const today = () => new Intl.DateTimeFormat("en-CA", { timeZone:"America/Argentina/Buenos_Aires", year:"numeric", month:"2-digit", day:"2-digit" }).format(new Date());
+const LAB_TEAM_RECORDS = getLabTeamRecordRows({ teams: fixture.teams, matches: fixture.matches, today: today(), isLabMatchFinished, hasValidLabFinalScore });
+const LAB_TEAM_RECORDS_BY_ID = new Map(LAB_TEAM_RECORDS.map(row => [String(row.team.teamId), row.overall]));
 const fmtDate = date => new Intl.DateTimeFormat("es-AR",{day:"2-digit",month:"short"}).format(new Date(date+"T12:00:00")).replace(".","").toUpperCase();
 const fmtWeekday = date => new Intl.DateTimeFormat("es-AR",{weekday:"short"}).format(new Date(date+"T12:00:00")).replace(".","").toUpperCase();
 const fmt = value => value == null || value === "" ? "—" : Number.isFinite(Number(value)) ? Number(value).toFixed(1) : "—";
@@ -60,8 +63,8 @@ function TeamDetail({team}) {
  const boxscores=useLabBoxscores(true,teamMatchIds) || {};
  const upcoming=teamMatches.filter(m=>!isLabMatchFinished(m)&&m.date>=today()).sort((a,b)=>a.date.localeCompare(b.date)||(a.time||"").localeCompare(b.time||"")).slice(0,4);
  const results=[...played].sort((a,b)=>b.date.localeCompare(a.date)||(b.time||"").localeCompare(a.time||"")).slice(0,9);
- let wins=0,losses=0;
- for(const m of played){const home=Number(m.homeTeam.teamId)===Number(team.teamId);const own=Number(home?m.homeScore:m.awayScore),other=Number(home?m.awayScore:m.homeScore);if(own>other)wins++;else if(own<other)losses++;}
+ const teamRecord=LAB_TEAM_RECORDS_BY_ID.get(String(team.teamId)) || {wins:0,losses:0};
+ const {wins,losses}=teamRecord;
  const players=[...(roster.players||[])].sort((a,b)=>(b.gamesPlayed||0)-(a.gamesPlayed||0)||(b.totals?.points||0)-(a.totals?.points||0));
  const openPlayer=player=>{
   const appearances=teamMatches
@@ -102,12 +105,7 @@ function TeamDetail({team}) {
 export default function LigaArgentinaEquipos() {
  const {teamId}=useParams();
  const [search,setSearch]=useState("");
- const stats=useMemo(()=>fixture.teams.map(team=>{
-  const played=fixture.matches.filter(m=>isLabMatchFinished(m)&&(Number(m.homeTeam.teamId)===Number(team.teamId)||Number(m.awayTeam.teamId)===Number(team.teamId)));
-  let wins=0,losses=0;
-  for(const m of played){const home=Number(m.homeTeam.teamId)===Number(team.teamId),own=Number(home?m.homeScore:m.awayScore),other=Number(home?m.awayScore:m.homeScore);if(own>other)wins++;else if(own<other)losses++;}
-  return {...team,wins,losses,played:wins+losses};
- }),[]);
+ const stats=useMemo(()=>LAB_TEAM_RECORDS.map(({team,overall})=>({...team,wins:overall.wins,losses:overall.losses,played:overall.played})),[]);
  if(teamId){const team=fixture.teams.find(t=>String(t.teamId)===String(teamId)||t.slug===teamId);return team?<TeamDetail team={team}/>:<main className="team-page"><div className="page-container"><Link to="/equipos" className="back-link">← Volver a equipos</Link><h1>Equipo no encontrado</h1></div></main>;}
  const filtered=stats.filter(t=>clean(t.name).toLowerCase().includes(search.trim().toLowerCase())).sort((a,b)=>clean(a.name).localeCompare(clean(b.name),"es"));
  return <main className="lab-page lab-team-directory">
