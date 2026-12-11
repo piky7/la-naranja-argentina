@@ -504,3 +504,15 @@ test("un boxscore con objetos colectivos vacíos sigue incompleto y puede recupe
     fs.rmSync(dir, { recursive: true, force: true });
   }
 });
+
+ 
+test("el importador LAB excluye administrativos en selección de partidos", () => {
+  const importer = fs.readFileSync(new URL("../scripts/sync-lab-boxscores.cjs", import.meta.url), "utf8");
+  assert.match(importer, /if \(isAdministrativeForfeit\(match\)\) return false/);
+  const classifier = fs.readFileSync(new URL("../scripts/lab-match-classification.cjs", import.meta.url), "utf8");
+  assert.match(classifier, /match\?\.resultType === "administrative_forfeit"/);
+  const fixture = JSON.parse(fs.readFileSync(new URL("../data/lab/labSchedule.json", import.meta.url), "utf8"));
+  const admin = fixture.matches.filter(match => match.resultType === "administrative_forfeit");
+  assert.ok(admin.length > 0);
+  assert.ok(admin.every(match => match.homeScore != null && match.awayScore != null));
+});
