@@ -58,7 +58,9 @@ test("LAB history merge preserves complete boxes and the richer incomplete recor
     }));
 
     const result = mergeHistory(existingPath, incomingPath);
-    const merged = JSON.parse(fs.readFileSync(existingPath, "utf8"));
+    const rawMerged = fs.readFileSync(existingPath, "utf8");
+    assert.equal(rawMerged.split("\n").length, 2, "el histórico grande debe guardarse como JSON compacto de una sola línea");
+    const merged = JSON.parse(rawMerged);
     assert.deepEqual(merged.immutable, complete);
     assert.deepEqual(merged.incomplete, richerIncomplete);
     assert.deepEqual(merged.legacy, { status: "pending", note: "preservar" });
