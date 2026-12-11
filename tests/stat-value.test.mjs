@@ -19,8 +19,8 @@ test("LNB y LAB utilizan el mismo criterio de valores estadísticos", () => {
   const team = fs.readFileSync(new URL("../src/pages/Equipo.jsx", import.meta.url), "utf8");
   const rankings = fs.readFileSync(new URL("../src/components/TeamRankings.jsx", import.meta.url), "utf8");
   const lab = fs.readFileSync(new URL("../src/utils/labTeamStatsCore.js", import.meta.url), "utf8");
-  assert.match(home, /isValidStatValue\(collective\[key\]\)/);
-  assert.match(team, /isValidStatValue\(collective\[key\]\)/);
+  assert.match(home, /hasCompleteTeamStatsRow\\(collective\\)/);
+  assert.match(team, /hasCompleteTeamStatsRow\\(collective\\)/);
   assert.match(rankings, /hasCompleteTeamStatsRow\(collective\)/);
   assert.match(lab, /hasCompleteTeamStatsRow\(row\)/);
 });
