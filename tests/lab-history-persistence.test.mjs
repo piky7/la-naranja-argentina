@@ -59,3 +59,8 @@ test("LAB history merge preserves complete boxes and the richer incomplete recor
     fs.rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test("El resumen estadístico LAB excluye partidos administrativos", async () => {
+  const summaryBuilder = fs.readFileSync(new URL("../scripts/build-lab-boxscore-summary.cjs", import.meta.url), "utf8");
+  assert.match(summaryBuilder, /isAdministrativeForfeit\(match\)/);
+});
