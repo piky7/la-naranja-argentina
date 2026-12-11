@@ -255,3 +255,37 @@ test("el backfill programado respeta cooldown y el backfill manual puede forzarl
   assert.match(unified, /else[\s\S]*node scripts\/sync-lab-boxscores\.cjs --all-finished\n/);
   assert.match(manual, /--all-finished --refresh-comparison --force-retry/);
 });
+
+
+test("el merge del estado de reintentos conserva intentos nuevos y limpia partidos completos", async () => {
+  const { mergeRetryState } = await import("../scripts/merge-lab-boxscore-retry-state.cjs");
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "lab-retry-merge-"));
+  try {
+    const existingPath = path.join(dir, "current.json");
+    const incomingPath = path.join(dir, "incoming.json");
+    const boxesPath = path.join(dir, "boxes.json");
+    fs.writeFileSync(existingPath, JSON.stringify({
+      older: { attempts: 3, lastAttemptAt: "2026-12-11T12:00:00.000Z", nextRetryAt: "2026-12-11T14:00:00.000Z", lastOutcome: "incomplete" },
+      newer: { attempts: 4, lastAttemptAt: "2026-12-11T15:00:00.000Z", nextRetryAt: "2026-12-11T17:00:00.000Z", lastOutcome: "error" },
+      completed: { attempts: 1, lastAttemptAt: "2026-12-11T11:00:00.000Z", nextRetryAt: "2026-12-11T12:00:00.000Z", lastOutcome: "incomplete" }
+    }));
+    fs.writeFileSync(incomingPath, JSON.stringify({
+      older: { attempts: 2, lastAttemptAt: "2026-12-11T10:00:00.000Z", nextRetryAt: "2026-12-11T12:00:00.000Z", lastOutcome: "incomplete" },
+      newer: { attempts: 1, lastAttemptAt: "2026-12-11T13:00:00.000Z", nextRetryAt: "2026-12-11T14:00:00.000Z", lastOutcome: "error" },
+      added: { attempts: 1, lastAttemptAt: "2026-12-11T13:00:00.000Z", nextRetryAt: "2026-12-11T14:00:00.000Z", lastOutcome: "not_final" }
+    }));
+    fs.writeFileSync(boxesPath, JSON.stringify({
+      completed: { status: "finished", players: [{ id: 1 }], teamComparison: { home: {}, away: {} } }
+    }));
+    const result = mergeRetryState(existingPath, incomingPath, boxesPath);
+    const merged = JSON.parse(fs.readFileSync(existingPath, "utf8"));
+    assert.equal(merged.older.attempts, 3);
+    assert.equal(merged.newer.attempts, 4);
+    assert.equal(merged.added.attempts, 1);
+    assert.equal(merged.completed, undefined);
+    assert.equal(result.preservedNewer, 2);
+    assert.equal(result.clearedComplete, 1);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
