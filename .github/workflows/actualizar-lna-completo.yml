@@ -125,7 +125,7 @@ jobs:
       run: ${{ steps.window.outputs.run }}
       mode: ${{ steps.window.outputs.mode }}
     env:
-      LAB_REQUESTED_MODE: ${{ github.event_name == 'push' && 'backfill' || (inputs.mode == 'scheduled-full' && 'full' || inputs.mode) }}
+      LAB_REQUESTED_MODE: ${{ github.event_name == 'push' && 'full' || (inputs.mode == 'scheduled-full' && 'full' || inputs.mode) }}
     steps:
       - name: Descargar repositorio
         uses: actions/checkout@v4
