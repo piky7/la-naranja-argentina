@@ -18,6 +18,7 @@ on:
       - "package.json"
       - "package-lock.json"
       - ".github/workflows/validar-motor-lab.yml"
+      - ".github/workflows/actualizar-lna-completo.yml"
   workflow_dispatch:
 
 permissions:
