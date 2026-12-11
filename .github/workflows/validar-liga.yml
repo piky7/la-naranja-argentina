@@ -47,6 +47,8 @@ on:
       - "src/App.jsx"
       - "src/pages/LigaArgentina.jsx"
       - "src/utils/labData.js"
+      - "src/utils/labTeamStats.js"
+      - "tests/lab-boxscore-loading.test.mjs"
       - "scripts/split-lab-boxscores.cjs"
       - "scripts/build-lab-boxscore-summary.cjs"
       - "src/pages/LigaArgentinaEstadisticas.jsx"
