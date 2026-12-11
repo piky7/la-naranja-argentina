@@ -36,3 +36,20 @@ test("la publicación puntual reintenta desde main y valida ambas competencias",
   assert.match(workflow, /public\/published-matches\.json/);
   assert.match(workflow, /Los datos ya estaban publicados; ejecución idempotente/);
 });
+
+test("la sincronización manual del fixture LAB se serializa con las publicaciones de main", () => {
+  const fixture = read("../.github/workflows/sync-lab-fixture.yml");
+  const unified = read("../.github/workflows/actualizar-lna-completo.yml");
+  const punctual = read("../.github/workflows/publicar-estadisticas-partido.yml");
+  const group = "group: lna-publicacion-datos-main";
+  assert.ok(fixture.includes(group));
+  assert.ok(unified.includes(group));
+  assert.ok(punctual.includes(group));
+  assert.match(fixture, /cancel-in-progress:\\s*false/);
+});
+
+test("el validador inline LAB del workflow unificado usa CommonJS de forma compatible con ESM", () => {
+  const workflow = read("../.github/workflows/actualizar-lna-completo.yml");
+  assert.match(workflow, /import \\{ createRequire \\} from "node:module"/);
+  assert.match(workflow, /const require = createRequire\\(import\\.meta\\.url\\)/);
+});
