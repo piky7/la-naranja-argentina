@@ -48,12 +48,11 @@ test("la sincronización manual del fixture LAB se serializa con las publicacion
   assert.ok(fixture.includes("cancel-in-progress: false"));
 });
 
-test("el validador inline LAB del workflow unificado usa CommonJS de forma compatible con ESM", () => {
+test("el workflow unificado ejecuta el validador histórico estricto antes de publicar LAB", () => {
   const workflow = read("../.github/workflows/actualizar-lna-completo.yml");
-  assert.ok(workflow.includes('import { createRequire } from "node:module"'));
-  assert.ok(workflow.includes("const require = createRequire(import.meta.url)"));
+  assert.ok(workflow.includes("Validar integridad histórica completa de LAB"));
+  assert.ok(workflow.includes("node scripts/validate-lab-statistics.cjs"));
 });
-
 test("el paso de publicación unificada separa la fusión del fixture de sus comentarios", () => {
   const workflow = read("../.github/workflows/actualizar-lna-completo.yml");
   assert.match(workflow, /node scripts\/merge-lab-fixture\.cjs data\/lab\/labSchedule\.json \/tmp\/labSchedule\.incoming\.json data\/lab\/labBoxscores\.json\n/);
