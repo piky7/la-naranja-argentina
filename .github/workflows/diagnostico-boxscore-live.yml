@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - ".github/workflows/diagnostico-boxscore-live.yml"
+      - "scripts/diagnostico-boxscore-live.cjs"
   workflow_dispatch:
 
 permissions:
