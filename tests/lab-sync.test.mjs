@@ -176,7 +176,7 @@ test("LAB planteles no promedian campos ausentes como cero", () => {
   const builder = fs.readFileSync(new URL("../scripts/build-lab-rosters.cjs", import.meta.url), "utf8");
   assert.match(builder, /statSamples/);
   assert.match(builder, /p\.statSamples\[k\] \? \+\(p\.totals\[k\]\/p\.statSamples\[k\]\)\.toFixed\(1\) : null/);
-  assert.match(builder, /value != null && Number\.isFinite\(Number\(value\)\)/);
+  assert.match(builder, /parseOfficialStatValue\(value\)/);
 });
 
 
