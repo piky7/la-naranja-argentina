@@ -94,3 +94,15 @@ test("el respaldo automático usa scheduled-full y no fuerza el backoff LNB", ()
   assert.ok(workflow.includes("- scheduled-full"));
   assert.ok(workflow.includes("inputs.mode == 'scheduled-full' && 'full'"));
 });
+
+test("los workflows de sincronización y publicación informan fallos con un resumen identificable", () => {
+  for (const path of [
+    "../.github/workflows/actualizar-lna-completo.yml",
+    "../.github/workflows/publicar-estadisticas-partido.yml"
+  ]) {
+    const workflow = read(path);
+    assert.match(workflow, /if: failure\(\)/);
+    assert.match(workflow, /STEPS_JSON: \$\{\{ toJSON\(steps\) \}\}/);
+    assert.match(workflow, /node scripts\/report-workflow-failure\.cjs/);
+  }
+});
