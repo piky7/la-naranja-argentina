@@ -289,3 +289,11 @@ test("el merge del estado de reintentos conserva intentos nuevos y limpia partid
     fs.rmSync(dir, { recursive: true, force: true });
   }
 });
+
+
+test("la sincronización paralela LAB fusiona el backoff con main y no reemplaza estado más nuevo", () => {
+  const workflow = fs.readFileSync(new URL("../.github/workflows/actualizar-lna-completo.yml", import.meta.url), "utf8");
+  assert.match(workflow, /data\/lab\/labBoxscoreRetryState\.json/);
+  assert.match(workflow, /merge-lab-boxscore-retry-state\.cjs/);
+  assert.match(workflow, /git fetch origin main[\s\S]*git reset --hard origin\/main/);
+});
