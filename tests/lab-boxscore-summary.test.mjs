@@ -169,7 +169,7 @@ test("la auditoría vincula marcador, jugadores y comparativa al mismo boxscore 
   };
   const fixture = { matches: [match] };
   const summary = { "FIXTURE-1": { sourceBoxscoreId: "SOURCE-1", teamComparison: comparison(), mvpPlayerIds: [101] } };
-  const rosters = { matchedFixtureMatches: 1, teams: { 11: { players: [{ id: 101 }] } } };
+  const rosters = { matchedFixtureMatches: 1, teams: { 11: { players: [{ id: 101, gamesPlayed: 1, appearances: 1, games: [{ matchId: "FIXTURE-1" }] }] } } };
   const boxes = { "SOURCE-1": box };
   const input = { fixture, summary, rosters, boxes, today: "2026-12-11" };
   assert.equal(validateLabStatistics(input).partidosConEstadísticas, 1);
