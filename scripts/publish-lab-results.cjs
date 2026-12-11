@@ -1,4 +1,5 @@
 const fs = require("node:fs");
+const { isAdministrativeForfeit } = require("./lab-match-classification.cjs");
 const fixturePath = "data/lab/labSchedule.json";
 const boxesPath = "data/lab/labBoxscores.json";
 const fixture = JSON.parse(fs.readFileSync(fixturePath, "utf8"));
