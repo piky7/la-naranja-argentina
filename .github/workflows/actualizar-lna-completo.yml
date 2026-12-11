@@ -269,6 +269,13 @@ jobs:
               # anterior. Unirlo con el histórico más reciente, nunca reemplazarlo.
               cp artefactos/lab/labBoxscores.json /tmp/labBoxscores.incoming.json
               node scripts/merge-lab-boxscore-history.cjs data/lab/labBoxscores.json /tmp/labBoxscores.incoming.json
+              # Fusionar también el backoff calculado en paralelo, preservando
+              # intentos más recientes del main y quitando partidos ya completos.
+              if [ -f artefactos/lab/labBoxscoreRetryState.json ]; then
+                if [ ! -f data/lab/labBoxscoreRetryState.json ]; then printf '{}\\n' > data/lab/labBoxscoreRetryState.json; fi
+                cp artefactos/lab/labBoxscoreRetryState.json /tmp/labBoxscoreRetryState.incoming.json
+                node scripts/merge-lab-boxscore-retry-state.cjs data/lab/labBoxscoreRetryState.json /tmp/labBoxscoreRetryState.incoming.json data/lab/labBoxscores.json
+              fi
               # Los planteles se regeneran en npm run build a partir del histórico unido.
             fi
           }
