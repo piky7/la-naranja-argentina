@@ -61,6 +61,30 @@ function mergeHistory(existingPath, incomingPath, options = {}) {
     : [];
   if (!Array.isArray(correctionAudit)) throw new Error("El registro de correcciones LAB no es válido.");
 
+  // Una corrección autorizada solo puede reemplazar una versión histórica
+  // completa existente. Validar todo antes de tocar cualquiera de los archivos
+  // evita que un ID inexistente/incompleto termine agregado sin auditoría.
+  if (correctionIds.size > 0) {
+    if (!correctionReason || !correctionAuthority || !correctionReference) {
+      throw new Error("Una corrección oficial requiere motivo, autoridad y referencia.");
+    }
+    for (const matchId of correctionIds) {
+      if (!Object.prototype.hasOwnProperty.call(existing, matchId)) {
+        throw new Error("No existe una versión histórica previa para corregir: " + matchId);
+      }
+      if (!Object.prototype.hasOwnProperty.call(incoming, matchId)) {
+        throw new Error("Falta la planilla de reemplazo para la corrección: " + matchId);
+      }
+      if (!isComplete(existing[matchId])) {
+        throw new Error("La versión histórica previa no es completa; no corresponde una corrección versionada: " + matchId);
+      }
+      if (!isComplete(incoming[matchId])) {
+        throw new Error("La planilla de reemplazo no es completa: " + matchId);
+      }
+    }
+  }
+  const preparedAuditIndexes = [];
+
   for (const [matchId, oldBox] of Object.entries(existing)) {
     if (!Object.prototype.hasOwnProperty.call(incoming, matchId)) {
       merged[matchId] = oldBox;
@@ -85,6 +109,7 @@ function mergeHistory(existingPath, incomingPath, options = {}) {
           previous: oldBox,
           replacement: newBox
         });
+        preparedAuditIndexes.push(correctionAudit.length - 1);
         corrected++;
       } else {
         merged[matchId] = oldBox;
@@ -118,9 +143,11 @@ function mergeHistory(existingPath, incomingPath, options = {}) {
   if (corrected > 0) writeAtomic(correctionAuditPath, correctionAudit);
   writeAtomic(existingPath, merged);
   if (corrected > 0) {
-    const latest = correctionAudit[correctionAudit.length - 1];
-    latest.status = "applied";
-    latest.appliedAt = new Date().toISOString();
+    const appliedAt = new Date().toISOString();
+    for (const index of preparedAuditIndexes) {
+      correctionAudit[index].status = "applied";
+      correctionAudit[index].appliedAt = appliedAt;
+    }
     writeAtomic(correctionAuditPath, correctionAudit);
   }
 
