@@ -73,10 +73,11 @@ export default defineConfig({
             },
           },
           {
-            urlPattern: /\/assets\/labBoxscores-[^/]+\.js$/,
-            handler: "CacheFirst",
+            urlPattern: /\/lab-boxscores\/[^/]+\.json$/,
+            handler: "NetworkFirst",
             options: {
-              cacheName: "lna-lab-boxscores-v1",
+              cacheName: "lna-lab-boxscores-json-v2",
+              networkTimeoutSeconds: 3,
               cacheableResponse: { statuses: [0, 200] },
               expiration: { maxEntries: 2, maxAgeSeconds: 30 * 24 * 60 * 60 },
             },
