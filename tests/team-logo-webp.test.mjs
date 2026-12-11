@@ -14,7 +14,7 @@ test("Los 18 escudos de LNA se importan como WebP manteniendo sus identificadore
 });
 
 test("Las versiones nuevas se generan antes del build y el modo desarrollo", () => {
-  assert.match(pkg.scripts["prepare:data"], /node scripts\/optimize-team-logos\.mjs/);
+  assert.match(pkg.scripts["prepare:assets"], /node scripts\/optimize-team-logos\.mjs/);
   assert.match(pkg.scripts.predev, /npm run prepare:data/);
   assert.match(script, /quality: 88/);
   assert.match(script, /alphaQuality: 95/);
