@@ -23,14 +23,17 @@ function mergeHistory(existingPath, incomingPath) {
 
   // El histórico publicado es la fuente de verdad. Los IDs existentes son
   // inmutables: ni siquiera una planilla entrante completa puede reemplazarlos.
-  const merged = { ...existing, ...incoming };\n  // Reaplicar por encima los boxscores completos para que solo los incompletos\n  // puedan ser completados por una nueva importación.
+  const merged = { ...existing, ...incoming };
   let restored = 0;
   let protectedImmutable = 0;
   let added = 0;
 
   for (const [matchId, oldBox] of Object.entries(existing)) {
     if (!Object.prototype.hasOwnProperty.call(incoming, matchId)) restored++;
-    else if (isComplete(oldBox)) protectedImmutable++;
+    else if (isComplete(oldBox)) {
+      merged[matchId] = oldBox;
+      protectedImmutable++;
+    }
   }
   for (const matchId of Object.keys(incoming)) {
     if (!Object.prototype.hasOwnProperty.call(existing, matchId)) added++;
