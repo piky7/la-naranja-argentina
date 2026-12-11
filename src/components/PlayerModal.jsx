@@ -67,17 +67,16 @@ export default function PlayerModal({
 
   const average = (value) => value == null ? "—" : Number(value).toFixed(1);
   const saved = playerStats.find((entry) => entry.playerId === player.id);
-  const seen = new Set();
+  const seenOfficialUrls = new Set();
   const games = matches.filter((match) => {
-    if (match.status !== "finished" && (match.homeScore == null || match.awayScore == null)) return false;
     if (!/^2026-(09|10|11|12)-|^2027-(0[1-6])-/.test(match.date || "")) return false;
     if (match.homeTeam !== player.teamId && match.awayTeam !== player.teamId) return false;
     const key = `${match.date}-${match.homeTeam}-${match.awayTeam}`;
-    if (seen.has(key)) return false;
     const record = matchPlayerStats[match.id] || matchPlayerStats[key];
     if (record?.source !== "Liga Nacional" || !record.officialUrl?.startsWith("https://www.laliganacional.com.ar/laliga/partido/")) return false;
+    if (seenOfficialUrls.has(record.officialUrl)) return false;
     if (!record[player.teamId]?.some((entry) => entry.id === player.id && isPlayerAppearance(entry))) return false;
-    seen.add(key);
+    seenOfficialUrls.add(record.officialUrl);
     return true;
   }).sort((a, b) => b.date.localeCompare(a.date)).map((match) => {
     const key = `${match.date}-${match.homeTeam}-${match.awayTeam}`;
