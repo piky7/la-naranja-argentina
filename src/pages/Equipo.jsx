@@ -29,6 +29,7 @@ import { matches } from "../data/matches";
 import { playerStats } from "../data/stats";
 import { matchPlayerStats } from "../data/matchStats";
 import { getMatchStats } from "../utils/getMatchStats";
+import { getLnbTeamSeasonStats } from "../utils/lnbTeamStats";
 
 // Índice de estadísticas: conserva la primera coincidencia de la búsqueda original.
 const PLAYER_STATS_BY_ID = new Map();
@@ -415,52 +416,28 @@ function getTeamAverages(teamId) {
 
 // Promedios colectivos oficiales: únicamente partidos finalizados de 2026/27.
 function getOfficialTeamSeasonStats(teamId) {
-  const keys = ["rebounds", "assists", "steals", "blocks", "turnovers", "fouls"];
-  const shooting = ["fieldGoals", "twoPointers", "threePointers", "freeThrows"];
-  const totals = Object.fromEntries(keys.map(key => [key, 0]));
-  const shots = Object.fromEntries(shooting.map(key => [key, { made: 0, attempted: 0 }]));
-  let games = 0;
-  let points = 0;
-  let pointsAgainst = 0;
-  const seen = new Set();
+  const stats = getLnbTeamSeasonStats(teamId, matches);
+  if (!stats.games) return { games: 0, values: {} };
 
-  for (const match of matches) {
-    if (match.status !== "finished" || !/^2026-(09|10|11|12)-|^2027-(0[1-6])-/.test(match.date || "")) continue;
-    if (match.homeTeam !== teamId && match.awayTeam !== teamId) continue;
-    const key = `${match.date}-${match.homeTeam}-${match.awayTeam}`;
-    if (seen.has(key)) continue;
-    const record = getMatchStats(match);
-    if (record?.source !== "Liga Nacional" || !record.officialUrl?.startsWith("https://www.laliganacional.com.ar/laliga/partido/")) continue;
-    const collective = record.teamStats?.[teamId];
-    if (!hasCompleteTeamStatsRow(collective)) continue;
-    const score = match.homeTeam === teamId ? match.homeScore : match.awayScore;
-    const opponentScore = match.homeTeam === teamId ? match.awayScore : match.homeScore;
-    if (score == null || opponentScore == null || !Number.isFinite(Number(score)) || !Number.isFinite(Number(opponentScore))) continue;
-    seen.add(key);
-    games += 1;
-    points += Number(score);
-    pointsAgainst += Number(opponentScore);
-    keys.forEach(k => { totals[k] += Number(collective[k]); });
-    shooting.forEach(k => {
-      shots[k].made += Number(collective[k].made);
-      shots[k].attempted += Number(collective[k].attempted);
-    });
+  const values = {
+    points: stats.values.points.toFixed(1),
+    pointsAgainst: stats.values.pointsAgainst.toFixed(1),
+  };
+  for (const key of ["rebounds", "assists", "steals", "blocks", "turnovers", "fouls"]) {
+    values[key] = stats.values[key].toFixed(1);
   }
 
-  if (!games) return { games: 0, values: {} };
-  const values = { points: (points / games).toFixed(1), pointsAgainst: (pointsAgainst / games).toFixed(1) };
-  keys.forEach(k => { values[k] = (totals[k] / games).toFixed(1); });
   const shootingTotals = {};
-  shooting.forEach(k => {
-    const { made, attempted } = shots[k];
-    values[k] = attempted ? (100 * made / attempted).toFixed(1) + "%" : "—";
-    shootingTotals[k] = {
+  for (const key of ["fieldGoals", "twoPointers", "threePointers", "freeThrows"]) {
+    const { made, attempted } = stats.shots[key];
+    values[key] = attempted ? (100 * made / attempted).toFixed(1) + "%" : "—";
+    shootingTotals[key] = {
       made,
       attempted,
       percentage: attempted ? (100 * made / attempted).toFixed(1) : null,
     };
-  });
-  return { games, values, shootingTotals };
+  }
+  return { games: stats.games, values, shootingTotals };
 }
 
 function getHighlightedPlayers(teamId, stat) {
