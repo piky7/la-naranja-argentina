@@ -4,7 +4,7 @@ import { isLabMatchFinished } from "../src/utils/labMatchStatus.js";
 import { createRequire } from "node:module";
 
 const require = createRequire(import.meta.url);
-const { isOfficialFinal, parseScore, validateCompletedBoxscore } = require("../scripts/sync-lab-boxscores.cjs");
+const { isOfficialFinal, parseScore, normalizePlayer, validateCompletedBoxscore } = require("../scripts/sync-lab-boxscores.cjs");
 const { parseFixtureRows } = require("../scripts/parse-fixture-lab.cjs");
 const { preserveHistoricalResult } = require("../scripts/sync-lab-fixture.cjs");
 
@@ -98,4 +98,46 @@ test("LAB no conserva resultados históricos si cambian fecha/equipos o el marca
   const invalid = { ...old, homeScore: 0, awayScore: 0 };
   const target = { ...changed, date: old.date };
   assert.equal(preserveHistoricalResult(target, [invalid], "2026-12-10"), false);
+});
+
+
+test("LAB conserva null cuando falta una estadística individual y no lo convierte en cero", () => {
+  const player = normalizePlayer({
+    IdJugador: 10, IdClub: 1, IdEquipo: 11, Puntos: 0,
+    RebotesTotales: 0, Asistencias: 2, Recuperaciones: 0,
+    Perdidas: 1, TaponCometido: 0, FaltaCometida: 2,
+    TirosDos: { Aciertos: 0, Totales: 2 },
+    TirosTres: { Aciertos: 1, Totales: 3 },
+    TirosLibres: { Aciertos: 0, Totales: 0 }
+  }, {});
+  assert.equal(player.points, 0);
+  assert.equal(player.rebounds, 0);
+  assert.equal(player.assists, 2);
+  assert.equal(player.blocks, 0);
+  assert.equal(player.offensiveRebounds, null);
+  assert.equal(player.defensiveRebounds, null);
+  assert.equal(player.valuation, null);
+  assert.equal(player.twoPointers.made, 0);
+  assert.equal(player.threePointers.attempted, 3);
+  assert.equal(player.freeThrows.attempted, 0);
+});
+
+test("LAB rechaza una planilla si faltan puntos individuales en vez de sumarlos como cero", () => {
+  const match = { homeTeam: { teamId: 11 }, awayTeam: { teamId: 22 } };
+  const players = [
+    ...Array.from({ length: 5 }, (_, i) => ({ teamId: 11, points: i === 0 ? null : 2, minutes: "10:00" })),
+    ...Array.from({ length: 5 }, () => ({ teamId: 22, points: 3, minutes: "10:00" }))
+  ];
+  assert.match(
+    validateCompletedBoxscore(match, "Finalizado", 8, 15, players, { home: {}, away: {} }),
+    /puntos individuales ausentes/
+  );
+});
+
+
+test("LAB planteles no promedian campos ausentes como cero", () => {
+  const builder = fs.readFileSync(new URL("../scripts/build-lab-rosters.cjs", import.meta.url), "utf8");
+  assert.match(builder, /statSamples/);
+  assert.match(builder, /p\.statSamples\[k\] \? \+\(p\.totals\[k\]\/p\.statSamples\[k\]\)\.toFixed\(1\) : null/);
+  assert.match(builder, /value != null && Number\.isFinite\(Number\(value\)\)/);
 });
