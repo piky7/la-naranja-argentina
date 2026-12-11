@@ -4,7 +4,7 @@ const { isCompleteTeamComparison } = require("./build-lab-boxscore-summary.cjs")
 function isUsableBox(box) {
   return Boolean(box?.status === "finished" && Array.isArray(box.players) && box.players.length > 0 &&
     box.homeTeamId != null && box.awayTeamId != null &&
-    box.teamComparison?.home && box.teamComparison?.away);
+    isCompleteTeamComparison(box.teamComparison));
 }
 
 function isBoxscoreForMatch(match, box) {
