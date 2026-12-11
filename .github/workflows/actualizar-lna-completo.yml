@@ -188,6 +188,8 @@ jobs:
         run: |
           node --input-type=module -e '
             import fs from "node:fs";
+            import { createRequire } from "node:module";
+            const require = createRequire(import.meta.url);
             const fixture=JSON.parse(fs.readFileSync("data/lab/labSchedule.json","utf8"));
             const boxes=JSON.parse(fs.readFileSync("data/lab/labBoxscores.json","utf8"));
             const rosters=JSON.parse(fs.readFileSync("data/lab/labRosters.json","utf8"));
