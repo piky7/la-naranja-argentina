@@ -59,7 +59,7 @@ export default defineConfig({
         // El historial completo de boxscores LAB puede superar el límite de precaché.
         // Se descarga bajo demanda al abrir funciones que necesitan estadísticas y luego
         // queda disponible en caché runtime, sin bloquear la instalación/actualización de la PWA.
-        globIgnores: ["**/labBoxscores-*.js"],
+        globIgnores: ["**/lab-boxscores/*.json"],
         maximumFileSizeToCacheInBytes: 8 * 1024 * 1024,
         navigateFallback: "/index.html",
         runtimeCaching: [
