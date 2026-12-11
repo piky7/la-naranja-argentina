@@ -31,7 +31,7 @@ jobs:
       - name: Inspeccionar pestaña Estadísticas del box score oficial
         run: node scripts/probe-lab-boxscore.cjs
       - name: Importar todos los box scores oficiales pendientes
-        run: node scripts/sync-lab-boxscores.cjs --all-finished --refresh-comparison
+        run: node scripts/sync-lab-boxscores.cjs --all-finished --refresh-comparison --force-retry
       - name: Consolidar estadísticas y validar el histórico LAB
         run: |
           node scripts/build-lab-rosters.cjs
