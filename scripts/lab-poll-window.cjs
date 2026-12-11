@@ -1,5 +1,6 @@
 const fs = require("node:fs");
 const fixture = JSON.parse(fs.readFileSync("data/lab/labSchedule.json", "utf8"));
+const { isAdministrativeForfeit } = require("./lab-match-classification.cjs");
 const boxPath = "data/lab/labBoxscores.json";
 const boxes = fs.existsSync(boxPath) && fs.readFileSync(boxPath, "utf8").trim() ? JSON.parse(fs.readFileSync(boxPath, "utf8")) : {};
 function argentinaDate(date) {
@@ -31,12 +32,12 @@ function pollDecision(event, schedule, requestedMode = "", now = new Date()) {
   if (event === "schedule") {
     const today = argentinaDate(now);
     const historicalFinalsMissingBoxscore = fixture.matches.some(match =>
-      match.date <= today && hasFixtureScore(match) && !hasCompleteBoxscore(boxes[match.id])
+      !isAdministrativeForfeit(match) && match.date <= today && hasFixtureScore(match) && !hasCompleteBoxscore(boxes[match.id])
     );
     // Recupera planillas históricas con marcador ya publicado, sin reconsultar partidos futuros.
     if (historicalFinalsMissingBoxscore) return {run:true,mode:"backfill"};
   }
-  const pending = fixture.matches.some(match => !hasCompleteBoxscore(boxes[match.id]) && isRecentCandidate(match, now));
+  const pending = fixture.matches.some(match => !isAdministrativeForfeit(match) && !hasCompleteBoxscore(boxes[match.id]) && isRecentCandidate(match, now));
   return {run:pending,mode:"recent"};
 }
 if (require.main === module) {
