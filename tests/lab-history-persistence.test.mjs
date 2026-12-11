@@ -498,7 +498,7 @@ test("un boxscore con objetos colectivos vacíos sigue incompleto y puede recupe
     fs.writeFileSync(incomingPath, JSON.stringify({ matchA: recovered }));
     const result = mergeHistory(existingPath, incomingPath);
     assert.equal(result.protectedImmutable, 0);
-    assert.equal(result.preservedHigherQuality, 1);
+    assert.equal(result.preservedHigherQuality, 0);
     assert.deepEqual(JSON.parse(fs.readFileSync(existingPath, "utf8")).matchA, recovered);
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
