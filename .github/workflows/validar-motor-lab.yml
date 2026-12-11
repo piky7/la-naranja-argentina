@@ -7,6 +7,7 @@ on:
     paths:
       - "tests/build-pipeline.test.mjs"
       - "tests/lab-sync.test.mjs"
+      - "tests/publication-workflows.test.mjs"
       - "scripts/sync-lab-boxscores.cjs"
       - "src/utils/labTeamStats.js"
       - "src/utils/labTeamStatsCore.js"
