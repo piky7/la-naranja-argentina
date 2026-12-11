@@ -68,6 +68,17 @@ test("Jugadores y rankings LNB conservan los datos ausentes como faltantes", () 
 });
 
 
+test("el radar usa el agregado compartido para PTS/REB/AST y muestras válidas para robos", () => {
+  const source = fs.readFileSync(new URL("../src/utils/seasonRadar.js", import.meta.url), "utf8");
+  assert.match(source, /import \{ playerStats \} from "\.\.\/data\/stats"/);
+  assert.match(source, /stat\.pointsGames >= 3/);
+  assert.match(source, /stat\.reboundsGames >= 3/);
+  assert.match(source, /stat\.assistsGames >= 3/);
+  assert.match(source, /isValidStatValue\(player\.steals\)/);
+  assert.doesNotMatch(source, /Number\(player\[field\]\) \|\| 0/);
+});
+
+
 test("el agregado publicado LNB conserva el denominador real de cada estadística y Home comparte la misma fuente", () => {
   const official = Object.values(matchPlayerStats).filter(record =>
     record?.source === "Liga Nacional" &&
