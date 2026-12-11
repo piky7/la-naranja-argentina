@@ -34,36 +34,37 @@ test("el merge restaura partidos históricos ausentes del artefacto de sincroniz
   const final = JSON.parse(fs.readFileSync(t.existing, "utf8"));
   assert.equal(result.final, 3);
   assert.equal(result.restored, 2);
-  assert.deepEqual(final, { ...JSON.parse(fs.readFileSync(t.incoming, "utf8")), ...previous });
+  assert.equal(result.added, 1);
+  assert.deepEqual(final, { "NEW-1": complete(19), ...previous });
   fs.rmSync(t.root, { recursive: true, force: true });
 });
 
-test("una planilla incompleta entrante no reemplaza un boxscore histórico completo", () => {
+test("un boxscore histórico completo es inmutable aunque entre otra planilla completa", () => {
   const t = temp();
   const oldBox = complete(25);
   fs.mkdirSync(path.dirname(t.existing), { recursive: true });
   fs.mkdirSync(path.dirname(t.incoming), { recursive: true });
   fs.writeFileSync(t.existing, JSON.stringify({ "MATCH-1": oldBox }));
-  fs.writeFileSync(t.incoming, JSON.stringify({ "MATCH-1": { status: "finished", players: [], teamComparison: {} } }));
-
-  const result = mergeHistory(t.existing, t.incoming);
-  assert.equal(result.protectedIncomplete, 1);
-  assert.deepEqual(JSON.parse(fs.readFileSync(t.existing, "utf8"))["MATCH-1"], oldBox);
-  fs.rmSync(t.root, { recursive: true, force: true });
-});
-
-test("el merge conserva todos los partidos y permite actualizar una planilla completa", () => {
-  const t = temp();
-  fs.mkdirSync(path.dirname(t.existing), { recursive: true });
-  fs.mkdirSync(path.dirname(t.incoming), { recursive: true });
-  fs.writeFileSync(t.existing, JSON.stringify({ "MATCH-1": complete(20), "MATCH-2": complete(10) }));
-  fs.writeFileSync(t.incoming, JSON.stringify({ "MATCH-1": complete(21), "MATCH-3": complete(30) }));
+  fs.writeFileSync(t.incoming, JSON.stringify({ "MATCH-1": complete(99), "MATCH-2": complete(30) }));
 
   const result = mergeHistory(t.existing, t.incoming);
   const final = JSON.parse(fs.readFileSync(t.existing, "utf8"));
-  assert.equal(result.final, 3);
-  assert.equal(final["MATCH-1"].players[0].points, 21);
-  assert.ok(final["MATCH-2"]);
-  assert.ok(final["MATCH-3"]);
+  assert.equal(result.protectedImmutable, 1);
+  assert.equal(final["MATCH-1"].players[0].points, 25);
+  assert.equal(final["MATCH-2"].players[0].points, 30);
+  fs.rmSync(t.root, { recursive: true, force: true });
+});
+
+test("una planilla entrante puede completar un registro previo incompleto", () => {
+  const t = temp();
+  const incomplete = { status: "finished", players: [], teamComparison: {} };
+  fs.mkdirSync(path.dirname(t.existing), { recursive: true });
+  fs.mkdirSync(path.dirname(t.incoming), { recursive: true });
+  fs.writeFileSync(t.existing, JSON.stringify({ "MATCH-1": incomplete }));
+  fs.writeFileSync(t.incoming, JSON.stringify({ "MATCH-1": complete(30) }));
+
+  mergeHistory(t.existing, t.incoming);
+  const final = JSON.parse(fs.readFileSync(t.existing, "utf8"));
+  assert.equal(final["MATCH-1"].players[0].points, 30);
   fs.rmSync(t.root, { recursive: true, force: true });
 });
