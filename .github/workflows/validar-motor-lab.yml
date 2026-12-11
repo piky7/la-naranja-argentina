@@ -41,6 +41,8 @@ on:
       - "scripts/lab-roster-validation.cjs"
       - "scripts/publish-lab-results.cjs"
       - "scripts/sync-lab-fixture.cjs"
+      - "vite.config.js"
+      - "tests/pwa-cache.test.mjs"
       - "package.json"
       - "package-lock.json"
       - ".github/workflows/validar-motor-lab.yml"
