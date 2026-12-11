@@ -35,7 +35,7 @@ test("LAB collective team stats use the build-generated official summary in both
   assert.match(teamStats, /labBoxscoreSummary\.json/);
   assert.match(teamStats, /summary\?\.\[String\(matchId\)\]\?\.teamComparison/);
   assert.match(home, /getLabTeamComparison\(g\.id\)/);
-  assert.match(teams, /getLabTeamComparison\(match\.id\)/);
+  assert.match(teams, /getLabTeamSeasonStats\(team\.teamId, games\)/);
   assert.doesNotMatch(home, /const box=boxscores\?\.\[String\(g\.id\)\]/);
   assert.doesNotMatch(teams, /const box=boxes\?\.\[match\.id\]/);
 });
@@ -78,4 +78,17 @@ test("Los partidos administrativos LAB se preservan en el fixture y nunca dispar
   assert.match(importer, /if \(isAdministrativeForfeit\(match\)\) return false/);
   assert.match(validator, /finals\.filter\(isAdministrativeForfeit\)/);
   assert.match(syncFixture, /old\?\.resultType === "administrative_forfeit"/);
+});
+
+test("LAB team season aggregates are centralized across home, team detail and rankings", async () => {
+  const engine = await readFile(new URL("../src/utils/labTeamStats.js", import.meta.url), "utf8");
+  const statsPage = await readFile(new URL("../src/pages/LigaArgentinaEstadisticas.jsx", import.meta.url), "utf8");
+  assert.match(engine, /export function getLabTeamSeasonStats/);
+  assert.match(engine, /getLabTeamComparison\(match\.id\)/);
+  assert.match(engine, /const denominator = games \|\| 1/);
+  assert.match(home, /getLabTeamSeasonStats\(teamId,completed\)/);
+  assert.match(home, /getLabTeamSeasonStats\(selectedTeamId,games\)/);
+  assert.match(teams, /getLabTeamSeasonStats\(team\.teamId,games\)/);
+  assert.match(statsPage, /getLabTeamSeasonStats\(id,matches\)/);
+  assert.doesNotMatch(statsPage, /useLabBoxscores/);
 });
