@@ -9,15 +9,85 @@ function minutesPlayed(value) {
   return Number(value) || 0;
 }
 
-function buildSummary(sourceFile, outputFile) {
+function isUsableBox(box) {
+  return box?.status === "finished" && Array.isArray(box.players) && box.players.length > 0 &&
+    box.homeTeamId != null && box.awayTeamId != null &&
+    box.teamComparison?.home && box.teamComparison?.away;
+}
+const scoreKey = match => [match.date, Number(match.homeTeamId ?? match.homeTeam?.teamId),
+  Number(match.awayTeamId ?? match.awayTeam?.teamId), Number(match.homeScore), Number(match.awayScore)].join("|");
+const teamsDateKey = match => [match.date, Number(match.homeTeamId ?? match.homeTeam?.teamId),
+  Number(match.awayTeamId ?? match.awayTeam?.teamId)].join("|");
+
+function selectBestBox(candidates) {
+  return [...(candidates || [])].sort((a, b) => {
+    const boxA = a[1], boxB = b[1];
+    const quality = box => (isUsableBox(box) ? 100000 : 0) +
+      (box?.teamComparison?.home && box?.teamComparison?.away ? 10000 : 0) +
+      (Array.isArray(box?.players) ? box.players.length : 0);
+    const qualityDiff = quality(boxB) - quality(boxA);
+    if (qualityDiff) return qualityDiff;
+    return String(boxB?.importedAt || "").localeCompare(String(boxA?.importedAt || "")) ||
+      String(a[0]).localeCompare(String(b[0]));
+  })[0] || null;
+}
+
+function buildSummary(sourceFile, outputFile, fixtureFile = path.join(__dirname, "../data/lab/labSchedule.json")) {
   const boxes = JSON.parse(fs.readFileSync(sourceFile, "utf8"));
+  const fixture = JSON.parse(fs.readFileSync(fixtureFile, "utf8"));
+  const today = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "America/Argentina/Buenos_Aires", year: "numeric", month: "2-digit", day: "2-digit"
+  }).format(new Date());
+  const byScore = new Map(), byTeamsDate = new Map();
+  for (const [id, box] of Object.entries(boxes || {})) {
+    if (!box?.date || box.homeTeamId == null || box.awayTeamId == null) continue;
+    for (const [map, key] of [[byScore, scoreKey(box)], [byTeamsDate, teamsDateKey(box)]]) {
+      if (!map.has(key)) map.set(key, []);
+      map.get(key).push([id, box]);
+    }
+  }
+
   const summary = {};
-  for (const [matchId, box] of Object.entries(boxes || {})) {
-    const players = Array.isArray(box?.players) ? box.players : [];
-    const eligible = players.filter(player =>
-      minutesPlayed(player.minutes) > 0 &&
-      player.valuation != null &&
-      Number.isFinite(Number(player.valuation))
+  const usedBoxIds = new Set();
+  let matched = 0;
+  let missing = 0;
+  for (const match of (fixture.matches || [])) {
+    if (!match?.id || !match.homeTeam?.teamId || !match.awayTeam?.teamId) continue;
+    if (String(match.season || fixture.season) !== String(fixture.season)) continue;
+    const finalByStatus = match.status === "finished" ||
+      (match.status === "score_available" && String(match.date || "") < today);
+    const validScore = match.homeScore != null && match.awayScore != null &&
+      Number.isFinite(Number(match.homeScore)) && Number.isFinite(Number(match.awayScore)) &&
+      !(Number(match.homeScore) === 0 && Number(match.awayScore) === 0);
+    if (!finalByStatus || !validScore) continue;
+
+    let selected = boxes[match.id] && isUsableBox(boxes[match.id]) &&
+      Number(boxes[match.id].homeTeamId) === Number(match.homeTeam.teamId) &&
+      Number(boxes[match.id].awayTeamId) === Number(match.awayTeam.teamId) &&
+      Number(boxes[match.id].homeScore) === Number(match.homeScore) &&
+      Number(boxes[match.id].awayScore) === Number(match.awayScore)
+      ? [match.id, boxes[match.id]] : null;
+    if (!selected) {
+      const exact = byScore.get(scoreKey(match)) || [];
+      const candidates = exact.length ? exact :
+        (byTeamsDate.get(teamsDateKey(match)) || []).filter(([, box]) =>
+          Number(box.homeScore) === Number(match.homeScore) &&
+          Number(box.awayScore) === Number(match.awayScore));
+      selected = selectBestBox(candidates.filter(([id, box]) => !usedBoxIds.has(id) && isUsableBox(box)));
+    }
+    if (!selected || !isUsableBox(selected[1])) { missing++; continue; }
+    const [sourceId, box] = selected;
+    if (usedBoxIds.has(sourceId)) { missing++; continue; }
+    if (Number(box.homeTeamId) !== Number(match.homeTeam.teamId) ||
+        Number(box.awayTeamId) !== Number(match.awayTeam.teamId) ||
+        Number(box.homeScore) !== Number(match.homeScore) ||
+        Number(box.awayScore) !== Number(match.awayScore)) { missing++; continue; }
+    usedBoxIds.add(sourceId);
+    matched++;
+
+    const eligible = box.players.filter(player =>
+      minutesPlayed(player.minutes) > 0 && player.id != null &&
+      Number(player.id) > 0 && Number.isFinite(Number(player.valuation))
     );
     let mvpPlayerIds = [];
     if (eligible.length) {
@@ -26,16 +96,20 @@ function buildSummary(sourceFile, outputFile) {
         .filter(player => Number(player.valuation) === best)
         .map(player => Number(player.id)))];
     }
-    summary[matchId] = {
-      teamComparison: box?.teamComparison || null,
+    summary[String(match.id)] = {
+      sourceBoxscoreId: String(sourceId),
+      teamComparison: box.teamComparison,
       mvpPlayerIds
     };
   }
+
   fs.mkdirSync(path.dirname(outputFile), { recursive: true });
   fs.writeFileSync(outputFile, JSON.stringify(summary) + "\n");
   const bytes = fs.statSync(outputFile).size;
   console.log("RESUMEN COMPACTO LAB", JSON.stringify({
-    partidos: Object.keys(summary).length,
+    partidosFixtureFinales: matched + missing,
+    partidosConBoxscore: matched,
+    partidosSinBoxscore: missing,
     bytes,
     jugadoresMVP: Object.values(summary).reduce((sum, item) => sum + item.mvpPlayerIds.length, 0)
   }));
@@ -48,4 +122,4 @@ if (require.main === module) {
     path.join(__dirname, "../data/lab/labBoxscoreSummary.json")
   );
 }
-module.exports = { buildSummary };
+module.exports = { buildSummary, isUsableBox, selectBestBox };
