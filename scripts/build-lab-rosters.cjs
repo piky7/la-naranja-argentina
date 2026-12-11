@@ -10,10 +10,14 @@ const boxes = fs.existsSync(boxPath) && fs.readFileSync(boxPath, "utf8").trim()
 const teamInfo = new Map(fixture.teams.map(t => [Number(t.teamId), t]));
 const teams = new Map();
 const toSeconds = value => {
-  const parts = String(value || "0:00").split(":").map(Number);
+  const text = value == null ? "" : String(value).trim();
+  if (!text) return null;
+  const parts = text.split(":").map(Number);
+  if (parts.some(part => !Number.isFinite(part) || part < 0)) return null;
   if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2];
   if (parts.length === 2) return parts[0] * 60 + parts[1];
-  return 0;
+  const numeric = Number(text);
+  return Number.isFinite(numeric) && numeric >= 0 ? numeric : null;
 };
 const fmt = seconds => {
   const total = Math.round(seconds);
@@ -101,8 +105,8 @@ for (const match of fixture.matches) {
     const player = roster.get(playerId);
     player.appearances++;
     const seconds = toSeconds(p.minutes);
-    player.totalSeconds += seconds;
-    if (seconds > 0) player.gamesPlayed++;
+    player.totalSeconds += seconds ?? 0;
+    if (seconds != null && seconds > 0) player.gamesPlayed++;
     if (box.date >= player.lastSeen) { player.lastSeen = box.date; player.name = p.name; player.number = p.number; }
     player.games.push({matchId:String(match.id),sourceMatchId:box.matchId || null,date:box.date,minutes:p.minutes,points:p.points});
     for (const key of fields) {
@@ -110,7 +114,7 @@ for (const match of fixture.matches) {
       // Los promedios individuales deben usar solo partidos realmente disputados.
       // Las filas con 00:00 son jugadores convocados que no ingresaron (DNP).
       const statValue = parseOfficialStatValue(value);
-      if (seconds > 0 && statValue != null) {
+      if (seconds != null && seconds > 0 && statValue != null) {
         player.totals[key] += statValue;
         player.statSamples[key]++;
       }
@@ -118,7 +122,7 @@ for (const match of fixture.matches) {
     for (const key of ["twoPointers","threePointers","freeThrows"]) {
       const made = p[key]?.made, attempted = p[key]?.attempted;
       const madeValue = parseOfficialStatValue(made), attemptedValue = parseOfficialStatValue(attempted);
-      if (seconds > 0 && madeValue != null && attemptedValue != null) {
+      if (seconds != null && seconds > 0 && madeValue != null && attemptedValue != null) {
         player[key].made += madeValue;
         player[key].attempted += attemptedValue;
         player[key].samples++;
