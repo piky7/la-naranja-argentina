@@ -292,6 +292,9 @@ jobs:
             git fetch origin main
             git reset --hard origin/main
             aplicar_datos
+            # El publicador corre en otro runner: regenerar assets y datos derivados
+            # desde el histórico ya fusionado antes de compilar.
+            npm run prepare:data
             npm run build:ci
             rm -f data/lab/backfill-request.json
             git add liga-events.json liga-history.json src/data/officialSchedule.js src/data/matchStats.js src/data/matchResults.js src/data/players.js public/published-matches.json public/lab-boxscores data/lab/labSchedule.json data/lab/labBoxscores.json data/lab/labRosters.json
