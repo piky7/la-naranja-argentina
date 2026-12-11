@@ -1,4 +1,4 @@
-import { isValidStatValue } from "./statValue";
+import { isValidStatValue } from "./statValue.js";
 const TEAM_TOTAL_KEYS = ["rebounds", "assists", "steals", "blocks", "turnovers", "fouls"];
 const SHOOTING_KEYS = ["fieldGoals", "twoPointers", "threePointers", "freeThrows"];
 
