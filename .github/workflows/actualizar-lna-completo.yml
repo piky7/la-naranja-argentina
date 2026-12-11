@@ -279,7 +279,8 @@ jobs:
                 cp artefactos/lab/labBoxscoreRetryState.json /tmp/labBoxscoreRetryState.incoming.json
                 node scripts/merge-lab-boxscore-retry-state.cjs data/lab/labBoxscoreRetryState.json /tmp/labBoxscoreRetryState.incoming.json data/lab/labBoxscores.json
               fi
-              node scripts/merge-lab-fixture.cjs data/lab/labSchedule.json /tmp/labSchedule.incoming.json data/lab/labBoxscores.json\n              # Los planteles se regeneran en npm run build a partir del histórico unido.
+              node scripts/merge-lab-fixture.cjs data/lab/labSchedule.json /tmp/labSchedule.incoming.json data/lab/labBoxscores.json
+              # Los planteles se regeneran en npm run build a partir del histórico unido.
             fi
           }
 
