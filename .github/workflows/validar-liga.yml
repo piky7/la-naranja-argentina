@@ -5,6 +5,7 @@ on:
   push:
     branches: [main]
     paths:
+      - "src/components/LiveRosters.jsx"
       - "tests/stat-value.test.mjs"
       - "src/utils/statValue.js"
       - "src/data/stats.js"
