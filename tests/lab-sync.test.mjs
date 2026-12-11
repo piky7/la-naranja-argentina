@@ -5,7 +5,7 @@ import { isLabMatchFinished } from "../src/utils/labMatchStatus.js";
 import { createRequire } from "node:module";
 
 const require = createRequire(import.meta.url);
-const { isOfficialFinal, parseScore, normalizePlayer, validateCompletedBoxscore, selectImportCandidates } = require("../scripts/sync-lab-boxscores.cjs");
+const { isOfficialFinal, parseScore, normalizePlayer, validateCompletedBoxscore, selectImportCandidates, parseOfficialTeamComparison } = require("../scripts/sync-lab-boxscores.cjs");
 const { isAdministrativeForfeit } = require("../scripts/lab-match-classification.cjs");
 const { isBoxscoreForMatch } = require("../scripts/lab-roster-validation.cjs");
 const { pollDecision } = require("../scripts/lab-poll-window.cjs");
@@ -203,4 +203,19 @@ test("el forfeit Comunicaciones–San Isidro queda clasificado y excluido de pol
     .map(match => [match.id, { nextRetryAt: "2999-01-01T00:00:00.000Z" }]));
   const polling = pollDecision("schedule", "*/10 * * * *", "", new Date("2026-12-11T16:00:00Z"), retryState);
   assert.equal(polling.run, false, "el único partido vencido no puede ser el administrativo");
+});
+
+test("LAB no inventa porcentaje cero cuando la fuente omite el porcentaje", () => {
+  const labels = ["TC", "2P", "3P", "TL", "Reb.", "As.", "Rec.", "Tap.", "Pér.", "Faltas Com."];
+  const values = ["30 / 60", "20 / 35", "10 / 25", "15 / 20", "30", "18", "7", "4", "12", "20"];
+  const html = '<div id="scroll-comparativa"><div class="tablaResultadosEstadisticas">' +
+    labels.map((label, i) => '<div class="linea"><div class="col">' + values[i] +
+      '</div><div class="col"><span class="stat-nombre-abrev">' + label +
+      '</span></div><div class="col">' + values[i] + '</div></div>').join("") +
+    '</div></div>';
+  const comparison = parseOfficialTeamComparison(require("cheerio").load(html));
+  assert.equal(comparison.home.fieldGoals.percentage, 50);
+  assert.equal(comparison.home.twoPointers.percentage, 57.1);
+  assert.equal(comparison.home.threePointers.percentage, 40);
+  assert.equal(comparison.home.freeThrows.percentage, 75);
 });
