@@ -90,3 +90,13 @@ test("LAB separa PJ oficiales del fixture y PJ estadísticos con boxscore", () =
   assert.match(rosterBuilder, /if \(seconds > 0\) player\.gamesPlayed\+\+/);
   assert.match(rosterBuilder, /usedBoxIds\.add\(sourceBoxId\)/);
 });
+
+
+test("Las pantallas LAB muestran como sin datos los promedios ausentes y no los clasifican como cero", () => {
+  const home = fs.readFileSync(new URL("../src/pages/HomeLigaArgentina.jsx", import.meta.url), "utf8");
+  const teams = fs.readFileSync(new URL("../src/pages/LigaArgentinaEquipos.jsx", import.meta.url), "utf8");
+  assert.match(home, /p\.averages\?\.\[key\]!=null/);
+  assert.match(home, /player\.averages\?\.rebounds!=null/);
+  assert.match(home, /player\.averages\?\.assists!=null/);
+  assert.match(teams, /value == null \|\| value === "" \? "—"/);
+});
