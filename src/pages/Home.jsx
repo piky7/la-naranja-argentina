@@ -1,4 +1,4 @@
-import { hasCompleteTeamStatsRow, isValidStatValue } from "../utils/statValue";
+import { isValidStatValue } from "../utils/statValue";
 import { isPlayerAppearance } from "../utils/playerAppearance";
 import { sortLnbStandings } from "../utils/lnbStandings";
 
