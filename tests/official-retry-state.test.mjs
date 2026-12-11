@@ -72,3 +72,27 @@ test("el backoff usa el slug del partido y sobrevive a una URL oficial renovada"
   const fixture = { source: "Liga Nacional", matches: [{ date: "2026-10-21", time: "22:00", officialUrl: renewed }] };
   assert.equal(pollDecision(fixture, { source: "Liga Nacional", matches: [] }, "schedule", "*/10 * * * *", now, "", {}, state).run, false);
 });
+
+test("el respaldo automático de seis horas respeta cooldown y el full manual puede ignorarlo", () => {
+  const now = new Date("2026-10-22T03:15:00.000Z");
+  const fixture = {
+    source: "Liga Nacional",
+    matches: [
+      { date: "2026-10-21", time: "22:00", officialUrl: "official-game" },
+      { date: "2026-10-20", time: "21:00", officialUrl: "older-game" }
+    ]
+  };
+  const history = { source: "Liga Nacional", matches: [] };
+  const retryState = {
+    "official-game": { nextRetryAt: new Date(now.getTime() + 30 * 60 * 1000).toISOString() },
+    "older-game": { nextRetryAt: new Date(now.getTime() + 30 * 60 * 1000).toISOString() }
+  };
+  assert.deepEqual(
+    pollDecision(fixture, history, "workflow_dispatch", "", now, "scheduled-full", {}, retryState),
+    { run: false, mode: "scheduled-full" }
+  );
+  assert.deepEqual(
+    pollDecision(fixture, history, "workflow_dispatch", "", now, "full", {}, retryState),
+    { run: true, mode: "full" }
+  );
+});
