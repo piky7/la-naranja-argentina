@@ -70,7 +70,7 @@ test("Los partidos administrativos LAB se preservan en el fixture y nunca dispar
   const importer = await readFile(new URL("../scripts/sync-lab-boxscores.cjs", import.meta.url), "utf8");
   const validator = await readFile(new URL("../scripts/validate-lab-statistics.cjs", import.meta.url), "utf8");
   const syncFixture = await readFile(new URL("../scripts/sync-lab-fixture.cjs", import.meta.url), "utf8");
-  const admin = fixture.matches.find(match => match.id === "v21vQVWl-hWjq8XLvvoV1kOj0l9vy1Hlb3Vli8sLbMJrbo6gO5C4AqJg==");
+  const admin = fixture.matches.find(match => match.resultType === "administrative_forfeit");
   assert.equal(admin?.resultType, "administrative_forfeit");
   assert.equal(admin?.homeScore, 0);
   assert.equal(admin?.awayScore, 20);
