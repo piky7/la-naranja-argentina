@@ -73,13 +73,27 @@ export default defineConfig({
             },
           },
           {
+            // El índice es relativamente grande y se actualiza con cada sincronización.
+            // Mantener una sola copia reciente y preferir siempre la versión de red.
+            urlPattern: /\/lab-boxscores\/index\.json$/,
+            handler: "NetworkFirst",
+            options: {
+              cacheName: "lna-lab-boxscores-index-v1",
+              networkTimeoutSeconds: 3,
+              cacheableResponse: { statuses: [0, 200] },
+              expiration: { maxEntries: 1, maxAgeSeconds: 7 * 24 * 60 * 60 },
+            },
+          },
+          {
+            // Cache LRU acotada para planillas visitadas: evita guardar los 8.000+
+            // shards, pero conserva un conjunto útil para consultas recientes/offline.
             urlPattern: /\/lab-boxscores\/[^/]+\.json$/,
             handler: "NetworkFirst",
             options: {
-              cacheName: "lna-lab-boxscores-json-v2",
+              cacheName: "lna-lab-boxscores-shards-v3",
               networkTimeoutSeconds: 3,
               cacheableResponse: { statuses: [0, 200] },
-              expiration: { maxEntries: 2, maxAgeSeconds: 30 * 24 * 60 * 60 },
+              expiration: { maxEntries: 400, maxAgeSeconds: 30 * 24 * 60 * 60 },
             },
           },
         ],
