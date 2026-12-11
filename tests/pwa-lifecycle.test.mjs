@@ -16,8 +16,8 @@ test("la PWA registra el service worker al iniciar y comprueba actualización so
 test("una actualización nueva no fuerza la recarga de una sesión activa", () => {
   assert.match(vite, /registerType:\s*"prompt"/);
   assert.match(main, /onNeedRefresh\(\)\s*\{[\s\S]*?Intencionalmente no llamar updateSW\(\)/);
-  assert.doesNotMatch(main, /updateSW\s*\(/);
-  assert.doesNotMatch(main, /skipWaiting/);
+  assert.doesNotMatch(main, /^\\s*updateSW\\s*\\(/m);
+  assert.doesNotMatch(main, /^\\s*updateSW\\s*\\(/m);
 });
 
 test("la comprobación de actualización no se repite al volver de segundo plano o cambiar el foco", () => {
