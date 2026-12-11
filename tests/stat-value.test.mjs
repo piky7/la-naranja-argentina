@@ -27,7 +27,8 @@ test("LNB y LAB utilizan el mismo criterio de valores estadísticos", () => {
   assert.match(team, /getLnbTeamSeasonStats/);
   assert.match(lnb, /aggregateTeamSeasonStats/);
   assert.match(core, /hasCompleteTeamStatsRow\(row\)/);
-  assert.match(rankings, /hasCompleteTeamStatsRow\(collective\)/);
+  assert.match(rankings, /getLnbTeamSeasonStats/);
+  assert.match(rankings, /collective\.totals\.rebounds/);
   assert.match(lab, /hasCompleteTeamStatsRow\(row\)/);
 });
 
