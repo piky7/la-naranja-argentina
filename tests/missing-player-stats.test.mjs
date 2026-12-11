@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { aggregatePlayerStats, playerStats } from "../src/data/stats.js";
 import { matchPlayerStats } from "../src/data/matchStats.js";
+import { isPlayerAppearance } from "../src/utils/playerAppearance.js";
 
 test("LNB promedia cada estadística solo cuando la fuente entrega un valor", () => {
   const match = {
@@ -135,7 +136,7 @@ test("el agregado publicado LNB conserva el denominador real de cada estadístic
   for (const record of official) {
     const appearances = [record.homeTeam, record.awayTeam]
       .flatMap(teamId => Array.isArray(record[teamId]) ? record[teamId] : [])
-      .filter(entry => entry.minutes !== "DNP" && entry.minutes !== "DNS" && entry.dnp !== true && entry.didNotPlay !== true && entry.played !== false);
+      .filter(isPlayerAppearance);
     for (const entry of appearances) {
       if (!entry.id || entry.valuation == null || entry.valuation === "" || !Number.isFinite(Number(entry.valuation))) continue;
       const current = expectedValuation.get(entry.id) || { sum: 0, games: 0 };
