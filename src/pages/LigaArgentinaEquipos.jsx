@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { useLabBoxscores } from "../utils/labData";
-import { getLabTeamComparison } from "../utils/labTeamStats";
+import { getLabTeamSeasonStats } from "../utils/labTeamStats";
 import { Link, useParams } from "react-router-dom";
 import fixture from "../../data/lab/labSchedule.json";
 import rosters from "../../data/lab/labRosters.json";
@@ -22,36 +22,15 @@ const comparisonKeys = [
 const shootingKeys = [["fieldGoals","Tiros de campo"],["twoPointers","Tiros de 2"],["threePointers","Triples"],["freeThrows","Tiros libres"]];
 
 function TeamStats({ team, games }) {
- const totals = {rebounds:0,assists:0,steals:0,blocks:0,turnovers:0,fouls:0};
- const shots = {fieldGoals:{made:0,attempted:0},twoPointers:{made:0,attempted:0},threePointers:{made:0,attempted:0},freeThrows:{made:0,attempted:0}};
- let available=0, scored=0, conceded=0;
- // Las estadísticas de equipo se promedian exclusivamente sobre partidos con
- // comparativa oficial. Un 20-0 administrativo permanece en resultados/PJ,
- // pero al no tener boxscore no puede sumar puntos ni entrar en el denominador.
- for (const match of games) {
-  const comparison=getLabTeamComparison(match.id);
-  if(!comparison) continue;
-  const side=Number(match.homeTeam.teamId)===Number(team.teamId)?"home":"away";
-  const row=comparison[side]; if(!row) continue;
-  const hasCollectiveData = Object.keys(totals).some(key => Number.isFinite(Number(row[key]))) ||
-   Object.keys(shots).some(key => Number.isFinite(Number(row[key]?.made)) && Number.isFinite(Number(row[key]?.attempted)));
-  if(!hasCollectiveData) continue;
-  available++;
-  const isHome=side==="home";
-  scored+=Number(isHome?match.homeScore:match.awayScore);
-  conceded+=Number(isHome?match.awayScore:match.homeScore);
-  for(const key of Object.keys(totals)) totals[key]+=Number(row[key]||0);
-  for(const key of Object.keys(shots)){shots[key].made+=Number(row[key]?.made||0);shots[key].attempted+=Number(row[key]?.attempted||0);}
- }
- const values={points: available?fmt(scored/available):"—",pointsAgainst:available?fmt(conceded/available):"—"};
- for(const key of Object.keys(totals)) values[key]=available?fmt(totals[key]/available):"—";
- for(const key of Object.keys(shots)){const s=shots[key];values[key]=s.attempted?((100*s.made/s.attempted).toFixed(1)+"%"):"—";}
+ const stats=getLabTeamSeasonStats(team.teamId,games);
+ const values=stats.values;
+ const display=value=>value==null?"—":Number(value).toFixed(1).replace(".",",");
  return <section className="team-season-stats team-season-stats-sport">
-  <div className="team-season-stats-heading"><div><span>ESTADÍSTICAS DEL EQUIPO</span><h2>Promedios del equipo <em>2026/27</em></h2></div><strong>{available} PJ con datos</strong></div>
-  {available===0?<p className="team-season-stats-empty">Todavía no hay comparativas estadísticas oficiales disponibles para este equipo.</p>:<>
-   <div className="team-season-stats-grid">{[["points","Puntos / partido"],["pointsAgainst","Pts recibidos / partido"],...comparisonKeys].map(([key,label])=><div className="team-season-stat" key={key}><div className="team-season-stat-info"><strong>{values[key]}</strong><span>{label}</span></div></div>)}</div>
+  <div className="team-season-stats-heading"><div><span>ESTADÍSTICAS DEL EQUIPO</span><h2>Promedios del equipo <em>2026/27</em></h2></div><strong>{stats.games} PJ con datos</strong></div>
+  {stats.games===0?<p className="team-season-stats-empty">Todavía no hay comparativas estadísticas oficiales disponibles para este equipo.</p>:<>
+   <div className="team-season-stats-grid">{[["points","Puntos / partido"],["pointsAgainst","Pts recibidos / partido"],...comparisonKeys].map(([key,label])=><div className="team-season-stat" key={key}><div className="team-season-stat-info"><strong>{display(values[key])}</strong><span>{label}</span></div></div>)}</div>
    <h3 className="team-season-shooting-heading">PORCENTAJES DE TIRO</h3>
-   <div className="team-season-stats-grid team-season-shooting-grid">{shootingKeys.map(([key,label])=><div className="team-season-stat" key={key}><div className="team-season-stat-info"><strong>{values[key]}</strong><span>{label}</span></div></div>)}</div>
+   <div className="team-season-stats-grid team-season-shooting-grid">{shootingKeys.map(([key,label])=><div className="team-season-stat" key={key}><div className="team-season-stat-info"><strong>{values[key]==null?"—":display(values[key])+"%"}</strong><span>{label}</span></div></div>)}</div>
   </>}
   <p className="team-season-stats-note">Temporada 2026/27 · Datos de comparativas oficiales de box scores LAB.</p>
  </section>;
