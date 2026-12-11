@@ -1,7 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { aggregatePlayerStats } from "../src/data/stats.js";
+import { aggregatePlayerStats, playerStats } from "../src/data/stats.js";
+import { matchPlayerStats } from "../src/data/matchStats.js";
 
 test("LNB promedia cada estadística solo cuando la fuente entrega un valor", () => {
   const match = {
@@ -50,4 +51,30 @@ test("PlayerModal no convierte valores ausentes en cero ni los incluye en el den
   assert.match(modal, /const available = games\.map\(game => game\[field\]\)/);
   assert.doesNotMatch(modal, /Number\(entry\.(points|rebounds|assists)\) \|\| 0/);
   assert.match(modal, /match\.rebounds \?\? "—"/);
+});
+
+test("el agregado publicado LNB conserva el denominador real de cada estadística y Home comparte la misma fuente", () => {
+  const official = Object.values(matchPlayerStats).filter(record =>
+    record?.source === "Liga Nacional" &&
+    record.officialUrl?.startsWith("https://www.laliganacional.com.ar/laliga/partido/")
+  );
+  const officialUrls = official.map(record => record.officialUrl);
+  assert.equal(new Set(officialUrls).size, officialUrls.length, "no debe haber boxscores oficiales duplicados");
+  const totals = aggregatePlayerStats(matchPlayerStats);
+  const published = new Map(playerStats.map(player => [player.playerId, player]));
+  for (const [playerId, value] of Object.entries(totals)) {
+    const row = published.get(playerId);
+    assert.ok(row, "falta promedio publicado para " + playerId);
+    assert.equal(row.gamesPlayed, value.gamesPlayed);
+    for (const field of ["points", "rebounds", "assists"]) {
+      const expected = value[field + "Games"] ? value[field] / value[field + "Games"] : null;
+      if (expected == null) assert.equal(row[field], null);
+      else assert.ok(Math.abs(Number(row[field]) - expected) < 1e-9, field + " no respeta su denominador para " + playerId);
+      assert.ok(value[field + "Games"] <= value.gamesPlayed);
+    }
+  }
+  const home = fs.readFileSync(new URL("../src/pages/Home.jsx", import.meta.url), "utf8");
+  assert.match(home, /PLAYER_STATS_BY_ID/);
+  assert.match(home, /const getPlayerStats = playerId => PLAYER_STATS_BY_ID\.get\(playerId\)/);
+  assert.doesNotMatch(home, /const totalsByPlayer = new Map\(\)/);
 });
