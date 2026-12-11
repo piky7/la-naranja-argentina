@@ -2,6 +2,14 @@ const fs = require("node:fs");
 const { isAdministrativeForfeit } = require("./lab-match-classification.cjs");
 const { isCompleteTeamComparison } = require("./build-lab-boxscore-summary.cjs");
 
+function minutesPlayed(value) {
+  const parts = String(value || "").trim().split(":").map(Number);
+  if (parts.some(value => !Number.isFinite(value))) return 0;
+  if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2];
+  if (parts.length === 2) return parts[0] * 60 + parts[1];
+  return Number(value) || 0;
+}
+
 function validateLabStatistics({ fixture, summary, rosters, boxes, today }) {
   const finals = (fixture.matches || []).filter(match =>
     match.status === "finished" ||
@@ -80,11 +88,16 @@ function validateLabStatistics({ fixture, summary, rosters, boxes, today }) {
   }
   for (const team of Object.values(rosters.teams || {})) {
     for (const player of team.players || []) {
-      if (!Number.isFinite(Number(player.gamesPlayed)) || Number(player.gamesPlayed) < 0 ||
-          Number(player.gamesPlayed) > Number(player.appearances || 0)) {
-        throw new Error("PJ inválidos para el jugador " + player.id + " (" + player.name + ")");
+      const playerGames = Array.isArray(player.games) ? player.games : [];
+      const expectedGamesPlayed = playerGames.filter(game => minutesPlayed(game.minutes) > 0).length;
+      if (!Number.isFinite(Number(player.gamesPlayed)) ||
+          Number(player.gamesPlayed) !== expectedGamesPlayed ||
+          Number(player.appearances || 0) !== playerGames.length) {
+        throw new Error("PJ/apariciones no coinciden con los minutos históricos para el jugador " +
+          player.id + " (" + player.name + "): PJ=" + player.gamesPlayed +
+          ", esperados=" + expectedGamesPlayed + ", apariciones=" + playerGames.length);
       }
-      const ids = (player.games || []).map(game => String(game.matchId));
+      const ids = playerGames.map(game => String(game.matchId));
       if (new Set(ids).size !== ids.length) {
         throw new Error("Partidos duplicados en el historial del jugador " + player.id);
       }
