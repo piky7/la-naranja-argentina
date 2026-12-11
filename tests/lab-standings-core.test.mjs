@@ -37,7 +37,7 @@ test("el resultado 0-20 administrativo cuenta para la tabla y el 0-0 no genera P
 
 test("los resultados LIVE finalizados válidos se incorporan sin aceptar scores incompletos", () => {
   const liveById = new Map([["m4", { status: "finished", homeScore: 75, awayScore: 74 }]]);
-  const { standings } = getLabStandings({ teams, matches, liveById, today: "2026-12-31", isLabMatchFinished: () => false, hasValidLabFinalScore: validFinal });
+  const { standings } = getLabStandings({ teams, matches, liveById, today: "2026-12-31", isLabMatchFinished: isFinished, hasValidLabFinalScore: validFinal });
   const gamma = standings.find(team => team.teamId === 3);
   assert.equal(gamma.played, 2);
   assert.equal(gamma.wins, 2);
