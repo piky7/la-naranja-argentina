@@ -1,4 +1,4 @@
-import fs from "node:fs";
+const fs = require("node:fs");
 
 const steps = (() => {
   try { return JSON.parse(process.env.STEPS_JSON || "{}"); }
