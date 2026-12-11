@@ -63,3 +63,19 @@ test("LAB official summary has collective data for both teams and excludes the a
     }
   }
 });
+
+test("Los partidos administrativos LAB se preservan en el fixture y nunca disparan backfill ni importación de boxscore", async () => {
+  const fixture = JSON.parse(await readFile(new URL("../data/lab/labSchedule.json", import.meta.url), "utf8"));
+  const poll = await readFile(new URL("../scripts/lab-poll-window.cjs", import.meta.url), "utf8");
+  const importer = await readFile(new URL("../scripts/sync-lab-boxscores.cjs", import.meta.url), "utf8");
+  const validator = await readFile(new URL("../scripts/validate-lab-statistics.cjs", import.meta.url), "utf8");
+  const syncFixture = await readFile(new URL("../scripts/sync-lab-fixture.cjs", import.meta.url), "utf8");
+  const admin = fixture.matches.find(match => match.id === "v21vQVWl-hWjq8XLvvoV1kOj0l9vy1Hlb3Vli8sLbMJrbo6gO5C4AqJg==");
+  assert.equal(admin?.resultType, "administrative_forfeit");
+  assert.equal(admin?.homeScore, 0);
+  assert.equal(admin?.awayScore, 20);
+  assert.match(poll, /!isAdministrativeForfeit\(match\)/);
+  assert.match(importer, /if \(isAdministrativeForfeit\(match\)\) return false/);
+  assert.match(validator, /finals\.filter\(isAdministrativeForfeit\)/);
+  assert.match(syncFixture, /old\?\.resultType === "administrative_forfeit"/);
+});
