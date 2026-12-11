@@ -10,7 +10,7 @@ const { isAdministrativeForfeit } = require("../scripts/lab-match-classification
 const { isBoxscoreForMatch } = require("../scripts/lab-roster-validation.cjs");
 const { pollDecision } = require("../scripts/lab-poll-window.cjs");
 const { parseFixtureRows } = require("../scripts/parse-fixture-lab.cjs");
-const { preserveHistoricalResult } = require("../scripts/sync-lab-fixture.cjs");
+const { preserveHistoricalResult, isAdministrativeForfeit: syncFixtureIsAdministrativeForfeit } = require("../scripts/sync-lab-fixture.cjs");
 
 test("LAB reconoce únicamente estados oficiales de partido finalizado", () => {
   assert.equal(isOfficialFinal("Finalizado"), true);
@@ -155,6 +155,7 @@ test("el forfeit Comunicaciones–San Isidro queda clasificado y excluido de pol
   assert.equal(admin.homeScore, 0);
   assert.equal(admin.awayScore, 20);
   assert.equal(isAdministrativeForfeit(admin), true);
+  assert.equal(syncFixtureIsAdministrativeForfeit(admin), true, "el sincronizador del fixture debe usar el mismo clasificador");
 
   const ordinary = {
     ...admin, id: "ordinary-final", resultType: undefined,
