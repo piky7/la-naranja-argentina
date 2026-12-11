@@ -11,16 +11,23 @@ const finals = (fixture.matches || []).filter(match =>
   match.status === "finished" ||
   (match.status === "score_available" && String(match.date || "") < today)
 );
+// Partido suspendido y resuelto administrativamente 0-20: no genera boxscore,
+// PJ, estadísticas individuales ni MVP. Se controla aparte como resultado administrativo.
+const administrativeForfeits = finals.filter(match =>
+  String(match.id) === "v2f_bwhOOdRiiHL0uH5zZMJGg9HXOXqbIV4xpNBHaRMJX847knse8n5w==" &&
+  Number(match.homeScore) === 0 && Number(match.awayScore) === 20
+);
+const statisticalFinals = finals.filter(match => !administrativeForfeits.includes(match));
 const finalIds = new Set(finals.map(match => String(match.id)));
 const summaryIds = Object.keys(summary || {});
 const extra = summaryIds.filter(id => !finalIds.has(id));
-const missing = finals.filter(match => !Object.prototype.hasOwnProperty.call(summary, String(match.id)));
+const missing = statisticalFinals.filter(match => !Object.prototype.hasOwnProperty.call(summary, String(match.id)));
 if (extra.length) throw new Error("El resumen LAB contiene partidos que no pertenecen al fixture final actual: " + extra.slice(0, 5).join(", "));
 if (summaryIds.length !== Number(rosters.matchedFixtureMatches)) {
   throw new Error("El resumen LAB y los planteles no coinciden: resumen=" + summaryIds.length +
     ", partidos vinculados=" + rosters.matchedFixtureMatches);
 }
-for (const match of finals) {
+for (const match of statisticalFinals) {
   const item = summary[String(match.id)];
   if (!item) continue; // Un final sin boxscore se informa en el resumen, no se inventan estadísticas.
   if (!item.teamComparison?.home || !item.teamComparison?.away || !Array.isArray(item.mvpPlayerIds)) {
