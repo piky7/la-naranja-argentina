@@ -246,3 +246,12 @@ test("los flujos que importan LAB persisten el backoff solo si existe el archivo
     assert.match(workflow, /if \[ -f data\/lab\/labBoxscoreRetryState\.json \]; then git add data\/lab\/labBoxscoreRetryState\.json; fi/);
   }
 });
+
+
+test("el backfill programado respeta cooldown y el backfill manual puede forzarlo", () => {
+  const unified = fs.readFileSync(new URL("../.github/workflows/actualizar-lna-completo.yml", import.meta.url), "utf8");
+  const manual = fs.readFileSync(new URL("../.github/workflows/prueba-boxscore-lab.yml", import.meta.url), "utf8");
+  assert.match(unified, /github\.event_name.*workflow_dispatch[\s\S]*--all-finished --force-retry/);
+  assert.match(unified, /else[\s\S]*node scripts\/sync-lab-boxscores\.cjs --all-finished\n/);
+  assert.match(manual, /--all-finished --refresh-comparison --force-retry/);
+});
