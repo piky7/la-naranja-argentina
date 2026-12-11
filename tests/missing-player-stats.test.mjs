@@ -206,14 +206,14 @@ test("el agregado publicado LNB conserva el denominador real de cada estadístic
     const row = published.get(playerId);
     assert.ok(row, "falta promedio publicado para " + playerId);
     assert.equal(row.gamesPlayed, value.gamesPlayed);
-    const valuation = expectedValuation.get(Number(playerId)) || { sum: 0, games: 0 };
+    const valuation = expectedValuation.get(playerId) || { sum: 0, games: 0 };
     assert.equal(row.valuationGames, valuation.games, "muestras de valoración incorrectas para " + playerId);
     assert.equal(row.valuation, valuation.games ? valuation.sum / valuation.games : null, "promedio de valoración incorrecto para " + playerId);
-    assert.equal(row.mvpAwards, expectedMvps.get(Number(playerId)) || 0, "MVP oficiales incorrectos para " + playerId);
-    const steals = expectedSteals.get(Number(playerId)) || { sum: 0, games: 0 };
+    assert.equal(row.mvpAwards, expectedMvps.get(playerId) || 0, "MVP oficiales incorrectos para " + playerId);
+    const steals = expectedSteals.get(playerId) || { sum: 0, games: 0 };
     assert.equal(row.stealsGames, steals.games, "muestras de robos incorrectas para " + playerId);
     assert.equal(row.steals, steals.games ? steals.sum / steals.games : null, "promedio de robos incorrecto para " + playerId);
-    const triples = expectedTriples.get(Number(playerId)) || { made: 0, games: 0 };
+    const triples = expectedTriples.get(playerId) || { made: 0, games: 0 };
     assert.equal(row.threePointersGames, triples.games, "muestras de triples incorrectas para " + playerId);
     assert.equal(row.threePointersMade, triples.made, "triples convertidos incorrectos para " + playerId);
     for (const field of ["points", "rebounds", "assists"]) {
