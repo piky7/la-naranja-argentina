@@ -331,30 +331,12 @@ const getHighlightedPlayers = (teamId, stat) => {
         .sort((a, b) => Number(b.stats[field]) - Number(a.stats[field]))
         .slice(0, 2);
     } else {
-      // Valoración no forma parte del agregado base: se calcula solo con
-      // valoraciones oficiales publicadas y una muestra válida por jugador.
-      const totals = new Map();
-      const seen = new Set();
-      for (const match of matches) {
-        if (match.status !== "finished" || !/^2026-(09|10|11|12)-|^2027-(0[1-6])-/.test(match.date || "")) continue;
-        if (match.homeTeam !== teamId && match.awayTeam !== teamId) continue;
-        const key = `${match.date}-${match.homeTeam}-${match.awayTeam}`;
-        const record = matchPlayerStats[match.id] || matchPlayerStats[key];
-        if (record?.source !== "Liga Nacional" || !record.officialUrl?.startsWith("https://www.laliganacional.com.ar/laliga/partido/")) continue;
-        if (seen.has(record.officialUrl)) continue;
-        const roster = record[teamId];
-        if (!Array.isArray(roster)) continue;
-        seen.add(record.officialUrl);
-        roster.forEach(entry => {
-          const value = Number(entry.valuation);
-          if (!entry.id || entry.valuation == null || !Number.isFinite(value)) return;
-          const old = totals.get(entry.id) || { sum: 0, games: 0 };
-          totals.set(entry.id, { sum: old.sum + value, games: old.games + 1 });
-        });
-      }
-      leaders = players.filter(player => player.teamId === teamId && totals.has(player.id))
-        .map(player => ({ ...player, team: getTeam(teamId), stats: { [field]: totals.get(player.id).sum / totals.get(player.id).games } }))
-        .sort((a, b) => b.stats[field] - a.stats[field]).slice(0, 2);
+      // La valoración oficial comparte agregado y denominador con Estadísticas.
+      leaders = players.filter(player => player.teamId === teamId)
+        .map(player => ({ ...player, team: getTeam(teamId), stats: PLAYER_STATS_BY_ID.get(player.id) }))
+        .filter(player => player.stats?.valuationGames > 0 && player.stats.valuation != null)
+        .sort((a, b) => Number(b.stats.valuation) - Number(a.stats.valuation))
+        .slice(0, 2);
     }
     officialLeadersCache.set(cacheKey, leaders);
     return leaders;
