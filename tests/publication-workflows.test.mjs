@@ -106,7 +106,7 @@ test("los workflows de sincronización y publicación informan fallos con un res
     assert.match(workflow, /if: failure\(\)/);
     assert.match(workflow, /STEPS_JSON: \$\{\{ toJSON\(steps\) \}\}/);
     assert.match(workflow, /node scripts\/report-workflow-failure\.cjs/);
-    assert.match(workflow, /GITHUB_RUN_URL: \$\{\{ github\.server_url \}\}\/\$\{\{ github\.repository \}\}\/actions\/runs\/\$\{\{ github\.run_id \}\}/);
+    assert.ok(workflow.includes("GITHUB_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"));
   }
   for (const path of [
     "../.github/workflows/sync-lab-fixture.yml",
