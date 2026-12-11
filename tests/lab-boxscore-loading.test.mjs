@@ -81,7 +81,7 @@ test("Los partidos administrativos LAB se preservan en el fixture y nunca dispar
 });
 
 test("LAB team season aggregates are centralized across home, team detail and rankings", async () => {
-  const engine = await readFile(new URL("../src/utils/labTeamStats.js", import.meta.url), "utf8");
+  const engine = await readFile(new URL("../src/utils/labTeamStats.js", import.meta.url), "utf8");\n  const core = await readFile(new URL("../src/utils/labTeamStatsCore.js", import.meta.url), "utf8");
   const statsPage = await readFile(new URL("../src/pages/LigaArgentinaEstadisticas.jsx", import.meta.url), "utf8");
   assert.match(engine, /export function getLabTeamSeasonStats/);
   assert.match(engine, /getLabTeamComparison\(match\.id\)/);
