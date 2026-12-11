@@ -1,5 +1,6 @@
 const fs = require("node:fs");
 const path = require("node:path");
+const { isUsableBox, isBoxscoreForMatch } = require("./lab-roster-validation.cjs");
 const fixture = require("../data/lab/labSchedule.json");
 const boxPath = path.join(__dirname, "../data/lab/labBoxscores.json");
 const outPath = path.join(__dirname, "../data/lab/labRosters.json");
@@ -32,11 +33,6 @@ for (const [id, box] of Object.entries(boxes)) {
     map.get(key).push([id, box]);
   }
 }
-function isUsableBox(box) {
-  return box?.status === "finished" && Array.isArray(box.players) && box.players.length > 0 &&
-    box.homeTeamId != null && box.awayTeamId != null;
-}
-
 // El proveedor puede conservar varias capturas oficiales del mismo partido con
 // IDs distintos. No descartarlas por ambigüedad: elegir la planilla más completa
 // y, ante igualdad, la importación más reciente.
@@ -57,6 +53,7 @@ const argentinaToday = new Intl.DateTimeFormat("en-CA", {
   timeZone: "America/Argentina/Buenos_Aires", year: "numeric", month: "2-digit", day: "2-digit"
 }).format(new Date());
 const countedMatches = new Set();
+const usedBoxIds = new Set();
 
 for (const match of fixture.matches) {
   const finalByStatus = match.status === "finished" ||
@@ -66,8 +63,8 @@ for (const match of fixture.matches) {
     !(Number(match.homeScore) === 0 && Number(match.awayScore) === 0);
   if (!finalByStatus || !hasValidScore || countedMatches.has(String(match.id))) continue;
 
-  let box = boxes[match.id];
-  if (!isUsableBox(box)) {
+  let selected = boxes[match.id] ? [match.id, boxes[match.id]] : null;
+  if (!selected || !isBoxscoreForMatch(match, selected[1]) || usedBoxIds.has(selected[0])) {
     const exact = boxesByScore.get(scoreKey(match)) || [];
     const candidates = exact.length
       ? exact
@@ -75,13 +72,13 @@ for (const match of fixture.matches) {
           Number(candidate.homeScore) === Number(match.homeScore) &&
           Number(candidate.awayScore) === Number(match.awayScore)
         );
-    box = selectBestBox(candidates)?.[1] || null;
+    selected = selectBestBox(candidates.filter(([sourceId, candidate]) =>
+      !usedBoxIds.has(sourceId) && isBoxscoreForMatch(match, candidate)
+    ));
   }
-  if (box?.status !== "finished" || !Array.isArray(box.players) || !box.players.length ||
-      Number(box.homeTeamId) !== Number(match.homeTeam.teamId) ||
-      Number(box.awayTeamId) !== Number(match.awayTeam.teamId) ||
-      Number(box.homeScore) !== Number(match.homeScore) ||
-      Number(box.awayScore) !== Number(match.awayScore)) continue;
+  if (!selected || usedBoxIds.has(selected[0]) || !isBoxscoreForMatch(match, selected[1])) continue;
+  const [sourceBoxId, box] = selected;
+  usedBoxIds.add(sourceBoxId);
 
   countedMatches.add(String(match.id));
   const seenPlayers = new Set();
