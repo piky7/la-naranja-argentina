@@ -106,14 +106,16 @@ for (const match of fixture.matches) {
     player.games.push({matchId:String(match.id),sourceMatchId:box.matchId || null,date:box.date,minutes:p.minutes,points:p.points});
     for (const key of fields) {
       const value = p[key];
-      if (value != null && Number.isFinite(Number(value))) {
+      // Los promedios individuales deben usar solo partidos realmente disputados.
+      // Las filas con 00:00 son jugadores convocados que no ingresaron (DNP).
+      if (seconds > 0 && value != null && Number.isFinite(Number(value))) {
         player.totals[key] += Number(value);
         player.statSamples[key]++;
       }
     }
     for (const key of ["twoPointers","threePointers","freeThrows"]) {
       const made = p[key]?.made, attempted = p[key]?.attempted;
-      if (made != null && attempted != null &&
+      if (seconds > 0 && made != null && attempted != null &&
           Number.isFinite(Number(made)) && Number.isFinite(Number(attempted))) {
         player[key].made += Number(made);
         player[key].attempted += Number(attempted);
