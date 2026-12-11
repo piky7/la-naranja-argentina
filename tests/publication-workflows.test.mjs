@@ -45,17 +45,17 @@ test("la sincronización manual del fixture LAB se serializa con las publicacion
   assert.ok(fixture.includes(group));
   assert.ok(unified.includes(group));
   assert.ok(punctual.includes(group));
-  assert.match(fixture, /cancel-in-progress:\\s*false/);
+  assert.ok(fixture.includes("cancel-in-progress: false"));
 });
 
 test("el validador inline LAB del workflow unificado usa CommonJS de forma compatible con ESM", () => {
   const workflow = read("../.github/workflows/actualizar-lna-completo.yml");
-  assert.match(workflow, /import \\{ createRequire \\} from "node:module"/);
-  assert.match(workflow, /const require = createRequire\\(import\\.meta\\.url\\)/);
+  assert.ok(workflow.includes('import { createRequire } from "node:module"'));
+  assert.ok(workflow.includes("const require = createRequire(import.meta.url)"));
 });
 
 test("el paso de publicación unificada separa la fusión del fixture de sus comentarios", () => {
   const workflow = read("../.github/workflows/actualizar-lna-completo.yml");
-  assert.match(workflow, /node scripts\\/merge-lab-fixture\\.cjs data\\/lab\\/labSchedule\\.json \\/tmp\\/labSchedule\\.incoming\\.json data\\/lab\\/labBoxscores\\.json\\n\\s+# Los planteles/);
-  assert.doesNotMatch(workflow, /labBoxscores\\.json\\\\n\\s+# Los planteles/);
+  assert.ok(workflow.includes("node scripts/merge-lab-fixture.cjs data/lab/labSchedule.json /tmp/labSchedule.incoming.json data/lab/labBoxscores.json\n              # Los planteles"));
+  assert.ok(!workflow.includes("data/lab/labBoxscores.json\\n              # Los planteles"));
 });
