@@ -1,4 +1,5 @@
 const fs = require("node:fs");
+const { isAdministrativeForfeit } = require("./lab-match-classification.cjs");
 
 const fixture = JSON.parse(fs.readFileSync("data/lab/labSchedule.json", "utf8"));
 const summary = JSON.parse(fs.readFileSync("data/lab/labBoxscoreSummary.json", "utf8"));
@@ -11,13 +12,9 @@ const finals = (fixture.matches || []).filter(match =>
   match.status === "finished" ||
   (match.status === "score_available" && String(match.date || "") < today)
 );
-// Partido suspendido y resuelto administrativamente 0-20: no genera boxscore,
-// PJ, estadísticas individuales ni MVP. Se controla aparte como resultado administrativo.
-const administrativeForfeits = finals.filter(match =>
-  String(match.id) === "v2f_bwhOOdRiiHL0uH5zZMJGg9HXOXqbIV4xpNBHaRMJX847knse8n5w==" &&
-  Number(match.homeScore) === 0 && Number(match.awayScore) === 20
-);
-const statisticalFinals = finals.filter(match => !administrativeForfeits.includes(match));
+// Los partidos administrativos cuentan en el fixture oficial, pero no generan boxscore ni PJ estadístico.
+const administrativeForfeits = finals.filter(isAdministrativeForfeit);
+const statisticalFinals = finals.filter(match => !isAdministrativeForfeit(match));
 const finalIds = new Set(finals.map(match => String(match.id)));
 const summaryIds = Object.keys(summary || {});
 const extra = summaryIds.filter(id => !finalIds.has(id));
@@ -59,6 +56,7 @@ console.log("VALIDACIÓN ESTADÍSTICAS LAB", JSON.stringify({
   finalesFixture: finals.length,
   partidosConEstadísticas: summaryIds.length,
   finalesSinBoxscore: missing.length,
+  partidosAdministrativos: administrativeForfeits.length,
   jugadoresEnPlanteles: rosterPlayerIds.size,
   jugadoresConMVP: mvpIds.size,
   premiosMVP: [...mvpIds].reduce((sum, id) => sum +
