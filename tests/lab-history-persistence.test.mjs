@@ -8,6 +8,7 @@ import { createRequire } from "node:module";
 const require = createRequire(import.meta.url);
 const { shouldImportBoxscore } = require("../scripts/sync-lab-boxscores.cjs");
 const { mergeHistory } = require("../scripts/merge-lab-boxscore-history.cjs");
+const { mergeFixture } = require("../scripts/merge-lab-fixture.cjs");
 
 const completeComparison = () => {
   const row = {
@@ -382,6 +383,34 @@ test("la fusión de fixture conserva resultados históricos, administrativos y p
   assert.match(fixtureSync, /!isAdministrativeForfeit\(match\)/);
   assert.match(fixtureSync, /box\.homeScore != null && box\.awayScore != null/);
   assert.match(fixtureSync, /old\?\.resultType === "administrative_forfeit"[\s\S]*old\.homeScore != null[\s\S]*old\.awayScore != null/);
+});
+
+test("el merge del fixture reconoce partidos administrativos cuando cambia el ID oficial y no duplica el partido", () => {
+  const oldAdmin = {
+    id: "old-id", date: "2026-11-20", status: "score_available",
+    resultType: "administrative_forfeit", resultNote: "Adjudicado 0-20",
+    homeScore: 0, awayScore: 20,
+    homeTeam: { teamId: 112548, name: "COMUNICACIONES" },
+    awayTeam: { teamId: 114446, name: "SAN ISIDRO" }
+  };
+  const incomingMatch = {
+    id: "new-id", date: "2026-11-20", status: "score_available",
+    homeScore: 0, awayScore: 20,
+    homeTeam: { teamId: 112548, name: "COMUNICACIONES" },
+    awayTeam: { teamId: 114446, name: "SAN ISIDRO" }
+  };
+  const { fixture, stats } = mergeFixture(
+    { teams: [], matches: [oldAdmin] },
+    { teams: [], matches: [incomingMatch] },
+    {},
+    "2026-12-11"
+  );
+  assert.equal(fixture.matches.length, 1);
+  assert.equal(fixture.matches[0].id, "new-id");
+  assert.equal(fixture.matches[0].resultType, "administrative_forfeit");
+  assert.equal(fixture.matches[0].resultNote, "Adjudicado 0-20");
+  assert.equal(stats.preservedAdministrative, 1);
+  assert.equal(stats.restoredMissing, 0);
 });
 
 test("el publicador de resultados LAB ignora administrativos y boxscores de otra fecha", async () => {
