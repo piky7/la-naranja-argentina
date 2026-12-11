@@ -60,17 +60,21 @@ jobs:
         if: steps.window.outputs.run == 'true'
         run: npm ci
       - name: Consultar fixture oficial LNB
+        id: lnb_consultar_fixture
         if: steps.window.outputs.run == 'true'
         env:
           OFFICIAL_SYNC_MODE: ${{ steps.window.outputs.mode }}
         run: node discover-liga.cjs
       - name: Incorporar partidos oficiales nuevos
+        id: lnb_incorporar_fixture
         if: steps.window.outputs.run == 'true'
         run: node merge-liga-events.cjs
       - name: Regenerar calendario oficial
+        id: lnb_generar_calendario
         if: steps.window.outputs.run == 'true'
         run: node generate-official-schedule.cjs
       - name: Extraer estadísticas oficiales
+        id: lnb_extraer_estadisticas
         if: steps.window.outputs.run == 'true'
         env:
           OFFICIAL_SYNC_MODE: ${{ steps.window.outputs.mode }}
@@ -82,9 +86,11 @@ jobs:
         if: steps.window.outputs.run == 'true'
         run: node --check src/data/players.js
       - name: Validar estadísticas oficiales
+        id: lnb_validar_estadisticas
         if: steps.window.outputs.run == 'true'
         run: node sync-official-stats-preview.cjs
       - name: Preparar datos oficiales publicados
+        id: lnb_preparar_publicacion
         if: steps.window.outputs.run == 'true'
         run: node publish-official-stats.cjs
       - name: Actualizar dorsales verificados
@@ -122,6 +128,7 @@ jobs:
         if: failure()
         env:
           STEPS_JSON: ${{ toJSON(steps) }}
+          GITHUB_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: node scripts/report-workflow-failure.cjs
 
 
@@ -152,6 +159,7 @@ jobs:
         if: steps.window.outputs.run == 'true'
         run: npm ci
       - name: Actualizar fixture oficial LAB
+        id: lab_actualizar_fixture
         if: steps.window.outputs.run == 'true' && steps.window.outputs.mode == 'full'
         run: |
           git show HEAD:data/lab/labSchedule.json > /tmp/labSchedule.before.json
@@ -166,6 +174,7 @@ jobs:
             console.log(unchanged ? "Fixture LAB sin cambios deportivos." : "Fixture LAB actualizado.");
           '
       - name: Importar boxscores LAB
+        id: lab_importar_boxscores
         if: steps.window.outputs.run == 'true'
         run: |
           if [ -f data/lab/backfill-request.json ] && [ "$(node -p "JSON.parse(require('fs').readFileSync('data/lab/backfill-request.json','utf8')).allFinished === true")" = "true" ]; then
@@ -183,6 +192,7 @@ jobs:
             node scripts/sync-lab-boxscores.cjs --recent
           fi
       - name: Generar datos derivados LAB
+        id: lab_generar_datos
         if: steps.window.outputs.run == 'true'
         run: |
           node scripts/publish-lab-results.cjs
@@ -193,6 +203,7 @@ jobs:
           node --check scripts/publish-lab-results.cjs
           node --check scripts/build-lab-rosters.cjs
       - name: Validar integridad histórica completa de LAB
+        id: lab_validar_historico
         if: steps.window.outputs.run == 'true'
         run: node scripts/validate-lab-statistics.cjs
       - name: Informar fallo con pasos identificados
@@ -252,6 +263,7 @@ jobs:
       - name: Instalar dependencias
         run: npm ci
       - name: Integrar datos, compilar y publicar una sola vez
+        id: publicador_integrar_compilar_publicar
         env:
           PUBLICAR_LNB: ${{ needs.sincronizar-lnb.result == 'success' && needs.sincronizar-lnb.outputs.run == 'true' }}
           PUBLICAR_LAB: ${{ needs.sincronizar-lab.result == 'success' && needs.sincronizar-lab.outputs.run == 'true' }}
