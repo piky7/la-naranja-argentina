@@ -34,9 +34,10 @@ test("frequent runs skip completed games and idle days; daily and manual always 
   }};
   assert.equal(pollDecision(fixture, { ...history, matches: [match] }, "schedule", schedule, now, "", validStats).run, false);
   assert.equal(pollDecision({ ...fixture, matches: [] }, history, "schedule", schedule, now).run, false);
-  for (const [event, cron] of [["schedule", "30 6 * * *"], ["workflow_dispatch", ""], ["push", ""]]) {
-    assert.deepEqual(pollDecision(fixture, history, event, cron, now), { run: true, mode: "full" });
-  }
+  assert.deepEqual(pollDecision(fixture, history, "schedule", "30 6 * * *", now), { run: true, mode: "scheduled-full" });
+  assert.deepEqual(pollDecision(fixture, history, "workflow_dispatch", "", now), { run: true, mode: "full" });
+  assert.deepEqual(pollDecision(fixture, history, "workflow_dispatch", "", now, "full"), { run: true, mode: "full" });
+  assert.deepEqual(pollDecision(fixture, history, "push", "", now), { run: true, mode: "full" });
   assert.throws(() => pollDecision({}, history, "schedule", schedule, now));
 });
 
