@@ -39,12 +39,23 @@ export function aggregatePlayerStats(matchesByKey) {
           assists: 0, assistsGames: 0,
           minutes: 0, minutesGames: 0,
           valuation: 0, valuationGames: 0,
+          steals: 0, stealsGames: 0,
+          threePointersMade: 0, threePointersGames: 0,
           mvpAwards: 0,
         };
         totals.gamesPlayed += 1;
         if (isValidStatValue(player.valuation)) {
           totals.valuation += Number(player.valuation);
           totals.valuationGames += 1;
+        }
+        if (isValidStatValue(player.steals)) {
+          totals.steals += Number(player.steals);
+          totals.stealsGames += 1;
+        }
+        const madeThrees = player.threePointers?.made ?? player.threePointers?.Aciertos;
+        if (isValidStatValue(madeThrees) && Number(madeThrees) >= 0) {
+          totals.threePointersMade += Number(madeThrees);
+          totals.threePointersGames += 1;
         }
         if (mvpPlayerIds.has(playerId)) totals.mvpAwards += 1;
         for (const stat of ["points", "rebounds", "assists"]) {
@@ -85,6 +96,10 @@ export const playerStats = players.map((player) => {
       minutesGames: 0,
       valuation: null,
       valuationGames: 0,
+      steals: null,
+      stealsGames: 0,
+      threePointersMade: 0,
+      threePointersGames: 0,
       mvpAwards: 0,
     };
   }
@@ -99,6 +114,9 @@ export const playerStats = players.map((player) => {
     assistsGames: totals.assistsGames,
     minutesGames: totals.minutesGames,
     valuationGames: totals.valuationGames,
+    stealsGames: totals.stealsGames,
+    threePointersGames: totals.threePointersGames,
+    threePointersMade: totals.threePointersMade,
     mvpAwards: totals.mvpAwards,
 
     points: totals.pointsGames ? totals.points / totals.pointsGames : null,
@@ -106,5 +124,6 @@ export const playerStats = players.map((player) => {
     assists: totals.assistsGames ? totals.assists / totals.assistsGames : null,
     minutes: totals.minutesGames ? totals.minutes / totals.minutesGames / 60 : null,
     valuation: totals.valuationGames ? totals.valuation / totals.valuationGames : null,
+    steals: totals.stealsGames ? totals.steals / totals.stealsGames : null,
   };
 });
