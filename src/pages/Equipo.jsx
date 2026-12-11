@@ -1,3 +1,4 @@
+import { isValidStatValue } from "../utils/statValue";
 import { isPlayerAppearance } from "../utils/playerAppearance";
 import useLiveMatch from "../hooks/useLiveMatch";
 import LiveMatchInfo from "../components/LiveMatchInfo";
@@ -431,9 +432,9 @@ function getOfficialTeamSeasonStats(teamId) {
     const record = getMatchStats(match);
     if (record?.source !== "Liga Nacional" || !record.officialUrl?.startsWith("https://www.laliganacional.com.ar/laliga/partido/")) continue;
     const collective = record.teamStats?.[teamId];
-    if (!collective || !keys.every(k => Number.isFinite(Number(collective[k]))) ||
-        !shooting.every(k => Number.isFinite(Number(collective[k]?.made)) &&
-          Number.isFinite(Number(collective[k]?.attempted)) &&
+    if (!collective || !keys.every(k => isValidStatValue(collective[k])) ||
+        !shooting.every(k => isValidStatValue(collective[k]?.made) &&
+          isValidStatValue(collective[k]?.attempted) &&
           Number(collective[k].attempted) >= Number(collective[k].made))) continue;
     const score = match.homeTeam === teamId ? match.homeScore : match.awayScore;
     const opponentScore = match.homeTeam === teamId ? match.awayScore : match.homeScore;
@@ -544,9 +545,9 @@ function getUpcomingOfficialCollective(teamId) {
     const record = matchPlayerStats[match.id] || matchPlayerStats[matchKey];
     if (record?.source !== "Liga Nacional" || !record.officialUrl?.startsWith("https://www.laliganacional.com.ar/laliga/partido/")) continue;
     const collective = record.teamStats?.[teamId];
-    if (!collective || !keys.every(key => Number.isFinite(Number(collective[key]))) ||
-      !shooting.every(key => Number.isFinite(Number(collective[key]?.made)) &&
-        Number.isFinite(Number(collective[key]?.attempted)) &&
+    if (!collective || !keys.every(key => isValidStatValue(collective[key])) ||
+      !shooting.every(key => isValidStatValue(collective[key]?.made) &&
+        isValidStatValue(collective[key]?.attempted) &&
         Number(collective[key].attempted) >= Number(collective[key].made))) continue;
     const score = match.homeTeam === teamId ? match.homeScore : match.awayScore;
     const conceded = match.homeTeam === teamId ? match.awayScore : match.homeScore;
