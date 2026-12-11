@@ -14,6 +14,13 @@ function sameMatch(a, b) {
     Number(a?.awayTeam?.teamId ?? a?.awayTeamId) === Number(b?.awayTeam?.teamId ?? b?.awayTeamId);
 }
 
+function findExistingMatch(sourceMatch, existingMatches, existingById) {
+  const exact = existingById.get(String(sourceMatch.id));
+  if (exact) return exact;
+  const candidates = existingMatches.filter(old => sameMatch(old, sourceMatch));
+  return candidates.length === 1 ? candidates[0] : null;
+}
+
 function isVerifiedHistorical(match, today) {
   return hasValidScore(match) && (
     match.status === "finished" ||
@@ -47,7 +54,7 @@ function mergeFixture(existing, incoming, boxes = {}, today = new Date().toISOSt
   let preservedHistorical = 0, preservedAdministrative = 0, appliedBoxscores = 0, restoredMissing = 0;
   const matches = incoming.matches.map(sourceMatch => {
     const id = String(sourceMatch.id);
-    const old = existingById.get(id);
+    const old = findExistingMatch(sourceMatch, existing.matches, existingById);
     const next = { ...(old || {}), ...sourceMatch };
     if (old?.resultType === "administrative_forfeit") {
       next.resultType = old.resultType;
@@ -92,7 +99,8 @@ function mergeFixture(existing, incoming, boxes = {}, today = new Date().toISOSt
 
   for (const old of existing.matches) {
     const id = String(old.id);
-    if (!incomingIds.has(id) && (isAdministrativeForfeit(old) || isVerifiedHistorical(old, today))) {
+    const hasEquivalentIncoming = incoming.matches.some(sourceMatch => sameMatch(old, sourceMatch));
+    if (!incomingIds.has(id) && !hasEquivalentIncoming && (isAdministrativeForfeit(old) || isVerifiedHistorical(old, today))) {
       matches.push(old);
       restoredMissing++;
     }
@@ -145,4 +153,4 @@ if (require.main === module) {
   catch (error) { console.error("ERROR AL FUSIONAR FIXTURE LAB:", error.message); process.exit(1); }
 }
 
-module.exports = { hasValidScore, sameMatch, isVerifiedHistorical, isCompleteBox, mergeFixture, mergeFixtureFiles };
+module.exports = { hasValidScore, sameMatch, findExistingMatch, isVerifiedHistorical, isCompleteBox, mergeFixture, mergeFixtureFiles };
