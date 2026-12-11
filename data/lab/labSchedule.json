@@ -3682,8 +3682,8 @@
       "time": "21:30",
       "venue": "EL PLATEADO",
       "homeTeam": {
-      "resultType": "administrative_forfeit",
-      "resultNote": "Resultado adjudicado administrativamente 0-20; no hubo partido disputado ni estadísticas de juego.",
+        "resultType": "administrative_forfeit",
+        "resultNote": "Resultado adjudicado administrativamente 0-20; no hubo partido disputado ni estadísticas de juego.",
         "name": "COMUNICACIONES",
         "clubId": 1435,
         "teamId": 112548,
@@ -3704,7 +3704,9 @@
       "status": "score_available",
       "statusSource": "score_presence_only",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v21vQVWl-hWjq8XLvvoV1kOj0l9vy1Hlb3Vli8sLbMJrbo6gO5C4AqJg==/comunicaciones-vs-san-isidro",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "resultType": "administrative_forfeit",
+      "resultNote": "Resultado adjudicado administrativamente 0-20; no hubo partido disputado ni estadísticas de juego."
     },
     {
       "id": "v2DxX1pCznG-jgcPfU5opHrc_5lflpFYThgy_hOoZ973stg44njwobyA==",
