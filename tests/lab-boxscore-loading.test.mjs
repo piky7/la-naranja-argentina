@@ -7,10 +7,14 @@ const home = await readFile(new URL("../src/pages/HomeLigaArgentina.jsx", import
 const league = await readFile(new URL("../src/pages/LigaArgentina.jsx", import.meta.url), "utf8");
 const teams = await readFile(new URL("../src/pages/LigaArgentinaEquipos.jsx", import.meta.url), "utf8");
 
-test("LAB boxscores are loaded in bounded batches and use browser HTTP caching", () => {
-  assert.match(loader, /const BOXSCORE_BATCH_SIZE = 8/);
+test("LAB boxscores use small bounded batches, fresh requests and isolated retries", () => {
+  assert.match(loader, /const BOXSCORE_BATCH_SIZE = 4/);
   assert.match(loader, /start \+= BOXSCORE_BATCH_SIZE/);
-  assert.doesNotMatch(loader, /lab-boxscores\/\$\{filename\}.*,\s*\{\s*cache:\s*"no-store"/);
+  assert.match(loader, /fetch\(\x60\$\{BASE_URL\}lab-boxscores\/index\.json\x60, \{ cache: "no-store" \}\)/);
+  assert.match(loader, /fetch\(\x60\$\{BASE_URL\}lab-boxscores\/\$\{filename\}\x60, \{ cache: "no-store" \}\)/);
+  assert.match(loader, /for \(let attempt = 0; attempt < 3; attempt\+\+\)/);
+  assert.match(loader, /catch \(error\) \{\s*console\.error\("No se pudo cargar la planilla LAB /);
+  assert.match(loader, /if \(!box && sourceId !== requestedId\) box = await loadOne\(requestedId\)/);
 });
 
 test("LAB screens request only the matches needed for each view", () => {
