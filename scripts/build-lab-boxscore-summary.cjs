@@ -10,10 +10,26 @@ function minutesPlayed(value) {
   return Number(value) || 0;
 }
 
+const TEAM_TOTAL_KEYS = ["rebounds", "assists", "steals", "blocks", "turnovers", "fouls"];
+const SHOOTING_KEYS = ["fieldGoals", "twoPointers", "threePointers", "freeThrows"];
+
+function isCompleteComparisonRow(row) {
+  if (!row || typeof row !== "object") return false;
+  return TEAM_TOTAL_KEYS.every(key => row[key] != null && Number.isFinite(Number(row[key]))) &&
+    SHOOTING_KEYS.every(key => row[key]?.made != null && row[key]?.attempted != null &&
+      row[key]?.percentage != null && Number.isFinite(Number(row[key].made)) &&
+      Number.isFinite(Number(row[key].attempted)) && Number.isFinite(Number(row[key].percentage)));
+}
+
+function isCompleteTeamComparison(comparison) {
+  return Boolean(comparison && isCompleteComparisonRow(comparison.home) &&
+    isCompleteComparisonRow(comparison.away));
+}
+
 function isUsableBox(box) {
   return box?.status === "finished" && Array.isArray(box.players) && box.players.length > 0 &&
     box.homeTeamId != null && box.awayTeamId != null &&
-    box.teamComparison?.home && box.teamComparison?.away;
+    isCompleteTeamComparison(box.teamComparison);
 }
 const scoreKey = match => [match.date, Number(match.homeTeamId ?? match.homeTeam?.teamId),
   Number(match.awayTeamId ?? match.awayTeam?.teamId), Number(match.homeScore), Number(match.awayScore)].join("|");
@@ -124,4 +140,4 @@ if (require.main === module) {
     path.join(__dirname, "../data/lab/labBoxscoreSummary.json")
   );
 }
-module.exports = { buildSummary, isUsableBox, selectBestBox };
+module.exports = { buildSummary, isUsableBox, isCompleteComparisonRow, isCompleteTeamComparison, selectBestBox };
