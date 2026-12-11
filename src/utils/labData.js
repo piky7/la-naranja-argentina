@@ -19,7 +19,8 @@ async function getPublishedMatchIndex() {
           const index = await response.json();
           return {
             matchIds: Array.isArray(index?.matchIds) ? index.matchIds.map(String) : [],
-            aliases: index?.aliases && typeof index.aliases === "object" ? index.aliases : {}
+            aliases: index?.aliases && typeof index.aliases === "object" ? index.aliases : {},
+            shardVersions: index?.shardVersions && typeof index.shardVersions === "object" ? index.shardVersions : {}
           };
         } catch (error) {
           lastError = error;
@@ -34,19 +35,21 @@ async function getPublishedMatchIndex() {
   return publishedMatchIndexPromise;
 }
 
-async function loadOne(matchId) {
+async function loadOne(matchId, version = "") {
   const id = String(matchId);
-  if (loadedBoxscores.has(id)) return loadedBoxscores.get(id);
-  if (pendingBoxscores.has(id)) return pendingBoxscores.get(id);
+  const cacheKey = id + "|" + String(version || "legacy");
+  if (loadedBoxscores.has(cacheKey)) return loadedBoxscores.get(cacheKey);
+  if (pendingBoxscores.has(cacheKey)) return pendingBoxscores.get(cacheKey);
 
   const filename = publicFilename(id);
+  const versionQuery = version ? "?v=" + encodeURIComponent(String(version)) : "";
   const request = (async () => {
     let lastError;
     // Los shards estáticos pueden responder transitoriamente con error durante
     // una publicación. Reintentar evita que una demora puntual deje al equipo sin datos.
     for (let attempt = 0; attempt < 3; attempt++) {
       try {
-        const response = await fetch(`${BASE_URL}lab-boxscores/${filename}`, { cache: "no-store" });
+        const response = await fetch(`${BASE_URL}lab-boxscores/${filename}${versionQuery}`, { cache: "no-store" });
         if (response.status === 404) return null;
         if (!response.ok) throw new Error("No se pudo cargar la planilla LAB " + id + " (HTTP " + response.status + ").");
         return await response.json();
@@ -57,16 +60,16 @@ async function loadOne(matchId) {
     throw lastError;
   })()
     .then(box => {
-      if (box) loadedBoxscores.set(id, box);
-      pendingBoxscores.delete(id);
+      if (box) loadedBoxscores.set(cacheKey, box);
+      pendingBoxscores.delete(cacheKey);
       return box;
     })
     .catch(error => {
-      pendingBoxscores.delete(id);
+      pendingBoxscores.delete(cacheKey);
       throw error;
     });
 
-  pendingBoxscores.set(id, request);
+  pendingBoxscores.set(cacheKey, request);
   return request;
 }
 
@@ -83,9 +86,12 @@ export async function loadLabBoxscores(matchIds = null) {
     const loaded = await Promise.all(batch.map(async requestedId => {
       const sourceId = index.aliases[requestedId] || requestedId;
       try {
-        let box = await loadOne(sourceId);
+        const sourceVersion = index.shardVersions[sourceId] || "";
+        let box = await loadOne(sourceId, sourceVersion);
         // Si el alias apunta a un shard que no está publicado, probar el ID del fixture.
-        if (!box && sourceId !== requestedId) box = await loadOne(requestedId);
+        if (!box && sourceId !== requestedId) {
+          box = await loadOne(requestedId, index.shardVersions[requestedId] || "");
+        }
         return [requestedId, box];
       } catch (error) {
         console.error("No se pudo cargar la planilla LAB " + requestedId + " (origen " + sourceId + "):", error);
