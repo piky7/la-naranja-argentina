@@ -137,3 +137,9 @@ jobs:
 
           echo "::error::No se pudo publicar después de tres intentos."
           exit 1
+
+      - name: Informar fallo con pasos identificados
+        if: failure()
+        env:
+          STEPS_JSON: ${{ toJSON(steps) }}
+        run: node scripts/report-workflow-failure.cjs
