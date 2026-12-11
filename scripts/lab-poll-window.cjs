@@ -19,7 +19,7 @@ function isRecentCandidate(match, now = new Date()) {
 }
 function hasCompleteBoxscore(box) {
   return box?.status === "finished" && Array.isArray(box.players) && box.players.length > 0 &&
-    box.teamComparison?.home && box.teamComparison?.away;
+    isCompleteTeamComparison(box.teamComparison);
 }
 function hasFixtureScore(match) {
   return match.homeScore != null && match.awayScore != null &&
