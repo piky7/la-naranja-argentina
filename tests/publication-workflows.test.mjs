@@ -59,3 +59,10 @@ test("el paso de publicación unificada separa la fusión del fixture de sus com
   assert.ok(workflow.includes("node scripts/merge-lab-fixture.cjs data/lab/labSchedule.json /tmp/labSchedule.incoming.json data/lab/labBoxscores.json\n              # Los planteles"));
   assert.ok(!workflow.includes("data/lab/labBoxscores.json\\n              # Los planteles"));
 });
+
+test("la sincronización unificada publica el backoff LNB fusionándolo contra main", () => {
+  const workflow = read("../.github/workflows/actualizar-lna-completo.yml");
+  assert.ok(workflow.includes("officialRetryState.json"));
+  assert.ok(workflow.includes("node scripts/merge-official-retry-state.cjs officialRetryState.json /tmp/officialRetryState.incoming.json"));
+  assert.ok(workflow.includes("if [ \"$PUBLICAR_LNB\" = \"true\" ] && [ -f officialRetryState.json ]; then git add officialRetryState.json; fi"));
+});
