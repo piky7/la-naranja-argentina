@@ -200,6 +200,8 @@ test("el forfeit Comunicaciones–San Isidro queda clasificado y excluido de pol
     allFinished: true, recent: false, target: null, forceRetry: true
   });
   assert.deepEqual(selected.map(match => match.id), ["ordinary-final"]);
+  const backfillDecision = pollDecision("workflow_dispatch", "*/10 * * * *", "backfill", new Date("2026-12-11T16:00:00Z"), {});
+  assert.deepEqual(backfillDecision, { run: true, mode: "backfill" });
   const backfillSelected = selectImportCandidates([admin, ordinary], {}, {}, new Date("2026-12-11T16:00:00Z"), {
     allFinished: true, recent: false, target: null, forceRetry: true
   });
@@ -263,6 +265,12 @@ test("LAB no publica como final un partido suspendido aunque tenga marcador parc
     freeThrows: { made: 15, attempted: 20, percentage: 75 }
   };
   assert.match(validateCompletedBoxscore(match, "Suspendido", 10, 15, players, { home: row, away: { ...row } }), /FINAL/);
+});
+
+test("la sincronización unificada ejecuta el validador estricto antes de publicar LAB", () => {
+  const workflow = fs.readFileSync(new URL("../.github/workflows/actualizar-lna-completo.yml", import.meta.url), "utf8");
+  assert.match(workflow, /Validar integridad histórica completa de LAB[\\s\\S]*?node scripts\\/validate-lab-statistics\\.cjs/);
+  assert.match(workflow, /node scripts\\/sync-lab-boxscores\\.cjs --all-finished/);
 });
 
 test("LAB no importa una planilla final si falta una de las dos tablas oficiales", async () => {
