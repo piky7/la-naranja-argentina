@@ -6,8 +6,19 @@ import path from "node:path";
 import { createRequire } from "node:module";
 
 const require = createRequire(import.meta.url);
-const { buildSummary } = require("../scripts/build-lab-boxscore-summary.cjs");
+const { buildSummary, isCompleteTeamComparison } = require("../scripts/build-lab-boxscore-summary.cjs");
 const { shouldImportBoxscore } = require("../scripts/sync-lab-boxscores.cjs");
+
+const comparison = () => {
+  const row = {
+    rebounds: 30, assists: 18, steals: 7, blocks: 4, turnovers: 12, fouls: 20,
+    fieldGoals: { made: 30, attempted: 60, percentage: 50 },
+    twoPointers: { made: 20, attempted: 35, percentage: 57.1 },
+    threePointers: { made: 10, attempted: 25, percentage: 40 },
+    freeThrows: { made: 15, attempted: 20, percentage: 75 }
+  };
+  return { home: { ...row }, away: { ...row } };
+};
 
 test("el resumen LAB vincula IDs oficiales distintos al ID del fixture y calcula MVP", () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "lna-lab-summary-"));
@@ -22,7 +33,7 @@ test("el resumen LAB vincula IDs oficiales distintos al ID del fixture y calcula
         { id: 11, teamId: 22, minutes: "28:00", valuation: 25, points: 18 },
         { id: 12, teamId: 11, minutes: "00:00", valuation: 40, points: 0 }
       ],
-      teamComparison: { home: { rebounds: 31 }, away: { rebounds: 29 } }
+      teamComparison: comparison()
     }
   };
   const fixture = { season: "2026-2027", matches: [{
@@ -94,4 +105,16 @@ test("un boxscore completo nunca vuelve a importarse, aunque se active refresh",
   assert.equal(shouldImportBoxscore(complete), false);
   assert.equal(shouldImportBoxscore({ status: "finished", players: [], teamComparison: {} }), true);
   assert.equal(shouldImportBoxscore(null), true);
+});
+
+
+test("el resumen rechaza comparativas colectivas parciales para no convertir faltantes en cero", () => {
+  const complete = comparison();
+  assert.equal(isCompleteTeamComparison(complete), true);
+  const partial = { home: { ...complete.home }, away: { ...complete.away } };
+  delete partial.home.assists;
+  assert.equal(isCompleteTeamComparison(partial), false);
+  const missingShooting = { home: { ...complete.home }, away: { ...complete.away } };
+  delete missingShooting.away.threePointers.percentage;
+  assert.equal(isCompleteTeamComparison(missingShooting), false);
 });
