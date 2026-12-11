@@ -15,7 +15,7 @@ test("la preparación de datos queda separada de la compilación", () => {
   assert.match(pkg.scripts.predev, /npm run prepare:data/);
 });
 
-test("los publicadores preparan datos una vez y luego ejecutan build:ci sin repetir prebuild", () => {
+test("los procesos de sincronización y publicación preparan los datos y assets antes del build", () => {
   for (const path of [
     "../.github/workflows/actualizar-lna-completo.yml",
     "../.github/workflows/publicar-estadisticas-partido.yml"
@@ -27,5 +27,6 @@ test("los publicadores preparan datos una vez y luego ejecutan build:ci sin repe
   const unified = fs.readFileSync(new URL("../.github/workflows/actualizar-lna-completo.yml", import.meta.url), "utf8");
   const punctual = fs.readFileSync(new URL("../.github/workflows/publicar-estadisticas-partido.yml", import.meta.url), "utf8");
   assert.match(unified, /npm run prepare:data/);
+  assert.match(unified, /aplicar_datos\s+npm run prepare:data\s+npm run build:ci/);
   assert.match(punctual, /npm run prepare:data/);
 });
