@@ -43,6 +43,7 @@ on:
       - "scripts/sync-lab-fixture.cjs"
       - "vite.config.js"
       - "tests/pwa-cache.test.mjs"
+      - "tests/pwa-lifecycle.test.mjs"
       - "package.json"
       - "package-lock.json"
       - ".github/workflows/validar-motor-lab.yml"
