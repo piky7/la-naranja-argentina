@@ -21,26 +21,31 @@ function mergeHistory(existingPath, incomingPath) {
     throw new Error("El histórico LAB existente no es un objeto válido; se cancela para evitar pérdida de datos.");
   }
 
-  const merged = { ...incoming };
+  // El histórico publicado es la fuente de verdad. Los IDs existentes son
+  // inmutables: ni siquiera una planilla entrante completa puede reemplazarlos.
+  const merged = { ...incoming, ...existing };
   let restored = 0;
-  let protectedIncomplete = 0;
+  let protectedImmutable = 0;
+  let added = 0;
 
   for (const [matchId, oldBox] of Object.entries(existing)) {
-    if (!Object.prototype.hasOwnProperty.call(incoming, matchId)) {
-      merged[matchId] = oldBox;
-      restored++;
-      continue;
-    }
-
-    const newBox = incoming[matchId];
-    if (isComplete(oldBox) && !isComplete(newBox)) {
-      merged[matchId] = oldBox;
-      protectedIncomplete++;
-    }
+    if (!Object.prototype.hasOwnProperty.call(incoming, matchId)) restored++;
+    else if (isComplete(oldBox)) protectedImmutable++;
+  }
+  for (const matchId of Object.keys(incoming)) {
+    if (!Object.prototype.hasOwnProperty.call(existing, matchId)) added++;
   }
 
-  if (Object.keys(existing).length > 0 && Object.keys(merged).length === 0) {
-    throw new Error("El merge produciría un histórico LAB vacío; publicación cancelada.");
+  if (Object.keys(existing).length > 0 && Object.keys(merged).length < Object.keys(existing).length) {
+    throw new Error("El merge reduciría el histórico LAB; publicación cancelada.");
+  }
+  for (const [matchId, oldBox] of Object.entries(existing)) {
+    if (!Object.prototype.hasOwnProperty.call(merged, matchId)) {
+      throw new Error("El merge eliminaría el partido histórico " + matchId + "; publicación cancelada.");
+    }
+    if (isComplete(oldBox) && JSON.stringify(merged[matchId]) !== JSON.stringify(oldBox)) {
+      throw new Error("El merge intentó modificar el boxscore inmutable " + matchId + "; publicación cancelada.");
+    }
   }
 
   fs.mkdirSync(path.dirname(existingPath), { recursive: true });
@@ -52,10 +57,11 @@ function mergeHistory(existingPath, incomingPath) {
     previous: Object.keys(existing).length,
     incoming: Object.keys(incoming).length,
     final: Object.keys(merged).length,
+    added,
     restored,
-    protectedIncomplete
+    protectedImmutable
   };
-  console.log("HISTÓRICO LAB PROTEGIDO", JSON.stringify(result));
+  console.log("HISTÓRICO LAB INMUTABLE", JSON.stringify(result));
   return result;
 }
 
