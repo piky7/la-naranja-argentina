@@ -2,7 +2,6 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { isUsableBox, isBoxscoreForMatch } = require("./lab-roster-validation.cjs");
 const { parseOfficialStatValue } = require("./official-stat-value.cjs");
-const { parseOfficialStatValue } = require("./official-stat-value.cjs");
 const fixture = require("../data/lab/labSchedule.json");
 const boxPath = path.join(__dirname, "../data/lab/labBoxscores.json");
 const outPath = path.join(__dirname, "../data/lab/labRosters.json");
