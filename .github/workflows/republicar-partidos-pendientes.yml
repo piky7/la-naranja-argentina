@@ -52,7 +52,7 @@ jobs:
             }
           ')"
           if [ "$LAB_ACTION" = "sync" ]; then
-            node scripts/sync-lab-boxscores.cjs --match="$MATCH_ID"
+            node scripts/sync-lab-boxscores.cjs --match="$MATCH_ID" --force-retry
             node scripts/publish-lab-results.cjs
             node scripts/build-lab-rosters.cjs
             node scripts/build-lab-boxscore-summary.cjs
