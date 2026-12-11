@@ -26,7 +26,7 @@ test("Las versiones nuevas se generan antes del build y el modo desarrollo", () 
 
 test("Los escudos de LAB se convierten a WebP local antes del build y desarrollo", () => {
   const home = readFileSync(new URL("../src/pages/HomeLigaArgentina.jsx", import.meta.url), "utf8");
-  assert.ok(pkg.scripts["prepare:data"].includes("node scripts/optimize-lab-logos.mjs"));
+  assert.ok(pkg.scripts["prepare:assets"].includes("node scripts/optimize-lab-logos.mjs"));
   assert.match(pkg.scripts.predev, /npm run prepare:data/);
   assert.ok(home.includes("/lab-team-logos/"));
   assert.ok(home.includes("labCrest(match.homeTeam)"));
