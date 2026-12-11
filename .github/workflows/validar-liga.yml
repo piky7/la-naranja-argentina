@@ -125,6 +125,8 @@ on:
       - "worker/lna-sync/wrangler.toml"
       - "worker/lna-sync/src/index.js"
       - "tests/publication-workflows.test.mjs"
+      - "tests/report-workflow-failure.test.mjs"
+      - "scripts/report-workflow-failure.cjs"
       - "tests/lna-sync-schedule.test.mjs"
       - ".github/workflows/validar-liga.yml"
   workflow_dispatch:
@@ -146,6 +148,8 @@ jobs:
         run: node scripts/verify-liga-popups.mjs
       - name: Validar notificaciones
         run: node --test tests/notifications.test.mjs
+      - name: Validar reporte de fallos de workflows
+        run: node --test tests/report-workflow-failure.test.mjs
       - name: Validar extracción y normalización de estadísticas oficiales LNB
         run: node --test tests/official-team-stats.test.cjs
       - name: Comparar promedios y rankings colectivos originales y optimizados
