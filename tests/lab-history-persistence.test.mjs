@@ -121,3 +121,28 @@ test("el importador LAB no trunca el histórico al iniciar y escribe el resultad
   assert.match(importer, /const temporaryOutput = OUTPUT \+ "\.tmp"/);
   assert.match(importer, /fs\.renameSync\(temporaryOutput, OUTPUT\)/);
 });
+
+
+test("los publicadores automáticos LAB parten del main vigente y protegen el histórico", () => {
+  const puntual = fs.readFileSync(new URL("../.github/workflows/publicar-estadisticas-partido.yml", import.meta.url), "utf8");
+  const unificado = fs.readFileSync(new URL("../.github/workflows/actualizar-lna-completo.yml", import.meta.url), "utf8");
+  const republicacion = fs.readFileSync(new URL("../.github/workflows/republicar-partidos-pendientes.yml", import.meta.url), "utf8");
+
+  // Publicación puntual: cada reintento vuelve a extraer sobre el último main.
+  assert.match(puntual, /for intento in 1 2 3/);
+  assert.match(puntual, /git fetch origin main[\s\S]*git reset --hard origin\/main/);
+  assert.match(puntual, /sync-lab-boxscores\.cjs --match=/);
+  assert.match(puntual, /git push origin HEAD:main/);
+
+  // Sincronización paralela: el artefacto LAB nunca reemplaza directamente el histórico vigente.
+  assert.match(unificado, /merge-lab-boxscore-history\.cjs/);
+  assert.match(unificado, /git fetch origin main[\s\S]*git reset --hard origin\/main/);
+  assert.match(unificado, /for intento in 1 2 3/);
+
+  // La republicación excepcional es serializada con los demás publicadores y
+  // extrae desde el checkout actual, sin descargar ni restaurar un artefacto viejo.
+  assert.match(republicacion, /group: lna-publicacion-datos-main/);
+  assert.match(republicacion, /actions\/checkout@v4[\s\S]*ref: main/);
+  assert.match(republicacion, /sync-lab-boxscores\.cjs --match=/);
+  assert.doesNotMatch(republicacion, /git pull --rebase|labBoxscores\.incoming\.json/);
+});
