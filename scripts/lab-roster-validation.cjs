@@ -1,0 +1,22 @@
+const { isAdministrativeForfeit } = require("./lab-match-classification.cjs");
+
+function isUsableBox(box) {
+  return box?.status === "finished" && Array.isArray(box.players) && box.players.length > 0 &&
+    box.homeTeamId != null && box.awayTeamId != null &&
+    box.teamComparison?.home && box.teamComparison?.away;
+}
+
+function isBoxscoreForMatch(match, box) {
+  return !isAdministrativeForfeit(match) && isUsableBox(box) &&
+    String(box.date || "") === String(match?.date || "") &&
+    Number(box.homeTeamId) === Number(match.homeTeam?.teamId) &&
+    Number(box.awayTeamId) === Number(match.awayTeam?.teamId) &&
+    box.homeScore != null && box.awayScore != null &&
+    Number.isFinite(Number(box.homeScore)) && Number.isFinite(Number(box.awayScore)) &&
+    !(Number(box.homeScore) === 0 && Number(box.awayScore) === 0) &&
+    Number(box.homeScore) !== Number(box.awayScore) &&
+    Number(box.homeScore) === Number(match.homeScore) &&
+    Number(box.awayScore) === Number(match.awayScore);
+}
+
+module.exports = { isUsableBox, isBoxscoreForMatch };
