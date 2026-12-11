@@ -21,11 +21,12 @@ async function correctLabBoxscore({
   const id = String(matchId || "").trim();
   const correctionReason = String(reason || "").trim();
   const correctionAuthority = String(authority || "").trim();
-  const correctionReference = String(reference || "").trim();\n  const correctionAuthority = String(authority || "").trim();\n  const correctionReference = String(reference || "").trim();
+  const correctionReference = String(reference || "").trim();
   if (!id) throw new Error("Falta --match=<ID>.");
   if (!correctionReason) throw new Error("La corrección requiere --reason con el motivo oficial.");
   if (!correctionAuthority) throw new Error("La corrección requiere --authority con el organismo que publicó la rectificación.");
-  if (!correctionReference) throw new Error("La corrección requiere --reference con el enlace o identificador de la fuente oficial.");\n  if (!correctionAuthority) throw new Error("La corrección requiere --authority con la fuente que autorizó la rectificación.");\n  if (!correctionReference) throw new Error("La corrección requiere --reference con la URL o referencia oficial.");
+  if (!correctionReference) throw new Error("La corrección requiere --reference con el enlace o identificador de la fuente oficial.");
+
   const match = (fixture.matches || []).find(item => String(item.id) === id);
   if (!match) throw new Error("El partido no existe en el fixture LAB vigente: " + id);
   if (isAdministrativeForfeit(match)) throw new Error("No se puede corregir un boxscore de un partido administrativo.");
@@ -78,6 +79,8 @@ async function correctLabBoxscore({
     }
     console.log("CORRECCIÓN OFICIAL LAB REGISTRADA", JSON.stringify({
       matchId: id,
+      authority: correctionAuthority,
+      reference: correctionReference,
       reason: correctionReason,
       auditPath: correctionAuditPath,
       previousAndReplacementSaved: true,
@@ -91,10 +94,14 @@ async function correctLabBoxscore({
 
 if (require.main === module) {
   const matchArg = process.argv.find(arg => arg.startsWith("--match="));
-  const reasonArg = process.argv.find(arg => arg.startsWith("--reason="));\n  const authorityArg = process.argv.find(arg => arg.startsWith("--authority="));\n  const referenceArg = process.argv.find(arg => arg.startsWith("--reference="));
+  const reasonArg = process.argv.find(arg => arg.startsWith("--reason="));
+  const authorityArg = process.argv.find(arg => arg.startsWith("--authority="));
+  const referenceArg = process.argv.find(arg => arg.startsWith("--reference="));
   correctLabBoxscore({
     matchId: matchArg?.slice("--match=".length),
-    reason: reasonArg?.slice("--reason=".length)
+    reason: reasonArg?.slice("--reason=".length),
+    authority: authorityArg?.slice("--authority=".length),
+    reference: referenceArg?.slice("--reference=".length)
   }).catch(error => {
     console.error("ERROR EN CORRECCIÓN OFICIAL LAB:", error.message);
     process.exitCode = 1;
