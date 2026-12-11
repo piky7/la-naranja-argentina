@@ -272,9 +272,16 @@ jobs:
             git fetch origin main
             git reset --hard origin/main
             aplicar_datos
-            # El publicador corre en otro runner: regenerar assets y datos derivados
-            # desde el histórico ya fusionado antes de compilar.
-            npm run prepare:data
+            # Consolidar resultados LAB otra vez sobre el fixture y el histórico
+            # más recientes, ya fusionados en este runner de publicación.
+            if [ "$PUBLICAR_LAB" = "true" ]; then
+              node scripts/publish-lab-results.cjs
+            fi
+            # Etapas explícitas: primero derivados LAB, luego validación histórica,
+            # después recursos visuales y finalmente compilación de la aplicación.
+            npm run prepare:lab-data
+            node scripts/validate-lab-statistics.cjs
+            npm run prepare:assets
             npm run build:ci
             rm -f data/lab/backfill-request.json
             git add liga-events.json liga-history.json src/data/officialSchedule.js src/data/matchStats.js src/data/matchResults.js src/data/players.js public/published-matches.json public/lab-boxscores data/lab/labSchedule.json data/lab/labBoxscores.json data/lab/labRosters.json
