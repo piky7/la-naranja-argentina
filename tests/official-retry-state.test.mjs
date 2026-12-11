@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { createRequire } from "node:module";
 
 const require = createRequire(import.meta.url);
-const { BASE_DELAYS_MS, MAX_DELAY_MS, scheduleRetry, clearRetry, isRetryDue } =
+const { BASE_DELAYS_MS, MAX_DELAY_MS, retryKey, scheduleRetry, clearRetry, isRetryDue } =
   require("../scripts/official-retry-state.cjs");
 const { mergeRetryState } = require("../scripts/merge-official-retry-state.cjs");
 const { pollDecision } = require("../scripts/official-poll-window.cjs");
@@ -60,4 +60,15 @@ test("la fusión del backoff conserva el intento más reciente de main", () => {
   assert.equal(merged.a.attempts, 3);
   assert.equal(merged.b.attempts, 2);
   assert.equal(merged.c.attempts, 1);
+});
+
+test("el backoff usa el slug del partido y sobrevive a una URL oficial renovada", () => {
+  const first = "https://www.laliganacional.com.ar/laliga/partido/old-id/ferro-vs-platense";
+  const renewed = "https://www.laliganacional.com.ar/laliga/partido/new-id/ferro-vs-platense";
+  assert.equal(retryKey(first), "ferro-vs-platense");
+  assert.equal(retryKey(renewed), "ferro-vs-platense");
+  const now = new Date("2026-12-11T12:00:00.000Z");
+  const state = { [retryKey(first)]: { nextRetryAt: new Date(now.getTime() + 60000).toISOString() } };
+  const fixture = { source: "Liga Nacional", matches: [{ date: "2026-10-21", time: "22:00", officialUrl: renewed }] };
+  assert.equal(pollDecision(fixture, { source: "Liga Nacional", matches: [] }, "schedule", "*/10 * * * *", now, "", {}, state).run, false);
 });
