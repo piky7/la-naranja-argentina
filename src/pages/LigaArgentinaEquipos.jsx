@@ -14,7 +14,7 @@ const clean = (name = "") => name.replace(/\s*\((MDP|SF|CC|LR|T|VT|J)\)/g, "").t
 const today = () => new Intl.DateTimeFormat("en-CA", { timeZone:"America/Argentina/Buenos_Aires", year:"numeric", month:"2-digit", day:"2-digit" }).format(new Date());
 const fmtDate = date => new Intl.DateTimeFormat("es-AR",{day:"2-digit",month:"short"}).format(new Date(date+"T12:00:00")).replace(".","").toUpperCase();
 const fmtWeekday = date => new Intl.DateTimeFormat("es-AR",{weekday:"short"}).format(new Date(date+"T12:00:00")).replace(".","").toUpperCase();
-const fmt = value => Number.isFinite(Number(value)) ? Number(value).toFixed(1) : "—";
+const fmt = value => value == null || value === "" ? "—" : Number.isFinite(Number(value)) ? Number(value).toFixed(1) : "—";
 const comparisonKeys = [
  ["rebounds","Rebotes / partido"],["assists","Asistencias / partido"],["steals","Recuperaciones / partido"],
  ["blocks","Tapones / partido"],["turnovers","Pérdidas / partido"],["fouls","Faltas / partido"]
