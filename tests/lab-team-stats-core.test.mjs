@@ -78,3 +78,15 @@ test("Inicio, ficha de equipo y rankings LAB consumen el mismo agregador colecti
     assert.match(source, /\.\.\/utils\/labTeamStats/);
   }
 });
+
+
+test("LAB separa PJ oficiales del fixture y PJ estadísticos con boxscore", () => {
+  const statsPage = fs.readFileSync(new URL("../src/pages/LigaArgentinaEstadisticas.jsx", import.meta.url), "utf8");
+  const rosterBuilder = fs.readFileSync(new URL("../scripts/build-lab-rosters.cjs", import.meta.url), "utf8");
+  assert.match(statsPage, /games:matches\.length/);
+  assert.match(statsPage, /scoringGames:overall\.games/);
+  assert.match(statsPage, /teamGamesForMetric[\s\S]*row\.scoringGames/);
+  assert.match(rosterBuilder, /player\.appearances\+\+/);
+  assert.match(rosterBuilder, /if \(seconds > 0\) player\.gamesPlayed\+\+/);
+  assert.match(rosterBuilder, /usedBoxIds\.add\(sourceBoxId\)/);
+});
