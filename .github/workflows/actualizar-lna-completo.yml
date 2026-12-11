@@ -181,7 +181,7 @@ jobs:
           node scripts/publish-lab-results.cjs
           # Regenerar siempre los planteles: el generador puede corregirse
           # aunque los boxscores no cambien (por ejemplo, para reparar PJ).
-          node scripts/build-lab-rosters.cjs
+          npm run prepare:data
           node --check scripts/sync-lab-boxscores.cjs
           node --check scripts/publish-lab-results.cjs
           node --check scripts/build-lab-rosters.cjs
@@ -284,7 +284,7 @@ jobs:
                 node scripts/merge-lab-boxscore-retry-state.cjs data/lab/labBoxscoreRetryState.json /tmp/labBoxscoreRetryState.incoming.json data/lab/labBoxscores.json
               fi
               node scripts/merge-lab-fixture.cjs data/lab/labSchedule.json /tmp/labSchedule.incoming.json data/lab/labBoxscores.json
-              # Los planteles se regeneran en npm run build a partir del histórico unido.
+              # Los datos derivados LAB ya fueron preparados y validados antes de publicar.
             fi
           }
 
@@ -292,7 +292,7 @@ jobs:
             git fetch origin main
             git reset --hard origin/main
             aplicar_datos
-            npm run build
+            npm run build:ci
             rm -f data/lab/backfill-request.json
             git add liga-events.json liga-history.json src/data/officialSchedule.js src/data/matchStats.js src/data/matchResults.js src/data/players.js public/published-matches.json public/lab-boxscores data/lab/labSchedule.json data/lab/labBoxscores.json data/lab/labRosters.json
             if [ "$PUBLICAR_LNB" = "true" ] && [ -f officialRetryState.json ]; then git add officialRetryState.json; fi
