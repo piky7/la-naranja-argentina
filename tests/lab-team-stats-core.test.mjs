@@ -1,0 +1,78 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import { aggregateLabTeamSeasonStats, hasCompleteComparisonRow } from "../src/utils/labTeamStatsCore.js";
+
+const totals = ["rebounds", "assists", "steals", "blocks", "turnovers", "fouls"];
+const shots = ["fieldGoals", "twoPointers", "threePointers", "freeThrows"];
+const completeRow = () => ({
+  rebounds: 30, assists: 18, steals: 7, blocks: 4, turnovers: 12, fouls: 20,
+  fieldGoals: { made: 30, attempted: 60, percentage: 50 },
+  twoPointers: { made: 20, attempted: 35, percentage: 57.1 },
+  threePointers: { made: 10, attempted: 25, percentage: 40 },
+  freeThrows: { made: 15, attempted: 20, percentage: 75 }
+});
+const match = (id, homeScore, awayScore) => ({
+  id, homeTeam: { teamId: 1 }, awayTeam: { teamId: 2 }, homeScore, awayScore, status: "finished"
+});
+
+test("LAB requiere comparativa colectiva completa y no transforma campos faltantes en cero", () => {
+  const row = completeRow();
+  assert.equal(hasCompleteComparisonRow(row), true);
+  for (const key of totals) {
+    const partial = { ...row };
+    delete partial[key];
+    assert.equal(hasCompleteComparisonRow(partial), false, "debe rechazar " + key);
+  }
+  for (const key of shots) {
+    const partial = { ...row, [key]: { ...row[key] } };
+    delete partial[key].attempted;
+    assert.equal(hasCompleteComparisonRow(partial), false, "debe rechazar " + key);
+  }
+  const noPercentage = { ...row, threePointers: { made: 10, attempted: 25 } };
+  assert.equal(hasCompleteComparisonRow(noPercentage), false);
+});
+
+test("LAB promedia solo partidos con todos los datos colectivos y marcadores válidos", () => {
+  const full = completeRow();
+  const partial = { ...full };
+  delete partial.assists;
+  const matches = [
+    match("full-1", 90, 80),
+    match("partial-1", 70, 65),
+    match("missing-score", null, 75),
+    match("not-final", 88, 82)
+  ];
+  const comparisons = {
+    "full-1": { home: full, away: full },
+    "partial-1": { home: partial, away: full },
+    "missing-score": { home: full, away: full },
+    "not-final": { home: full, away: full }
+  };
+  const stats = aggregateLabTeamSeasonStats(
+    1,
+    matches,
+    id => comparisons[id],
+    item => item.status === "finished"
+  );
+  assert.equal(stats.games, 1);
+  assert.equal(stats.homeGames, 1);
+  assert.equal(stats.awayGames, 0);
+  assert.equal(stats.values.points, 90);
+  assert.equal(stats.values.pointsAgainst, 80);
+  assert.equal(stats.values.rebounds, 30);
+  assert.equal(stats.values.assists, 18);
+  assert.equal(stats.values.fieldGoals, 50);
+});
+
+test("Inicio, ficha de equipo y rankings LAB consumen el mismo agregador colectivo", () => {
+  for (const path of [
+    "../src/pages/HomeLigaArgentina.jsx",
+    "../src/pages/LigaArgentinaEquipos.jsx",
+    "../src/pages/LigaArgentinaEstadisticas.jsx"
+  ]) {
+    const source = fs.readFileSync(new URL(path, import.meta.url), "utf8");
+    assert.match(source, /getLabTeamSeasonStats/);
+    assert.match(source, /\.\.\/utils\/labTeamStats/);
+  }
+});
