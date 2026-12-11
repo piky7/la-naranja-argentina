@@ -87,9 +87,9 @@ export default function PlayerModal({
     return {
       id: match.id || key, date: match.date,
       rival: teams.find((item) => item.id === rivalId),
-      points: Number(entry.points) || 0,
-      rebounds: Number(entry.rebounds) || 0,
-      assists: Number(entry.assists) || 0,
+      points: entry.points == null || entry.points === "" || !Number.isFinite(Number(entry.points)) ? null : Number(entry.points),
+      rebounds: entry.rebounds == null || entry.rebounds === "" || !Number.isFinite(Number(entry.rebounds)) ? null : Number(entry.rebounds),
+      assists: entry.assists == null || entry.assists === "" || !Number.isFinite(Number(entry.assists)) ? null : Number(entry.assists),
       steals: entry.steals ?? null,
       turnovers: entry.turnovers ?? null,
       blocks: entry.blocks ?? null,
@@ -103,9 +103,13 @@ export default function PlayerModal({
       valuation: getOfficialValuation(match, player.teamId, player.id),
     };
   });
-  const mean = (field) => games.length
-    ? average(games.reduce((sum, game) => sum + game[field], 0) / games.length)
-    : "—";
+  const mean = (field) => {
+    const available = games.map(game => game[field])
+      .filter(value => value != null && Number.isFinite(Number(value)));
+    return available.length
+      ? average(available.reduce((sum, value) => sum + Number(value), 0) / available.length)
+      : "—";
+  };
   // Un promedio se calcula solo sobre partidos con el dato publicado.
   // Para tiro usamos el porcentaje ponderado: sumatoria de aciertos / intentos.
   const metricMean = field => {
@@ -396,15 +400,15 @@ export default function PlayerModal({
 
                   <div className="home-player-modal-recent-stats">
                     <div>
-                      <strong>{match.points}</strong>
+                      <strong>{match.points ?? "—"}</strong>
                       <span>PTS</span>
                     </div>
                     <div>
-                      <strong>{match.rebounds}</strong>
+                      <strong>{match.rebounds ?? "—"}</strong>
                       <span>REB</span>
                     </div>
                     <div>
-                      <strong>{match.assists}</strong>
+                      <strong>{match.assists ?? "—"}</strong>
                       <span>AST</span>
                     </div>
                     <div><strong>{match.valuation ?? "—"}</strong><span>VAL</span></div>
