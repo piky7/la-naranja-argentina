@@ -185,7 +185,7 @@ function LigaArgentinaEstadisticas(){
       const lowerBetter=teamMetric==="pointsAgainst";
       const ascending=lowerBetter?teamDirection==="best":teamDirection!=="best";
       return (ascending?a.value-b.value:b.value-a.value)||a.team.name.localeCompare(b.team.name,"es");
-    }),[scope,teamMetric,teamDirection]);
+    }),[teamRows,scope,teamMetric,teamDirection]);
   const maxTeamValue=Math.max(1,...orderedTeams.map(r=>r.value||0));
   const toggleSort=key=>{if(sortBy===key)setSortDir(d=>d==="desc"?"asc":"desc");else{setSortBy(key);setSortDir("desc");}};
   const selectedPlayerMatch=selectedPlayer ? (Array.isArray(fixture?.matches) ? fixture.matches : []).filter(game=>
