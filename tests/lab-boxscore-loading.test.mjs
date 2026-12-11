@@ -88,7 +88,7 @@ test("LAB team season aggregates are centralized across home, team detail and ra
   assert.match(engine, /aggregateLabTeamSeasonStats/);
   assert.match(engine, /getLabTeamComparison,/);
   assert.match(core, /hasCompleteComparisonRow/);
-  assert.match(core, /TEAM_TOTAL_KEYS\.every/);
+  assert.match(core, /hasCompleteTeamStatsRow\(row\)/);
   assert.doesNotMatch(core, /Number\(row\[key\]\) \|\| 0/);
   assert.match(home, /getLabTeamSeasonStats\(teamId,completed\)/);
   assert.match(home, /getLabTeamSeasonStats\(selectedTeamId,games\)/);
