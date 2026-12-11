@@ -68,7 +68,7 @@ function normalizePlayer(raw, row) {
   return {
     id: safe("IdJugador"), clubId: safe("IdClub"), teamId: safe("IdEquipo"),
     number: String(raw.Dorsal ?? ""), name: String(raw.NombreCompleto || raw.Nombre || "").trim(),
-    shortName: String(raw.Nombre || "").trim(), minutes: String(raw.TiempoJuego || row.minutes || "0:00"),
+    shortName: String(raw.Nombre || "").trim(), minutes: String(raw.TiempoJuego != null && String(raw.TiempoJuego).trim() !== "" ? raw.TiempoJuego : row.minutes ?? ""),
     points: safe("Puntos"),
     twoPointers: { made: made(raw.TirosDos?.Aciertos), attempted: attempts(raw.TirosDos?.Totales) },
     threePointers: { made: made(raw.TirosTres?.Aciertos), attempted: attempts(raw.TirosTres?.Totales) },
