@@ -13,6 +13,23 @@ function teamsDateKey(match) {
   return [match.date, Number(match.homeTeamId ?? match.homeTeam?.teamId), Number(match.awayTeamId ?? match.awayTeam?.teamId)].join("|");
 }
 
+function isUsableBox(box) {
+  return box?.status === "finished" && Array.isArray(box.players) && box.players.length > 0;
+}
+
+function selectBestBox(candidates, boxes) {
+  return [...(candidates || [])].sort((idA, idB) => {
+    const a = boxes[idA], b = boxes[idB];
+    const quality = box => (isUsableBox(box) ? 100000 : 0) +
+      (box?.teamComparison?.home && box?.teamComparison?.away ? 10000 : 0) +
+      (Array.isArray(box?.players) ? box.players.length : 0);
+    const diff = quality(b) - quality(a);
+    if (diff) return diff;
+    const imported = String(b?.importedAt || "").localeCompare(String(a?.importedAt || ""));
+    return imported || String(idA).localeCompare(String(idB));
+  })[0] || null;
+}
+
 function buildAliases(boxes, fixtureFile) {
   if (!fixtureFile || !fs.existsSync(fixtureFile)) return {};
   const fixture = JSON.parse(fs.readFileSync(fixtureFile, "utf8"));
@@ -30,8 +47,14 @@ function buildAliases(boxes, fixtureFile) {
   for (const match of fixture.matches || []) {
     if (!match?.id || boxes[match.id] || !match.homeTeam || !match.awayTeam) continue;
     const exact = byScore.get(scoreKey(match)) || [];
-    const candidates = exact.length === 1 ? exact : (byTeamsDate.get(teamsDateKey(match)) || []);
-    if (candidates.length === 1) aliases[String(match.id)] = candidates[0];
+    const candidates = exact.length
+      ? exact
+      : (byTeamsDate.get(teamsDateKey(match)) || []).filter(id =>
+          Number(boxes[id]?.homeScore) === Number(match.homeScore) &&
+          Number(boxes[id]?.awayScore) === Number(match.awayScore)
+        );
+    const selected = selectBestBox(candidates, boxes);
+    if (selected) aliases[String(match.id)] = selected;
   }
   return aliases;
 }
@@ -86,4 +109,4 @@ if (require.main === module) {
     path.join(__dirname, "../public/lab-boxscores")
   );
 }
-module.exports = { splitBoxscores, buildAliases };
+module.exports = { splitBoxscores, buildAliases, selectBestBox };
