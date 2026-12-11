@@ -1,6 +1,6 @@
-import { isPlayerAppearance } from "../utils/playerAppearance";
-import { players } from "./players";
-import { matchPlayerStats } from "./matchStats";
+import { isPlayerAppearance } from "../utils/playerAppearance.js";
+import { players } from "./players.js";
+import { matchPlayerStats } from "./matchStats.js";
 
 export function aggregatePlayerStats(matchesByKey) {
   const totalsByPlayer = {};
