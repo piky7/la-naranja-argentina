@@ -307,3 +307,83 @@ test("los eventos automáticos respetan cooldown y solo los backfills manuales f
   assert.doesNotMatch(puntual, /--force-retry/);
   assert.match(republicar, /--force-retry/);
 });
+
+
+test("la fusión de fixture conserva resultados históricos, administrativos y partidos omitidos", async () => {
+  const { mergeFixture } = await import("../scripts/merge-lab-fixture.cjs");
+  const complete = (date, homeTeamId, awayTeamId, homeScore, awayScore) => ({
+    status: "finished", date, homeTeamId, awayTeamId, homeScore, awayScore,
+    players: [{ id: 1, points: homeScore }],
+    teamComparison: { home: { rebounds: 20 }, away: { rebounds: 18 } }
+  });
+  const existing = {
+    competition: "Liga Argentina", season: "2026-2027",
+    teams: [{ teamId: 1, name: "Local" }, { teamId: 2, name: "Visitante" }],
+    matches: [
+      { id: "old-1", date: "2026-10-01", status: "finished", homeScore: 88, awayScore: 80, homeTeam: { teamId: 1 }, awayTeam: { teamId: 2 } },
+      { id: "admin-1", date: "2026-10-02", status: "finished", resultType: "administrative_forfeit", resultNote: "Resolución oficial", homeScore: 20, awayScore: 0, homeTeam: { teamId: 1 }, awayTeam: { teamId: 2 } },
+      { id: "missing-old", date: "2026-10-03", status: "finished", homeScore: 75, awayScore: 70, homeTeam: { teamId: 1 }, awayTeam: { teamId: 2 } }
+    ]
+  };
+  const incoming = {
+    competition: "Liga Argentina", season: "2026-2027",
+    teams: [{ teamId: 3, name: "Nuevo equipo" }],
+    matches: [
+      { id: "old-1", date: "2026-10-01", status: "scheduled", homeScore: 0, awayScore: 0, homeTeam: { teamId: 1 }, awayTeam: { teamId: 2 } },
+      { id: "admin-1", date: "2026-10-02", status: "scheduled", homeScore: 0, awayScore: 0, homeTeam: { teamId: 1 }, awayTeam: { teamId: 2 } },
+      { id: "new-1", date: "2026-12-11", status: "scheduled", homeScore: 0, awayScore: 0, homeTeam: { teamId: 2 }, awayTeam: { teamId: 3 } }
+    ]
+  };
+  const boxes = {
+    "old-1": complete("2026-10-01", 1, 2, 88, 80),
+    "admin-1": complete("2026-10-02", 1, 2, 20, 0),
+    "new-1": complete("2026-12-11", 2, 3, 91, 85)
+  };
+  const { fixture, stats } = mergeFixture(existing, incoming, boxes, "2026-12-11");
+  const byId = Object.fromEntries(fixture.matches.map(match => [match.id, match]));
+  assert.equal(byId["old-1"].homeScore, 88);
+  assert.equal(byId["old-1"].awayScore, 80);
+  assert.equal(byId["admin-1"].resultType, "administrative_forfeit");
+  assert.equal(byId["admin-1"].resultNote, "Resolución oficial");
+  assert.equal(byId["admin-1"].homeScore, 20);
+  assert.equal(byId["missing-old"].homeScore, 75);
+  assert.equal(byId["new-1"].homeScore, 91);
+  assert.equal(fixture.teams.length, 3);
+  assert.equal(stats.preservedHistorical, 1);
+  assert.equal(stats.preservedAdministrative, 1);
+  assert.equal(stats.appliedBoxscores, 1);
+  assert.equal(stats.restoredMissing, 1);
+});
+
+test("el publicador de resultados LAB ignora administrativos y boxscores de otra fecha", async () => {
+  const { isValidBoxscoreForMatch, publishResults } = await import("../scripts/publish-lab-results.cjs");
+  const box = (date, homeTeamId, awayTeamId, homeScore, awayScore) => ({
+    status: "finished", date, homeTeamId, awayTeamId, homeScore, awayScore,
+    players: [{ id: 1 }], teamComparison: { home: {}, away: {} }
+  });
+  const admin = {
+    id: "admin", date: "2026-10-01", status: "finished", resultType: "administrative_forfeit",
+    homeScore: 20, awayScore: 0, homeTeam: { teamId: 1 }, awayTeam: { teamId: 2 }
+  };
+  const moved = {
+    id: "moved", date: "2026-10-02", status: "scheduled", homeScore: 0, awayScore: 0,
+    homeTeam: { teamId: 1 }, awayTeam: { teamId: 2 }
+  };
+  const valid = {
+    id: "valid", date: "2026-10-03", status: "scheduled", homeScore: 0, awayScore: 0,
+    homeTeam: { teamId: 1 }, awayTeam: { teamId: 2 }
+  };
+  assert.equal(isValidBoxscoreForMatch(admin, box("2026-10-01", 1, 2, 20, 0)), false);
+  assert.equal(isValidBoxscoreForMatch(moved, box("2026-10-01", 1, 2, 80, 75)), false);
+  const result = publishResults({ matches: [admin, moved, valid] }, {
+    admin: box("2026-10-01", 1, 2, 20, 0),
+    moved: box("2026-10-01", 1, 2, 80, 75),
+    valid: box("2026-10-03", 1, 2, 90, 85)
+  });
+  const byId = Object.fromEntries(result.fixture.matches.map(match => [match.id, match]));
+  assert.equal(byId.admin.homeScore, 20);
+  assert.equal(byId.admin.resultType, "administrative_forfeit");
+  assert.equal(byId.moved.homeScore, 0);
+  assert.equal(byId.valid.homeScore, 90);
+  assert.equal(result.published, 1);
+});
