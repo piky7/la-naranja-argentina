@@ -146,3 +146,56 @@ test("los publicadores automáticos LAB parten del main vigente y protegen el hi
   assert.match(republicacion, /sync-lab-boxscores\.cjs --match=/);
   assert.doesNotMatch(republicacion, /git pull --rebase|labBoxscores\.incoming\.json/);
 });
+
+
+test("una corrección oficial LAB exige motivo y conserva versión anterior y reemplazo", async () => {
+  const { correctLabBoxscore } = await import("../scripts/correct-lab-boxscore.cjs");
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "lab-official-correction-"));
+  try {
+    const historyPath = path.join(dir, "labBoxscores.json");
+    const auditPath = path.join(dir, "labBoxscoreCorrections.json");
+    const previous = {
+      matchId: "match-1", status: "finished",
+      players: [{ id: 10, points: 70 }],
+      teamComparison: { home: { rebounds: 30 }, away: { rebounds: 25 } },
+      homeScore: 70, awayScore: 65
+    };
+    fs.writeFileSync(historyPath, JSON.stringify({ "match-1": previous }));
+    const fixture = {
+      season: "2026-2027",
+      matches: [{
+        id: "match-1", date: "2026-12-01", season: "2026-2027",
+        officialUrl: "https://official.example/match-1",
+        homeTeam: { teamId: 1 }, awayTeam: { teamId: 2 }
+      }]
+    };
+    const officialResult = {
+      final: true, statusText: "Finalizado",
+      homeScore: 72, awayScore: 65, homeTeamId: 1, awayTeamId: 2,
+      players: [{ id: 10, teamId: 1, points: 72 }],
+      teamComparison: { home: { rebounds: 31 }, away: { rebounds: 25 } }
+    };
+    await assert.rejects(
+      correctLabBoxscore({
+        matchId: "match-1", reason: " ", fixture, historyPath, correctionAuditPath: auditPath,
+        fetchPage: async () => officialResult, rebuildDerived: false
+      }),
+      /requiere --reason/
+    );
+    const result = await correctLabBoxscore({
+      matchId: "match-1", reason: "La fuente oficial corrigió el tanteador y la planilla.",
+      fixture, historyPath, correctionAuditPath: auditPath,
+      fetchPage: async () => officialResult, rebuildDerived: false
+    });
+    assert.equal(result.mergeResult.corrected, 1);
+    const updated = JSON.parse(fs.readFileSync(historyPath, "utf8"))["match-1"];
+    assert.equal(updated.homeScore, 72);
+    const audit = JSON.parse(fs.readFileSync(auditPath, "utf8"));
+    assert.equal(audit.length, 1);
+    assert.deepEqual(audit[0].previous, previous);
+    assert.deepEqual(audit[0].replacement, updated);
+    assert.match(audit[0].reason, /fuente oficial corrigió/);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
