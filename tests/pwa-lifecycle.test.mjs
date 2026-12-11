@@ -21,7 +21,7 @@ test("una actualización nueva no fuerza la recarga de una sesión activa", () =
 });
 
 test("la comprobación de actualización no se repite al volver de segundo plano o cambiar el foco", () => {
-  const registration = main.slice(main.indexOf("onRegisteredSW"), main.indexOf("createRoot"));
+  const registration = main.slice(main.indexOf("onRegisteredSW"));
   assert.doesNotMatch(registration, /visibilitychange|focus|pageshow|setInterval|setTimeout/);
   assert.match(registration, /registration\.update\(\)/);
 });
