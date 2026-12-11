@@ -36,7 +36,6 @@ function validateLabStatistics({ fixture, summary, rosters, boxes, today }) {
     usedSourceIds.add(sourceId);
     const box = boxes[sourceId];
     const homeId = Number(match.homeTeam?.teamId), awayId = Number(match.awayTeam?.teamId);
-    const same = (a, b) => String(a ?? "") === String(b ?? "");
     if (box?.status !== "finished" || String(box.date || "") !== String(match.date || "") ||
         Number(box.homeTeamId) !== homeId || Number(box.awayTeamId) !== awayId ||
         Number(box.homeScore) !== Number(match.homeScore) || Number(box.awayScore) !== Number(match.awayScore)) {
@@ -58,7 +57,7 @@ function validateLabStatistics({ fixture, summary, rosters, boxes, today }) {
         throw new Error("Jugador inválido o duplicado en el boxscore " + matchId + ": " + player.id);
       }
       seenPlayers.add(playerTeamId + ":" + playerId);
-      if (!Number.isInteger(Number(player.points)) || Number(player.points) < 0) {
+      if (player.points == null || player.points === "" || !Number.isInteger(Number(player.points)) || Number(player.points) < 0) {
         throw new Error("Puntos individuales inválidos en el boxscore " + matchId + ": " + player.id);
       }
       points[side] += Number(player.points);
