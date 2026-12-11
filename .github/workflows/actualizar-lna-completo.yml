@@ -213,6 +213,7 @@ jobs:
             data/lab/labSchedule.json
             data/lab/labBoxscores.json
             data/lab/labRosters.json
+            data/lab/labBoxscoreRetryState.json
           if-no-files-found: error
           retention-days: 2
 
