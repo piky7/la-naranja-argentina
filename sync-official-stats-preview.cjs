@@ -1,4 +1,5 @@
 const { normalizeTeamStats } = require("./scripts/official-team-stats.cjs");
+const { parseOfficialStatValue } = require("./scripts/official-stat-value.cjs");
 const auditedFinals = require("./scripts/audited-official-finals.json");
 const { isConfirmedFinal } = require("./scripts/official-final.cjs");
 const fs = require("node:fs");
@@ -43,9 +44,7 @@ function normalizeName(value) {
 }
 
 function statValue(value) {
-  if (value == null || value === "") return null;
-  const parsed = Number(value);
-  return Number.isFinite(parsed) ? parsed : null;
+  return parseOfficialStatValue(value);
 }
 
 function sumPoints(team) {
