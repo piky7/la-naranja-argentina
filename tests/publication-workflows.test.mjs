@@ -114,7 +114,7 @@ test("los workflows de sincronización y publicación informan fallos con un res
   ]) {
     const workflow = read(path);
     assert.match(workflow, /id: lab_/);
-    assert.match(workflow, /GITHUB_RUN_URL: \\$\\{\\{ github\\.server_url \\}\\}\\/\\$\\{\\{ github\\.repository \\}\\}\\/actions\\/runs\\/\\$\\{\\{ github\\.run_id \\}\\}/);
+    assert.ok(workflow.includes("GITHUB_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"));
   }
   const unified = read("../.github/workflows/actualizar-lna-completo.yml");
   assert.equal((unified.match(/id: (?:lnb_|lab_|publicador_)/g) || []).length, 11);
