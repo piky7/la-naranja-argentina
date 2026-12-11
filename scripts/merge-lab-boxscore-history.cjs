@@ -22,10 +22,11 @@ function boxQuality(box) {
   return quality;
 }
 
-function writeAtomic(filePath, value) {
+function writeAtomic(filePath, value, compact = false) {
   fs.mkdirSync(path.dirname(filePath), { recursive: true });
   const temporaryPath = filePath + ".tmp";
-  fs.writeFileSync(temporaryPath, JSON.stringify(value, null, 2) + "\n");
+  const serialized = compact ? JSON.stringify(value) : JSON.stringify(value, null, 2);
+  fs.writeFileSync(temporaryPath, serialized + "\n");
   fs.renameSync(temporaryPath, filePath);
 }
 
@@ -141,7 +142,9 @@ function mergeHistory(existingPath, incomingPath, options = {}) {
   // Guardar primero el evento preparado: ante una interrupción quedan
   // registradas la versión anterior y la propuesta de reemplazo.
   if (corrected > 0) writeAtomic(correctionAuditPath, correctionAudit);
-  writeAtomic(existingPath, merged);
+  // El histórico supera 90 MB: guardarlo compacto evita superar el límite
+  // de 100 MB por archivo de GitHub al publicar el merge.
+  writeAtomic(existingPath, merged, true);
   if (corrected > 0) {
     const appliedAt = new Date().toISOString();
     for (const index of preparedAuditIndexes) {
