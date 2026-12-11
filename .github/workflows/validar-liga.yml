@@ -125,6 +125,7 @@ on:
       - "worker/lna-sync/wrangler.toml"
       - "worker/lna-sync/src/index.js"
       - "tests/publication-workflows.test.mjs"
+      - "tests/lna-sync-schedule.test.mjs"
       - ".github/workflows/validar-liga.yml"
   workflow_dispatch:
 permissions:
