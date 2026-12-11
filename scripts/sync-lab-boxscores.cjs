@@ -212,7 +212,7 @@ async function main() {
     }
     const existing = importedAtStart[match.id];
     if (!shouldImportBoxscore(existing)) return false;
-    if (!TARGET && !FORCE_RETRY && !isRetryDue(retryState, match.id, now)) return false;
+    if (!FORCE_RETRY && !isRetryDue(retryState, match.id, now)) return false;
     return true;
   });
   if (!matches.length) { console.log("LAB: no hay partidos pendientes para consultar."); return; }
