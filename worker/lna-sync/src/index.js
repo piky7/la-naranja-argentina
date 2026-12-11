@@ -10,7 +10,7 @@ function requestedMode(date) {
 
   // Sincronización completa de respaldo cada 6 horas, cinco minutos después
   // del polling reciente de GitHub Actions para evitar ejecuciones duplicadas.
-  if (minute === 5 && hour % 6 === 0) return "full";
+  if (minute === 5 && hour % 6 === 0) return "scheduled-full";
 
   // El polling reciente de cada 10 minutos queda a cargo del cron de GitHub Actions.
   return null;
