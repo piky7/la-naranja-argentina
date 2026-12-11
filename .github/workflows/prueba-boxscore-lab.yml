@@ -37,12 +37,43 @@ jobs:
           node scripts/build-lab-rosters.cjs
           node scripts/build-lab-boxscore-summary.cjs
           node scripts/validate-lab-statistics.cjs
-      - name: Guardar boxscores, estadísticas y planteles consolidados
+      - name: Fusionar con el histórico vigente y publicar sin pérdida
         run: |
+          set -euo pipefail
           git config user.name github-actions[bot]
           git config user.email 41898282+github-actions[bot]@users.noreply.github.com
-          git add data/lab/labBoxscores.json data/lab/labRosters.json
-          git add -f data/lab/labBoxscoreSummary.json
-          git diff --cached --quiet || git commit -m 'Importar box scores históricos oficiales LAB'
-          git pull --rebase origin main
-          git push
+
+          # Guardar la extracción como candidata. Nunca hacer pull --rebase de
+          # un commit que reemplace el histórico completo con una copia antigua.
+          cp data/lab/labBoxscores.json /tmp/labBoxscores.incoming.json
+
+          for intento in 1 2 3; do
+            echo "Publicación histórica LAB: intento ${intento}/3"
+            git fetch origin main
+            git reset --hard origin/main
+
+            # El histórico vigente es la fuente de verdad: conserva todos los
+            # partidos completos y solo agrega/completa registros permitidos.
+            node scripts/merge-lab-boxscore-history.cjs data/lab/labBoxscores.json /tmp/labBoxscores.incoming.json
+            node scripts/build-lab-rosters.cjs
+            node scripts/build-lab-boxscore-summary.cjs
+            node scripts/validate-lab-statistics.cjs
+            npm run build
+
+            git add data/lab/labBoxscores.json data/lab/labRosters.json public/lab-boxscores
+            git add -f data/lab/labBoxscoreSummary.json
+            if git diff --cached --quiet; then
+              echo "El histórico vigente ya contiene todos los datos; no hay cambios."
+              exit 0
+            fi
+
+            git commit -m "Importar box scores históricos oficiales LAB"
+            if git push origin HEAD:main; then
+              echo "Histórico LAB fusionado y publicado sin reemplazar partidos consolidados."
+              exit 0
+            fi
+            echo "Push rechazado; se volverá a fusionar con main actualizado."
+          done
+
+          echo "::error::No se pudo publicar el histórico LAB después de tres intentos."
+          exit 1
