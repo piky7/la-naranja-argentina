@@ -19,11 +19,11 @@ test("El logo de cabecera utiliza WebP y conserva el PNG original para metadatos
 });
 
 test("Logo optimizado se genera antes del desarrollo y del build con dependencia explícita",()=>{
-  assert.ok(pkg.scripts.predev.startsWith("node scripts/optimize-logo.mjs && node scripts/optimize-team-logos.mjs"));
-  assert.ok(pkg.scripts.predev.includes("node scripts/optimize-lab-logos.mjs"));
-  assert.ok(pkg.scripts.prebuild.startsWith("node scripts/optimize-logo.mjs && node scripts/optimize-team-logos.mjs"));
-  assert.ok(pkg.scripts.prebuild.includes("node scripts/optimize-lab-logos.mjs"));
-  assert.match(pkg.scripts.postbuild,/^node scripts\/optimize-legacy-logo\.mjs && node scripts\/preload-home-logos\.mjs$/);
+  assert.match(pkg.scripts.predev,/npm run prepare:data/);
+  assert.match(pkg.scripts["prepare:data"],/^node scripts\/optimize-logo\.mjs && node scripts\/optimize-team-logos\.mjs/);
+  assert.ok(pkg.scripts["prepare:data"].includes("node scripts/optimize-lab-logos.mjs"));
+  assert.match(pkg.scripts.build,/npm run prepare:data && npm run build:ci/);
+  assert.match(pkg.scripts["build:ci"],/node scripts\/optimize-legacy-logo\.mjs && node scripts\/preload-home-logos\.mjs$/);
   assert.ok(read("scripts/optimize-legacy-logo.mjs").includes("dist/logo-lna.png"));
   assert.equal(pkg.dependencies.sharp,lock.packages[""].dependencies.sharp);
   assert.ok(lock.packages["node_modules/sharp"]);
