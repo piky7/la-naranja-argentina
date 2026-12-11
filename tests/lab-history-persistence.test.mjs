@@ -297,3 +297,13 @@ test("la sincronización paralela LAB fusiona el backoff con main y no reemplaza
   assert.match(workflow, /merge-lab-boxscore-retry-state\.cjs/);
   assert.match(workflow, /git fetch origin main[\s\S]*git reset --hard origin\/main/);
 });
+
+
+test("los eventos automáticos respetan cooldown y solo los backfills manuales fuerzan reintentos", () => {
+  const importer = fs.readFileSync(new URL("../scripts/sync-lab-boxscores.cjs", import.meta.url), "utf8");
+  const puntual = fs.readFileSync(new URL("../.github/workflows/publicar-estadisticas-partido.yml", import.meta.url), "utf8");
+  const republicar = fs.readFileSync(new URL("../.github/workflows/republicar-partidos-pendientes.yml", import.meta.url), "utf8");
+  assert.match(importer, /if \(!FORCE_RETRY && !isRetryDue\(retryState, match\.id, now\)\)/);
+  assert.doesNotMatch(puntual, /sync-lab-boxscores\.cjs --match=\$\{MATCH_ID\}.*--force-retry/);
+  assert.match(republicar, /sync-lab-boxscores\.cjs --match=\$MATCH_ID.*--force-retry/);
+});
