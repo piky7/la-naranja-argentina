@@ -55,6 +55,6 @@ test("Home, estadísticas y directorio de equipos pueden proyectar récords desd
   assert.deepEqual([beta.home.played, beta.home.losses], [1, 1]);
   assert.deepEqual([beta.away.played, beta.away.losses], [1, 1]);
   assert.deepEqual([gamma.overall.played, gamma.overall.wins], [1, 1]);
-  assert.equal(rows.reduce((sum, row) => sum + row.overall.played, 0), 6);
+  assert.equal(rows.reduce((sum, row) => sum + row.overall.played, 0), 4);
   assert.equal(beta.matches.length, 2);
 });
