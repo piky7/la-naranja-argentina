@@ -116,3 +116,26 @@ test("la comparativa histórica del popup LAB consume el resumen compacto oficia
   assert.match(home, /getLabTeamComparison\(match\.id\)/);
   assert.doesNotMatch(home, /const teamComparison = box\?\.teamComparison/);
 });
+
+test("los promedios LAB guardados coinciden con sus totales y muestras oficiales", () => {
+  const data = JSON.parse(fs.readFileSync(new URL("../data/lab/labRosters.json", import.meta.url), "utf8"));
+  const fields = ["points","rebounds","assists","steals","turnovers","blocks","offensiveRebounds","defensiveRebounds","blocksReceived","fouls","foulsReceived","valuation","plusMinus"];
+  for (const team of Object.values(data.teams || {})) {
+    for (const player of team.players || []) {
+      for (const field of fields) {
+        const samples = Number(player.statSamples?.[field] || 0);
+        assert.ok(samples <= Number(player.gamesPlayed || 0), field + " tiene más muestras que PJ para " + player.id);
+        const expected = samples ? Number((Number(player.totals?.[field] || 0) / samples).toFixed(1)) : null;
+        if (expected == null) assert.equal(player.averages?.[field] ?? null, null);
+        else assert.equal(Number(player.averages?.[field]), expected, field + " no coincide con su denominador para " + player.id);
+      }
+    }
+  }
+});
+
+test("la pantalla LAB no convierte promedios ausentes en cero ni clasifica nulos como líderes", () => {
+  const page = fs.readFileSync(new URL("../src/pages/LigaArgentinaEstadisticas.jsx", import.meta.url), "utf8");
+  assert.match(page, /const fmt = value => value == null \|\| value === "" \|\| !Number\.isFinite\(Number\(value\)\) \? "—"/);
+  assert.match(page, /filter\(p=>p\.averages\?\.\[key\]!=null&&Number\.isFinite\(Number\(p\.averages\[key\]\)\)\)/);
+  assert.match(page, /if\(av==null\)return 1/);
+});
