@@ -49,3 +49,14 @@ test('normalization preserves genuine zeros and rejects inconsistent shooting an
   data[1].teamStats.fieldGoals.attempted = 60;
   assert.equal(normalizeTeamStats(data[1].teamStats).twoPointers, null);
 });
+
+test('LNB preserves missing individual statistics as null instead of manufacturing zero', () => {
+  const fs = require('node:fs');
+  const preview = fs.readFileSync(require('node:path').join(__dirname, '..', 'sync-official-stats-preview.cjs'), 'utf8');
+  assert.match(preview, /function statValue\(value\)/);
+  for (const key of ['points','rebounds','assists','steals','turnovers','offensiveRebounds','defensiveRebounds']) {
+    assert.match(preview, new RegExp(key + ': statValue\\(player\\.' + key + '\\)'));
+    assert.doesNotMatch(preview, new RegExp(key + ': Number\\(player\\.' + key + ' \\|\\| 0\\)'));
+  }
+  assert.match(preview, /points\.some\(value => value == null/);
+});
