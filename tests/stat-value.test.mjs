@@ -19,7 +19,7 @@ test("el validador común acepta cero real y rechaza valores ausentes", () => {
 test("LNB y LAB utilizan el mismo criterio de valores estadísticos", () => {
   const home = fs.readFileSync(new URL("../src/pages/Home.jsx", import.meta.url), "utf8");
   const team = fs.readFileSync(new URL("../src/pages/Equipo.jsx", import.meta.url), "utf8");
-  const rankings = fs.readFileSync(new URL("../src/components/TeamRankings.jsx", import.meta.url), "utf8");
+  const rankings = fs.readFileSync(new URL("../src/utils/lnbTeamRankingRecords.js", import.meta.url), "utf8");
   const lab = fs.readFileSync(new URL("../src/utils/labTeamStatsCore.js", import.meta.url), "utf8");
   const lnb = fs.readFileSync(new URL("../src/utils/lnbTeamStats.js", import.meta.url), "utf8");
   const core = fs.readFileSync(new URL("../src/utils/teamSeasonStatsCore.js", import.meta.url), "utf8");
@@ -27,7 +27,7 @@ test("LNB y LAB utilizan el mismo criterio de valores estadísticos", () => {
   assert.match(team, /getLnbTeamSeasonStats/);
   assert.match(lnb, /aggregateTeamSeasonStats/);
   assert.match(core, /hasCompleteTeamStatsRow\(row\)/);
-  assert.match(rankings, /getLnbTeamSeasonStats/);
+  assert.match(rankings, /getTeamSeasonStats\(team\.id, scopedMatches\)/);
   assert.match(rankings, /collective\.totals\.rebounds/);
   assert.match(lab, /hasCompleteTeamStatsRow\(row\)/);
 });
