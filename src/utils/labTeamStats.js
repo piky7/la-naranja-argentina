@@ -19,8 +19,6 @@ export function getLabTeamSeasonStats(teamId, matches = []) {
 
   for (const match of matches || []) {
     if (!match || !match.id || !isLabMatchFinished(match)) continue;
-    const matchSeason = String(match.season || "");
-    if (matchSeason && String(matchSeason) !== String(matches.season || matchSeason)) continue;
     const homeId = Number(match.homeTeam?.teamId);
     const awayId = Number(match.awayTeam?.teamId);
     const side = homeId === id ? "home" : awayId === id ? "away" : null;
