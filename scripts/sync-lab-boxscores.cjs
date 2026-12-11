@@ -4,6 +4,7 @@ const cheerio = require("cheerio");
 const fixture = require("../data/lab/labSchedule.json");
 const { isAdministrativeForfeit } = require("./lab-match-classification.cjs");
 const { scheduleRetry, clearRetry, isRetryDue } = require("./lab-boxscore-retry.cjs");
+const { isCompleteTeamComparison } = require("./build-lab-boxscore-summary.cjs");
 
 const TARGET_ARG = process.argv.find(arg => arg.startsWith("--match="));
 const TARGET = TARGET_ARG ? TARGET_ARG.slice("--match=".length) : null;
