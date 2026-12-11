@@ -15,10 +15,15 @@ const SHOOTING_KEYS = ["fieldGoals", "twoPointers", "threePointers", "freeThrows
 
 function isCompleteComparisonRow(row) {
   if (!row || typeof row !== "object") return false;
-  return TEAM_TOTAL_KEYS.every(key => row[key] != null && Number.isFinite(Number(row[key]))) &&
-    SHOOTING_KEYS.every(key => row[key]?.made != null && row[key]?.attempted != null &&
-      row[key]?.percentage != null && Number.isFinite(Number(row[key].made)) &&
-      Number.isFinite(Number(row[key].attempted)) && Number.isFinite(Number(row[key].percentage)));
+  return TEAM_TOTAL_KEYS.every(key => Number.isInteger(row[key]) && row[key] >= 0) &&
+    SHOOTING_KEYS.every(key => {
+      const shot = row[key];
+      if (!shot || !Number.isInteger(shot.made) || !Number.isInteger(shot.attempted) ||
+          !Number.isFinite(shot.percentage) || shot.made < 0 || shot.attempted < shot.made ||
+          shot.percentage < 0 || shot.percentage > 100) return false;
+      if (shot.attempted === 0) return shot.made === 0 && shot.percentage === 0;
+      return Math.abs(shot.percentage - 100 * shot.made / shot.attempted) <= 1;
+    });
 }
 
 function isCompleteTeamComparison(comparison) {
