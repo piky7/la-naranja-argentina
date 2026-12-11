@@ -9,11 +9,22 @@ const require = createRequire(import.meta.url);
 const { shouldImportBoxscore } = require("../scripts/sync-lab-boxscores.cjs");
 const { mergeHistory } = require("../scripts/merge-lab-boxscore-history.cjs");
 
+const completeComparison = () => {
+  const row = {
+    rebounds: 30, assists: 18, steals: 7, blocks: 4, turnovers: 12, fouls: 20,
+    fieldGoals: { made: 30, attempted: 60, percentage: 50 },
+    twoPointers: { made: 20, attempted: 35, percentage: 57.1 },
+    threePointers: { made: 10, attempted: 25, percentage: 40 },
+    freeThrows: { made: 15, attempted: 20, percentage: 75 }
+  };
+  return { home: { ...row }, away: { ...row } };
+};
+
 test("LAB importer never reimports a complete historical boxscore", () => {
   const complete = {
     status: "finished",
     players: [{ id: 1, points: 10 }],
-    teamComparison: { home: { rebounds: 20 }, away: { rebounds: 18 } }
+    teamComparison: completeComparison()
   };
   assert.equal(shouldImportBoxscore(complete), false);
   assert.equal(shouldImportBoxscore({ status: "finished", players: [{ id: 1 }] }), true);
@@ -27,7 +38,7 @@ test("LAB history merge preserves complete boxes and the richer incomplete recor
     const incomingPath = path.join(dir, "incoming.json");
     const complete = {
       status: "finished", players: [{ id: 1, points: 20 }],
-      teamComparison: { home: { rebounds: 22 }, away: { rebounds: 19 } },
+      teamComparison: completeComparison(),
       importedAt: "2026-12-01T00:00:00.000Z"
     };
     const richerIncomplete = {
@@ -72,12 +83,12 @@ test("Una corrección oficial completa requiere autorización y deja auditoría"
     const incomingPath = path.join(dir, "incoming.json");
     const oldBox = {
       status: "finished", players: [{ id: 1, points: 20 }],
-      teamComparison: { home: { rebounds: 22 }, away: { rebounds: 19 } },
+      teamComparison: completeComparison(),
       importedAt: "2026-12-01T00:00:00.000Z"
     };
     const correctedBox = {
       status: "finished", players: [{ id: 1, points: 21 }],
-      teamComparison: { home: { rebounds: 23 }, away: { rebounds: 19 } },
+      teamComparison: completeComparison(),
       importedAt: "2026-12-11T00:00:00.000Z"
     };
     fs.writeFileSync(existingPath, JSON.stringify({ matchA: oldBox }));
@@ -163,7 +174,7 @@ test("una corrección oficial LAB exige motivo y conserva versión anterior y re
     const previous = {
       matchId: "match-1", status: "finished",
       players: [{ id: 10, points: 70 }],
-      teamComparison: { home: { rebounds: 30 }, away: { rebounds: 25 } },
+      teamComparison: completeComparison(),
       homeScore: 70, awayScore: 65
     };
     fs.writeFileSync(historyPath, JSON.stringify({ "match-1": previous }));
@@ -179,7 +190,7 @@ test("una corrección oficial LAB exige motivo y conserva versión anterior y re
       final: true, statusText: "Finalizado",
       homeScore: 72, awayScore: 65, homeTeamId: 1, awayTeamId: 2,
       players: [{ id: 10, teamId: 1, points: 72 }],
-      teamComparison: { home: { rebounds: 31 }, away: { rebounds: 25 } }
+      teamComparison: completeComparison()
     };
     await assert.rejects(
       correctLabBoxscore({
@@ -328,7 +339,7 @@ test("la fusión de fixture conserva resultados históricos, administrativos y p
   const complete = (date, homeTeamId, awayTeamId, homeScore, awayScore) => ({
     status: "finished", date, homeTeamId, awayTeamId, homeScore, awayScore,
     players: [{ id: 1, points: homeScore }],
-    teamComparison: { home: { rebounds: 20 }, away: { rebounds: 18 } }
+    teamComparison: completeComparison()
   });
   const existing = {
     competition: "Liga Argentina", season: "2026-2027",
@@ -414,11 +425,11 @@ test("una corrección oficial sin autoridad o referencia se rechaza sin alterar 
     const incomingPath = path.join(dir, "incoming.json");
     const oldBox = {
       status: "finished", players: [{ id: 1, points: 20 }],
-      teamComparison: { home: { rebounds: 22 }, away: { rebounds: 19 } }
+      teamComparison: completeComparison()
     };
     const correctedBox = {
       status: "finished", players: [{ id: 1, points: 21 }],
-      teamComparison: { home: { rebounds: 23 }, away: { rebounds: 19 } }
+      teamComparison: completeComparison()
     };
     fs.writeFileSync(existingPath, JSON.stringify({ matchA: oldBox }));
     fs.writeFileSync(incomingPath, JSON.stringify({ matchA: correctedBox }));
