@@ -57,9 +57,13 @@ export const playerStats = players.map((player) => {
       playerId: player.id,
       gamesPlayed: 0,
       points: null,
+      pointsGames: 0,
       rebounds: null,
+      reboundsGames: 0,
       assists: null,
+      assistsGames: 0,
       minutes: null,
+      minutesGames: 0,
     };
   }
 
@@ -68,6 +72,10 @@ export const playerStats = players.map((player) => {
   return {
     playerId: player.id,
     gamesPlayed,
+    pointsGames: totals.pointsGames,
+    reboundsGames: totals.reboundsGames,
+    assistsGames: totals.assistsGames,
+    minutesGames: totals.minutesGames,
 
     points: totals.pointsGames ? totals.points / totals.pointsGames : null,
     rebounds: totals.reboundsGames ? totals.rebounds / totals.reboundsGames : null,
