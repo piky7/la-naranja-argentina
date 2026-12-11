@@ -79,6 +79,48 @@ test("el radar usa el agregado compartido para PTS/REB/AST y muestras válidas p
 });
 
 
+test("valoración y MVP LNB usan un agregado único con muestras válidas y planillas completas", () => {
+  const match = (url, home, away) => ({
+    source: "Liga Nacional", officialUrl: url, homeTeam: 1, awayTeam: 2,
+    1: home, 2: away
+  });
+  const complete = match(
+    "https://www.laliganacional.com.ar/laliga/partido/test/complete",
+    [{ id: 9101, minutes: "10:00", points: 8, rebounds: 2, assists: 1, valuation: 12 },
+     { id: 9102, minutes: "10:00", points: 6, rebounds: 1, assists: 2, valuation: 12 }],
+    [{ id: 9103, minutes: "10:00", points: 4, rebounds: 3, assists: 0, valuation: -2 }]
+  );
+  const incomplete = match(
+    "https://www.laliganacional.com.ar/laliga/partido/test/incomplete",
+    [{ id: 9101, minutes: "10:00", points: 5, rebounds: 2, assists: 1, valuation: null }],
+    [{ id: 9103, minutes: "10:00", points: 7, rebounds: 2, assists: 0, valuation: 9 }]
+  );
+  const totals = aggregatePlayerStats({
+    "2026-12-01-1-2": complete,
+    "2026-12-02-1-2": incomplete
+  });
+  assert.equal(totals[9101].valuationGames, 1);
+  assert.equal(totals[9101].valuation, 12);
+  assert.equal(totals[9101].mvpAwards, 1);
+  assert.equal(totals[9102].mvpAwards, 1);
+  assert.equal(totals[9103].valuationGames, 2);
+  assert.equal(totals[9103].valuation, 7);
+  assert.equal(totals[9103].mvpAwards, 0);
+});
+
+test("Estadísticas, Liga, PlayerModal y ranking MVP consumen valoración y premios compartidos", () => {
+  const statsPage = fs.readFileSync(new URL("../src/pages/Estadisticas.jsx", import.meta.url), "utf8");
+  const leaguePage = fs.readFileSync(new URL("../src/pages/Liga.jsx", import.meta.url), "utf8");
+  const playerModal = fs.readFileSync(new URL("../src/components/PlayerModal.jsx", import.meta.url), "utf8");
+  const mvpRanking = fs.readFileSync(new URL("../src/components/MvpRankings.jsx", import.meta.url), "utf8");
+  assert.match(statsPage, /PLAYER_STATS_BY_ID\.get\(playerId\) \|\| null/);
+  assert.doesNotMatch(statsPage, /valuationAverages|Object\.entries\(matchPlayerStats\)/);
+  assert.match(leaguePage, /player\.stats\?\.valuationGames > 0/);
+  assert.match(playerModal, /const valuation = saved\?\.valuation != null/);
+  assert.match(mvpRanking, /stat\.mvpAwards/);
+  assert.doesNotMatch(mvpRanking, /matchPlayerStats|isPlayerAppearance/);
+});
+
 test("el agregado publicado LNB conserva el denominador real de cada estadística y Home comparte la misma fuente", () => {
   const official = Object.values(matchPlayerStats).filter(record =>
     record?.source === "Liga Nacional" &&
