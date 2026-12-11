@@ -14,6 +14,18 @@ export function aggregatePlayerStats(matchesByKey) {
     if (seenOfficialMatches.has(match.officialUrl)) return;
     seenOfficialMatches.add(match.officialUrl);
 
+    const appearanceEntries = [match.homeTeam, match.awayTeam]
+      .flatMap(teamId => Array.isArray(match[teamId]) ? match[teamId] : [])
+      .filter(isPlayerAppearance);
+    const completeValuations = appearanceEntries.length > 0 &&
+      appearanceEntries.every(player => isValidStatValue(player.valuation));
+    const topValuation = completeValuations
+      ? Math.max(...appearanceEntries.map(player => Number(player.valuation)))
+      : null;
+    const mvpPlayerIds = completeValuations
+      ? new Set(appearanceEntries.filter(player => Number(player.valuation) === topValuation).map(player => player.id))
+      : new Set();
+
     for (const teamId of [match.homeTeam, match.awayTeam]) {
       const entries = match[teamId];
       if (!Array.isArray(entries)) continue;
@@ -26,8 +38,15 @@ export function aggregatePlayerStats(matchesByKey) {
           rebounds: 0, reboundsGames: 0,
           assists: 0, assistsGames: 0,
           minutes: 0, minutesGames: 0,
+          valuation: 0, valuationGames: 0,
+          mvpAwards: 0,
         };
         totals.gamesPlayed += 1;
+        if (isValidStatValue(player.valuation)) {
+          totals.valuation += Number(player.valuation);
+          totals.valuationGames += 1;
+        }
+        if (mvpPlayerIds.has(playerId)) totals.mvpAwards += 1;
         for (const stat of ["points", "rebounds", "assists"]) {
           const raw = player[stat];
           if (!isValidStatValue(raw)) continue;
@@ -64,6 +83,9 @@ export const playerStats = players.map((player) => {
       assistsGames: 0,
       minutes: null,
       minutesGames: 0,
+      valuation: null,
+      valuationGames: 0,
+      mvpAwards: 0,
     };
   }
 
@@ -76,10 +98,13 @@ export const playerStats = players.map((player) => {
     reboundsGames: totals.reboundsGames,
     assistsGames: totals.assistsGames,
     minutesGames: totals.minutesGames,
+    valuationGames: totals.valuationGames,
+    mvpAwards: totals.mvpAwards,
 
     points: totals.pointsGames ? totals.points / totals.pointsGames : null,
     rebounds: totals.reboundsGames ? totals.rebounds / totals.reboundsGames : null,
     assists: totals.assistsGames ? totals.assists / totals.assistsGames : null,
     minutes: totals.minutesGames ? totals.minutes / totals.minutesGames / 60 : null,
+    valuation: totals.valuationGames ? totals.valuation / totals.valuationGames : null,
   };
 });
