@@ -25,8 +25,8 @@ export default defineConfig({
     react(),
 
     VitePWA({
-      registerType: "autoUpdate",
-      // main.jsx mantiene la pantalla de apertura visible durante la comprobación inicial.
+      registerType: "prompt",
+      // main.jsx decide cuándo activar una versión: solo durante la apertura inicial.
       injectRegister: null,
 
       manifest: {
