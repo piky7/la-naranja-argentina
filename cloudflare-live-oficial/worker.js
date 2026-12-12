@@ -1,3 +1,5 @@
+import { buildLiveSnapshotEntry } from "./live-snapshot.js";
+
 // Activar despliegue del Worker oficial
 const BASE = "https://www.laliganacional.com.ar";
 const ZONA = "America/Argentina/Buenos_Aires";
@@ -1077,21 +1079,8 @@ const ahora = Date.now();
 const nuevosPorId = new Map(
   datos.liveMatches.map((partido) => {
     const anterior = anterioresPorId.get(partido.eventId);
-
-    // Si el extractor reutilizó el objeto anterior,
-    // no hubo una nueva consulta al sitio oficial.
-    const reutilizado = partido === anterior;
-
-    return [
-      partido.eventId,
-      reutilizado
-        ? { ...anterior }
-        : {
-            ...partido,
-            lastSuccessfulUpdate: new Date(ahora).toISOString(),
-            isStale: false,
-          },
-    ];
+    // Una copia stale conservada tras un fallo no equivale a una lectura exitosa.
+    return [partido.eventId, buildLiveSnapshotEntry(partido, anterior, ahora)];
   })
 );
 
