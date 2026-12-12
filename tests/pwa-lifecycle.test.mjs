@@ -5,23 +5,30 @@ import fs from "node:fs";
 const read = path => fs.readFileSync(new URL("../" + path, import.meta.url), "utf8");
 const main = read("src/main.jsx");
 const vite = read("vite.config.js");
+const html = read("index.html");
 
-test("la PWA registra el service worker al iniciar y comprueba actualización solo con conexión", () => {
-  assert.match(main, /registerSW\(\{[\s\S]*?immediate:\s*true/);
-  assert.match(main, /onRegisteredSW\(_swUrl, registration\)/);
-  assert.match(main, /if \(!registration \|\| !navigator\.onLine\) return/);
-  assert.match(main, /registration\.update\(\)\.catch/);
+test("la PWA comprueba actualizaciones al abrir y usa activación automática", () => {
+  assert.match(main, /registerSW\(\{/);
+  assert.match(main, /immediate:\s*true/);
+  assert.match(main, /registration\.update\(\)/);
+  assert.match(vite, /registerType:\s*"autoUpdate"/);
 });
 
-test("una actualización nueva no fuerza la recarga de una sesión activa", () => {
-  assert.match(vite, /registerType:\s*"prompt"/);
-  assert.match(main, /onNeedRefresh\(\)\s*\{[\s\S]*?Intencionalmente no llamar updateSW\(\)/);
-  assert.equal(main.split("\n").some(line => line.trimStart().startsWith("updateSW(")), false);
-  assert.equal(main.split("\n").some(line => line.trimStart().startsWith("updateSW(")), false);
+test("la pantalla de apertura muestra el spinner y el texto acordado", () => {
+  assert.match(html, /id="lna-startup"/);
+  assert.match(html, /class="lna-spinner"/);
+  assert.match(html, /Abriendo LNA/);
+  assert.doesNotMatch(html, /Comprobando actualizaciones/);
 });
 
-test("la comprobación de actualización no se repite al volver de segundo plano o cambiar el foco", () => {
-  const registration = main.slice(main.indexOf("onRegisteredSW"));
-  assert.doesNotMatch(registration, /visibilitychange|focus|pageshow|setInterval|setTimeout/);
-  assert.match(registration, /registration\.update\(\)/);
+test("la aplicación abre con la versión disponible si no hay conexión o falla la comprobación", () => {
+  assert.match(main, /!navigator\.onLine/);
+  assert.match(main, /onRegisterError:\s*handleStartupError/);
+  assert.match(main, /startupFallback = window\.setTimeout\(openApp, 6000\)/);
+  assert.match(main, /appRendered/);
+});
+
+test("la pantalla de apertura se retira una sola vez cuando React está listo", () => {
+  assert.match(main, /if \(appRendered\) return/);
+  assert.match(main, /document\.getElementById\('lna-startup'\)\?\.remove\(\)/);
 });
