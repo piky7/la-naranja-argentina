@@ -4,27 +4,53 @@ import { registerSW } from 'virtual:pwa-register'
 import './index.css'
 import App from './App.jsx'
 
-// Las actualizaciones del código se descargan en segundo plano, pero no se
-// activan sobre una sesión abierta. El SW nuevo queda esperando a que se cierre
-// la versión actual y se aplica en la próxima apertura real de la PWA.
-registerSW({
-  immediate: true,
-  onNeedRefresh() {
-    // Intencionalmente no llamar updateSW(): evita recargas durante la navegación.
-  },
-  onRegisteredSW(_swUrl, registration) {
-    if (!registration || !navigator.onLine) return
+const root = createRoot(document.getElementById('root'))
+let appRendered = false
+let updateSW = () => Promise.resolve()
 
-    // Comprobar una vez al iniciar. Si hay una versión nueva, queda en espera;
-    // no comprobar/forzar activación al volver de segundo plano o cambiar de foco.
-    void registration.update().catch((error) => {
-      console.warn('No se pudo comprobar la actualización de LNA:', error)
-    })
-  },
-})
+function openApp() {
+  if (appRendered) return
+  appRendered = true
+  window.clearTimeout(startupFallback)
+  root.render(
+    <StrictMode>
+      <App />
+    </StrictMode>,
+  )
+  document.getElementById('lna-startup')?.remove()
+}
 
-createRoot(document.getElementById('root')).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-)
+function handleStartupError(error) {
+  console.warn('LNA continúa con la versión disponible:', error)
+  openApp()
+}
+
+// Nunca dejar la pantalla de apertura bloqueada: si no hay conexión o el
+// servidor tarda, se abre la última versión disponible en caché.
+const startupFallback = window.setTimeout(openApp, 6000)
+
+if ('serviceWorker' in navigator) {
+  updateSW = registerSW({
+    immediate: true,
+    onRegisteredSW: async (_swUrl, registration) => {
+      if (!registration || !navigator.onLine) {
+        openApp()
+        return
+      }
+
+      try {
+        // Buscar una versión nueva en cada apertura. Con registerType:autoUpdate,
+        // el SW actualizado se activa y la PWA se recarga automáticamente.
+        await registration.update()
+      } catch (error) {
+        handleStartupError(error)
+        return
+      }
+
+      openApp()
+    },
+    onRegisterError: handleStartupError,
+  })
+} else {
+  openApp()
+}
