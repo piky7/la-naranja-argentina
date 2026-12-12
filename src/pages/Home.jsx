@@ -167,7 +167,7 @@ const [homeStatsTab, setHomeStatsTab] = useState("posiciones");
       ? getUpcomingCollectives()
       : EMPTY_UPCOMING_COLLECTIVES;
 const { liveMatches, date: liveDate } = useLiveSnapshot();
-const lnbLiveMatches = liveMatches.filter((liveMatch) => liveMatch.competition !== "LAB" && liveMatch.isStale !== true);
+const lnbLiveMatches = liveMatches.filter((liveMatch) => liveMatch.competition !== "LAB");
 
 
   // El reloj oficial indica los minutos restantes del cuarto.
@@ -1089,8 +1089,9 @@ const isFinished =
   isMatchFinished(match) ||
   (liveMatch?.status === "finished" && !liveMatch?.isHalftime);
 const isLive =
-  !isFinished &&
+  !isFinished && liveMatch?.isStale !== true &&
   (liveMatch?.status === "live" || false /* LIVE de Flashscore desactivado */);
+const isLiveStale = !isFinished && liveMatch?.status === "live" && liveMatch?.isStale === true;
 const finalHomeScore = isMatchFinished(match)
   ? match.homeScore
   : liveMatch?.homeScore ?? match.homeScore;
@@ -1235,6 +1236,11 @@ const finishedMatch = {
 
     <LiveLedPeriod quarter={liveMatch?.quarter} time={formatLiveRemaining(liveMatch)} isHalftime={liveMatch?.isHalftime} />
 
+  </>
+) : isLiveStale ? (
+  <>
+    <span className="fixture-live-stale-badge">DATOS DESACTUALIZADOS</span>
+    <LiveLedScore home={liveMatch?.homeScore ?? match.homeScore ?? 0} away={liveMatch?.awayScore ?? match.awayScore ?? 0} />
   </>
 ) : (
                             <>
