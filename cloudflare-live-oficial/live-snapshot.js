@@ -11,6 +11,14 @@ export function buildLiveSnapshotEntry(partido, anterior, ahora = Date.now()) {
   const entry = { ...partido };
 
   if (anterior) {
+    // Una lectura desconocida o marcada stale no reemplaza ningún estado
+    // válido: conserva el último snapshot y su timestamp de éxito.
+    if (partido.status === "unknown" || partido.isStale === true) {
+      return anterior.status === "finished"
+        ? { ...anterior, isStale: false }
+        : conservarAnteriorComoStale(anterior);
+    }
+
     // Un resultado final confirmado no puede volver a LIVE/programado por una
     // lectura atrasada del proveedor.
     if (anterior.status === "finished" && partido.status !== "finished") {
