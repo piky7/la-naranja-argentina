@@ -20,8 +20,8 @@ export function normalizeOfficialMatchStatus(value) {
     .toLowerCase().replace(/\s+/g, " ").trim();
   if (!normalized) return "unknown";
   if (NORMALIZED_STATUS.has(normalized)) return NORMALIZED_STATUS.get(normalized);
-  if (/^(suspendid[oa]|aplazad[oa]|postergad[oa])(?:\\b|\\s)/.test(normalized)) return "suspended";
-  if (/^(demorad[oa]|retrasad[oa])(?:\\b|\\s)/.test(normalized)) return "delayed";
+  if (/^(suspendid[oa]|aplazad[oa]|postergad[oa])(?:\b|\s)/.test(normalized)) return "suspended";
+  if (/^(demorad[oa]|retrasad[oa])(?:\b|\s)/.test(normalized)) return "delayed";
   if (/^(cuarto|periodo) [1-9]$/.test(normalized)) return "live";
   return "unknown";
 }
