@@ -166,6 +166,9 @@ jobs:
         run: node --test tests/official-team-stats.test.cjs
       - name: Comparar promedios y rankings colectivos originales y optimizados
         run: node scripts/verify-liga-collective.mjs
+      - name: Validar normalización de estados LIVE
+        run: node --test tests/live-status-normalization.test.mjs
+
       - name: Validar conservación de frescura en snapshots LIVE
         run: node --test tests/live-snapshot-stale.test.mjs
       - name: Validar asociación de partidos LIVE LAB
