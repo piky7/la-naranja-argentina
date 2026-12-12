@@ -61,3 +61,20 @@ test("Los tres popups se precargan juntos durante inactividad",()=>{
   assert.match(home,/}, 2800\)/);
   assert.doesNotMatch(home,/void loadUpcomingModal\(\);/);
 });
+
+
+test("los errores de chunks antiguos permiten renovar service worker y caché de app shell",()=>{
+  assert.match(source,/async function recoverStaleAppShell\(\)/);
+  assert.match(source,/navigator\.serviceWorker\.getRegistrations\(\)/);
+  assert.match(source,/registration\.unregister\(\)/);
+  assert.match(source,/name\.startsWith\("workbox-precache"\)/);
+  assert.match(source,/name === "lna-navigation-v2"/);
+  assert.match(source,/window\.location\.reload\(\)/);
+  assert.match(source,/failed to fetch module/i);
+  assert.match(source,/Actualizar aplicación/);
+});
+
+test("la recuperación de chunks preserva la caché offline de estadísticas LAB",()=>{
+  assert.doesNotMatch(source,/caches\.keys\(\)[\s\S]{0,500}delete\(name\).*lab-boxscores/s);
+  assert.match(source,/Limpiar solo la caché de la app shell; preservar datos offline de LAB/);
+});
