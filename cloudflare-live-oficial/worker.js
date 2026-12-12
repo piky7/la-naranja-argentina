@@ -1,4 +1,5 @@
 import { buildLiveSnapshotEntry } from "./live-snapshot.js";
+import { normalizeOfficialMatchStatus } from "./live-status.js";
 
 // Activar despliegue del Worker oficial
 const BASE = "https://www.laliganacional.com.ar";
@@ -180,15 +181,10 @@ function interpretarMarcador(html) {
     ),
   ].map((m) => Number(m[1]));
 
-  let status = "unknown";
+  let status = normalizeOfficialMatchStatus(estado);
 
-  if (finalizada || estado === "FINALIZADO") {
-    status = "finished";
-  } else if (estado === "COMENZADO") {
-    status = "live";
-  } else if (!estado && puntos.length === 0) {
-    status = "scheduled";
-  }
+  if (finalizada) status = "finished";
+  else if (status === "unknown" && !estado && puntos.length === 0) status = "scheduled";
 
   return {
     status,
@@ -748,23 +744,22 @@ function interpretarMarcadorLab(html) {
   const accion = html.match(/Cuarto\s+(\d+)\s*-\s*(\d{2}:\d{2}:\d{2})/i);
   const quarter = accion ? Number(accion[1]) : null;
   const lastActionTime = accion?.[2] || null;
-  const estadoFinal = /^(final|finalizado|finalizada|terminado|terminada|finished)$/.test(estado);
-  const textoFinal = /^(final|finalizado|finalizada|terminado|terminada|finished)$/.test(statusText);
-  const estadoEnJuego = /^(comenzado|iniciado|en juego|en curso|jugando|descanso|entretiempo|cuarto [1-9]|periodo [1-9]|live)$/.test(estado);
-  const textoEnJuego = /^(en juego|en curso|jugando|descanso|entretiempo|comenzado|iniciado|live)$/.test(statusText);
-  const estadoProgramado = /^(programado|proximo|a jugar|pendiente|scheduled)$/.test(estado) ||
-    /^(programado|proximo|a jugar|pendiente|scheduled)$/.test(statusText);
+  const estadoNormalizado = normalizeOfficialMatchStatus(estado);
+  const textoNormalizado = normalizeOfficialMatchStatus(statusText);
   let status = "unknown";
-  if (finalizada || estadoFinal || textoFinal) status = "finished";
-  else if (estadoProgramado) status = "scheduled";
-  else if (estadoEnJuego || textoEnJuego) {
+  if (finalizada || estadoNormalizado === "finished" || textoNormalizado === "finished") status = "finished";
+  else if (estadoNormalizado === "suspended" || textoNormalizado === "suspended") status = "suspended";
+  else if (estadoNormalizado === "delayed" || textoNormalizado === "delayed") status = "delayed";
+  else if (estadoNormalizado === "scheduled" || textoNormalizado === "scheduled") status = "scheduled";
+  else if (estadoNormalizado === "live" || textoNormalizado === "live") {
     // Un LIVE sin tanteador, cuarto ni reloj es una lectura incompleta,
     // no una confirmación suficiente para mostrar el partido en juego.
     const tieneMarcador = Number.isInteger(homeScore) && Number.isInteger(awayScore);
     const tieneActividad = Number.isInteger(quarter) && quarter > 0 && !!lastActionTime;
     const tienePuntos = tieneMarcador && (homeScore > 0 || awayScore > 0);
     status = tieneActividad || tienePuntos ? "live" : "unknown";
-  } else if (Number.isInteger(homeScore) && Number.isInteger(awayScore) &&
+  } else if (estadoNormalizado === "unknown" && textoNormalizado === "unknown" &&
+             Number.isInteger(homeScore) && Number.isInteger(awayScore) &&
              (homeScore > 0 || awayScore > 0) && Number.isInteger(quarter) && quarter > 0) {
     // Respaldo cuando el marcador ya se actualizó pero la etiqueta no.
     status = "live";
