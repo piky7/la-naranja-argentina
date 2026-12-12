@@ -3,6 +3,7 @@ import { buildLnbStandingsRows } from "../utils/lnbStandingsRows";
 
 import { useLiveSnapshot } from "../hooks/useLiveSnapshot";
 import LiveLedScore, { LiveLedPeriod } from "../components/LiveLedScore";
+import LiveStaleBadge from "../components/LiveStaleBadge";
 
 
 import { lazy, Suspense, useEffect, useMemo, useState } from "react";
@@ -1239,7 +1240,7 @@ const finishedMatch = {
   </>
 ) : isLiveStale ? (
   <>
-    <span className="fixture-live-stale-badge">DATOS DESACTUALIZADOS</span>
+    <LiveStaleBadge />
     <LiveLedScore home={liveMatch?.homeScore ?? match.homeScore ?? 0} away={liveMatch?.awayScore ?? match.awayScore ?? 0} />
   </>
 ) : (
