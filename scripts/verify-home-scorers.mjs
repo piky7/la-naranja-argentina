@@ -21,7 +21,7 @@ try {
     return result ? { ...match, ...result } : match;
   });
   const source = fs.readFileSync("src/pages/Home.jsx", "utf8");
-  const oldStart = source.indexOf("  const getPlayerStats = (playerId) => {");
+  const oldStart = source.indexOf("const getPlayerStats = playerId =>");
   const oldEnd = source.indexOf("const getPlayerLastMatches", oldStart);
   const newStart = source.indexOf("  const topScorers = useMemo(() => {");
   const newEnd = source.indexOf("  // Módulos editoriales", newStart);
