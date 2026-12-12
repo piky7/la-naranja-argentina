@@ -27,7 +27,8 @@ try {
   const newEnd = source.indexOf("  // Módulos editoriales", newStart);
   assert.ok(oldStart >= 0 && oldEnd > oldStart && newStart >= 0 && newEnd > newStart, "No se encuentran los cálculos de Home");
   const context = vm.createContext({
-    matches, players, playerStats, matchPlayerStats, teams, isPlayerAppearance, isValidStatValue,\n    PLAYER_STATS_BY_ID: new Map(playerStats.map(stats => [stats.playerId, stats])),
+    matches, players, playerStats, matchPlayerStats, teams, isPlayerAppearance, isValidStatValue,
+    PLAYER_STATS_BY_ID: new Map(playerStats.map(stats => [stats.playerId, stats])),
     isMatchFinished: match => match?.status === "finished" || (match?.homeScore != null && match?.homeScore !== "" && match?.awayScore != null && match?.awayScore !== ""),
     getTeam: id => teams.find(team => team.id === id),
     useMemo: fn => fn(),
