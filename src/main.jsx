@@ -6,8 +6,6 @@ import App from './App.jsx'
 
 const root = createRoot(document.getElementById('root'))
 let appRendered = false
-let updateSW = () => Promise.resolve()
-
 function openApp() {
   if (appRendered) return
   appRendered = true
@@ -30,7 +28,7 @@ function handleStartupError(error) {
 const startupFallback = window.setTimeout(openApp, 6000)
 
 if ('serviceWorker' in navigator) {
-  updateSW = registerSW({
+  registerSW({
     immediate: true,
     onRegisteredSW: async (_swUrl, registration) => {
       if (!registration || !navigator.onLine) {
