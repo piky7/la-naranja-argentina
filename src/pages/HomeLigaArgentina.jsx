@@ -515,7 +515,8 @@ function HomeLigaArgentina() {
 
   const Match = ({match}) => {
     const liveData = labLiveById.get(String(match.id));
-    const isLive = !isLabMatchFinished(match) && liveData?.status === "live";
+    const isLive = !isLabMatchFinished(match) && liveData?.status === "live" && liveData?.isStale !== true;
+    const isLiveStale = !isLabMatchFinished(match) && liveData?.status === "live" && liveData?.isStale === true;
     const isFinished = isLabMatchFinished(match) || (liveData?.status === "finished" && hasValidLabFinalScore(liveData?.homeScore ?? match.homeScore, liveData?.awayScore ?? match.awayScore));
     const homeScore = liveData?.homeScore ?? match.homeScore;
     const awayScore = liveData?.awayScore ?? match.awayScore;
@@ -546,7 +547,10 @@ function HomeLigaArgentina() {
           <span className="fixture-live-badge"><span className="fixture-live-dot"></span>EN VIVO</span>
           <LiveLedScore home={homeScore ?? 0} away={awayScore ?? 0}/>
           <LiveLedPeriod quarter={liveData?.quarter} time={formatLabLiveRemaining(liveData)} isHalftime={liveData?.isHalftime}/>
-        </div> : hasScore ? <>
+        </div> : isLiveStale ? <>
+          <span className="fixture-live-stale-badge">DATOS DESACTUALIZADOS</span>
+          <LiveLedScore home={homeScore ?? 0} away={awayScore ?? 0}/>
+        </> : hasScore ? <>
           <strong className="fixture-score">
             <span className={Number(homeScore) > Number(awayScore) ? "fixture-score-winner" : "fixture-score-loser"}>{homeScore}</span>
             <span className="fixture-score-separator"> - </span>
