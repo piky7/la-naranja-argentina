@@ -68,6 +68,7 @@ on:
       - "src/utils/labData.js"
       - "src/utils/labTeamStats.js"
       - "tests/lab-boxscore-loading.test.mjs"
+      - "tests/lab-boxscore-versioning.test.mjs"
       - "scripts/split-lab-boxscores.cjs"
       - "scripts/build-lab-boxscore-summary.cjs"
       - "scripts/validate-lab-statistics.cjs"
