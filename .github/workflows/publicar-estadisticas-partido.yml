@@ -3,6 +3,21 @@ name: Publicación puntual de estadísticas al finalizar
 on:
   repository_dispatch:
     types: [match-finished]
+  workflow_dispatch:
+    inputs:
+      competition:
+        description: "Competencia del partido"
+        required: true
+        type: choice
+        options: [LNB, LAB]
+      matchId:
+        description: "ID del partido en el fixture oficial"
+        required: true
+        type: string
+      officialUrl:
+        description: "URL oficial del partido (obligatoria para LNB)"
+        required: false
+        type: string
 
 permissions:
   contents: write
@@ -31,9 +46,9 @@ jobs:
       - name: Extraer, validar y publicar con reintentos seguros
         id: publicar_partido
         env:
-          COMPETITION: ${{ github.event.client_payload.competition }}
-          MATCH_ID: ${{ github.event.client_payload.matchId }}
-          OFFICIAL_MATCH_URL: ${{ github.event.client_payload.officialUrl }}
+          COMPETITION: ${{ github.event.client_payload.competition || inputs.competition }}
+          MATCH_ID: ${{ github.event.client_payload.matchId || inputs.matchId }}
+          OFFICIAL_MATCH_URL: ${{ github.event.client_payload.officialUrl || inputs.officialUrl }}
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
@@ -109,6 +124,17 @@ jobs:
             # El workflow puntual no usa npm run build, por eso prepara explícitamente
             # los assets WebP antes de ejecutar la suite y el build de CI.
             npm run prepare:assets
+            # Comprobar que todos los imports WebP requeridos existen tras generarlos.
+            node --input-type=module -e '
+              import fs from "node:fs";
+              import path from "node:path";
+              const source = fs.readFileSync("src/data/teams.js", "utf8");
+              const imports = [...source.matchAll(/from "\.\.\/assets\/teams-webp\/([^"]+\.webp)";/g)];
+              if (imports.length !== 18) throw new Error(`Se esperaban 18 imports WebP LNB; encontrados: ${imports.length}`);
+              const missing = imports.map(([, file]) => path.join("src/assets/teams-webp", file)).filter(file => !fs.existsSync(file));
+              if (missing.length) throw new Error("Faltan escudos WebP luego de prepararlos: " + missing.join(", "));
+              console.log("Verificados los 18 escudos WebP de LNB.");
+            '
             node --check cloudflare-live-oficial/worker.js
             npm run build:ci
 
