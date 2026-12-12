@@ -7,6 +7,7 @@ import MatchStatsTabs from "../components/MatchStatsTabs";
 import { Link } from "react-router-dom";
 import { useLiveSnapshot } from "../hooks/useLiveSnapshot";
 import LiveLedScore, { LiveLedPeriod } from "../components/LiveLedScore";
+import LiveStaleBadge from "../components/LiveStaleBadge";
 import LiveMatchInfo from "../components/LiveMatchInfo";
 import "../components/LiveRosters.css";
 import FixtureCalendar from "../components/FixtureCalendar";
@@ -548,7 +549,7 @@ function HomeLigaArgentina() {
           <LiveLedScore home={homeScore ?? 0} away={awayScore ?? 0}/>
           <LiveLedPeriod quarter={liveData?.quarter} time={formatLabLiveRemaining(liveData)} isHalftime={liveData?.isHalftime}/>
         </div> : isLiveStale ? <>
-          <span className="fixture-live-stale-badge">DATOS DESACTUALIZADOS</span>
+          <LiveStaleBadge />
           <LiveLedScore home={homeScore ?? 0} away={awayScore ?? 0}/>
         </> : hasScore ? <>
           <strong className="fixture-score">
