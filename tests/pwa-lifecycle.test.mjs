@@ -7,11 +7,25 @@ const main = read("src/main.jsx");
 const vite = read("vite.config.js");
 const html = read("index.html");
 
-test("la PWA comprueba actualizaciones al abrir y usa activación automática", () => {
+test("la PWA comprueba actualizaciones al abrir y difiere la activación", () => {
   assert.match(main, /registerSW\(\{/);
   assert.match(main, /immediate:\s*true/);
   assert.match(main, /registration\.update\(\)/);
-  assert.match(vite, /registerType:\s*"autoUpdate"/);
+  assert.match(vite, /registerType:\s*"prompt"/);
+  assert.match(main, /onNeedRefresh\(\)/);
+});
+
+test("una actualización detectada durante la navegación no se aplica", () => {
+  assert.match(main, /if \(!startupPending \|\| updateStarted\) return/);
+  assert.match(main, /startupPending = false/);
+  assert.match(main, /applyUpdateAtStartup\(\)/);
+});
+
+test("la actualización pendiente se activa antes de mostrar la app al iniciar", () => {
+  assert.match(main, /if \(registration\.waiting\)/);
+  assert.match(main, /applyUpdateAtStartup\(\)/);
+  assert.match(main, /updateSW\(true\)/);
+  assert.match(main, /startupFallback = window\.setTimeout\(openApp, 12000\)/);
 });
 
 test("la pantalla de apertura muestra el spinner y el texto acordado", () => {
@@ -24,7 +38,6 @@ test("la pantalla de apertura muestra el spinner y el texto acordado", () => {
 test("la aplicación abre con la versión disponible si no hay conexión o falla la comprobación", () => {
   assert.match(main, /!navigator\.onLine/);
   assert.match(main, /onRegisterError:\s*handleStartupError/);
-  assert.match(main, /startupFallback = window\.setTimeout\(openApp, 6000\)/);
   assert.match(main, /appRendered/);
 });
 
