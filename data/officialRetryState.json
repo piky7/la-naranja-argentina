@@ -1,20 +1,20 @@
 {
   "lanus-vs-platense": {
-    "attempts": 2,
-    "lastAttemptAt": "2026-12-12T12:05:56.683Z",
-    "nextRetryAt": "2026-12-12T13:05:56.683Z",
+    "attempts": 3,
+    "lastAttemptAt": "2026-12-12T18:06:05.118Z",
+    "nextRetryAt": "2026-12-12T20:06:05.118Z",
     "lastOutcome": "error"
   },
   "independiente-o-vs-racing-ch": {
-    "attempts": 2,
-    "lastAttemptAt": "2026-12-12T12:05:57.100Z",
-    "nextRetryAt": "2026-12-12T13:05:57.100Z",
+    "attempts": 3,
+    "lastAttemptAt": "2026-12-12T18:06:05.587Z",
+    "nextRetryAt": "2026-12-12T20:06:05.587Z",
     "lastOutcome": "error"
   },
   "la-union-fsa-vs-olimpico-lb": {
-    "attempts": 2,
-    "lastAttemptAt": "2026-12-12T12:05:57.500Z",
-    "nextRetryAt": "2026-12-12T13:05:57.500Z",
+    "attempts": 3,
+    "lastAttemptAt": "2026-12-12T18:06:06.155Z",
+    "nextRetryAt": "2026-12-12T20:06:06.155Z",
     "lastOutcome": "error"
   }
 }
