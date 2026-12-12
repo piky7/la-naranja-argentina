@@ -19,6 +19,7 @@ on:
       - "src/pages/LigaArgentinaEquipos.jsx"
       - "src/pages/LigaArgentinaEstadisticas.jsx"
       - "tests/lab-boxscore-loading.test.mjs"
+      - "tests/lab-boxscore-versioning.test.mjs"
       - "tests/lab-history-persistence.test.mjs"
       - "tests/lab-boxscore-summary.test.mjs"
       - "scripts/validate-lab-statistics.cjs"
