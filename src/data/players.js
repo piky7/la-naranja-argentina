@@ -2647,4 +2647,12 @@ export const players = [
     teamId: "olimpico",
     number: 32,
   },
+  // Incorporaciones detectadas en planillas oficiales
+  {
+    id: "oficial-433299",
+    officialPlayerId: 433299,
+    name: "Thomas Cooper",
+    teamId: "san-lorenzo",
+    number: 3,
+  },
 ];
