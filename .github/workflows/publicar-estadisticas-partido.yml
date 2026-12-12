@@ -106,6 +106,9 @@ jobs:
               exit 1
             fi
 
+            # El workflow puntual no usa npm run build, por eso prepara explícitamente
+            # los assets WebP antes de ejecutar la suite y el build de CI.
+            npm run prepare:assets
             node --check cloudflare-live-oficial/worker.js
             npm run build:ci
 
