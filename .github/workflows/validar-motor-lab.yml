@@ -7,6 +7,7 @@ on:
     paths:
       - "tests/build-pipeline.test.mjs"
       - "tests/lab-sync.test.mjs"
+      - "tests/lab-boxscore-retry.test.mjs"
       - "tests/publication-workflows.test.mjs"
       - "tests/report-workflow-failure.test.mjs"
       - "scripts/report-workflow-failure.cjs"
