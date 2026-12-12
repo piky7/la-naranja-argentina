@@ -1,4 +1,5 @@
 import "./LiveMatchInfo.css";
+import LiveStaleBadge from "./LiveStaleBadge";
 
 export default function LiveMatchInfo({ live, homeName, awayName }) {
   if (!live) return null;
@@ -17,6 +18,7 @@ export default function LiveMatchInfo({ live, homeName, awayName }) {
   };
   return (
     <div className="lna-live-info">
+      {live.isStale === true && <LiveStaleBadge />}
       {activeQuarter && <div className="lna-live-progress" aria-label={`Período ${activeQuarter}`}>
         {[1,2,3,4].map(n => <div key={n} className={n < activeQuarter ? "is-done" : n === activeQuarter ? "is-current" : ""}><span className="lna-live-progress-track"><span className="lna-live-progress-fill" style={{ width: n < activeQuarter ? "100%" : n === activeQuarter && !live.isHalftime ? `${quarterProgress ?? 0}%` : "0%" }} /></span><small>{n}C</small></div>)}
       </div>}
