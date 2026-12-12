@@ -62,8 +62,37 @@ function PreloadSections() {
   }, [location.pathname]);
   return null;
 }
+
+async function recoverStaleAppShell() {
+  // Una pestaña abierta durante un deploy puede conservar el runtime anterior
+  // e intentar importar un chunk que ya no existe en la versión publicada.
+  // Limpiar solo la caché de la app shell; preservar datos offline de LAB.
+  try {
+    if ("serviceWorker" in navigator) {
+      const registrations = await navigator.serviceWorker.getRegistrations();
+      await Promise.all(registrations.map(registration => registration.unregister()));
+    }
+  } catch (error) {
+    console.warn("No se pudo reiniciar el service worker de LNA:", error);
+  }
+
+  try {
+    if ("caches" in window) {
+      const names = await window.caches.keys();
+      const appShellCaches = names.filter(name =>
+        name.startsWith("workbox-precache") || name === "lna-navigation-v2"
+      );
+      await Promise.all(appShellCaches.map(name => window.caches.delete(name)));
+    }
+  } catch (error) {
+    console.warn("No se pudo limpiar la caché de la app shell de LNA:", error);
+  }
+
+  window.location.reload();
+}
+
 class RouteErrorBoundary extends Component {
-  state = { error: null };
+  state = { error: null, recovering: false };
 
   static getDerivedStateFromError(error) {
     return { error };
@@ -75,10 +104,20 @@ class RouteErrorBoundary extends Component {
 
   render() {
     if (this.state.error) {
+      const message = String(this.state.error?.message || this.state.error);
+      const isChunkError = /mime type|dynamically imported module|loading chunk|failed to fetch module|importing a module script/i.test(message);
       return <main role="alert" style={{ minHeight: "45vh", display: "grid", placeContent: "center", gap: "12px", padding: "24px", color: "#e9f0f5", textAlign: "center" }}>
         <strong style={{ fontSize: "18px" }}>No se pudo cargar esta sección</strong>
-        <span style={{ maxWidth: "520px", color: "#aebdca", fontSize: "13px", overflowWrap: "anywhere" }}>{String(this.state.error?.message || this.state.error)}</span>
-        <button type="button" onClick={() => window.location.reload()} style={{ justifySelf: "center", padding: "10px 16px", border: "1px solid #35b8d0", borderRadius: "8px", background: "#102532", color: "#fff", fontWeight: 800 }}>Reintentar</button>
+        <span style={{ maxWidth: "520px", color: "#aebdca", fontSize: "13px", overflowWrap: "anywhere" }}>{message}</span>
+        {isChunkError && <span style={{ maxWidth: "520px", color: "#aebdca", fontSize: "12px" }}>La aplicación puede haberse actualizado mientras estaba abierta. Vamos a renovar su caché para cargar la versión vigente.</span>}
+        <button type="button" disabled={this.state.recovering} onClick={async () => {
+          if (this.state.recovering) return;
+          this.setState({ recovering: true });
+          if (isChunkError) await recoverStaleAppShell();
+          else window.location.reload();
+        }} style={{ justifySelf: "center", padding: "10px 16px", border: "1px solid #35b8d0", borderRadius: "8px", background: "#102532", color: "#fff", fontWeight: 800, opacity: this.state.recovering ? 0.65 : 1 }}>
+          {this.state.recovering ? "Actualizando…" : isChunkError ? "Actualizar aplicación" : "Reintentar"}
+        </button>
       </main>;
     }
     return this.props.children;
