@@ -21,6 +21,8 @@ on:
       - "src/utils/lnbStandingsRows.js"
       - "tests/lnb-standings-rows.test.mjs"
       - "src/pages/HomeLigaArgentina.jsx"
+      - "src/utils/labLiveMatch.js"
+      - "tests/lab-live-match-association.test.mjs"
       - "src/pages/Equipo.css"
       - "tests/lab-modal-loading.test.mjs"
       - "src/pages/HomeLigaArgentina.css"
@@ -159,6 +161,8 @@ jobs:
         run: node --test tests/official-team-stats.test.cjs
       - name: Comparar promedios y rankings colectivos originales y optimizados
         run: node scripts/verify-liga-collective.mjs
+      - name: Validar asociación de partidos LIVE LAB
+        run: node --test tests/lab-live-match-association.test.mjs
       - name: Validar fixture separado de Liga Argentina
         run: node --test tests/lab-fixture.test.mjs
       - name: Compilar LNA
