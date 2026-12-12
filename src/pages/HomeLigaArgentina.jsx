@@ -15,6 +15,7 @@ import rosters from "../../data/lab/labRosters.json";
 
 import { isLabMatchFinished, hasValidLabFinalScore } from "../utils/labMatchStatus";
 import { getLabStandings } from "../utils/labStandingsCore";
+import { buildLabLiveById, findLabLiveMatch } from "../utils/labLiveMatch";
 import { LAB_CONFERENCES, labMatchColor, formatLabLiveRemaining } from "../utils/labPresentation";
 export { LAB_TEAM_COLORS, labMatchColor } from "../utils/labPresentation";
 import "./LigaArgentina.css";
@@ -362,7 +363,7 @@ export function LabLiveMatchModal({match, live, onClose}) {
   const [tab,setTab]=useState("quintetos");
   const boxscores = useLabBoxscores(tab === "comparativa", [match?.id].filter(Boolean));
   const {liveMatches:latestLiveMatches=[]}=useLiveSnapshot();
-  const currentLive=latestLiveMatches.find(item=>item.competition==="LAB"&&String(item.matchId)===String(match?.id))||live;
+  const currentLive=findLabLiveMatch(match, latestLiveMatches)||live;
   const [selectedPlayer,setSelectedPlayer]=useState(null);
   if(!match||!live)return null;
   const homeTeam={...match.homeTeam,id:String(match.homeTeam.teamId),name:displayName(match.homeTeam.name),shortName:displayName(match.homeTeam.name),logo:labCrest(match.homeTeam)};
@@ -425,7 +426,7 @@ function HomeLigaArgentina() {
   const goToLabTeam = teamId => { if (teamId == null) return; setSelectedTeam(null); setSelectedUpcomingMatch(null); navigate("/equipos/"+teamId); };
   const today = todayInArgentina();
   const { liveMatches = [] } = useLiveSnapshot();
-  const labLiveById = useMemo(() => new Map(liveMatches.filter(item => item.competition === "LAB" && item.matchId).map(item => [String(item.matchId), item])), [liveMatches]);
+  const labLiveById = useMemo(() => buildLabLiveById(fixture.matches, liveMatches), [liveMatches]);
   const [selectedDate, setSelectedDate] = useState(today);
   const [statsTab, setStatsTab] = useState("posiciones");
   const [conferenceTab, setConferenceTab] = useState("norte");
