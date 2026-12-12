@@ -85,13 +85,13 @@ export default defineConfig({
             },
           },
           {
-            // Cache LRU acotada para planillas visitadas: evita guardar los 8.000+
-            // shards, pero conserva un conjunto útil para consultas recientes/offline.
+            // Los shards tienen URL versionada por SHA-256: si cambia la planilla,
+            // cambia también la URL. CacheFirst sirve offline lo ya visitado sin
+            // esperar una red inexistente y nunca reutiliza otra versión.
             urlPattern: /\/lab-boxscores\/[^/]+\.json(?:\?.*)?$/,
-            handler: "NetworkFirst",
+            handler: "CacheFirst",
             options: {
-              cacheName: "lna-lab-boxscores-shards-v3",
-              networkTimeoutSeconds: 3,
+              cacheName: "lna-lab-boxscores-shards-v4",
               cacheableResponse: { statuses: [0, 200] },
               expiration: { maxEntries: 400, maxAgeSeconds: 30 * 24 * 60 * 60 },
             },
