@@ -6,9 +6,14 @@ import App from './App.jsx'
 
 const root = createRoot(document.getElementById('root'))
 let appRendered = false
+let startupPending = true
+let updateStarted = false
+let updateSW = () => Promise.resolve()
+
 function openApp() {
   if (appRendered) return
   appRendered = true
+  startupPending = false
   window.clearTimeout(startupFallback)
   root.render(
     <StrictMode>
@@ -23,13 +28,41 @@ function handleStartupError(error) {
   openApp()
 }
 
-// Nunca dejar la pantalla de apertura bloqueada: si no hay conexión o el
-// servidor tarda, se abre la última versión disponible en caché.
-const startupFallback = window.setTimeout(openApp, 6000)
+function applyUpdateAtStartup() {
+  if (!startupPending || updateStarted) return
+  updateStarted = true
+  // La recarga ocurre únicamente mientras sigue visible la pantalla inicial.
+  void updateSW(true).catch(handleStartupError)
+}
+
+function waitForInstallingWorker(registration) {
+  const worker = registration.installing
+  if (!worker) return Promise.resolve()
+
+  return new Promise(resolve => {
+    const finish = () => {
+      if (worker.state === 'installed' || worker.state === 'activated' || worker.state === 'redundant') {
+        worker.removeEventListener('statechange', finish)
+        resolve()
+      }
+    }
+    worker.addEventListener('statechange', finish)
+    finish()
+  })
+}
+
+// Si la comprobación o descarga queda trabada, abrir la versión disponible.
+// Una actualización que llegue después de este límite queda para la próxima apertura.
+const startupFallback = window.setTimeout(openApp, 12000)
 
 if ('serviceWorker' in navigator) {
-  registerSW({
+  updateSW = registerSW({
     immediate: true,
+    onNeedRefresh() {
+      // Con registerType:prompt, una versión detectada durante la navegación
+      // queda esperando. Solo se activa si todavía estamos en la apertura inicial.
+      applyUpdateAtStartup()
+    },
     onRegisteredSW: async (_swUrl, registration) => {
       if (!registration || !navigator.onLine) {
         openApp()
@@ -37,15 +70,24 @@ if ('serviceWorker' in navigator) {
       }
 
       try {
-        // Buscar una versión nueva en cada apertura. Con registerType:autoUpdate,
-        // el SW actualizado se activa y la PWA se recarga automáticamente.
         await registration.update()
+        if (registration.waiting) {
+          applyUpdateAtStartup()
+          return
+        }
+
+        await waitForInstallingWorker(registration)
+        if (registration.waiting) {
+          applyUpdateAtStartup()
+          return
+        }
       } catch (error) {
         handleStartupError(error)
         return
       }
 
-      openApp()
+      // Si no apareció una versión nueva, mostrar la app actual sin más espera.
+      if (!updateStarted) openApp()
     },
     onRegisterError: handleStartupError,
   })
