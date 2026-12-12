@@ -1,5 +1,5 @@
 import { buildLiveSnapshotEntry } from "./live-snapshot.js";
-import { normalizeOfficialMatchStatus } from "./live-status.js";
+import { normalizeOfficialMatchStatus, isOfficialMatchFinished } from "./live-status.js";
 
 // Activar despliegue del Worker oficial
 const BASE = "https://www.laliganacional.com.ar";
@@ -183,7 +183,7 @@ function interpretarMarcador(html) {
 
   let status = normalizeOfficialMatchStatus(estado);
 
-  if (finalizada) status = "finished";
+  if (isOfficialMatchFinished({ finalFlag: finalizada, statuses: [estado] })) status = "finished";
   else if (status === "unknown" && !estado && puntos.length === 0) status = "scheduled";
 
   return {
@@ -747,7 +747,7 @@ function interpretarMarcadorLab(html) {
   const estadoNormalizado = normalizeOfficialMatchStatus(estado);
   const textoNormalizado = normalizeOfficialMatchStatus(statusText);
   let status = "unknown";
-  if (finalizada || estadoNormalizado === "finished" || textoNormalizado === "finished") status = "finished";
+  if (isOfficialMatchFinished({ finalFlag: finalizada, statuses: [estado, statusText] })) status = "finished";
   else if (estadoNormalizado === "suspended" || textoNormalizado === "suspended") status = "suspended";
   else if (estadoNormalizado === "delayed" || textoNormalizado === "delayed") status = "delayed";
   else if (estadoNormalizado === "scheduled" || textoNormalizado === "scheduled") status = "scheduled";
