@@ -1,1 +1,26 @@
-{}
+{
+  "san-lorenzo-vs-boca": {
+    "attempts": 1,
+    "lastAttemptAt": "2026-12-12T06:05:55.771Z",
+    "nextRetryAt": "2026-12-12T06:35:55.771Z",
+    "lastOutcome": "error"
+  },
+  "lanus-vs-platense": {
+    "attempts": 1,
+    "lastAttemptAt": "2026-12-12T06:05:56.177Z",
+    "nextRetryAt": "2026-12-12T06:35:56.177Z",
+    "lastOutcome": "error"
+  },
+  "independiente-o-vs-racing-ch": {
+    "attempts": 1,
+    "lastAttemptAt": "2026-12-12T06:05:56.568Z",
+    "nextRetryAt": "2026-12-12T06:35:56.568Z",
+    "lastOutcome": "error"
+  },
+  "la-union-fsa-vs-olimpico-lb": {
+    "attempts": 1,
+    "lastAttemptAt": "2026-12-12T06:05:57.207Z",
+    "nextRetryAt": "2026-12-12T06:35:57.207Z",
+    "lastOutcome": "error"
+  }
+}
