@@ -49,3 +49,30 @@ test("un LIVE no vuelve a programado y un final no vuelve a LIVE", () => {
   assert.equal(live.status, "finished");
   assert.equal(live.isStale, false);
 });
+
+test("una lectura oficial exitosa recupera un snapshot stale", () => {
+  const anterior = { status: "live", homeScore: 52, awayScore: 49, isStale: true, lastSuccessfulUpdate: timestamp };
+  const result = buildLiveSnapshotEntry({ status: "live", homeScore: 53, awayScore: 49, isStale: false }, anterior, now);
+  assert.equal(result.isStale, false);
+  assert.equal(result.homeScore, 53);
+  assert.equal(result.lastSuccessfulUpdate, "2026-12-11T20:02:00.000Z");
+});
+
+test("estados oficiales suspendido y demorado reemplazan LIVE sin perder el marcador", () => {
+  for (const status of ["suspended", "delayed"]) {
+    const anterior = { status: "live", homeScore: 52, awayScore: 49, lastSuccessfulUpdate: timestamp };
+    const result = buildLiveSnapshotEntry({ status, homeScore: 52, awayScore: 49 }, anterior, now);
+    assert.equal(result.status, status);
+    assert.equal(result.isStale, false);
+    assert.equal(result.homeScore, 52);
+  }
+});
+
+test("un fallo que entrega estado desconocido conserva el último LIVE como stale", () => {
+  const anterior = { status: "live", homeScore: 52, awayScore: 49, quarter: 3, lastSuccessfulUpdate: timestamp };
+  const result = buildLiveSnapshotEntry({ status: "unknown", isStale: true }, anterior, now);
+  assert.equal(result.status, "live");
+  assert.equal(result.homeScore, 52);
+  assert.equal(result.isStale, true);
+  assert.equal(result.lastSuccessfulUpdate, timestamp);
+});
