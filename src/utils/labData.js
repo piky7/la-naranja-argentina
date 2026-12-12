@@ -4,6 +4,24 @@ const BASE_URL = import.meta.env.BASE_URL || "/";
 const loadedBoxscores = new Map();
 const pendingBoxscores = new Map();
 const BOXSCORE_BATCH_SIZE = 4;
+// Mantener un límite evita acumular miles de planillas al recorrer muchos equipos.
+const MAX_LOADED_BOXSCORES = 120;
+
+function getCachedBoxscore(key) {
+  if (!loadedBoxscores.has(key)) return undefined;
+  const value = loadedBoxscores.get(key);
+  loadedBoxscores.delete(key);
+  loadedBoxscores.set(key, value);
+  return value;
+}
+
+function cacheBoxscore(key, value) {
+  loadedBoxscores.delete(key);
+  loadedBoxscores.set(key, value);
+  while (loadedBoxscores.size > MAX_LOADED_BOXSCORES) {
+    loadedBoxscores.delete(loadedBoxscores.keys().next().value);
+  }
+}
 
 const publicFilename = id => String(id).split("+").join("-").split("/").join("_").replace(/=+$/g, "") + ".json";
 let publishedMatchIndexPromise = null;
@@ -38,7 +56,8 @@ async function getPublishedMatchIndex() {
 async function loadOne(matchId, version = "") {
   const id = String(matchId);
   const cacheKey = id + "|" + String(version || "legacy");
-  if (loadedBoxscores.has(cacheKey)) return loadedBoxscores.get(cacheKey);
+  const cached = getCachedBoxscore(cacheKey);
+  if (cached !== undefined) return cached;
   if (pendingBoxscores.has(cacheKey)) return pendingBoxscores.get(cacheKey);
 
   const filename = publicFilename(id);
@@ -60,7 +79,7 @@ async function loadOne(matchId, version = "") {
     throw lastError;
   })()
     .then(box => {
-      if (box) loadedBoxscores.set(cacheKey, box);
+      if (box) cacheBoxscore(cacheKey, box);
       pendingBoxscores.delete(cacheKey);
       return box;
     })
