@@ -1,8 +1,11 @@
+const MINUTE = 60 * 1000;
 const BASE_DELAYS_MS = {
-  missing_url: 24 * 60 * 60 * 1000,
-  not_final: 60 * 60 * 1000,
-  incomplete: 2 * 60 * 60 * 1000,
-  error: 30 * 60 * 1000
+  // El fixture oficial se actualiza cada 10 minutos: el primer reintento
+  // acompaña ese ciclo y luego crece progresivamente si la fuente no responde.
+  missing_url: 6 * 60 * 60 * 1000,
+  not_final: 10 * MINUTE,
+  incomplete: 10 * MINUTE,
+  error: 5 * MINUTE
 };
 const MAX_DELAY_MS = 24 * 60 * 60 * 1000;
 
