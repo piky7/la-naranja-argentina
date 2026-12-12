@@ -91,6 +91,9 @@ on:
       - "src/hooks/useLiveMatch.js"
       - "src/hooks/useLiveSnapshot.js"
       - "tests/live-shared.test.mjs"
+      - "cloudflare-live-oficial/worker.js"
+      - "cloudflare-live-oficial/live-snapshot.js"
+      - "tests/live-snapshot-stale.test.mjs"
       - "src/pages/Prode.jsx"
       - "src/pages/Prode.css"
       - "src/components/ProdeCrest.jsx"
@@ -163,6 +166,8 @@ jobs:
         run: node --test tests/official-team-stats.test.cjs
       - name: Comparar promedios y rankings colectivos originales y optimizados
         run: node scripts/verify-liga-collective.mjs
+      - name: Validar conservación de frescura en snapshots LIVE
+        run: node --test tests/live-snapshot-stale.test.mjs
       - name: Validar asociación de partidos LIVE LAB
         run: node --test tests/lab-live-match-association.test.mjs
       - name: Validar caché LRU de boxscores LAB
