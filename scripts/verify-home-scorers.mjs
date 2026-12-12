@@ -39,7 +39,7 @@ try {
   const newCode = source.slice(newStart, newEnd)
     .replace("const topScorers =", "globalThis.topScorers =")
     .replace("    return players\n      .map(player => {", "    const allPlayers = players\n      .map(player => {")
-    .replace("      .filter(player => player.stats?.gamesPlayed > 0)", "    globalThis.allOptimizedPlayers = allPlayers;\n    return allPlayers\n      .filter(player => player.stats?.gamesPlayed > 0)");
+    .replace("      .filter(player => player.stats?.gamesPlayed > 0 && player.points != null)", "    globalThis.allOptimizedPlayers = allPlayers;\n    return allPlayers\n      .filter(player => player.stats?.gamesPlayed > 0 && player.points != null)");
   assert.ok(newCode.includes("globalThis.allOptimizedPlayers = allPlayers"), "No se pudo instrumentar el cálculo optimizado");
   vm.runInContext(oldCode + "\n" + newCode, context, { timeout: 30000 });
   const oldRanking = players.map(player => {
