@@ -28,8 +28,8 @@ test("Workbox separa índice LAB y shards con caché acotada y actualizable", ()
   assert.ok(shardPattern.test("https://lanaranjaargentina.com.ar/lab-boxscores/123.json"));
   assert.match(vite, /cacheName: "lna-lab-boxscores-index-v1"/);
   assert.ok(vite.includes("expiration: { maxEntries: 1, maxAgeSeconds: 7 * 24 * 60 * 60 }"));
-  assert.match(vite, /cacheName: "lna-lab-boxscores-shards-v3"/);
-  assert.match(vite, /handler: "NetworkFirst"/);
+  assert.match(vite, /cacheName: "lna-lab-boxscores-shards-v4"/);
+  assert.match(vite, /handler: "CacheFirst"/);
   assert.ok(vite.includes("expiration: { maxEntries: 400, maxAgeSeconds: 30 * 24 * 60 * 60 }"));
   assert.ok(!vite.includes("labBoxscores-[^/]+"));
   assert.ok(headers.includes("/lab-boxscores/*"));
