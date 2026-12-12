@@ -1,7 +1,7 @@
 {
   "source": "Liga Nacional",
   "dateFrom": "2026-09-01",
-  "dateTo": "2027-01-10",
+  "dateTo": "2027-01-11",
   "matches": [
     {
       "date": "2026-09-28",
@@ -1690,8 +1690,8 @@
         "officialClubId": 1932,
         "officialTeamId": 115240
       },
-      "homeScore": 0,
-      "awayScore": 0,
+      "homeScore": 47,
+      "awayScore": 34,
       "status": "unverified",
       "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2uhSyVE6aJmVfXoKpnCXvr-7MSnDQo_njyz9cFgOAuJp_ZS49S09UtQ==/instituto-vs-argentino-j"
     },
@@ -2342,6 +2342,42 @@
       "awayScore": 0,
       "status": "unverified",
       "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2QyYe5iyL5gdvll2B6JxyzeYJfl1-z9EL68xQUBL1OhwIVvNuKS2sXg==/platense-vs-san-martin-c"
+    },
+    {
+      "date": "2027-01-12",
+      "time": "00:00",
+      "home": {
+        "name": "GIMNASIA (CR)",
+        "officialClubId": 1474,
+        "officialTeamId": 112553
+      },
+      "away": {
+        "name": "SAN MARTÍN (C)",
+        "officialClubId": 1426,
+        "officialTeamId": 113546
+      },
+      "homeScore": 0,
+      "awayScore": 0,
+      "status": "unverified",
+      "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v21r7fmCm6Zd9xZQZvMGilbYEeL3xoQnkbRjSKVaDuuujPwJb_AqyNjQ==/gimnasia-cr-vs-san-martin-c"
+    },
+    {
+      "date": "2027-01-12",
+      "time": "00:00",
+      "home": {
+        "name": "INDEPENDIENTE (O)",
+        "officialClubId": 2025,
+        "officialTeamId": 114628
+      },
+      "away": {
+        "name": "BOCA",
+        "officialClubId": 19,
+        "officialTeamId": 114735
+      },
+      "homeScore": 0,
+      "awayScore": 0,
+      "status": "unverified",
+      "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2SBayhRAPOY_3NsmpEqIi1eZL9NFbLa0knuuwPq9Bs2L6Z7wr15QRRw==/independiente-o-vs-boca"
     }
   ]
 }

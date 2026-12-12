@@ -1038,5 +1038,21 @@ export const officialSchedule = [
     "homeTeam": "platense",
     "awayTeam": "san-martin",
     "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2QyYe5iyL5gdvll2B6JxyzeYJfl1-z9EL68xQUBL1OhwIVvNuKS2sXg==/platense-vs-san-martin-c"
+  },
+  {
+    "id": "2027-01-12-gimnasia-san-martin",
+    "date": "2027-01-12",
+    "time": null,
+    "homeTeam": "gimnasia",
+    "awayTeam": "san-martin",
+    "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v21r7fmCm6Zd9xZQZvMGilbYEeL3xoQnkbRjSKVaDuuujPwJb_AqyNjQ==/gimnasia-cr-vs-san-martin-c"
+  },
+  {
+    "id": "2027-01-12-independiente-oliva-boca",
+    "date": "2027-01-12",
+    "time": null,
+    "homeTeam": "independiente-oliva",
+    "awayTeam": "boca",
+    "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2SBayhRAPOY_3NsmpEqIi1eZL9NFbLa0knuuwPq9Bs2L6Z7wr15QRRw==/independiente-o-vs-boca"
   }
 ];
