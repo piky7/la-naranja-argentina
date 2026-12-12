@@ -93,6 +93,8 @@ on:
       - "tests/live-shared.test.mjs"
       - "cloudflare-live-oficial/worker.js"
       - "cloudflare-live-oficial/live-snapshot.js"
+      - "cloudflare-live-oficial/live-status.js"
+      - "tests/live-status-normalization.test.mjs"
       - "tests/live-snapshot-stale.test.mjs"
       - "src/pages/Prode.jsx"
       - "src/pages/Prode.css"
