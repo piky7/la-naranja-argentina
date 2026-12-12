@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T00:07:19.454Z",
+  "generatedAt": "2026-12-12T01:18:44.316Z",
   "matches": {
     "2026-10-08-san-lorenzo-gimnasia": {
       "status": "published",
@@ -743,6 +743,14 @@
       "awayScore": 86,
       "homeTeam": "obera",
       "awayTeam": "olimpico",
+      "hasStats": true
+    },
+    "2026-12-11-instituto-argentino": {
+      "status": "published",
+      "homeScore": 82,
+      "awayScore": 65,
+      "homeTeam": "instituto",
+      "awayTeam": "argentino",
       "hasStats": true
     }
   }
