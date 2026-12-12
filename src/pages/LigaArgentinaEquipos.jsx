@@ -1,5 +1,4 @@
 import { useMemo, useState } from "react";
-import { useLabBoxscores } from "../utils/labData";
 import { getLabTeamSeasonStats } from "../utils/labTeamStats";
 import { Link, useParams } from "react-router-dom";
 import fixture from "../../data/lab/labSchedule.json";
@@ -59,24 +58,22 @@ function TeamDetail({team}) {
  const [selectedPlayer,setSelectedPlayer]=useState(null);
  const teamMatches=fixture.matches.filter(m=>Number(m.homeTeam.teamId)===Number(team.teamId)||Number(m.awayTeam.teamId)===Number(team.teamId));
  const played=teamMatches.filter(isLabMatchFinished);
- const teamMatchIds=played.map(game=>String(game.id));
- const boxscores=useLabBoxscores(true,teamMatchIds) || {};
  const upcoming=teamMatches.filter(m=>!isLabMatchFinished(m)&&m.date>=today()).sort((a,b)=>a.date.localeCompare(b.date)||(a.time||"").localeCompare(b.time||"")).slice(0,4);
  const results=[...played].sort((a,b)=>b.date.localeCompare(a.date)||(b.time||"").localeCompare(a.time||"")).slice(0,9);
  const teamRecord=LAB_TEAM_RECORDS_BY_ID.get(String(team.teamId)) || {wins:0,losses:0};
  const {wins,losses}=teamRecord;
  const players=[...(roster.players||[])].sort((a,b)=>(b.gamesPlayed||0)-(a.gamesPlayed||0)||(b.totals?.points||0)-(a.totals?.points||0));
  const openPlayer=player=>{
-  const appearances=teamMatches
-   .filter(game=>isLabMatchFinished(game)&&Array.isArray(boxscores?.[game.id]?.players))
-   .sort((a,b)=>b.date.localeCompare(a.date)||(b.time||"").localeCompare(a.time||""))
-   .flatMap(game=>(boxscores[game.id].players||[])
-    .filter(row=>String(row.id)===String(player.id)&&String(row.teamId)===String(team.teamId))
-    .map(row=>({player:row,match:game})));
-  const latest=appearances[0];
-  const fallbackMatch=latest?.match||played.slice().sort((a,b)=>b.date.localeCompare(a.date))[0]||upcoming[0]||teamMatches[0];
+  // El plantel ya conserva el historial de apariciones. No hace falta descargar
+  // todas las planillas del equipo al entrar: el modal pide solo los últimos 5.
+  const rosterPlayer=players.find(row=>String(row.id)===String(player.id))||player;
+  const latestAppearance=[...(rosterPlayer.games||[])].sort((a,b)=>String(b.date).localeCompare(String(a.date)))[0];
+  const latestMatch=latestAppearance
+   ? teamMatches.find(game=>String(game.id)===String(latestAppearance.matchId))
+   : null;
+  const fallbackMatch=latestMatch||played.slice().sort((a,b)=>b.date.localeCompare(a.date)||(b.time||"").localeCompare(a.time||""))[0]||upcoming[0]||teamMatches[0];
   if(!fallbackMatch)return;
-  setSelectedPlayer({player:latest?.player||player,match:fallbackMatch,initialTab:latest?"match":"season"});
+  setSelectedPlayer({player:rosterPlayer,match:fallbackMatch,initialTab:"season"});
  };
  const modalTeam={...team,name:clean(team.name),logo:team.crestUrl};
  return <main className="team-page lab-team-detail">
