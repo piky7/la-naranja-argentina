@@ -68,6 +68,8 @@ on:
       - "tests/lab-standings-core.test.mjs"
       - "tests/lab-team-stats-core.test.mjs"
       - "src/utils/labData.js"
+      - "src/utils/labBoxscoreCache.js"
+      - "tests/lab-boxscore-cache.test.mjs"
       - "src/utils/labTeamStats.js"
       - "tests/lab-boxscore-loading.test.mjs"
       - "tests/lab-boxscore-versioning.test.mjs"
@@ -163,6 +165,8 @@ jobs:
         run: node scripts/verify-liga-collective.mjs
       - name: Validar asociación de partidos LIVE LAB
         run: node --test tests/lab-live-match-association.test.mjs
+      - name: Validar caché LRU de boxscores LAB
+        run: node --test tests/lab-boxscore-cache.test.mjs
       - name: Validar fixture separado de Liga Argentina
         run: node --test tests/lab-fixture.test.mjs
       - name: Compilar LNA
