@@ -59,6 +59,9 @@ export default defineConfig({
         // El historial completo de boxscores LAB puede superar el límite de precaché.
         // Se descarga bajo demanda al abrir funciones que necesitan estadísticas y luego
         // queda disponible en caché runtime, sin bloquear la instalación/actualización de la PWA.
+        // Precargar solo el app shell ejecutable. Imágenes y fuentes no deben
+        // demorar la activación del SW: se cachean al usarse por primera vez.
+        globPatterns: ["**/*.{html,js,css,webmanifest}"],
         globIgnores: ["**/lab-boxscores/*.json"],
         maximumFileSizeToCacheInBytes: 8 * 1024 * 1024,
         navigateFallback: "/index.html",
@@ -70,6 +73,17 @@ export default defineConfig({
               cacheName: "lna-navigation-v2",
               networkTimeoutSeconds: 4,
               expiration: { maxEntries: 10, maxAgeSeconds: 86400 },
+            },
+          },
+          {
+            // Recursos visuales con nombres versionados: descargarlos al usarlos,
+            // sin bloquear la instalación de una nueva versión de la aplicación.
+            urlPattern: /\\.(?:png|jpe?g|webp|avif|svg|ico|woff2?)$/i,
+            handler: "CacheFirst",
+            options: {
+              cacheName: "lna-static-media-v1",
+              cacheableResponse: { statuses: [0, 200] },
+              expiration: { maxEntries: 300, maxAgeSeconds: 30 * 24 * 60 * 60 },
             },
           },
           {
