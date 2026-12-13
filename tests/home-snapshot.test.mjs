@@ -6,7 +6,7 @@ const read = path => readFile(new URL("../" + path, import.meta.url), "utf8");
 
 test("el snapshot inicial se genera en cada build antes de Vite", async () => {
   const pkg = JSON.parse(await read("package.json"));
-  assert.match(pkg.scripts["build:ci"], /generate-home-snapshot/);
+  assert.match(pkg.scripts["build:ci"], /generate:home-snapshot/);
   assert.equal(pkg.scripts["generate:home-snapshot"], "node scripts/generate-home-snapshot.mjs");
 });
 
