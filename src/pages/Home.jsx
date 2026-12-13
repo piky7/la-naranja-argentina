@@ -70,6 +70,7 @@ import { getMatchStats } from "../utils/getMatchStats";
 import { getLnbTeamSeasonStats } from "../utils/lnbTeamStats";
 import { indexFinishedLiveMatches, getFinishedLiveMatch } from "../utils/indexFinishedLiveMatches";
 import { getOfficialValuation } from "../utils/getOfficialValuation";
+import { loadHomeSnapshot } from "../utils/homeSnapshot";
 
 
 import FixtureCalendar from "../components/FixtureCalendar";
@@ -138,6 +139,12 @@ function getUpcomingCollectives() {
 
 function Home() {
   useIdlePopupPreload();
+  const [homeSnapshot, setHomeSnapshot] = useState(null);
+  useEffect(() => {
+    let active = true;
+    loadHomeSnapshot({ onUpdate: snapshot => { if (active) setHomeSnapshot(snapshot); } });
+    return () => { active = false; };
+  }, []);
   const navigate = useNavigate();
 
   const getLocalDateString = (date = new Date()) => {
@@ -728,8 +735,22 @@ const standingsMatches = useMemo(() => {
   const standings = useMemo(() => {
     const finished = standingsMatches.filter(match => isMatchFinished(match));
     const rows = buildLnbStandingsRows(teams, standingsMatches, isMatchFinished);
-    return sortLnbStandings(rows, finished);
-  }, [standingsMatches, lnbLiveMatches, liveDate]);
+    const calculated = sortLnbStandings(rows, finished);
+    const snapshotRows = homeSnapshot?.competitions?.LNB?.standings;
+    if (!Array.isArray(snapshotRows) || !snapshotRows.length) return calculated;
+    const teamById = new Map(teams.map(team => [String(team.id), team]));
+    const snapshotStandings = snapshotRows.map(row => {
+      const team = teamById.get(String(row.id));
+      return team ? {
+        ...team, ...row,
+        gamesPlayed: row.played ?? row.gamesPlayed ?? 0,
+        wins: row.wins ?? 0, losses: row.losses ?? 0,
+        pointsFor: row.pointsFor ?? 0, pointsAgainst: row.pointsAgainst ?? 0,
+        difference: row.difference ?? 0,
+      } : null;
+    }).filter(Boolean);
+    return snapshotStandings.length ? snapshotStandings : calculated;
+  }, [standingsMatches, lnbLiveMatches, liveDate, homeSnapshot]);
 
   const selectedDayMatches = useMemo(() => {
     return matches
