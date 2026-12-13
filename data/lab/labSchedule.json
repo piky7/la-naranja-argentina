@@ -3,7 +3,7 @@
   "season": "2026-2027",
   "source": "Liga Nacional oficial",
   "sourceUrl": "https://www.laliganacional.com.ar/laligaargentina/fixture?handler=ProximosPartidos&fechaInicio=2026-09-01&fechaFin=2027-06-30",
-  "importedAt": "2026-12-13T02:41:32.317Z",
+  "importedAt": "2026-12-13T03:03:33.247Z",
   "range": {
     "start": "2026-09-01",
     "end": "2027-06-30"
@@ -6012,12 +6012,13 @@
         "url": "https://www.laliganacional.com.ar/laligaargentina/equipo/1789/114045/hindu-c/inicio",
         "crestUrl": "https://www.laliganacional.com.ar/escudos/1789/114045"
       },
-      "homeScore": 0,
-      "awayScore": 0,
-      "status": "scheduled",
-      "statusSource": "score_presence_only",
+      "homeScore": 79,
+      "awayScore": 78,
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2S0lipgyvnn92yueXaY4sC6gLi4u6XK0LZI1YCeDFuExcoR_JsIQSIA==/mitre-posadas-vs-hindu-c",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-13T03:03:31.159Z"
     },
     {
       "id": "v2GhLke8crQsZep3EUWwF8yApwiXDWS_bZF2h_V8NQ3ocVq0dyYLmmdQ==",
@@ -16640,6 +16641,6 @@
       "source": "Liga Nacional oficial"
     }
   ],
-  "finished": 183,
-  "pending": 356
+  "finished": 184,
+  "pending": 355
 }
