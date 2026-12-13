@@ -113,12 +113,16 @@ class RouteErrorBoundary extends Component {
     let lastRecovery = 0;
     try {
       lastRecovery = Number(sessionStorage.getItem("lna-chunk-recovery-at") || 0);
-    } catch {}
+    } catch {
+      // El almacenamiento de sesión puede estar bloqueado; continúa sin límite persistido.
+    }
     if (Date.now() - lastRecovery < 30000) return;
 
     try {
       sessionStorage.setItem("lna-chunk-recovery-at", String(Date.now()));
-    } catch {}
+    } catch {
+      // La recuperación sigue funcionando aunque no se pueda guardar la marca.
+    }
     this.setState({ recovering: true });
     void recoverStaleAppShell();
   }
