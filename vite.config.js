@@ -78,7 +78,7 @@ export default defineConfig({
           {
             // Recursos visuales con nombres versionados: descargarlos al usarlos,
             // sin bloquear la instalación de una nueva versión de la aplicación.
-            urlPattern: /\\.(?:png|jpe?g|webp|avif|svg|ico|woff2?)$/i,
+            urlPattern: /\.(?:png|jpe?g|webp|avif|svg|ico|woff2?)$/i,
             handler: "CacheFirst",
             options: {
               cacheName: "lna-static-media-v1",
