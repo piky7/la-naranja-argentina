@@ -8,7 +8,8 @@ import SeoMeta from "./components/SeoMeta";
 import Footer from "./components/Footer";
 import SwipeNavigation from "./components/SwipeNavigation";
 import Home from "./pages/Home";
-const HomeLigaArgentina = lazy(() => import("./pages/HomeLigaArgentina"));
+const loadHomeLigaArgentina = () => import("./pages/HomeLigaArgentina");
+const HomeLigaArgentina = lazy(loadHomeLigaArgentina);
 const loadLiga = () => import("./pages/Liga");
 const loadLigaArgentina = () => import("./pages/LigaArgentina");
 const LigaArgentinaEquipos = lazy(() => import("./pages/LigaArgentinaEquipos"));
@@ -35,6 +36,9 @@ function PreloadSections() {
 
   useEffect(() => {
     if (location.pathname !== "/" || preloadStarted.current) return;
+    // Descargar el módulo principal de LAB desde la portada: evita que una
+    // navegación posterior dependa de resolver un chunk viejo bajo demanda.
+    void loadHomeLigaArgentina().catch(() => {});
     const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
     if (connection?.saveData || /^(slow-2g|2g|3g)$/i.test(connection?.effectiveType || "")) return;
     let idleId = null;
@@ -100,6 +104,23 @@ class RouteErrorBoundary extends Component {
 
   componentDidCatch(error, info) {
     console.error("Error al cargar la sección de LNA:", error, info);
+    const message = String(error?.message || error);
+    const isChunkError = /mime type|dynamically imported module|loading chunk|failed to fetch module|importing a module script/i.test(message);
+    if (!isChunkError || this.state.recovering) return;
+
+    // Recuperación automática y limitada: no pedirle al usuario que pulse
+    // "Actualizar aplicación" cuando un deploy dejó un chunk viejo referenciado.
+    let lastRecovery = 0;
+    try {
+      lastRecovery = Number(sessionStorage.getItem("lna-chunk-recovery-at") || 0);
+    } catch {}
+    if (Date.now() - lastRecovery < 30000) return;
+
+    try {
+      sessionStorage.setItem("lna-chunk-recovery-at", String(Date.now()));
+    } catch {}
+    this.setState({ recovering: true });
+    void recoverStaleAppShell();
   }
 
   render() {
