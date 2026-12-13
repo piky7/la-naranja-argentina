@@ -1410,5 +1410,21 @@ export const matchResults = {
       "type": "official-final-status",
       "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v26JmfHj7FenpTdGlNxCoCY4gU1WrmTqiSsQiG4mxZVmgCU2ZWd3aAJQ==/lanus-vs-platense"
     }
+  },
+  "2026-12-12-independiente-oliva-racing-chivilcoy": {
+    "status": "finished",
+    "homeScore": 85,
+    "awayScore": 100,
+    "time": "21:00",
+    "homeTeam": "independiente-oliva",
+    "awayTeam": "racing-chivilcoy",
+    "venue": null,
+    "tv": [],
+    "source": "Liga Nacional",
+    "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2OytywGsqxHvvWg2VgSu2oX62Qkgiy2HGUgozOs5PenPp1VoHbJkVRA==/independiente-o-vs-racing-ch",
+    "finalEvidence": {
+      "type": "official-final-status",
+      "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2OytywGsqxHvvWg2VgSu2oX62Qkgiy2HGUgozOs5PenPp1VoHbJkVRA==/independiente-o-vs-racing-ch"
+    }
   }
 };
