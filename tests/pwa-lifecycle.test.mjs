@@ -32,7 +32,6 @@ test("la actualización pendiente se activa antes de mostrar la app al iniciar",
   assert.match(main, /applyUpdateAtStartup\(\)/);
   assert.match(main, /updateSW\(true\)/);
   assert.match(main, /if \(!updateStarted\) openApp\(\)/);
-  assert.match(main, /if \(!updateStarted\) openApp\(\)/);
   assert.match(main, /window\.clearTimeout\(startupFallback\)/);
 });
 
