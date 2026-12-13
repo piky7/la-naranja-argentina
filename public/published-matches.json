@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T02:18:20.242Z",
+  "generatedAt": "2026-12-13T02:38:36.293Z",
   "matches": {
     "2026-10-08-san-lorenzo-gimnasia": {
       "status": "published",
@@ -775,6 +775,14 @@
       "awayScore": 100,
       "homeTeam": "independiente-oliva",
       "awayTeam": "racing-chivilcoy",
+      "hasStats": true
+    },
+    "2026-12-12-la-union-olimpico": {
+      "status": "published",
+      "homeScore": 88,
+      "awayScore": 93,
+      "homeTeam": "la-union",
+      "awayTeam": "olimpico",
       "hasStats": true
     }
   }
