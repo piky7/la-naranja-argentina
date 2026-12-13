@@ -18,6 +18,7 @@ import { isLabMatchFinished, hasValidLabFinalScore } from "../utils/labMatchStat
 import { getLabStandings } from "../utils/labStandingsCore";
 import { buildLabLiveById, findLabLiveMatch } from "../utils/labLiveMatch";
 import { LAB_CONFERENCES, labMatchColor, formatLabLiveRemaining } from "../utils/labPresentation";
+import { loadHomeSnapshot } from "../utils/homeSnapshot";
 export { LAB_TEAM_COLORS, labMatchColor } from "../utils/labPresentation";
 import "./LigaArgentina.css";
 import "./Home.css";
@@ -424,6 +425,12 @@ export function LabLiveMatchModal({match, live, onClose}) {
 
 function HomeLigaArgentina() {
   const navigate = useNavigate();
+  const [homeSnapshot, setHomeSnapshot] = useState(null);
+  useEffect(() => {
+    let active = true;
+    loadHomeSnapshot({ onUpdate: snapshot => { if (active) setHomeSnapshot(snapshot); } });
+    return () => { active = false; };
+  }, []);
   const goToLabTeam = teamId => { if (teamId == null) return; setSelectedTeam(null); setSelectedUpcomingMatch(null); navigate("/equipos/"+teamId); };
   const today = todayInArgentina();
   const { liveMatches = [] } = useLiveSnapshot();
@@ -455,9 +462,16 @@ function HomeLigaArgentina() {
       isLabMatchFinished,
       hasValidLabFinalScore,
     });
+    const snapshotRows = homeSnapshot?.competitions?.LAB?.standings;
+    const snapshotByTeam = new Map((Array.isArray(snapshotRows) ? snapshotRows : [])
+      .map(row => [String(row.teamId), row]));
+    const hydratedStandings = snapshotByTeam.size ? standings.map(team => {
+      const row = snapshotByTeam.get(String(team.teamId));
+      return row ? { ...team, ...row, slug: team.slug, teamId: team.teamId } : team;
+    }) : standings;
     const conferenceStandings = {
-      norte: standings.filter(team => LAB_CONFERENCES.norte.includes(team.slug)),
-      sur: standings.filter(team => LAB_CONFERENCES.sur.includes(team.slug)),
+      norte: hydratedStandings.filter(team => LAB_CONFERENCES.norte.includes(team.slug)),
+      sur: hydratedStandings.filter(team => LAB_CONFERENCES.sur.includes(team.slug)),
     };
     const todayGames = fixture.matches.filter(match => match.date === selectedDate)
       .sort((a, b) => (a.time || "").localeCompare(b.time || ""));
@@ -467,8 +481,8 @@ function HomeLigaArgentina() {
     }))).filter(player => player.gamesPlayed > 0)
       .sort((a, b) => (b.averages?.points || 0) - (a.averages?.points || 0) || a.name.localeCompare(b.name, "es"))
       .slice(0, 10);
-    return { standings, conferenceStandings, todayGames, allDates, scorers, finishedCount: finishedMatches.length };
-  }, [today, selectedDate, labLiveById]);
+    return { standings: hydratedStandings, conferenceStandings, todayGames, allDates, scorers, finishedCount: finishedMatches.length };
+  }, [today, selectedDate, labLiveById, homeSnapshot]);
 
   const classified = useMemo(() => fixture.matches.map(match => ({
     ...match,
