@@ -32,3 +32,16 @@ test("la app precarga el snapshot en cualquier navegador y conserva la versión 
   assert.match(loader, /cache: "no-store"/);
   assert.match(loader, /schemaVersion !== 1/);
 });
+
+test("las portadas LNB y LAB renderizan el snapshot persistido y aceptan su revalidación", async () => {
+  const lnbHome = await read("src/pages/Home.jsx");
+  const labHome = await read("src/pages/HomeLigaArgentina.jsx");
+  const loader = await read("src/utils/homeSnapshot.js");
+  assert.match(lnbHome, /loadHomeSnapshot\(\{ onUpdate:/);
+  assert.match(lnbHome, /competitions\?\.LNB\?\.standings/);
+  assert.match(lnbHome, /competitions\?\.LNB\?\.recent/);
+  assert.match(labHome, /loadHomeSnapshot\(\{ onUpdate:/);
+  assert.match(labHome, /competitions\?\.LAB\?\.standings/);
+  assert.match(loader, /onUpdate\(cached\)/);
+  assert.match(loader, /onUpdate\(fresh\)/);
+});
