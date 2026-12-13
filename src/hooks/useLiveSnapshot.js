@@ -1,3 +1,4 @@
+import { getPersistentData, setPersistentData } from "../utils/persistentDataCache";
 import { useSyncExternalStore } from "react";
 
 const API = import.meta.env.VITE_LNA_LIVE_OFICIAL_URL || "https://lna-live-oficial.lnab.workers.dev/api/live";
@@ -12,6 +13,8 @@ let inFlight = null;
 let timer = null;
 let staleTimer = null;
 let listeners = new Set();
+let cacheHydrationStarted = false;
+const LIVE_CACHE_KEY = "live:official:v1";
 
 function notify() {
   for (const listener of listeners) listener();
@@ -52,6 +55,7 @@ export function refreshLiveSnapshot({ force = false } = {}) {
         receivedAt: lastSuccessAt,
       };
       notify();
+      void setPersistentData(LIVE_CACHE_KEY, snapshot);
     } catch (error) {
       console.warn("No se pudo actualizar LIVE:", error);
       markSnapshotStale();
@@ -71,6 +75,15 @@ function resume() {
 
 function subscribe(listener) {
   listeners.add(listener);
+  if (!cacheHydrationStarted) {
+    cacheHydrationStarted = true;
+    void getPersistentData(LIVE_CACHE_KEY, { maxAgeMs: 24 * 60 * 60 * 1000 }).then(cached => {
+      // La caché nunca debe reemplazar una respuesta de red más reciente.
+      if (!cached || lastSuccessAt || !Array.isArray(cached.liveMatches)) return;
+      snapshot = { date: cached.date ?? null, liveMatches: cached.liveMatches, receivedAt: Number(cached.receivedAt) || 0, isCached: true };
+      notify();
+    });
+  }
   if (listeners.size === 1) {
     if (typeof document !== "undefined") document.addEventListener("visibilitychange", resume);
     if (typeof window !== "undefined") {
