@@ -1,3 +1,4 @@
+import { getPersistentData, setPersistentData } from "./persistentDataCache";
 import { useEffect, useState } from "react";
 import { createLruCache } from "./labBoxscoreCache";
 
@@ -46,6 +47,15 @@ async function loadOne(matchId, version = "") {
   const cacheKey = id + "|" + String(version || "legacy");
   const cached = loadedBoxscores.get(cacheKey);
   if (cached !== undefined) return cached;
+  // Los shards con versión SHA son inmutables: se pueden reutilizar entre
+  // sesiones y navegadores del mismo origen sin riesgo de servir una planilla vieja.
+  if (version) {
+    const persisted = await getPersistentData("lab:boxscore:" + cacheKey);
+    if (persisted) {
+      loadedBoxscores.set(cacheKey, persisted);
+      return persisted;
+    }
+  }
   if (pendingBoxscores.has(cacheKey)) return pendingBoxscores.get(cacheKey);
 
   const filename = publicFilename(id);
@@ -67,7 +77,10 @@ async function loadOne(matchId, version = "") {
     throw lastError;
   })()
     .then(box => {
-      if (box) loadedBoxscores.set(cacheKey, box);
+      if (box) {
+        loadedBoxscores.set(cacheKey, box);
+        if (version) void setPersistentData("lab:boxscore:" + cacheKey, box);
+      }
       pendingBoxscores.delete(cacheKey);
       return box;
     })
