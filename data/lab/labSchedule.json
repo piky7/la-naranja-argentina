@@ -3,7 +3,7 @@
   "season": "2026-2027",
   "source": "Liga Nacional oficial",
   "sourceUrl": "https://www.laliganacional.com.ar/laligaargentina/fixture?handler=ProximosPartidos&fechaInicio=2026-09-01&fechaFin=2027-06-30",
-  "importedAt": "2026-12-13T16:05:08.931Z",
+  "importedAt": "2026-12-13T16:18:26.750Z",
   "range": {
     "start": "2026-09-01",
     "end": "2027-06-30"
@@ -6043,12 +6043,13 @@
         "url": "https://www.laliganacional.com.ar/laligaargentina/equipo/1937/115445/ciclista-j/inicio",
         "crestUrl": "https://www.laliganacional.com.ar/escudos/1937/115445"
       },
-      "homeScore": 0,
-      "awayScore": 0,
-      "status": "scheduled",
-      "statusSource": "score_presence_only",
+      "homeScore": 74,
+      "awayScore": 56,
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2xKJknwFN14mztQ8byXqg4q7F_BNwsvThPrZUhMBdo9OEBGi9SGQWFA==/villa-mitre-bb-vs-ciclista-j",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-13T16:18:24.654Z"
     },
     {
       "id": "v26TD_bA4IvKmK9nlyXdQlxQVexgq5vRkanCZ_AAdVn3fWP1IE-WBNdw==",
@@ -16641,6 +16642,6 @@
       "source": "Liga Nacional oficial"
     }
   ],
-  "finished": 184,
-  "pending": 355
+  "finished": 185,
+  "pending": 354
 }
