@@ -2655,4 +2655,12 @@ export const players = [
     teamId: "san-lorenzo",
     number: 3,
   },
+  // Incorporaciones detectadas en planillas oficiales
+  {
+    id: "oficial-433295",
+    officialPlayerId: 433295,
+    name: "Luciano Agustín González",
+    teamId: "lanus",
+    number: 8,
+  },
 ];

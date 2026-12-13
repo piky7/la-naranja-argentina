@@ -1394,5 +1394,21 @@ export const matchResults = {
       "type": "official-final-status",
       "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2tZwPgAoAYomYKDLXx5VKUeamaXJKS88TMe8MBTPtZZ3SA3F6SKM4Pw==/san-lorenzo-vs-boca"
     }
+  },
+  "2026-12-12-lanus-platense": {
+    "status": "finished",
+    "homeScore": 61,
+    "awayScore": 67,
+    "time": "20:30",
+    "homeTeam": "lanus",
+    "awayTeam": "platense",
+    "venue": null,
+    "tv": [],
+    "source": "Liga Nacional",
+    "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v26JmfHj7FenpTdGlNxCoCY4gU1WrmTqiSsQiG4mxZVmgCU2ZWd3aAJQ==/lanus-vs-platense",
+    "finalEvidence": {
+      "type": "official-final-status",
+      "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v26JmfHj7FenpTdGlNxCoCY4gU1WrmTqiSsQiG4mxZVmgCU2ZWd3aAJQ==/lanus-vs-platense"
+    }
   }
 };
