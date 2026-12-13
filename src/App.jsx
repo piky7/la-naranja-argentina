@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route, Navigate, useLocation, useNavigate } from
 
 import Header from "./components/Header";
 import { refreshLiveSnapshot } from "./hooks/useLiveSnapshot";
+import { loadHomeSnapshot } from "./utils/homeSnapshot";
 const LigaFederal = lazy(() => import("./pages/LigaFederal"));
 import SeoMeta from "./components/SeoMeta";
 import Footer from "./components/Footer";
@@ -35,6 +36,7 @@ function PreloadSections() {
   const preloadStarted = useRef(false);
 
   useEffect(() => {
+    void loadHomeSnapshot();
     if (location.pathname !== "/" || preloadStarted.current) return;
     // Descargar el módulo principal de LAB desde la portada: evita que una
     // navegación posterior dependa de resolver un chunk viejo bajo demanda.
