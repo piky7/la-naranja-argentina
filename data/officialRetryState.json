@@ -1,1 +1,14 @@
-{}
+{
+  "atenas-c-vs-argentino-j": {
+    "attempts": 1,
+    "lastAttemptAt": "2026-12-13T06:06:01.305Z",
+    "nextRetryAt": "2026-12-13T06:36:01.305Z",
+    "lastOutcome": "error"
+  },
+  "penarol-mdp-vs-obera": {
+    "attempts": 1,
+    "lastAttemptAt": "2026-12-13T06:06:01.784Z",
+    "nextRetryAt": "2026-12-13T06:36:01.784Z",
+    "lastOutcome": "error"
+  }
+}
