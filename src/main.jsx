@@ -31,6 +31,7 @@ function handleStartupError(error) {
 function applyUpdateAtStartup() {
   if (!startupPending || updateStarted) return
   updateStarted = true
+  window.clearTimeout(startupFallback)
   // La recarga ocurre únicamente mientras sigue visible la pantalla inicial.
   void updateSW(true).catch(handleStartupError)
 }
@@ -54,7 +55,11 @@ function waitForInstallingWorker(registration) {
 // No bloquear el inicio más de 5 segundos. Si el nuevo SW todavía se está
 // descargando/instalando, abrir la versión actual y dejar la nueva esperando
 // para activarla en la próxima apertura. Nunca recargar durante la navegación.
-const startupFallback = window.setTimeout(openApp, 5000)
+const startupFallback = window.setTimeout(() => {
+  // Los 5 segundos son el plazo para detectar novedades, no para cancelar
+  // una actualización que ya comenzó: abrir la versión anterior ocultaría datos nuevos.
+  if (!updateStarted) openApp()
+}, 5000)
 
 if ('serviceWorker' in navigator) {
   updateSW = registerSW({
