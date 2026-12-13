@@ -800,11 +800,21 @@ const standingsMatches = useMemo(() => {
       .filter((match) => match.date > today && !isMatchFinished(match) && match.status !== "postponed")
       .sort((a, b) => a.date.localeCompare(b.date) || (a.time || "").localeCompare(b.time || ""))
       .slice(0, 4),
-    recentDesktop: matches
-      .filter((match) => isMatchFinished(match) && match.date <= today)
-      .sort((a, b) => b.date.localeCompare(a.date) || (b.time || "").localeCompare(a.time || ""))
-      .slice(0, 5),
-  }), [today]);
+    recentDesktop: (() => {
+      const snapshotRecent = homeSnapshot?.competitions?.LNB?.recent;
+      if (Array.isArray(snapshotRecent) && snapshotRecent.length) {
+        return snapshotRecent.map(row => {
+          const existing = matches.find(match => String(match.id) === String(row.id)) ||
+            matches.find(match => match.date === row.date && match.homeTeam === row.homeTeam && match.awayTeam === row.awayTeam);
+          return existing ? { ...existing, ...row } : null;
+        }).filter(Boolean).slice(0, 5);
+      }
+      return matches
+        .filter((match) => isMatchFinished(match) && match.date <= today)
+        .sort((a, b) => b.date.localeCompare(a.date) || (b.time || "").localeCompare(a.time || ""))
+        .slice(0, 5);
+    })(),
+  }), [today, homeSnapshot]);
 
   return (
     <main className="home-page">
