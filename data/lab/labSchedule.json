@@ -3,7 +3,7 @@
   "season": "2026-2027",
   "source": "Liga Nacional oficial",
   "sourceUrl": "https://www.laliganacional.com.ar/laligaargentina/fixture?handler=ProximosPartidos&fechaInicio=2026-09-01&fechaFin=2027-06-30",
-  "importedAt": "2026-12-13T01:42:34.050Z",
+  "importedAt": "2026-12-13T02:12:34.047Z",
   "range": {
     "start": "2026-09-01",
     "end": "2027-06-30"
@@ -5950,12 +5950,13 @@
         "url": "https://www.laliganacional.com.ar/laligaargentina/equipo/2729/112674/jujuy-basquet/inicio",
         "crestUrl": "https://www.laliganacional.com.ar/escudos/2729/112674"
       },
-      "homeScore": 0,
-      "awayScore": 0,
-      "status": "scheduled",
-      "statusSource": "score_presence_only",
+      "homeScore": 88,
+      "awayScore": 107,
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2-5rwceF4JzzeUdpH07AHfqLwvVwcGtTaW0G8EidcX12YHkvgONdyzQ==/riachuelo-lr-vs-jujuy-basquet",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-13T02:12:32.649Z"
     },
     {
       "id": "v29euDKwsZvT13IK62vb4Jw6dh6V4A7dlB_Cg5Tbv5CV65ZLoWIrh3kA==",
@@ -16638,6 +16639,6 @@
       "source": "Liga Nacional oficial"
     }
   ],
-  "finished": 181,
-  "pending": 358
+  "finished": 182,
+  "pending": 357
 }
