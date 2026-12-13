@@ -53,7 +53,11 @@ function waitForInstallingWorker(registration) {
 
 // Si la comprobación o descarga queda trabada, abrir la versión disponible.
 // Una actualización que llegue después de este límite queda para la próxima apertura.
-const startupFallback = window.setTimeout(openApp, 12000)
+const startupFallback = window.setTimeout(() => {
+  // Si ya estamos activando una versión nueva, nunca mostrar la versión vieja
+  // mientras termina el cambio de controlador: esperar la recarga automática.
+  if (!updateStarted) openApp()
+}, 12000)
 
 if ('serviceWorker' in navigator) {
   updateSW = registerSW({
