@@ -18,6 +18,13 @@ test("LAB boxscores use small bounded batches, fresh requests and isolated retri
   assert.match(loader, /if \(!box && sourceId !== requestedId\) \{\s*box = await loadOne\(requestedId, index\.shardVersions\[requestedId\] \|\| ""\);/);
 });
 
+test("el índice LAB se revalida en red cada 30 segundos para detectar estadísticas recién publicadas", () => {
+  assert.match(loader, /const PUBLISHED_INDEX_TTL_MS = 30_000/);
+  assert.match(loader, /Date\.now\(\) - publishedMatchIndexAt < PUBLISHED_INDEX_TTL_MS/);
+  assert.match(loader, /cache: "no-store"/);
+  assert.match(loader, /publishedMatchIndexAt = Date\.now\(\)/);
+});
+
 test("LAB screens request only the matches needed for each view", () => {
   assert.match(home, /rosterPlayer\.averages\?\.\[key\]/);
   assert.match(home, /rosterPlayer\.games\|\|\[\]\)\.slice\(-5\)/);
