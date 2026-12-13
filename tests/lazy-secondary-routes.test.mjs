@@ -6,7 +6,8 @@ const source=readFileSync(new URL("../src/App.jsx",import.meta.url),"utf8");
 
 test("La portada permanece disponible como ruta inicial directa",()=>{
   assert.match(source,/import Home from "\.\/pages\/Home";/);
-  assert.match(source,/const HomeLigaArgentina = lazy\(\(\) => import\("\.\/pages\/HomeLigaArgentina"\)\);/);
+  assert.match(source,/const loadHomeLigaArgentina = \(\) => import\("\.\/pages\/HomeLigaArgentina"\);/);
+  assert.match(source,/const HomeLigaArgentina = lazy\(loadHomeLigaArgentina\);/);
   assert.match(source,/selectedTournament === "lab" \? <HomeLigaArgentina \/> : <Home \/>/);
   assert.match(source,/<Route path="\/" element=/);
   assert.match(source,/<Suspense fallback=\{<RouteLoading \/>\}>/);
@@ -26,6 +27,7 @@ test("La precarga de secciones solo se inicia desde Inicio",()=>{
   assert.match(source,/const location = useLocation\(\)/);
   assert.match(source,/location\.pathname !== "\/"/);
   assert.match(source,/const preloadStarted = useRef\(false\)/);
+  assert.match(source,/void loadHomeLigaArgentina\(\)\.catch\(\(\) => \{\}\)/);
   assert.match(source,/preloadStarted\.current = true/);
   assert.match(source,/\}, \[location\.pathname\]\)/);
   assert.match(source,/connection\?\.saveData/);
@@ -72,6 +74,7 @@ test("los errores de chunks antiguos permiten renovar service worker y caché de
   assert.match(source,/window\.location\.reload\(\)/);
   assert.match(source,/failed to fetch module/i);
   assert.match(source,/Actualizar aplicación/);
+  assert.match(source,/void recoverStaleAppShell\(\)/);
 });
 
 test("la recuperación de chunks preserva la caché offline de estadísticas LAB",()=>{
