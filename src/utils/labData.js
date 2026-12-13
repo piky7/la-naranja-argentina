@@ -8,9 +8,12 @@ const BOXSCORE_BATCH_SIZE = 4;
 
 const publicFilename = id => String(id).split("+").join("-").split("/").join("_").replace(/=+$/g, "") + ".json";
 let publishedMatchIndexPromise = null;
+let publishedMatchIndexAt = 0;
+const PUBLISHED_INDEX_TTL_MS = 30_000;
 
-async function getPublishedMatchIndex() {
-  if (!publishedMatchIndexPromise) {
+async function getPublishedMatchIndex({ force = false } = {}) {
+  const indexIsFresh = publishedMatchIndexPromise && Date.now() - publishedMatchIndexAt < PUBLISHED_INDEX_TTL_MS;
+  if (force || !indexIsFresh) {
     publishedMatchIndexPromise = (async () => {
       let lastError;
       for (let attempt = 0; attempt < 3; attempt++) {
@@ -18,6 +21,7 @@ async function getPublishedMatchIndex() {
           const response = await fetch(`${BASE_URL}lab-boxscores/index.json`, { cache: "no-store" });
           if (!response.ok) throw new Error("No se pudo consultar el índice de planillas LAB (HTTP " + response.status + ").");
           const index = await response.json();
+          publishedMatchIndexAt = Date.now();
           return {
             matchIds: Array.isArray(index?.matchIds) ? index.matchIds.map(String) : [],
             aliases: index?.aliases && typeof index.aliases === "object" ? index.aliases : {},
@@ -30,6 +34,7 @@ async function getPublishedMatchIndex() {
       throw lastError;
     })().catch(error => {
       publishedMatchIndexPromise = null;
+      publishedMatchIndexAt = 0;
       throw error;
     });
   }
