@@ -816,20 +816,20 @@ export const officialSchedule = [
     "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2HKi_ZYHGLXEtlS_BCGX4dUnmYAqdq_JYJVNpzMaSqFz93Dj3qE7mbA==/argentino-j-vs-san-lorenzo"
   },
   {
-    "id": "2026-12-16-la-union-quimsa",
-    "date": "2026-12-16",
-    "time": "21:30",
-    "homeTeam": "la-union",
-    "awayTeam": "quimsa",
-    "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2KLVqZyVN_a_w4blRlZjk2Y4Y15JnsGv73ypaSt1mVQzYQGBQBW5jDQ==/la-union-fsa-vs-quimsa"
-  },
-  {
     "id": "2026-12-16-san-martin-independiente-oliva",
     "date": "2026-12-16",
     "time": "21:30",
     "homeTeam": "san-martin",
     "awayTeam": "independiente-oliva",
     "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2bvkhY7NbaMCttdbOcHQ3NfHJnivv_lCkQWqco6zW-vPlSPYNgBVwTg==/san-martin-c-vs-independiente-o"
+  },
+  {
+    "id": "2026-12-16-la-union-quimsa",
+    "date": "2026-12-16",
+    "time": "21:30",
+    "homeTeam": "la-union",
+    "awayTeam": "quimsa",
+    "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2KLVqZyVN_a_w4blRlZjk2Y4Y15JnsGv73ypaSt1mVQzYQGBQBW5jDQ==/la-union-fsa-vs-quimsa"
   },
   {
     "id": "2026-12-16-penarol-boca",
@@ -1054,5 +1054,13 @@ export const officialSchedule = [
     "homeTeam": "independiente-oliva",
     "awayTeam": "boca",
     "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2SBayhRAPOY_3NsmpEqIi1eZL9NFbLa0knuuwPq9Bs2L6Z7wr15QRRw==/independiente-o-vs-boca"
+  },
+  {
+    "id": "2027-01-13-la-union-instituto",
+    "date": "2027-01-13",
+    "time": null,
+    "homeTeam": "la-union",
+    "awayTeam": "instituto",
+    "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2uQWfEb1m4O4g63m2foBm8K83LF8uuSgXiYuE6n76-1DNMU4fnpvv-w==/la-union-fsa-vs-instituto"
   }
 ];
