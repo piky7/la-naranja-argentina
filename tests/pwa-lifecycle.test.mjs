@@ -8,7 +8,7 @@ const vite = read("vite.config.js");
 const html = read("index.html");
 
 test("la instalación del service worker no precarga imágenes ni fuentes", () => {
-  assert.match(vite, /globPatterns: \["\\*\\*\\/\\*\\.\\{html,js,css,webmanifest\\}"\]/);
+  assert.ok(vite.includes('globPatterns: ["**/*.{html,js,css,webmanifest}"]'));
   assert.match(vite, /lna-static-media-v1/);
   assert.match(vite, /handler: "CacheFirst"/);
 });
