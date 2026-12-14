@@ -3,7 +3,7 @@
   "season": "2026-2027",
   "source": "Liga Nacional oficial",
   "sourceUrl": "https://www.laliganacional.com.ar/laligaargentina/fixture?handler=ProximosPartidos&fechaInicio=2026-09-01&fechaFin=2027-06-30",
-  "importedAt": "2026-12-14T01:22:34.044Z",
+  "importedAt": "2026-12-14T01:44:23.298Z",
   "range": {
     "start": "2026-09-01",
     "end": "2027-06-30"
@@ -6105,12 +6105,13 @@
         "url": "https://www.laliganacional.com.ar/laligaargentina/equipo/1670/113655/barrio-parque/inicio",
         "crestUrl": "https://www.laliganacional.com.ar/escudos/1670/113655"
       },
-      "homeScore": 6,
-      "awayScore": 5,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "homeScore": 64,
+      "awayScore": 65,
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2h2hIitUN393PIXQbMN5jggig7pXF3OT1SX060AcjXf45bw1Xabm-ig==/villa-san-martin-vs-barrio-parque",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-14T01:44:21.179Z"
     },
     {
       "id": "v2GpCtwOWn3ZYNU9xJUf2mhbqf22GJnEowiTapslHdr1O_8I76MvsxHA==",
@@ -16643,6 +16644,6 @@
       "source": "Liga Nacional oficial"
     }
   ],
-  "finished": 186,
-  "pending": 353
+  "finished": 187,
+  "pending": 352
 }
