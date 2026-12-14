@@ -1,14 +1,14 @@
 {
   "atenas-c-vs-argentino-j": {
-    "attempts": 3,
-    "lastAttemptAt": "2026-12-13T18:06:07.939Z",
-    "nextRetryAt": "2026-12-13T20:06:07.939Z",
-    "lastOutcome": "error"
+    "attempts": 1,
+    "lastAttemptAt": "2026-12-14T00:05:59.405Z",
+    "nextRetryAt": "2026-12-14T01:05:59.405Z",
+    "lastOutcome": "not_final"
   },
   "penarol-mdp-vs-obera": {
-    "attempts": 3,
-    "lastAttemptAt": "2026-12-13T18:06:08.281Z",
-    "nextRetryAt": "2026-12-13T20:06:08.281Z",
-    "lastOutcome": "error"
+    "attempts": 1,
+    "lastAttemptAt": "2026-12-14T00:06:00.341Z",
+    "nextRetryAt": "2026-12-14T01:06:00.341Z",
+    "lastOutcome": "not_final"
   }
 }

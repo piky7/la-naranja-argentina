@@ -1062,5 +1062,21 @@ export const officialSchedule = [
     "homeTeam": "la-union",
     "awayTeam": "instituto",
     "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2uQWfEb1m4O4g63m2foBm8K83LF8uuSgXiYuE6n76-1DNMU4fnpvv-w==/la-union-fsa-vs-instituto"
+  },
+  {
+    "id": "2027-01-14-atenas-boca",
+    "date": "2027-01-14",
+    "time": null,
+    "homeTeam": "atenas",
+    "awayTeam": "boca",
+    "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2tMR3svrqPkQacMc3vTWeMrc54htZiDDT51eGUnJtzLkVe1fw6oaPZQ==/atenas-c-vs-boca"
+  },
+  {
+    "id": "2027-01-14-independiente-oliva-penarol",
+    "date": "2027-01-14",
+    "time": null,
+    "homeTeam": "independiente-oliva",
+    "awayTeam": "penarol",
+    "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2wjeNKEVWB3q1XBh0-wkLYExw5tCwU6NsUckE2ywaTrExu8FFbC2t7A==/independiente-o-vs-penarol-mdp"
   }
 ];

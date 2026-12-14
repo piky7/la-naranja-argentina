@@ -1,7 +1,7 @@
 {
   "source": "Liga Nacional",
   "dateFrom": "2026-09-01",
-  "dateTo": "2027-01-12",
+  "dateTo": "2027-01-13",
   "matches": [
     {
       "date": "2026-09-28",
@@ -1780,8 +1780,8 @@
         "officialClubId": 1932,
         "officialTeamId": 115240
       },
-      "homeScore": 0,
-      "awayScore": 0,
+      "homeScore": 43,
+      "awayScore": 32,
       "status": "unverified",
       "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2MqAtGtwqOTiExDvbEcmEIT7JZjQg-_S5ep7E2ALlJLOOtliKxJy8AQ==/atenas-c-vs-argentino-j"
     },
@@ -2396,6 +2396,42 @@
       "awayScore": 0,
       "status": "unverified",
       "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2uQWfEb1m4O4g63m2foBm8K83LF8uuSgXiYuE6n76-1DNMU4fnpvv-w==/la-union-fsa-vs-instituto"
+    },
+    {
+      "date": "2027-01-14",
+      "time": "00:00",
+      "home": {
+        "name": "ATENAS (C)",
+        "officialClubId": 1498,
+        "officialTeamId": 112793
+      },
+      "away": {
+        "name": "BOCA",
+        "officialClubId": 19,
+        "officialTeamId": 114735
+      },
+      "homeScore": 0,
+      "awayScore": 0,
+      "status": "unverified",
+      "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2tMR3svrqPkQacMc3vTWeMrc54htZiDDT51eGUnJtzLkVe1fw6oaPZQ==/atenas-c-vs-boca"
+    },
+    {
+      "date": "2027-01-14",
+      "time": "00:00",
+      "home": {
+        "name": "INDEPENDIENTE (O)",
+        "officialClubId": 2025,
+        "officialTeamId": 114628
+      },
+      "away": {
+        "name": "PEÑAROL (MDP)",
+        "officialClubId": 2376,
+        "officialTeamId": 114902
+      },
+      "homeScore": 0,
+      "awayScore": 0,
+      "status": "unverified",
+      "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2wjeNKEVWB3q1XBh0-wkLYExw5tCwU6NsUckE2ywaTrExu8FFbC2t7A==/independiente-o-vs-penarol-mdp"
     }
   ]
 }
