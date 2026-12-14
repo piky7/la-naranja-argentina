@@ -1458,5 +1458,21 @@ export const matchResults = {
       "type": "official-final-status",
       "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2MqAtGtwqOTiExDvbEcmEIT7JZjQg-_S5ep7E2ALlJLOOtliKxJy8AQ==/atenas-c-vs-argentino-j"
     }
+  },
+  "2026-12-13-penarol-obera": {
+    "status": "finished",
+    "homeScore": 73,
+    "awayScore": 79,
+    "time": "21:00",
+    "homeTeam": "penarol",
+    "awayTeam": "obera",
+    "venue": null,
+    "tv": [],
+    "source": "Liga Nacional",
+    "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2j0sOIejHzAckI8RVdvdY_qoURE3uJNGyk5WCEMS-1q4eTxqyuO6L0g==/penarol-mdp-vs-obera",
+    "finalEvidence": {
+      "type": "official-final-status",
+      "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2j0sOIejHzAckI8RVdvdY_qoURE3uJNGyk5WCEMS-1q4eTxqyuO6L0g==/penarol-mdp-vs-obera"
+    }
   }
 };
