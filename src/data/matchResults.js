@@ -1442,5 +1442,21 @@ export const matchResults = {
       "type": "official-final-status",
       "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2iDPbHFFXD91VEyY_0WWkQSqw2cCZaAw9r2mDthyMzZ7oytwcsctJzA==/la-union-fsa-vs-olimpico-lb"
     }
+  },
+  "2026-12-13-atenas-argentino": {
+    "status": "finished",
+    "homeScore": 100,
+    "awayScore": 77,
+    "time": "20:30",
+    "homeTeam": "atenas",
+    "awayTeam": "argentino",
+    "venue": null,
+    "tv": [],
+    "source": "Liga Nacional",
+    "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2MqAtGtwqOTiExDvbEcmEIT7JZjQg-_S5ep7E2ALlJLOOtliKxJy8AQ==/atenas-c-vs-argentino-j",
+    "finalEvidence": {
+      "type": "official-final-status",
+      "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2MqAtGtwqOTiExDvbEcmEIT7JZjQg-_S5ep7E2ALlJLOOtliKxJy8AQ==/atenas-c-vs-argentino-j"
+    }
   }
 };

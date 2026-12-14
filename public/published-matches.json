@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T00:22:23.306Z",
+  "generatedAt": "2026-12-14T01:19:55.931Z",
   "matches": {
     "2026-10-08-san-lorenzo-gimnasia": {
       "status": "published",
@@ -783,6 +783,14 @@
       "awayScore": 93,
       "homeTeam": "la-union",
       "awayTeam": "olimpico",
+      "hasStats": true
+    },
+    "2026-12-13-atenas-argentino": {
+      "status": "published",
+      "homeScore": 100,
+      "awayScore": 77,
+      "homeTeam": "atenas",
+      "awayTeam": "argentino",
       "hasStats": true
     }
   }
