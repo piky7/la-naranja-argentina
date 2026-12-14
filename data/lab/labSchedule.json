@@ -3,7 +3,7 @@
   "season": "2026-2027",
   "source": "Liga Nacional oficial",
   "sourceUrl": "https://www.laliganacional.com.ar/laligaargentina/fixture?handler=ProximosPartidos&fechaInicio=2026-09-01&fechaFin=2027-06-30",
-  "importedAt": "2026-12-14T00:06:16.526Z",
+  "importedAt": "2026-12-14T01:22:34.044Z",
   "range": {
     "start": "2026-09-01",
     "end": "2027-06-30"
@@ -6074,12 +6074,13 @@
         "url": "https://www.laliganacional.com.ar/laligaargentina/equipo/1691/114985/santa-paula-g/inicio",
         "crestUrl": "https://www.laliganacional.com.ar/escudos/1691/114985"
       },
-      "homeScore": 42,
-      "awayScore": 46,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "homeScore": 81,
+      "awayScore": 88,
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2ZCKRFr5yVO6Gb1jeEVHDrJrcDKsmZefkRHpY1Bc7BYm2UeeaP9y_0A==/san-isidro-vs-santa-paula-g",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-14T01:22:31.486Z"
     },
     {
       "id": "v2h2hIitUN393PIXQbMN5jggig7pXF3OT1SX060AcjXf45bw1Xabm-ig==",
@@ -16642,6 +16643,6 @@
       "source": "Liga Nacional oficial"
     }
   ],
-  "finished": 185,
-  "pending": 354
+  "finished": 186,
+  "pending": 353
 }
