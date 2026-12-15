@@ -3,7 +3,7 @@
   "season": "2026-2027",
   "source": "Liga Nacional oficial",
   "sourceUrl": "https://www.laliganacional.com.ar/laligaargentina/fixture?handler=ProximosPartidos&fechaInicio=2026-09-01&fechaFin=2027-06-30",
-  "importedAt": "2026-12-15T02:04:31.880Z",
+  "importedAt": "2026-12-15T02:22:32.152Z",
   "range": {
     "start": "2026-09-01",
     "end": "2027-06-30"
@@ -6167,12 +6167,13 @@
         "url": "https://www.laliganacional.com.ar/laligaargentina/equipo/2641/112545/salta-basket/inicio",
         "crestUrl": "https://www.laliganacional.com.ar/escudos/2641/112545"
       },
-      "homeScore": 0,
-      "awayScore": 0,
-      "status": "scheduled",
-      "statusSource": "score_presence_only",
+      "homeScore": 81,
+      "awayScore": 89,
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2dk6oEQ3FCix-Ci7c4-0eIxhgVY7PeSSTBGfJPwgYIXB5X7zpRBYvHQ==/mitre-posadas-vs-salta-basket",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-15T02:22:30.720Z"
     },
     {
       "id": "v2xZI0-82jh_vMiUut-YCVbEQv4PVirgEuG6TQgLR1m8pPP1rFnNxF3w==",
@@ -16645,6 +16646,6 @@
       "source": "Liga Nacional oficial"
     }
   ],
-  "finished": 188,
-  "pending": 351
+  "finished": 189,
+  "pending": 350
 }
