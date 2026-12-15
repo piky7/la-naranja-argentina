@@ -816,20 +816,20 @@ export const officialSchedule = [
     "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2HKi_ZYHGLXEtlS_BCGX4dUnmYAqdq_JYJVNpzMaSqFz93Dj3qE7mbA==/argentino-j-vs-san-lorenzo"
   },
   {
-    "id": "2026-12-16-san-martin-independiente-oliva",
-    "date": "2026-12-16",
-    "time": "21:30",
-    "homeTeam": "san-martin",
-    "awayTeam": "independiente-oliva",
-    "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2bvkhY7NbaMCttdbOcHQ3NfHJnivv_lCkQWqco6zW-vPlSPYNgBVwTg==/san-martin-c-vs-independiente-o"
-  },
-  {
     "id": "2026-12-16-la-union-quimsa",
     "date": "2026-12-16",
     "time": "21:30",
     "homeTeam": "la-union",
     "awayTeam": "quimsa",
     "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2KLVqZyVN_a_w4blRlZjk2Y4Y15JnsGv73ypaSt1mVQzYQGBQBW5jDQ==/la-union-fsa-vs-quimsa"
+  },
+  {
+    "id": "2026-12-16-san-martin-independiente-oliva",
+    "date": "2026-12-16",
+    "time": "21:30",
+    "homeTeam": "san-martin",
+    "awayTeam": "independiente-oliva",
+    "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2bvkhY7NbaMCttdbOcHQ3NfHJnivv_lCkQWqco6zW-vPlSPYNgBVwTg==/san-martin-c-vs-independiente-o"
   },
   {
     "id": "2026-12-16-penarol-boca",
@@ -1078,5 +1078,21 @@ export const officialSchedule = [
     "homeTeam": "independiente-oliva",
     "awayTeam": "penarol",
     "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2wjeNKEVWB3q1XBh0-wkLYExw5tCwU6NsUckE2ywaTrExu8FFbC2t7A==/independiente-o-vs-penarol-mdp"
+  },
+  {
+    "id": "2027-01-15-racing-chivilcoy-olimpico",
+    "date": "2027-01-15",
+    "time": null,
+    "homeTeam": "racing-chivilcoy",
+    "awayTeam": "olimpico",
+    "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2HPl_5xCMfgUb5cQrixwHhJEUT0wthO-wHkIC32Xo5K096bVNnOtdRg==/racing-ch-vs-olimpico-lb"
+  },
+  {
+    "id": "2027-01-15-obera-instituto",
+    "date": "2027-01-15",
+    "time": null,
+    "homeTeam": "obera",
+    "awayTeam": "instituto",
+    "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2Q29MA_7WXH-EXSWUYfprUW_Wdm34sQIZgwPkkhoGclb8j2yxw9R8DA==/obera-vs-instituto"
   }
 ];
