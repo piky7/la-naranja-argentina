@@ -1,8 +1,8 @@
 {
   "ferro-vs-obera": {
-    "attempts": 1,
-    "lastAttemptAt": "2026-12-15T06:05:58.032Z",
-    "nextRetryAt": "2026-12-15T06:35:58.032Z",
+    "attempts": 2,
+    "lastAttemptAt": "2026-12-15T12:05:54.743Z",
+    "nextRetryAt": "2026-12-15T13:05:54.743Z",
     "lastOutcome": "error"
   }
 }
