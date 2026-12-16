@@ -3,7 +3,7 @@
   "season": "2026-2027",
   "source": "Liga Nacional oficial",
   "sourceUrl": "https://www.laliganacional.com.ar/laligaargentina/fixture?handler=ProximosPartidos&fechaInicio=2026-09-01&fechaFin=2027-06-30",
-  "importedAt": "2026-12-16T02:23:32.302Z",
+  "importedAt": "2026-12-16T02:28:30.879Z",
   "range": {
     "start": "2026-09-01",
     "end": "2027-06-30"
@@ -6229,12 +6229,13 @@
         "url": "https://www.laliganacional.com.ar/laligaargentina/equipo/2149/114733/regatas-sn/inicio",
         "crestUrl": "https://www.laliganacional.com.ar/escudos/2149/114733"
       },
-      "homeScore": 0,
-      "awayScore": 0,
-      "status": "scheduled",
-      "statusSource": "score_presence_only",
+      "homeScore": 88,
+      "awayScore": 97,
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2hwV9XtnzQy-zrGe3S1BEj5mnBn2Lwdx3raH_SMvTfpcA2zLMphq-BA==/union-mdp-vs-regatas-sn",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-16T02:28:28.719Z"
     },
     {
       "id": "v2tlxJh58rfSQSv0b5kltIJyZ5B949SPjo4vY2nVdakYA7PC7PgHsG_Q==",
@@ -16647,6 +16648,6 @@
       "source": "Liga Nacional oficial"
     }
   ],
-  "finished": 190,
-  "pending": 349
+  "finished": 191,
+  "pending": 348
 }
