@@ -1,1 +1,26 @@
-{}
+{
+  "argentino-j-vs-san-lorenzo": {
+    "attempts": 1,
+    "lastAttemptAt": "2026-12-16T06:06:01.494Z",
+    "nextRetryAt": "2026-12-16T06:36:01.494Z",
+    "lastOutcome": "error"
+  },
+  "san-martin-c-vs-independiente-o": {
+    "attempts": 1,
+    "lastAttemptAt": "2026-12-16T06:06:01.955Z",
+    "nextRetryAt": "2026-12-16T06:36:01.955Z",
+    "lastOutcome": "error"
+  },
+  "la-union-fsa-vs-quimsa": {
+    "attempts": 1,
+    "lastAttemptAt": "2026-12-16T06:06:02.408Z",
+    "nextRetryAt": "2026-12-16T06:36:02.408Z",
+    "lastOutcome": "error"
+  },
+  "penarol-mdp-vs-boca": {
+    "attempts": 1,
+    "lastAttemptAt": "2026-12-16T06:06:02.863Z",
+    "nextRetryAt": "2026-12-16T06:36:02.863Z",
+    "lastOutcome": "error"
+  }
+}
