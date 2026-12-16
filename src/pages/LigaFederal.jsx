@@ -1,7 +1,7 @@
 import "./LigaFederal.css";
 
 const zones = [
-  { name: "Buenos Aires", short: "BA", color: "#e56a24", teams: ["Racing de Olavarría","Estudiantes de Olavarría","Estudiantes de La Plata","Atenas de La Plata","Somisa de San Nicolás","Belgrano de San Nicolás","Colón de Chivilcoy","Defensores Unidos de Zárate","Los Andes de Villa Ramallo","Ciudad de Campana"] },
+  { name: "Buenos Aires", short: "BA", color: "#e56a24", teams: ["Racing de Olavarría","Estudiantes de Olavarría","Estudiantes de La Plata","Atenas de La Plata","Somisa de San Nicolás","Belgrano de San Nicolás","Colón de Chivilcoy","Defensores Unidos de Zárate","Los Andes de Villa Ramallo","Ciudad de Campana","Independiente de Tandil","Defensores de Belgrano de Villa Ramallo","San Martín de Junín","Gimnasia de Pergamino"] },
   { name: "Entre Ríos", short: "ER", color: "#2c9b70", teams: ["Sionista","Luis Luciano","Regatas","Peñarol","Atlético Tala","Ferro de San Salvador","Urquiza","Racing","Social Federación","La Armonía"] },
   { name: "Chaco", short: "CHA", color: "#e3a72f", teams: ["Don Bosco de Resistencia","Hindú Club de Resistencia","Asociación Italiana de Charata","Hércules de Charata","Asociación Española de Charata","Unión Progresista de Villa Ángela"] },
   { name: "Corrientes", short: "COR", color: "#5b8fc9", teams: ["San Lorenzo de Monte Caseros","San Martín de Curuzú Cuatiá"] },
@@ -89,7 +89,6 @@ const pending = [
   { name: "Corrientes", detail: "San Lorenzo de Monte Caseros y San Martín de Curuzú Cuatiá aparecen como representantes. Córdoba y Colón, ambos de Corrientes Capital, todavía requieren confirmación definitiva.", teams: ["Córdoba (Corrientes)", "Colón (Corrientes)"] },
   { name: "La Pampa", detail: "La CAB asignó cuatro plazas. All Boys, Independiente de General Pico y Ferro de Pico aparecen en el relevamiento; la participación de Estudiantes de Santa Rosa requiere confirmación.", teams: ["All Boys de Santa Rosa","Independiente de General Pico","Ferro de General Pico","Estudiantes de Santa Rosa"] },
   { name: "Chubut", detail: "La CAB asignó tres plazas. Federación Deportiva figura como clasificado; Brown de Madryn, Gimnasia y Deportivo Madryn aparecen en la definición provincial, pero la distribución final de las plazas no está confirmada.", teams: ["Federación Deportiva","Brown de Madryn","Gimnasia y Esgrima","Deportivo Madryn"] },
-  { name: "Buenos Aires", detail: "Las cuatro plazas restantes de la fase provincial se definen en el repechaje R8. Porteño, Independiente de Tandil, Náutico de San Pedro y Defensores de Belgrano de Villa Ramallo ganaron el primer juego. Las revanchas se disputan el 11/12 y los terceros partidos, si hacen falta, el 12/12.", teams: ["Porteño de Chacabuco","Independiente de Tandil","Náutico de San Pedro","Defensores de Belgrano de Villa Ramallo"] },
   { name: "Neuquén / Río Negro", detail: "La definición del Ascenso regional enfrenta a Biguá y Unión Alem Progresista. El campeón obtiene el ascenso directo; el subcampeón disputa una promoción.", teams: ["Biguá","Unión Alem Progresista"] },
 ];
 
@@ -119,7 +118,7 @@ export default function LigaFederal() {
       <div className="federal-hero-stats">
         <div><strong>{total}</strong><span>CLUBES CONFIRMADOS POR CAB</span></div>
         <div><strong>{pending.length}</strong><span>REGIONES CON PLAZAS PENDIENTES</span></div>
-        <div><strong>10 DIC</strong><span>ÚLTIMA ACTUALIZACIÓN LNA</span></div>
+        <div><strong>16 DIC</strong><span>ÚLTIMA ACTUALIZACIÓN LNA</span></div>
       </div>
     </section>
 
@@ -179,16 +178,16 @@ export default function LigaFederal() {
       <p className="federal-calendar-intro">Resultados recientes y series que todavía pueden modificar la lista de clasificados.</p>
       <div className="federal-calendar-grid">
         <article className="federal-calendar-card">
-          <header><div><span>REPECHAJE R8 · 4 PLAZAS</span><h3>BUENOS AIRES</h3></div><b>EN JUEGO</b></header>
+          <header><div><span>REPECHAJE R8 · 4 PLAZAS</span><h3>BUENOS AIRES</h3></div><b>COMPLETADO</b></header>
           <div className="federal-calendar-body">
-            <strong className="federal-calendar-label">RESULTADOS · JUEGOS 1 · 4 AL 6/12</strong>
+            <strong className="federal-calendar-label">RESULTADOS DEFINITIVOS · 4 AL 12/12</strong>
             <div className="federal-match-list">
-              <div className="federal-match-card"><div className="federal-match-teams"><b>Porteño de Chacabuco</b><b>Gimnasia de Pergamino</b></div><div className="federal-match-scores"><span>50–47</span></div><div className="federal-match-meta"><strong>Porteño 1-0</strong><span>Serie al mejor de 3</span></div></div>
-              <div className="federal-match-card"><div className="federal-match-teams"><b>Kimberley de Mar del Plata</b><b>Independiente de Tandil</b></div><div className="federal-match-scores"><span>85–86</span></div><div className="federal-match-meta"><strong>Independiente 1-0</strong><span>Serie al mejor de 3</span></div></div>
-              <div className="federal-match-card"><div className="federal-match-teams"><b>Náutico de San Pedro</b><b>San Martín de Junín</b></div><div className="federal-match-scores"><span>83–66</span></div><div className="federal-match-meta"><strong>Náutico 1-0</strong><span>Serie al mejor de 3</span></div></div>
-              <div className="federal-match-card"><div className="federal-match-teams"><b>Defensores de Belgrano de Villa Ramallo</b><b>Riberas del Paraná</b></div><div className="federal-match-scores"><span>76–70</span></div><div className="federal-match-meta"><strong>Defensores 1-0</strong><span>Serie al mejor de 3</span></div></div>
+              <div className="federal-match-card"><div className="federal-match-teams"><b>Porteño de Chacabuco</b><b>Gimnasia de Pergamino</b></div><div className="federal-match-scores"><span>50–47</span></div><div className="federal-match-meta"><strong>Gimnasia clasificó 2-1</strong><span>Juego decisivo: Gimnasia 76–59</span></div></div>
+              <div className="federal-match-card"><div className="federal-match-teams"><b>Kimberley de Mar del Plata</b><b>Independiente de Tandil</b></div><div className="federal-match-scores"><span>85–86</span></div><div className="federal-match-meta"><strong>Independiente clasificó 2-0</strong><span>Juego 2: Independiente 76–65</span></div></div>
+              <div className="federal-match-card"><div className="federal-match-teams"><b>Náutico de San Pedro</b><b>San Martín de Junín</b></div><div className="federal-match-scores"><span>83–66</span></div><div className="federal-match-meta"><strong>San Martín clasificó 2-1</strong><span>Juego decisivo: San Martín 83–71</span></div></div>
+              <div className="federal-match-card"><div className="federal-match-teams"><b>Defensores de Belgrano de Villa Ramallo</b><b>Riberas del Paraná</b></div><div className="federal-match-scores"><span>76–70</span></div><div className="federal-match-meta"><strong>Defensores clasificó 2-0</strong><span>Juego 2: Defensores 72–67</span></div></div>
             </div>
-            <div className="federal-next-game"><span>PRÓXIMOS JUEGOS · 11/12</span><b>Revanchas de las cuatro series</b><small>Los terceros partidos, si fueran necesarios, se jugarán el 12/12. Todavía no hay nuevos clasificados por estas cuatro plazas.</small></div>
+            <div className="federal-next-game"><span>CLASIFICACIÓN COMPLETADA · 14/12</span><b>Las cuatro plazas ya tienen dueño</b><small>Independiente de Tandil y Defensores de Belgrano clasificaron 2-0. San Martín de Junín y Gimnasia de Pergamino remontaron sus series y ganaron 2-1.</small></div>
             <small>Resultados publicados por la Federación Bonaerense de Básquetbol. Cada ganador del R8 obtiene una plaza para la Liga Federal 2027.</small>
           </div>
         </article>
@@ -237,13 +236,13 @@ export default function LigaFederal() {
           </div>
         </article>
       </div>
-      <p className="federal-calendar-footnote">Información actualizada al 10/12/2026. Los resultados y clasificaciones se contrastaron con la CAB y las federaciones provinciales; las definiciones pendientes se indican expresamente.</p>
+      <p className="federal-calendar-footnote">Información actualizada al 16/12/2026. Los resultados y clasificaciones se contrastaron con la CAB y las federaciones provinciales; las definiciones pendientes se indican expresamente.</p>
     </section>
 
     <section className="federal-info">
       <div><span>FORMATO DE CLASIFICACIÓN</span><h2>EL TORNEO FEDERAL</h2><p>La CAB informó 108 clubes confirmados distribuidos en siete conferencias. La competencia comenzará a fines de febrero de 2027. Cada equipo podrá conformar una plantilla de 12 jugadores: 6 mayores, 3 U21 y 3 juveniles. Los campeones de los Pre-Federales clasificados tendrán bonificada la totalidad de la inscripción.</p></div>
-      <div className="federal-info-note"><strong>ACTUALIZACIÓN LNA · 10/12/2026</strong><p>La cifra de 108 y el reparto regional son datos oficiales de CAB. Los nombres visibles se separan entre representantes identificados y plazas cuya participación o asignación definitiva todavía requiere confirmación. No se completan cupos con nombres no verificados.</p><small>Organismo: Confederación Argentina de Básquet (CAB).</small></div>
+      <div className="federal-info-note"><strong>ACTUALIZACIÓN LNA · 16/12/2026</strong><p>La cifra de 108 y el reparto regional son datos oficiales de CAB. Los nombres visibles se separan entre representantes identificados y plazas cuya participación o asignación definitiva todavía requiere confirmación. No se completan cupos con nombres no verificados.</p><small>Organismo: Confederación Argentina de Básquet (CAB).</small></div>
     </section>
-    <footer className="federal-disclaimer">Los escudos oficiales se muestran en los equipos cuyos archivos fueron incorporados; los demás identificadores son provisorios. Datos generales: CAB (02/12/2026). Relevamiento de resultados provinciales: 10/12/2026.</footer>
+    <footer className="federal-disclaimer">Los escudos oficiales se muestran en los equipos cuyos archivos fueron incorporados; los demás identificadores son provisorios. Datos generales: CAB (02/12/2026). Relevamiento de resultados provinciales: 16/12/2026.</footer>
   </main>;
 }
