@@ -13,7 +13,7 @@ test("la instalación del service worker no precarga imágenes ni fuentes", () =
   assert.match(vite, /handler: "CacheFirst"/);
 });
 
-test("la PWA comprueba actualizaciones al abrir y difiere la activación", () => {
+test("la PWA registra el service worker y comprueba actualizaciones en segundo plano", () => {
   assert.match(main, /registerSW\(\{/);
   assert.match(main, /immediate:\s*true/);
   assert.match(main, /registration\.update\(\)/);
@@ -21,18 +21,19 @@ test("la PWA comprueba actualizaciones al abrir y difiere la activación", () =>
   assert.match(main, /onNeedRefresh\(\)/);
 });
 
-test("una actualización detectada durante la navegación no se aplica", () => {
-  assert.match(main, /if \(!startupPending \|\| updateStarted\) return/);
-  assert.match(main, /startupPending = false/);
-  assert.match(main, /applyUpdateAtStartup\(\)/);
+test("la apertura no espera la descarga ni instalación de una actualización", () => {
+  assert.match(main, /const startupFallback = window\.setTimeout\(openApp, 1800\)/);
+  assert.match(main, /onNeedRefresh\(\)\s*\{/);
+  assert.match(main, /No activar ni recargar durante el arranque/);
+  assert.doesNotMatch(main, /waitForInstallingWorker/);
+  assert.doesNotMatch(main, /updateSW\(true\)/);
 });
 
-test("la actualización pendiente se activa antes de mostrar la app al iniciar", () => {
-  assert.match(main, /if \(registration\.waiting\)/);
-  assert.match(main, /applyUpdateAtStartup\(\)/);
-  assert.match(main, /updateSW\(true\)/);
-  assert.match(main, /if \(!updateStarted\) openApp\(\)/);
-  assert.match(main, /window\.clearTimeout\(startupFallback\)/);
+test("una actualización detectada queda pendiente sin recargar la aplicación", () => {
+  assert.match(main, /onNeedRefresh\(\)/);
+  assert.match(main, /registration\.update\(\)/);
+  assert.doesNotMatch(main, /applyUpdateAtStartup/);
+  assert.doesNotMatch(main, /window\.location\.reload/);
 });
 
 test("la pantalla de apertura muestra el spinner y el texto acordado", () => {
@@ -42,10 +43,11 @@ test("la pantalla de apertura muestra el spinner y el texto acordado", () => {
   assert.doesNotMatch(html, /Comprobando actualizaciones/);
 });
 
-test("la aplicación abre con la versión disponible si no hay conexión o falla la comprobación", () => {
-  assert.match(main, /!navigator\.onLine/);
+test("la aplicación abre aunque el service worker no esté disponible", () => {
+  assert.match(main, /'serviceWorker' in navigator/);
   assert.match(main, /onRegisterError:\s*handleStartupError/);
   assert.match(main, /appRendered/);
+  assert.match(main, /else \{\s*openApp\(\)/);
 });
 
 test("la pantalla de apertura se retira una sola vez cuando React está listo", () => {
