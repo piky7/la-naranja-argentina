@@ -6,7 +6,7 @@ const zones = [
   { name: "Chaco", short: "CHA", color: "#e3a72f", teams: ["Don Bosco de Resistencia","Hindú Club de Resistencia","Asociación Italiana de Charata","Hércules de Charata","Asociación Española de Charata","Unión Progresista de Villa Ángela"] },
   { name: "Corrientes", short: "COR", color: "#5b8fc9", teams: ["San Lorenzo de Monte Caseros","San Martín de Curuzú Cuatiá"] },
   { name: "Formosa", short: "FOR", color: "#b36bbd", teams: ["Sarmiento de Formosa"] },
-  { name: "Santa Fe", short: "SF", color: "#3c82bd", teams: ["Sanjustino","Almagro de Esperanza","Gimnasia de Santa Fe","Rivadavia Juniors de Santa Fe"] },
+  { name: "Santa Fe", short: "SF", color: "#3c82bd", teams: ["Sanjustino","Almagro de Esperanza","Gimnasia de Santa Fe","Rivadavia Juniors de Santa Fe","Atlético Sastre"] },
   { name: "Córdoba", short: "CBA", color: "#7b6bc5", teams: ["Complejo Deportivo de Justiniano Posse","Banda Norte de Río Cuarto","Sportivo 9 de Julio de Río Tercero","Sparta de Villa María","Matienzo de Córdoba","Unión Central de Villa María","Unión de San Guillermo","El Tala de San Francisco"] },
   { name: "Neuquén / Río Negro", short: "PAT", color: "#2b9fa4", teams: ["Deportivo Roca","Centro Español de Plottier","Pérfora (Plaza Huincul)","Pacífico (Neuquén)"] },
   { name: "Misiones", short: "MIS", color: "#38a5a0", teams: ["Tokio de Posadas","CAPRI de Posadas"] },
@@ -127,7 +127,7 @@ export default function LigaFederal() {
       <div className="federal-zones-grid">
         {[["Metropolitana","24","FeBAMBA"],["Centro / Litoral","37","Santa Fe 18 · Córdoba 9 · Entre Ríos 10"],["Sudeste","16","Buenos Aires 12 · La Pampa 4"],["NEA","12","Chaco 6 · Corrientes 3 · Misiones 2 · Formosa 1"],["Sur","11","Regiones 6 y 7: 8 · Chubut 3"],["NOA","8","Tucumán 4 · Catamarca 2 · Jujuy 1 · Salta 1"]].map(([name,count,detail])=><article className="federal-pending-card" key={name}><div><h3>{name}</h3><span>{count} EQUIPOS</span></div><p>{detail}</p></article>)}
       </div>
-      <p className="federal-calendar-footnote">La CAB informó estos cupos como confirmados al 2 de diciembre. El detalle de nombres se publica abajo únicamente cuando pudo verificarse en fuentes provinciales.</p>
+      <p className="federal-calendar-footnote">La CAB informó estos cupos como confirmados al 2 de diciembre. El detalle de nombres se publica abajo únicamente cuando pudo verificarse en fuentes provinciales. La nómina bonaerense se amplió con los cuatro ganadores del repechaje: la FBB informó 12 clasificados de la Liga Provincial y ya había registrado a CADU y Colón de Chivilcoy por la etapa regional. Por eso se muestran 14 nombres bonaerenses, mientras el cuadro de 108 conserva el primer corte de distribución de CAB hasta una ratificación posterior.</p>
     </section>
 
     <section className="federal-status-legend" aria-label="Estados de clasificación">
