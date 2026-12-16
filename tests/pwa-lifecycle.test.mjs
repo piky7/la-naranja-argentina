@@ -24,16 +24,14 @@ test("la PWA registra el service worker y comprueba actualizaciones en segundo p
 test("la apertura no espera la descarga ni instalación de una actualización", () => {
   assert.match(main, /const startupFallback = window\.setTimeout\(openApp, 1800\)/);
   assert.match(main, /onNeedRefresh\(\)\s*\{/);
-  assert.match(main, /No activar ni recargar durante el arranque/);
+  assert.match(main, /updateSW\(true\)/);
   assert.doesNotMatch(main, /waitForInstallingWorker/);
-  assert.doesNotMatch(main, /updateSW\(true\)/);
 });
 
-test("una actualización detectada queda pendiente sin recargar la aplicación", () => {
-  assert.match(main, /onNeedRefresh\(\)/);
+test("una actualización detectada se activa automáticamente para evitar bundles obsoletos", () => {
+  assert.match(main, /let updateSW = \(\) => Promise\.resolve\(\)/);
+  assert.match(main, /void updateSW\(true\)\.catch\(handleStartupError\)/);
   assert.match(main, /registration\.update\(\)/);
-  assert.doesNotMatch(main, /applyUpdateAtStartup/);
-  assert.doesNotMatch(main, /window\.location\.reload/);
 });
 
 test("la pantalla de apertura muestra el spinner y el texto acordado", () => {
