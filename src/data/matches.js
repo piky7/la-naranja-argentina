@@ -24,6 +24,9 @@ const manualBroadcasts = {
   "2026-12-18-instituto-platense": "DSports",
   "2026-12-19-olimpico-gimnasia": "TyC Sports",
   "2026-12-21-boca-ferro": "DSports",
+  "2026-12-28-ferro-san-lorenzo": "DSports",
+  "2026-12-28-platense-boca": "TyC Sports",
+  "2026-12-29-san-martin-regatas": "TyC Sports",
 };
 
 // La única fuente de fechas, horarios y encuentros es la Liga Nacional.
