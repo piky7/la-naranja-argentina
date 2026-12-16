@@ -1,7 +1,7 @@
 {
   "source": "Liga Nacional",
   "dateFrom": "2026-09-01",
-  "dateTo": "2027-01-14",
+  "dateTo": "2027-01-15",
   "matches": [
     {
       "date": "2026-09-28",
@@ -1816,8 +1816,8 @@
         "officialClubId": 2305,
         "officialTeamId": 113652
       },
-      "homeScore": 0,
-      "awayScore": 0,
+      "homeScore": 95,
+      "awayScore": 81,
       "status": "unverified",
       "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2Ow4QDVc8LmNqKzGNGpcek73GCDhz53dlUv8_L78VOWfbPiFE-CnuMw==/ferro-vs-obera"
     },
@@ -1843,24 +1843,6 @@
       "date": "2026-12-16",
       "time": "21:30",
       "home": {
-        "name": "SAN MARTÍN (C)",
-        "officialClubId": 1426,
-        "officialTeamId": 113546
-      },
-      "away": {
-        "name": "INDEPENDIENTE (O)",
-        "officialClubId": 2025,
-        "officialTeamId": 114628
-      },
-      "homeScore": 0,
-      "awayScore": 0,
-      "status": "unverified",
-      "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2bvkhY7NbaMCttdbOcHQ3NfHJnivv_lCkQWqco6zW-vPlSPYNgBVwTg==/san-martin-c-vs-independiente-o"
-    },
-    {
-      "date": "2026-12-16",
-      "time": "21:30",
-      "home": {
         "name": "LA UNION FSA",
         "officialClubId": 1541,
         "officialTeamId": 114763
@@ -1874,6 +1856,24 @@
       "awayScore": 0,
       "status": "unverified",
       "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2KLVqZyVN_a_w4blRlZjk2Y4Y15JnsGv73ypaSt1mVQzYQGBQBW5jDQ==/la-union-fsa-vs-quimsa"
+    },
+    {
+      "date": "2026-12-16",
+      "time": "21:30",
+      "home": {
+        "name": "SAN MARTÍN (C)",
+        "officialClubId": 1426,
+        "officialTeamId": 113546
+      },
+      "away": {
+        "name": "INDEPENDIENTE (O)",
+        "officialClubId": 2025,
+        "officialTeamId": 114628
+      },
+      "homeScore": 0,
+      "awayScore": 0,
+      "status": "unverified",
+      "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2bvkhY7NbaMCttdbOcHQ3NfHJnivv_lCkQWqco6zW-vPlSPYNgBVwTg==/san-martin-c-vs-independiente-o"
     },
     {
       "date": "2026-12-16",
@@ -2468,6 +2468,24 @@
       "awayScore": 0,
       "status": "unverified",
       "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2Q29MA_7WXH-EXSWUYfprUW_Wdm34sQIZgwPkkhoGclb8j2yxw9R8DA==/obera-vs-instituto"
+    },
+    {
+      "date": "2027-01-16",
+      "time": "00:00",
+      "home": {
+        "name": "ATENAS (C)",
+        "officialClubId": 1498,
+        "officialTeamId": 112793
+      },
+      "away": {
+        "name": "PEÑAROL (MDP)",
+        "officialClubId": 2376,
+        "officialTeamId": 114902
+      },
+      "homeScore": 0,
+      "awayScore": 0,
+      "status": "unverified",
+      "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2ecfTU8XsXD4CE1hGu-4Ab-o9zgWp6MYABCr0hXCrdbKXPW-x973BQw==/atenas-c-vs-penarol-mdp"
     }
   ]
 }
