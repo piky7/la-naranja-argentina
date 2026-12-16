@@ -23,17 +23,20 @@ function handleStartupError(error) {
   openApp()
 }
 
-// La apertura nunca espera a que termine de descargarse o instalarse un SW.
-// La versión actual arranca enseguida; la nueva queda preparada en segundo
-// plano y se activa cuando el navegador ya no tenga pestañas usando la anterior.
+// La aplicación abre inmediatamente con la versión disponible. Si durante
+// la comprobación aparece una versión nueva, se activa automáticamente:
+// el navegador recarga una sola vez y arranca con el bundle actualizado.
 const startupFallback = window.setTimeout(openApp, 1800)
 
 if ('serviceWorker' in navigator) {
-  registerSW({
+  let updateSW = () => Promise.resolve()
+
+  updateSW = registerSW({
     immediate: true,
     onNeedRefresh() {
-      // No activar ni recargar durante el arranque: podría dejar la pantalla
-      // "Abriendo LNA" esperando una descarga lenta. El SW nuevo queda en espera.
+      // Evita que la PWA quede indefinidamente ejecutando un bundle anterior.
+      // updateSW(true) activa el SW nuevo y recarga cuando ya está instalado.
+      void updateSW(true).catch(handleStartupError)
     },
     onRegisteredSW: (_swUrl, registration) => {
       openApp()
@@ -46,4 +49,3 @@ if ('serviceWorker' in navigator) {
 } else {
   openApp()
 }
-
