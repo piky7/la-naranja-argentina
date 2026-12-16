@@ -3,6 +3,8 @@ import { useNavigate } from "react-router-dom";
 import { teams, teamMatchColors } from "../data/teams";
 import { matches } from "../data/matches";
 import { matchResults } from "../data/matchResults";
+import { isValidStatValue } from "../utils/statValue";
+import { getLnbTeamSeasonStats } from "../utils/lnbTeamStats";
 import { buildLnbTeamRankingRecords } from "../utils/lnbTeamRankingRecords";
 import "./TeamRankings.css";
 
@@ -67,7 +69,7 @@ export default function TeamRankings() {
   return (
     <div className="team-ranking">
       <div className="team-ranking-scopes" role="group" aria-label="Ámbito de los partidos">
-        {[["overall", "General"], ["home", "Local"], ["away", "Visitante"]].map(([value, label]) => (
+        {[[ "overall", "General" ], [ "home", "Local" ], [ "away", "Visitante" ]].map(([value, label]) => (
           <button type="button" key={value} className={scope === value ? "active" : ""} onClick={() => setScope(value)} aria-pressed={scope === value}>{label}</button>
         ))}
       </div>
