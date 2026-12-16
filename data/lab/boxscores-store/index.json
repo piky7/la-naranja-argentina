@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-16T18:07:25.332Z",
+  "matches": 8896,
+  "totalBytes": 104345719,
+  "shards": [
+    {
+      "file": "part-0001.json",
+      "matches": 712,
+      "bytes": 8387375,
+      "sha256": "c3ea4e6728df4fe41322670ae55fe036bf828358e707010a35d382c4057ebe76"
+    },
+    {
+      "file": "part-0002.json",
+      "matches": 714,
+      "bytes": 8383545,
+      "sha256": "7d5eeae4f8bb90a58ea70f8b6c70099fa611bf1013b90a54dc9112af6288d309"
+    },
+    {
+      "file": "part-0003.json",
+      "matches": 714,
+      "bytes": 8381687,
+      "sha256": "57bfffd1656ebc119529b9588bf2de4fcdba48bf2494d3019080d7f81466b388"
+    },
+    {
+      "file": "part-0004.json",
+      "matches": 714,
+      "bytes": 8377683,
+      "sha256": "06aec82dd6a687a122079a26da6a2947a870f56c2b11392c83d8808f3c9d8ead"
+    },
+    {
+      "file": "part-0005.json",
+      "matches": 715,
+      "bytes": 8381560,
+      "sha256": "ae33cec462ba182c19303e7311827e7a2f408b351980b42e2ae12fc268a1acfd"
+    },
+    {
+      "file": "part-0006.json",
+      "matches": 715,
+      "bytes": 8388150,
+      "sha256": "aeb6c8d1f8fedfb8e80dc6d4f1f68e97530f5fde26d368201a32a74e64e91273"
+    },
+    {
+      "file": "part-0007.json",
+      "matches": 715,
+      "bytes": 8382151,
+      "sha256": "671f65a6316e5af7350b8b9bb459ccc0245cdeddd106a243b4454a0815544fc9"
+    },
+    {
+      "file": "part-0008.json",
+      "matches": 714,
+      "bytes": 8379132,
+      "sha256": "5d0eaeaa06aa633637b3181be4ac137b68124ea8090e572c0d5c064ee459bb9b"
+    },
+    {
+      "file": "part-0009.json",
+      "matches": 716,
+      "bytes": 8381555,
+      "sha256": "8e75e6f577df21d1e3b6715835b5db75775a398c5407e4b699155e78833c918d"
+    },
+    {
+      "file": "part-0010.json",
+      "matches": 715,
+      "bytes": 8378545,
+      "sha256": "6c179716a6d13c494a13ea84599bf9f910d255eff3c6cb6521ad69bed990c684"
+    },
+    {
+      "file": "part-0011.json",
+      "matches": 715,
+      "bytes": 8381420,
+      "sha256": "b5f1ee5f1cbfe84c29cee038f1f1ea8994250882d3a7203e527c74c7f8d472fa"
+    },
+    {
+      "file": "part-0012.json",
+      "matches": 715,
+      "bytes": 8380268,
+      "sha256": "167cef678a15e45d6528c37e9bb32ab86ca1da556a799c9c63012a5bbbcb3f91"
+    },
+    {
+      "file": "part-0013.json",
+      "matches": 322,
+      "bytes": 3762648,
+      "sha256": "55ff145d0dbc587c2aa8f0b50dfaea81028a4aea77e30aeb34b884a2b8959485"
+    }
+  ]
+}
