@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T18:07:17.463Z",
+  "generatedAt": "2026-12-16T01:05:25.597Z",
   "matches": {
     "2026-10-08-san-lorenzo-gimnasia": {
       "status": "published",
@@ -798,6 +798,14 @@
       "homeScore": 73,
       "awayScore": 79,
       "homeTeam": "penarol",
+      "awayTeam": "obera",
+      "hasStats": true
+    },
+    "2026-12-15-ferro-obera": {
+      "status": "published",
+      "homeScore": 95,
+      "awayScore": 81,
+      "homeTeam": "ferro",
       "awayTeam": "obera",
       "hasStats": true
     }
