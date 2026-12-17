@@ -1,10 +1,4 @@
 {
-  "la-union-fsa-vs-quimsa": {
-    "attempts": 3,
-    "lastAttemptAt": "2026-12-17T00:06:00.691Z",
-    "nextRetryAt": "2026-12-17T02:06:00.691Z",
-    "lastOutcome": "error"
-  },
   "penarol-mdp-vs-boca": {
     "attempts": 3,
     "lastAttemptAt": "2026-12-17T00:06:01.816Z",

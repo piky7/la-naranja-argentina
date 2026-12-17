@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T02:26:32.007Z",
+  "generatedAt": "2026-12-17T02:27:34.221Z",
   "matches": {
     "2026-10-08-san-lorenzo-gimnasia": {
       "status": "published",
@@ -823,6 +823,14 @@
       "awayScore": 81,
       "homeTeam": "san-martin",
       "awayTeam": "independiente-oliva",
+      "hasStats": true
+    },
+    "2026-12-16-la-union-quimsa": {
+      "status": "published",
+      "homeScore": 72,
+      "awayScore": 78,
+      "homeTeam": "la-union",
+      "awayTeam": "quimsa",
       "hasStats": true
     }
   }
