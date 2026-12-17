@@ -203,9 +203,17 @@ jobs:
             if [ -f data/officialRetryState.json ]; then git add data/officialRetryState.json; fi
 
             if [ "$COMPETITION" = "LAB" ]; then
-              # El resumen se genera localmente y está excluido por .gitignore;
-              # forzar su inclusión para publicar estadísticas colectivas y MVP.
-              git add data/lab/labSchedule.json data/lab/labRosters.json data/lab/boxscores-store public/lab-boxscores
+              # El store elimina el monolito local: registrar explícitamente su
+              # eliminación si alguna versión anterior lo tenía trackeado.
+              if [ -e data/lab/labBoxscores.json ]; then
+                echo "::error::El JSON monolítico LAB sigue presente después de store; se cancela la publicación."
+                exit 1
+              fi
+              git add -u -- data/lab/labBoxscores.json
+              # Separar el staging del índice y los shards evita depender de una
+              # coincidencia parcial dentro de una lista de rutas.
+              git add data/lab/boxscores-store
+              git add data/lab/labSchedule.json data/lab/labRosters.json public/lab-boxscores
               if [ -f data/lab/labBoxscoreRetryState.json ]; then git add data/lab/labBoxscoreRetryState.json; fi
               git add -f data/lab/labBoxscoreSummary.json
             else
