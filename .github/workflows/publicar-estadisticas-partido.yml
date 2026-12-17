@@ -89,6 +89,9 @@ jobs:
             git reset --hard origin/main
 
             if [ "$COMPETITION" = "LAB" ]; then
+              # Reconstruir primero el histórico completo desde sus 13 shards versionados.
+              # Sin este paso, el importador crea un JSON nuevo con solo el partido recibido.
+              node scripts/lab-boxscore-storage.cjs restore
               # El ID interno de LAB puede cambiar aunque el partido sea el mismo.
               # Resolver primero por slug de la URL oficial y recién después importar.
               if [ -n "${OFFICIAL_MATCH_URL:-}" ]; then
