@@ -4,7 +4,8 @@ const crypto = require("node:crypto");
 
 const DEFAULT_SOURCE = path.join(__dirname, "../data/lab/labBoxscores.json");
 const DEFAULT_STORE = path.join(__dirname, "../data/lab/boxscores-store");
-// Mantener cada shard por debajo de 70 MiB para dejar margen amplio al límite de 100 MB de GitHub.\nconst MAX_SHARD_BYTES = 70 * 1024 * 1024;
+// Mantener cada shard por debajo de 70 MiB para dejar margen amplio al límite de 100 MB de GitHub.
+const MAX_SHARD_BYTES = 70 * 1024 * 1024;
 
 function atomicWrite(file, value) {
   fs.mkdirSync(path.dirname(file), { recursive: true });
