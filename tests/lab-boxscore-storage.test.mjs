@@ -6,7 +6,16 @@ import path from "node:path";
 import { createRequire } from "node:module";
 
 const require = createRequire(import.meta.url);
-const { restoreBoxscores, storeBoxscores } = require("../scripts/lab-boxscore-storage.cjs");
+const { restoreBoxscores, storeBoxscores, MAX_SHARD_BYTES } = require("../scripts/lab-boxscore-storage.cjs");
+
+test("el límite de shards LAB es 70 MiB y no permite configuraciones superiores", () => {
+  assert.equal(MAX_SHARD_BYTES, 70 * 1024 * 1024);
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "lna-lab-storage-limit-"));
+  const source = path.join(root, "labBoxscores.json");
+  fs.writeFileSync(source, JSON.stringify({ "LAB-1": { status: "finished", players: [] } }));
+  assert.throws(() => storeBoxscores(source, path.join(root, "store"), MAX_SHARD_BYTES + 1), /no superar 70 MiB/);
+  fs.rmSync(root, { recursive: true, force: true });
+});
 
 test("el histórico LAB se almacena en shards pequeños y se reconstruye sin perder boxscores", () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "lna-lab-storage-"));
