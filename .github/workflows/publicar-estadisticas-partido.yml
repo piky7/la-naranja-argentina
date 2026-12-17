@@ -54,6 +54,32 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
+          # Las fuentes oficiales pueden responder de forma intermitente al cierre
+          # de un partido. Reintentar solo las operaciones de red, sin saltar
+          # validaciones ni publicar datos parciales.
+          retry_command() {
+            local max_attempts="$1"
+            local base_delay="$2"
+            shift 2
+            local attempt=1
+            local status=0
+            while true; do
+              if "$@"; then
+                return 0
+              else
+                status=$?
+              fi
+              if [ "$attempt" -ge "$max_attempts" ]; then
+                echo "::error::Falló tras ${attempt} intentos: $*"
+                return "$status"
+              fi
+              local delay=$((base_delay * attempt))
+              echo "::warning::Fallo transitorio (intento ${attempt}/${max_attempts}); nuevo intento en ${delay}s: $*"
+              sleep "$delay"
+              attempt=$((attempt + 1))
+            done
+          }
+
           # Cada intento vuelve a partir del main más reciente y repite la
           # extracción sobre esos datos. Así no se pisan boxscores ni resultados
           # publicados por otra ejecución entre el fetch y el push.
@@ -63,7 +89,7 @@ jobs:
             git reset --hard origin/main
 
             if [ "$COMPETITION" = "LAB" ]; then
-              node scripts/sync-lab-boxscores.cjs --match="$MATCH_ID"
+              retry_command 4 10 node scripts/sync-lab-boxscores.cjs --match="$MATCH_ID"
               node scripts/publish-lab-results.cjs
               npm run prepare:data
               node --input-type=module -e '
@@ -101,10 +127,10 @@ jobs:
                 process.stdout.write(candidates[0].officialUrl);
               ')"
               echo "URL oficial vigente resuelta: $OFFICIAL_MATCH_URL"
-              OFFICIAL_SYNC_MODE=full OFFICIAL_MATCH_URL="$OFFICIAL_MATCH_URL" node sync-liga-history.cjs
+              retry_command 4 10 env OFFICIAL_SYNC_MODE=full OFFICIAL_MATCH_URL="$OFFICIAL_MATCH_URL" node sync-liga-history.cjs
               # Incorporar automáticamente jugadores nuevos detectados en las planillas
               # oficiales antes de resolver sus IDs y construir las estadísticas.
-              node scripts/sync-official-roster.cjs
+              retry_command 4 10 node scripts/sync-official-roster.cjs
               node scripts/check-player-roster.mjs
               node sync-official-stats-preview.cjs
               node publish-official-stats.cjs
