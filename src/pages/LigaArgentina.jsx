@@ -10,6 +10,7 @@ import { getLabTeamSeasonStats } from "../utils/labTeamStats";
 import rosters from "../../data/lab/labRosters.json";
 import { isLabMatchFinished, hasValidLabFinalScore } from "../utils/labMatchStatus";
 import { getLabStandings } from "../utils/labStandingsCore";
+import { buildLabLiveById } from "../utils/labLiveMatch";
 import { LAB_CONFERENCES, labMatchColor, formatLabLiveRemaining } from "../utils/labPresentation";
 import "./LigaArgentina.css";
 import "./Liga.css";
@@ -74,7 +75,7 @@ export default function LigaArgentina(){
  const [selectedTeam,setSelectedTeam]=useState(null);
  const today=todayArgentina();
  const {liveMatches=[]}=useLiveSnapshot();
- const labLiveById=new Map(liveMatches.filter(item=>item.competition==="LAB"&&item.matchId).map(item=>[String(item.matchId),item]));
+ const labLiveById=useMemo(()=>buildLabLiveById(fixture.matches,liveMatches),[liveMatches]);
  const classified=useMemo(()=>fixture.matches.map(m=>{
   const now=new Intl.DateTimeFormat("en-GB",{timeZone:"America/Argentina/Buenos_Aires",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(new Date());
   const future=m.date>today||(m.date===today&&m.time&&m.time>now);
