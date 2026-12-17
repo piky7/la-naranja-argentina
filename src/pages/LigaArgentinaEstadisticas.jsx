@@ -207,7 +207,8 @@ function LigaArgentinaEstadisticas(){
           <div className="team-ranking-controls"><label>ORDENAR<select value={teamDirection} onChange={e=>setTeamDirection(e.target.value)}><option value="best">Mejor a peor</option><option value="worst">Peor a mejor</option></select></label></div></div>
         <div className="team-ranking-list"><div className="team-ranking-listhead"><span>POS. · EQUIPO</span><span>{teamMetrics.find(m=>m[0]===teamMetric)?.[1]} / PJ</span></div>
           {orderedTeams.map((row,i)=><div className="team-ranking-row" key={row.team?.teamId} style={{"--ranking-team-color":labMatchColor(row.team)}}><span className="team-ranking-position">{i+1}.</span><img className="team-ranking-logo" src={labCrest(row.team)} alt=""/><span className="team-ranking-name">{row.team?.name || "Equipo sin identificar"}<small>{teamGamesForMetric(row)} PJ</small></span><span className="team-ranking-track"><span style={{width:`${row.value==null?0:Math.max(4,100*row.value/maxTeamValue)}%`}}/></span><strong className="team-ranking-value">{row.value==null?"—":fmt(row.value)}</strong></div>)}
-        </div><p className="triple-empty">Todavía no hay estadísticas colectivas oficiales disponibles.</p></div><p className="team-ranking-note">PJ y victorias conservan los resultados oficiales. Promedios de puntos, rebotes y asistencias utilizan únicamente partidos con boxscore real; los 20-0 administrativos no generan estadísticas.</p>
+          {!orderedTeams.length&&<p className="triple-empty">Todavía no hay estadísticas colectivas oficiales disponibles.</p>}
+        </div><p className="team-ranking-note">PJ y victorias conservan los resultados oficiales. Promedios de puntos, rebotes y asistencias utilizan únicamente partidos con boxscore real; los 20-0 administrativos no generan estadísticas.</p>
       </div>}
 
       {mode==="triples"&&<section className="triple-ranking lab-triple-ranking">
