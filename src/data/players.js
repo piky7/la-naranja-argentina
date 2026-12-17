@@ -2686,4 +2686,12 @@ export const players = [
     teamId: "independiente-oliva",
     number: 15,
   },
+  // Incorporaciones detectadas en planillas oficiales
+  {
+    id: "oficial-272375",
+    officialPlayerId: 272375,
+    name: "Gian Luca Rossi",
+    teamId: "penarol",
+    number: 33,
+  },
 ];

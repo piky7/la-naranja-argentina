@@ -1538,5 +1538,21 @@ export const matchResults = {
       "type": "official-final-status",
       "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2KLVqZyVN_a_w4blRlZjk2Y4Y15JnsGv73ypaSt1mVQzYQGBQBW5jDQ==/la-union-fsa-vs-quimsa"
     }
+  },
+  "2026-12-16-penarol-boca": {
+    "status": "finished",
+    "homeScore": 86,
+    "awayScore": 82,
+    "time": "22:05",
+    "homeTeam": "penarol",
+    "awayTeam": "boca",
+    "venue": null,
+    "tv": [],
+    "source": "Liga Nacional",
+    "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v284ck6Z3rcbwCbZgsxCVNInwYgvhoWziu7pPPj6m77_ZGkPhku9za8g==/penarol-mdp-vs-boca",
+    "finalEvidence": {
+      "type": "official-final-status",
+      "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v284ck6Z3rcbwCbZgsxCVNInwYgvhoWziu7pPPj6m77_ZGkPhku9za8g==/penarol-mdp-vs-boca"
+    }
   }
 };

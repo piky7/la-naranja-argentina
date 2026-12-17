@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T02:39:42.614Z",
+  "generatedAt": "2026-12-17T03:17:45.726Z",
   "matches": {
     "2026-10-08-san-lorenzo-gimnasia": {
       "status": "published",
@@ -831,6 +831,14 @@
       "awayScore": 78,
       "homeTeam": "la-union",
       "awayTeam": "quimsa",
+      "hasStats": true
+    },
+    "2026-12-16-penarol-boca": {
+      "status": "published",
+      "homeScore": 86,
+      "awayScore": 82,
+      "homeTeam": "penarol",
+      "awayTeam": "boca",
       "hasStats": true
     }
   }
