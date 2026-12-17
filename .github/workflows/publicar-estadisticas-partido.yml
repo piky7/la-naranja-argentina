@@ -89,6 +89,30 @@ jobs:
             git reset --hard origin/main
 
             if [ "$COMPETITION" = "LAB" ]; then
+              # El ID interno de LAB puede cambiar aunque el partido sea el mismo.
+              # Resolver primero por slug de la URL oficial y recién después importar.
+              if [ -n "${OFFICIAL_MATCH_URL:-}" ]; then
+                MATCH_ID="$(node -e '
+                  const fs=require("node:fs");
+                  const requested=process.env.OFFICIAL_MATCH_URL;
+                  const fixture=JSON.parse(fs.readFileSync("data/lab/labSchedule.json","utf8"));
+                  const slug=value=>{try{return new URL(value).pathname.split("/").filter(Boolean).at(-1)?.toLowerCase()||"";}catch{return "";}};
+                  const wanted=slug(requested);
+                  const exact=fixture.matches.filter(m=>m.officialUrl===requested);
+                  const candidates=exact.length===1?exact:fixture.matches.filter(m=>slug(m.officialUrl)===wanted);
+                  if(!wanted||candidates.length!==1){
+                    console.error("No se pudo resolver el partido LAB de forma única.");
+                    console.error("URL recibida:",requested,"coincidencias:",candidates.length);
+                    process.exit(1);
+                  }
+                  process.stdout.write(candidates[0].id);
+                ')"
+              else
+                echo "::error::El evento LAB no incluyó officialUrl; no es seguro importar usando solo un ID potencialmente obsoleto."
+                exit 1
+              fi
+              export MATCH_ID
+              echo "Partido LAB resuelto al ID vigente: $MATCH_ID"
               retry_command 4 10 node scripts/sync-lab-boxscores.cjs --match="$MATCH_ID"
               node scripts/publish-lab-results.cjs
               npm run prepare:data
