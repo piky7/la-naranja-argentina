@@ -139,3 +139,11 @@ test("la pantalla LAB no convierte promedios ausentes en cero ni clasifica nulos
   assert.match(page, /filter\(p=>p\.averages\?\.\[key\]!=null&&Number\.isFinite\(Number\(p\.averages\[key\]\)\)\)/);
   assert.match(page, /if\(av==null\)return 1/);
 });
+
+
+test("la pestaña Equipos de estadísticas LAB no depende de una variable de carga inexistente", () => {
+  const page = fs.readFileSync(new URL("../src/pages/LigaArgentinaEstadisticas.jsx", import.meta.url), "utf8");
+  assert.doesNotMatch(page, /teamBoxscores/);
+  assert.match(page, /orderedTeams\\.map/);
+  assert.match(page, /getLabTeamSeasonStats\\(id,matches\\)/);
+});
