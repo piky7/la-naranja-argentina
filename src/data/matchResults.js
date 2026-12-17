@@ -1506,5 +1506,21 @@ export const matchResults = {
       "type": "official-final-status",
       "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2HKi_ZYHGLXEtlS_BCGX4dUnmYAqdq_JYJVNpzMaSqFz93Dj3qE7mbA==/argentino-j-vs-san-lorenzo"
     }
+  },
+  "2026-12-16-san-martin-independiente-oliva": {
+    "status": "finished",
+    "homeScore": 69,
+    "awayScore": 81,
+    "time": "21:30",
+    "homeTeam": "san-martin",
+    "awayTeam": "independiente-oliva",
+    "venue": null,
+    "tv": [],
+    "source": "Liga Nacional",
+    "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2bvkhY7NbaMCttdbOcHQ3NfHJnivv_lCkQWqco6zW-vPlSPYNgBVwTg==/san-martin-c-vs-independiente-o",
+    "finalEvidence": {
+      "type": "official-final-status",
+      "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2bvkhY7NbaMCttdbOcHQ3NfHJnivv_lCkQWqco6zW-vPlSPYNgBVwTg==/san-martin-c-vs-independiente-o"
+    }
   }
 };

@@ -2671,4 +2671,19 @@ export const players = [
     teamId: "argentino",
     number: 10,
   },
+  // Incorporaciones detectadas en planillas oficiales
+  {
+    id: "oficial-283044",
+    officialPlayerId: 283044,
+    name: "Geronimo Tolosa",
+    teamId: "independiente-oliva",
+    number: 3,
+  },
+  {
+    id: "oficial-185819",
+    officialPlayerId: 185819,
+    name: "Juan David Bono",
+    teamId: "independiente-oliva",
+    number: 15,
+  },
 ];
