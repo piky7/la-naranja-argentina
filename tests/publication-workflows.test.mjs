@@ -148,7 +148,7 @@ test("la publicación puntual LAB conserva el histórico particionado y nunca su
   assert.match(workflow, /git add data\/lab\/boxscores-store/);
   assert.match(workflow, /git add -u -- data\/lab\/labBoxscores\.json/);
   assert.match(workflow, /El JSON monolítico LAB sigue presente después de store/);
-  assert.doesNotMatch(workflow, /git add[^\n]*data\/lab\/labBoxscores\.json/);
+  assert.doesNotMatch(workflow, /git add (?!-u --)[^\n]*data\/lab\/labBoxscores\.json/);
 });
 
 test("la publicación puntual reintenta fallos transitorios de las fuentes oficiales", () => {
