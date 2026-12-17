@@ -128,3 +128,25 @@ test("cada job del workflow unificado emite un único reporte de fallo", () => {
     assert.equal(job.split("run: node scripts/report-workflow-failure.cjs").length - 1, 1);
   }
 });
+
+
+test("las validaciones cancelan ejecuciones obsoletas del mismo workflow y rama", () => {
+  for (const path of [
+    "../.github/workflows/validar-liga.yml",
+    "../.github/workflows/validar-motor-lab.yml"
+  ]) {
+    const workflow = read(path);
+    assert.match(workflow, /group: \$\{\{ github\.workflow \}\}-\$\{\{ github\.ref \}\}/);
+    assert.match(workflow, /cancel-in-progress: true/);
+  }
+});
+
+test("la publicación puntual reintenta fallos transitorios de las fuentes oficiales", () => {
+  const workflow = read("../.github/workflows/publicar-estadisticas-partido.yml");
+  assert.match(workflow, /retry_command\(\)/);
+  assert.match(workflow, /retry_command 4 10 node scripts\/sync-lab-boxscores\.cjs/);
+  assert.match(workflow, /retry_command 4 10 env OFFICIAL_SYNC_MODE=full OFFICIAL_MATCH_URL=/);
+  assert.match(workflow, /retry_command 4 10 node scripts\/sync-official-roster\.cjs/);
+  assert.match(workflow, /sleep "\$delay"/);
+  assert.match(workflow, /Falló tras \$\{attempt\} intentos/);
+});
