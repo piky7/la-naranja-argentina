@@ -145,7 +145,7 @@ test("la publicación puntual LAB conserva el histórico particionado y nunca su
   const workflow = read("../.github/workflows/publicar-estadisticas-partido.yml");
   assert.match(workflow, /node scripts\/lab-boxscore-storage\.cjs restore/);
   assert.match(workflow, /node scripts\/lab-boxscore-storage\.cjs store/);
-  assert.match(workflow, /git add data\/lab\/boxscores-store/);
+  assert.match(workflow, /git add[^\n]*data\/lab\/boxscores-store/);
   assert.doesNotMatch(workflow, /git add[^\n]*data\/lab\/labBoxscores\.json/);
 });
 
