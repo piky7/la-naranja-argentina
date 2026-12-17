@@ -4,7 +4,7 @@ const crypto = require("node:crypto");
 
 const DEFAULT_SOURCE = path.join(__dirname, "../data/lab/labBoxscores.json");
 const DEFAULT_STORE = path.join(__dirname, "../data/lab/boxscores-store");
-const MAX_SHARD_BYTES = 8 * 1024 * 1024;
+// Mantener cada shard por debajo de 70 MiB para dejar margen amplio al límite de 100 MB de GitHub.\nconst MAX_SHARD_BYTES = 70 * 1024 * 1024;
 
 function atomicWrite(file, value) {
   fs.mkdirSync(path.dirname(file), { recursive: true });
@@ -41,7 +41,7 @@ function restoreBoxscores(sourceFile = DEFAULT_SOURCE, storeDir = DEFAULT_STORE)
 }
 
 function storeBoxscores(sourceFile = DEFAULT_SOURCE, storeDir = DEFAULT_STORE, maxBytes = MAX_SHARD_BYTES) {
-  if (!fs.existsSync(sourceFile)) throw new Error("No existe el histórico LAB para particionar.");
+  if (!Number.isSafeInteger(maxBytes) || maxBytes <= 2 || maxBytes > MAX_SHARD_BYTES) throw new Error("El tamaño máximo por shard debe ser mayor a 2 bytes y no superar 70 MiB.");\n  if (!fs.existsSync(sourceFile)) throw new Error("No existe el histórico LAB para particionar.");
   const boxes = JSON.parse(fs.readFileSync(sourceFile, "utf8"));
   if (!boxes || typeof boxes !== "object" || Array.isArray(boxes)) throw new Error("El histórico LAB debe ser un objeto indexado por partido.");
   const entries = Object.entries(boxes);
@@ -61,7 +61,7 @@ function storeBoxscores(sourceFile = DEFAULT_SOURCE, storeDir = DEFAULT_STORE, m
   chunks.forEach((rows, index) => {
     const file = "part-" + String(index + 1).padStart(4, "0") + ".json";
     const raw = Buffer.from(JSON.stringify(rows));
-    if (raw.length > maxBytes) throw new Error("Un registro individual supera el tamaño máximo del shard: " + file);
+    if (raw.length > maxBytes) throw new Error("Un registro individual supera el tamaño máximo del shard: " + file);\n    if (raw.length > MAX_SHARD_BYTES) throw new Error("Protección GitHub: el shard superaría 70 MiB: " + file);
     atomicWrite(path.join(storeDir, file), raw);
     keep.add(file);
     shardManifest.push({ file, matches: rows.length, bytes: raw.length, sha256: crypto.createHash("sha256").update(raw).digest("hex") });
@@ -75,7 +75,7 @@ function storeBoxscores(sourceFile = DEFAULT_SOURCE, storeDir = DEFAULT_STORE, m
   }
   fs.rmSync(sourceFile, { force: true });
   const largestShardBytes = Math.max(0, ...shardManifest.map(shard => shard.bytes));
-  if (largestShardBytes >= 90 * 1024 * 1024) throw new Error("Un shard LAB se acerca al límite de GitHub.");
+  if (largestShardBytes > MAX_SHARD_BYTES) throw new Error("Protección GitHub: un shard LAB supera el máximo de 70 MiB.");
   console.log("HISTÓRICO LAB PARTICIONADO", JSON.stringify({ matches: entries.length, shards: shardManifest.length, largestShardBytes }));
   return { matches: entries.length, shards: shardManifest.length, largestShardBytes };
 }
