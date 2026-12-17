@@ -2663,4 +2663,12 @@ export const players = [
     teamId: "lanus",
     number: 8,
   },
+  // Incorporaciones detectadas en planillas oficiales
+  {
+    id: "oficial-220536",
+    officialPlayerId: 220536,
+    name: "Jacinto Cangelosi",
+    teamId: "argentino",
+    number: 10,
+  },
 ];

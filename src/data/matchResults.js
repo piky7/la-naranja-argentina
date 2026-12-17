@@ -1490,5 +1490,21 @@ export const matchResults = {
       "type": "official-final-status",
       "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2Ow4QDVc8LmNqKzGNGpcek73GCDhz53dlUv8_L78VOWfbPiFE-CnuMw==/ferro-vs-obera"
     }
+  },
+  "2026-12-16-argentino-san-lorenzo": {
+    "status": "finished",
+    "homeScore": 80,
+    "awayScore": 85,
+    "time": "21:00",
+    "homeTeam": "argentino",
+    "awayTeam": "san-lorenzo",
+    "venue": null,
+    "tv": [],
+    "source": "Liga Nacional",
+    "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2HKi_ZYHGLXEtlS_BCGX4dUnmYAqdq_JYJVNpzMaSqFz93Dj3qE7mbA==/argentino-j-vs-san-lorenzo",
+    "finalEvidence": {
+      "type": "official-final-status",
+      "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2HKi_ZYHGLXEtlS_BCGX4dUnmYAqdq_JYJVNpzMaSqFz93Dj3qE7mbA==/argentino-j-vs-san-lorenzo"
+    }
   }
 };
