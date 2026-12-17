@@ -141,6 +141,14 @@ test("las validaciones cancelan ejecuciones obsoletas del mismo workflow y rama"
   }
 });
 
+test("la publicación puntual LAB conserva el histórico particionado y nunca sube el JSON monolítico", () => {
+  const workflow = read("../.github/workflows/publicar-estadisticas-partido.yml");
+  assert.match(workflow, /node scripts\/lab-boxscore-storage\.cjs restore/);
+  assert.match(workflow, /node scripts\/lab-boxscore-storage\.cjs store/);
+  assert.match(workflow, /git add data\/lab\/boxscores-store/);
+  assert.doesNotMatch(workflow, /git add[^\n]*data\/lab\/labBoxscores\.json/);
+});
+
 test("la publicación puntual reintenta fallos transitorios de las fuentes oficiales", () => {
   const workflow = read("../.github/workflows/publicar-estadisticas-partido.yml");
   assert.match(workflow, /retry_command\(\)/);
