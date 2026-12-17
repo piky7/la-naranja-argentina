@@ -1,7 +1,7 @@
 {
   "source": "Liga Nacional",
   "dateFrom": "2026-09-01",
-  "dateTo": "2027-01-15",
+  "dateTo": "2027-01-16",
   "matches": [
     {
       "date": "2026-09-28",
@@ -1834,8 +1834,8 @@
         "officialClubId": 88,
         "officialTeamId": 113373
       },
-      "homeScore": 0,
-      "awayScore": 0,
+      "homeScore": 2,
+      "awayScore": 2,
       "status": "unverified",
       "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2HKi_ZYHGLXEtlS_BCGX4dUnmYAqdq_JYJVNpzMaSqFz93Dj3qE7mbA==/argentino-j-vs-san-lorenzo"
     },
@@ -2486,6 +2486,24 @@
       "awayScore": 0,
       "status": "unverified",
       "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2ecfTU8XsXD4CE1hGu-4Ab-o9zgWp6MYABCr0hXCrdbKXPW-x973BQw==/atenas-c-vs-penarol-mdp"
+    },
+    {
+      "date": "2027-01-17",
+      "time": "00:00",
+      "home": {
+        "name": "ARGENTINO (J)",
+        "officialClubId": 1932,
+        "officialTeamId": 115240
+      },
+      "away": {
+        "name": "OLIMPICO (LB)",
+        "officialClubId": 1882,
+        "officialTeamId": 113870
+      },
+      "homeScore": 0,
+      "awayScore": 0,
+      "status": "unverified",
+      "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2LBPx6aHqwT1wzbSaBW9ppwz1njpFd-2ntDXwgZnosAaoYMpsuWg5CA==/argentino-j-vs-olimpico-lb"
     }
   ]
 }
