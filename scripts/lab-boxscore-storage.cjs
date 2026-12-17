@@ -41,7 +41,8 @@ function restoreBoxscores(sourceFile = DEFAULT_SOURCE, storeDir = DEFAULT_STORE)
 }
 
 function storeBoxscores(sourceFile = DEFAULT_SOURCE, storeDir = DEFAULT_STORE, maxBytes = MAX_SHARD_BYTES) {
-  if (!Number.isSafeInteger(maxBytes) || maxBytes <= 2 || maxBytes > MAX_SHARD_BYTES) throw new Error("El tamaño máximo por shard debe ser mayor a 2 bytes y no superar 70 MiB.");\n  if (!fs.existsSync(sourceFile)) throw new Error("No existe el histórico LAB para particionar.");
+  if (!Number.isSafeInteger(maxBytes) || maxBytes <= 2 || maxBytes > MAX_SHARD_BYTES) throw new Error("El tamaño máximo por shard debe ser mayor a 2 bytes y no superar 70 MiB.");
+  if (!fs.existsSync(sourceFile)) throw new Error("No existe el histórico LAB para particionar.");
   const boxes = JSON.parse(fs.readFileSync(sourceFile, "utf8"));
   if (!boxes || typeof boxes !== "object" || Array.isArray(boxes)) throw new Error("El histórico LAB debe ser un objeto indexado por partido.");
   const entries = Object.entries(boxes);
@@ -61,7 +62,8 @@ function storeBoxscores(sourceFile = DEFAULT_SOURCE, storeDir = DEFAULT_STORE, m
   chunks.forEach((rows, index) => {
     const file = "part-" + String(index + 1).padStart(4, "0") + ".json";
     const raw = Buffer.from(JSON.stringify(rows));
-    if (raw.length > maxBytes) throw new Error("Un registro individual supera el tamaño máximo del shard: " + file);\n    if (raw.length > MAX_SHARD_BYTES) throw new Error("Protección GitHub: el shard superaría 70 MiB: " + file);
+    if (raw.length > maxBytes) throw new Error("Un registro individual supera el tamaño máximo del shard: " + file);
+    if (raw.length > MAX_SHARD_BYTES) throw new Error("Protección GitHub: el shard superaría 70 MiB: " + file);
     atomicWrite(path.join(storeDir, file), raw);
     keep.add(file);
     shardManifest.push({ file, matches: rows.length, bytes: raw.length, sha256: crypto.createHash("sha256").update(raw).digest("hex") });
