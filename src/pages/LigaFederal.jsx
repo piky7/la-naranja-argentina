@@ -178,61 +178,10 @@ export default function LigaFederal() {
       <p className="federal-calendar-intro">Resultados recientes y series que todavía pueden modificar la lista de clasificados.</p>
       <div className="federal-calendar-grid">
         <article className="federal-calendar-card">
-          <header><div><span>REPECHAJE R8 · 4 PLAZAS</span><h3>BUENOS AIRES</h3></div><b>COMPLETADO</b></header>
-          <div className="federal-calendar-body">
-            <strong className="federal-calendar-label">RESULTADOS DEFINITIVOS · 4 AL 12/12</strong>
-            <div className="federal-match-list">
-              <div className="federal-match-card"><div className="federal-match-teams"><b>Porteño de Chacabuco</b><b>Gimnasia de Pergamino</b></div><div className="federal-match-scores"><span>50–47</span></div><div className="federal-match-meta"><strong>Gimnasia clasificó 2-1</strong><span>Juego decisivo: Gimnasia 76–59</span></div></div>
-              <div className="federal-match-card"><div className="federal-match-teams"><b>Kimberley de Mar del Plata</b><b>Independiente de Tandil</b></div><div className="federal-match-scores"><span>85–86</span></div><div className="federal-match-meta"><strong>Independiente clasificó 2-0</strong><span>Juego 2: Independiente 76–65</span></div></div>
-              <div className="federal-match-card"><div className="federal-match-teams"><b>Náutico de San Pedro</b><b>San Martín de Junín</b></div><div className="federal-match-scores"><span>83–66</span></div><div className="federal-match-meta"><strong>San Martín clasificó 2-1</strong><span>Juego decisivo: San Martín 83–71</span></div></div>
-              <div className="federal-match-card"><div className="federal-match-teams"><b>Defensores de Belgrano de Villa Ramallo</b><b>Riberas del Paraná</b></div><div className="federal-match-scores"><span>76–70</span></div><div className="federal-match-meta"><strong>Defensores clasificó 2-0</strong><span>Juego 2: Defensores 72–67</span></div></div>
-            </div>
-            <div className="federal-next-game"><span>CLASIFICACIÓN COMPLETADA · 14/12</span><b>Las cuatro plazas ya tienen dueño</b><small>Independiente de Tandil y Defensores de Belgrano clasificaron 2-0. San Martín de Junín y Gimnasia de Pergamino remontaron sus series y ganaron 2-1.</small></div>
-            <small>Resultados publicados por la Federación Bonaerense de Básquetbol. Cada ganador del R8 obtiene una plaza para la Liga Federal 2027.</small>
-          </div>
-        </article>
-        <article className="federal-calendar-card">
-          <header><div><span>RECLASIFICACIÓN · 8 PLAZAS</span><h3>FeBAMBA</h3></div><b>COMPLETADO</b></header>
-          <div className="federal-calendar-body">
-            <strong className="federal-calendar-label">RESULTADOS · 23/11</strong>
-            <div className="federal-match-list">
-              <div className="federal-match-card"><div className="federal-match-teams"><b>San Andrés</b><b>Atlético Pilar</b></div><div className="federal-match-scores"><span>76–78</span></div><div className="federal-match-meta"><strong>Clasificó Atlético Pilar</strong><span>Plaza Liga Federal 2027</span></div></div><div className="federal-match-card"><div className="federal-match-teams"><b>GEVP</b><b>Náutico Hacoaj</b></div><div className="federal-match-scores"><span>63–73</span></div><div className="federal-match-meta"><strong>Clasificó Náutico Hacoaj</strong><span>Plaza Liga Federal 2027</span></div></div><div className="federal-match-card"><div className="federal-match-teams"><b>San Fernando</b><b>Pedro Echagüe</b></div><div className="federal-match-scores"><span>82–74</span></div><div className="federal-match-meta"><strong>Clasificó San Fernando</strong><span>Plaza Liga Federal 2027</span></div></div><div className="federal-match-card"><div className="federal-match-teams"><b>Unión Vecinal de Munro</b><b>Imperio Juniors</b></div><div className="federal-match-scores"><span>79–63</span></div><div className="federal-match-meta"><strong>Clasificó Unión Vecinal de Munro</strong><span>Plaza Liga Federal 2027</span></div></div><div className="federal-match-card"><div className="federal-match-teams"><b>Luz y Arte</b><b>Argentino de Castelar</b></div><div className="federal-match-scores"><span>73–90</span></div><div className="federal-match-meta"><strong>Clasificó Argentino de Castelar</strong><span>Plaza Liga Federal 2027</span></div></div><div className="federal-match-card"><div className="federal-match-teams"><b>Gimnasia de Lomas</b><b>Defensores de Hurlingham</b></div><div className="federal-match-scores"><span>63–72</span></div><div className="federal-match-meta"><strong>Clasificó Defensores de Hurlingham</strong><span>Plaza Liga Federal 2027</span></div></div><div className="federal-match-card"><div className="federal-match-teams"><b>Alem</b><b>Cepa</b></div><div className="federal-match-scores"><span>48–59</span></div><div className="federal-match-meta"><strong>Clasificó Cepa</strong><span>Plaza Liga Federal 2027</span></div></div><div className="federal-match-card"><div className="federal-match-teams"><b>Club Morón</b><b>Independiente de Burzaco</b></div><div className="federal-match-scores"><span>80–66</span></div><div className="federal-match-meta"><strong>Clasificó Club Morón</strong><span>Plaza Liga Federal 2027</span></div></div>
-            </div>
-            <small>Los ocho ganadores se sumaron a los 16 equipos que ya habían clasificado en los 16vos de final. FeBAMBA completó sus 24 plazas.</small>
-          </div>
-        </article>
-        <article className="federal-calendar-card">
-          <header><div><span>REPECHAJE · 2 PLAZAS</span><h3>CÓRDOBA</h3></div><b>COMPLETADO</b></header>
-          <div className="federal-calendar-body">
-            <div className="federal-series"><strong>Unión de San Guillermo vs. Almafuerte</strong><span className="federal-series-status">Unión de San Guillermo clasificado · 2-0</span><p>Juego 2: Unión de San Guillermo 76–56 Almafuerte (28/11)</p></div>
-            <div className="federal-calendar-divider"/>
-            <div className="federal-series"><strong>El Tala vs. 9 de Julio de Morteros</strong><span className="federal-series-status">El Tala clasificado · 2-1</span><p>Juego 2: 9 de Julio 70–57 El Tala (28/11)</p><p>Juego 3: El Tala 69–67 9 de Julio (29/11)</p></div>
-            <small>La prensa provincial identificó ocho clasificados deportivos; la CAB informó nueve plazas para Córdoba e Instituto confirmó su equipo de Liga de Desarrollo.</small>
-          </div>
-        </article>
-        <article className="federal-calendar-card">
-          <header><div><span>REPECHAJE · PLAZA DEFINIDA</span><h3>ENTRE RÍOS</h3></div><b>COMPLETADO</b></header>
-          <div className="federal-calendar-body">
-            <div className="federal-series"><strong>Social Federación vs. Independiente de La Paz</strong><span className="federal-series-status">Social Federación clasificado · 2-0</span><p>Juego 2: Social Federación 83–73 Independiente de La Paz (28/11)</p></div>
-            <div className="federal-calendar-divider"/>
-            <div className="federal-series"><strong>Capuchinos vs. La Armonía</strong><span className="federal-series-status">La Armonía clasificada · 2-1</span><p>Juego 3: La Armonía 79–72 Capuchinos (29/11)</p></div>
-            <small>Social Federación se incorpora a los clasificados entrerrianos. La Armonía se quedó con la décima plaza entrerriana.</small>
-          </div>
-        </article>
-        <article className="federal-calendar-card">
-          <header><div><span>SEMIFINALES · 2 PLAZAS</span><h3>MISIONES</h3></div><b>CLASIFICADOS</b></header>
-          <div className="federal-calendar-body">
-            <div className="federal-series"><strong>Tokio vs. Oberá Tenis Club</strong><span className="federal-series-status">Tokio clasificado · serie 2-0</span><p>Juego 1: Tokio 80–58 OTC</p><p>Juego 2: Tokio 97–74 OTC (28/11)</p></div>
-            <div className="federal-calendar-divider"/>
-            <div className="federal-series"><strong>CAPRI vs. Bartolomé Mitre</strong><span className="federal-series-status">CAPRI clasificado · serie 2-0</span><p>Juego 1: CAPRI 85–39 Mitre</p><p>Juego 2: CAPRI 74–71 Mitre (28/11)</p></div>
-            <small>Tokio y CAPRI aseguraron sus plazas para la Liga Federal 2027 y jugarán la final provincial.</small>
-          </div>
-        </article>
-        <article className="federal-calendar-card">
-          <header><div><span>ASCENSO · FINAL</span><h3>NEUQUÉN / RÍO NEGRO</h3></div><b>FINALISTAS</b></header>
+          <header><div><span>ASCENSO · FINAL EN JUEGO</span><h3>NEUQUÉN / RÍO NEGRO</h3></div><b>POR DEFINIR</b></header>
           <div className="federal-calendar-body">
             <div className="federal-series"><strong>Biguá vs. Unión Alem Progresista</strong><span className="federal-series-status">Final por el ascenso directo</span><p>Biguá 98–61 Centenario · tercer partido</p><p>Unión Alem Progresista 78–74 Del Progreso · tercer partido</p></div>
-            <small>El campeón clasifica directamente a la Liga Federal 2027. El subcampeón disputará una promoción ante el séptimo de la zona campeonato.</small>
+            <small>El campeón clasifica directamente a la Liga Federal 2027. El subcampeón disputará una promoción ante el séptimo de la zona campeonato. Cuando la llave se defina y el clasificado figure en su provincia, este recuadro dejará de mostrarse.</small>
           </div>
         </article>
       </div>
