@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-18T06:08:45.502Z",
-  "matches": 10064,
-  "totalBytes": 118031204,
+  "generatedAt": "2026-12-18T07:26:20.663Z",
+  "matches": 10259,
+  "totalBytes": 120316211,
   "shards": [
     {
       "file": "part-0001.json",
@@ -12,9 +12,9 @@
     },
     {
       "file": "part-0002.json",
-      "matches": 3810,
-      "bytes": 44638866,
-      "sha256": "3e1e7fee2fb895c0ec84a739ccaba14725823dd029b20194fc759f864abd39f4"
+      "matches": 4005,
+      "bytes": 46923873,
+      "sha256": "1ba865b5d3ab14481b1bba33a9fd8b93131081ee0ac7e5e83b16909f6772f217"
     }
   ]
 }
