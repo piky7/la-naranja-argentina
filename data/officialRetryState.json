@@ -1,26 +1,26 @@
 {
   "instituto-vs-platense": {
-    "attempts": 2,
-    "lastAttemptAt": "2026-12-18T12:06:14.503Z",
-    "nextRetryAt": "2026-12-18T13:06:14.503Z",
+    "attempts": 3,
+    "lastAttemptAt": "2026-12-18T18:06:13.360Z",
+    "nextRetryAt": "2026-12-18T20:06:13.360Z",
     "lastOutcome": "error"
   },
   "obera-vs-quimsa": {
-    "attempts": 2,
-    "lastAttemptAt": "2026-12-18T12:06:14.828Z",
-    "nextRetryAt": "2026-12-18T13:06:14.828Z",
+    "attempts": 3,
+    "lastAttemptAt": "2026-12-18T18:06:14.030Z",
+    "nextRetryAt": "2026-12-18T20:06:14.030Z",
     "lastOutcome": "error"
   },
   "racing-ch-vs-san-lorenzo": {
-    "attempts": 2,
-    "lastAttemptAt": "2026-12-18T12:06:15.203Z",
-    "nextRetryAt": "2026-12-18T13:06:15.203Z",
+    "attempts": 3,
+    "lastAttemptAt": "2026-12-18T18:06:14.699Z",
+    "nextRetryAt": "2026-12-18T20:06:14.699Z",
     "lastOutcome": "error"
   },
   "regatas-c-vs-independiente-o": {
-    "attempts": 2,
-    "lastAttemptAt": "2026-12-18T12:06:15.566Z",
-    "nextRetryAt": "2026-12-18T13:06:15.566Z",
+    "attempts": 3,
+    "lastAttemptAt": "2026-12-18T18:06:15.606Z",
+    "nextRetryAt": "2026-12-18T20:06:15.606Z",
     "lastOutcome": "error"
   }
 }
