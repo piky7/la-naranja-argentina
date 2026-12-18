@@ -1016,14 +1016,6 @@ export const officialSchedule = [
     "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2MyuGaXdb1j-QxfvG0mo81SJd-ZvUL7z4124vDFCrOIvT59JEs8V6oA==/san-martin-c-vs-regatas-c"
   },
   {
-    "id": "2027-01-09-lanus-ferro",
-    "date": "2027-01-09",
-    "time": null,
-    "homeTeam": "lanus",
-    "awayTeam": "ferro",
-    "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2b4KjcbbHDdSbmLHNN7LAS_NmjHPmq1ny1KWxCbxL78cfAIegyYUYfw==/lanus-vs-ferro"
-  },
-  {
     "id": "2027-01-10-instituto-boca",
     "date": "2027-01-10",
     "time": null,
@@ -1110,5 +1102,21 @@ export const officialSchedule = [
     "homeTeam": "argentino",
     "awayTeam": "olimpico",
     "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2LBPx6aHqwT1wzbSaBW9ppwz1njpFd-2ntDXwgZnosAaoYMpsuWg5CA==/argentino-j-vs-olimpico-lb"
+  },
+  {
+    "id": "2027-01-17-lanus-ferro",
+    "date": "2027-01-17",
+    "time": null,
+    "homeTeam": "lanus",
+    "awayTeam": "ferro",
+    "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2ZiIYMRpHrNI9WLjKFk9iEufoQxPBseJ0d55k5pPSUu19FyLIgCC_Xw==/lanus-vs-ferro"
+  },
+  {
+    "id": "2027-01-18-instituto-penarol",
+    "date": "2027-01-18",
+    "time": null,
+    "homeTeam": "instituto",
+    "awayTeam": "penarol",
+    "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v21RZhiy9La43dPrkT-lA1Y5w4d4Xmy-I0xqRAbYIQeLIfXfw_ySXOAw==/instituto-vs-penarol-mdp"
   }
 ];

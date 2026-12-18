@@ -1,7 +1,7 @@
 {
   "source": "Liga Nacional",
   "dateFrom": "2026-09-01",
-  "dateTo": "2027-01-16",
+  "dateTo": "2027-01-17",
   "matches": [
     {
       "date": "2026-09-28",
@@ -2290,24 +2290,6 @@
       "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2MyuGaXdb1j-QxfvG0mo81SJd-ZvUL7z4124vDFCrOIvT59JEs8V6oA==/san-martin-c-vs-regatas-c"
     },
     {
-      "date": "2027-01-09",
-      "time": "00:00",
-      "home": {
-        "name": "LANÚS",
-        "officialClubId": 63,
-        "officialTeamId": 112600
-      },
-      "away": {
-        "name": "FERRO",
-        "officialClubId": 46,
-        "officialTeamId": 112566
-      },
-      "homeScore": 0,
-      "awayScore": 0,
-      "status": "unverified",
-      "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2b4KjcbbHDdSbmLHNN7LAS_NmjHPmq1ny1KWxCbxL78cfAIegyYUYfw==/lanus-vs-ferro"
-    },
-    {
       "date": "2027-01-10",
       "time": "00:00",
       "home": {
@@ -2504,6 +2486,42 @@
       "awayScore": 0,
       "status": "unverified",
       "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2LBPx6aHqwT1wzbSaBW9ppwz1njpFd-2ntDXwgZnosAaoYMpsuWg5CA==/argentino-j-vs-olimpico-lb"
+    },
+    {
+      "date": "2027-01-17",
+      "time": "00:00",
+      "home": {
+        "name": "LANÚS",
+        "officialClubId": 63,
+        "officialTeamId": 112600
+      },
+      "away": {
+        "name": "FERRO",
+        "officialClubId": 46,
+        "officialTeamId": 112566
+      },
+      "homeScore": 0,
+      "awayScore": 0,
+      "status": "unverified",
+      "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2ZiIYMRpHrNI9WLjKFk9iEufoQxPBseJ0d55k5pPSUu19FyLIgCC_Xw==/lanus-vs-ferro"
+    },
+    {
+      "date": "2027-01-18",
+      "time": "00:00",
+      "home": {
+        "name": "INSTITUTO",
+        "officialClubId": 1790,
+        "officialTeamId": 112809
+      },
+      "away": {
+        "name": "PEÑAROL (MDP)",
+        "officialClubId": 2376,
+        "officialTeamId": 114902
+      },
+      "homeScore": 0,
+      "awayScore": 0,
+      "status": "unverified",
+      "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v21RZhiy9La43dPrkT-lA1Y5w4d4Xmy-I0xqRAbYIQeLIfXfw_ySXOAw==/instituto-vs-penarol-mdp"
     }
   ]
 }

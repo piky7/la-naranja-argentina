@@ -1,1 +1,26 @@
-{}
+{
+  "instituto-vs-platense": {
+    "attempts": 1,
+    "lastAttemptAt": "2026-12-18T06:06:06.791Z",
+    "nextRetryAt": "2026-12-18T06:36:06.791Z",
+    "lastOutcome": "error"
+  },
+  "obera-vs-quimsa": {
+    "attempts": 1,
+    "lastAttemptAt": "2026-12-18T06:06:07.216Z",
+    "nextRetryAt": "2026-12-18T06:36:07.216Z",
+    "lastOutcome": "error"
+  },
+  "racing-ch-vs-san-lorenzo": {
+    "attempts": 1,
+    "lastAttemptAt": "2026-12-18T06:06:07.650Z",
+    "nextRetryAt": "2026-12-18T06:36:07.650Z",
+    "lastOutcome": "error"
+  },
+  "regatas-c-vs-independiente-o": {
+    "attempts": 1,
+    "lastAttemptAt": "2026-12-18T06:06:08.093Z",
+    "nextRetryAt": "2026-12-18T06:36:08.093Z",
+    "lastOutcome": "error"
+  }
+}
