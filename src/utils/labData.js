@@ -1,5 +1,5 @@
 import { getPersistentData, setPersistentData } from "./persistentDataCache";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createLruCache } from "./labBoxscoreCache";
 
 const BASE_URL = import.meta.env.BASE_URL || "/";
@@ -126,8 +126,10 @@ export async function loadLabBoxscores(matchIds = null, { forceIndex = false } =
 export function useLabBoxscores(enabled = true, matchIds = null) {
   const idsKey = matchIds == null ? "*" : [...new Set(matchIds.map(String))].sort().join("|");
   const [boxscores, setBoxscores] = useState(null);
+  const boxscoresRef = useRef(null);
   useEffect(() => {
     if (!enabled) {
+      boxscoresRef.current = null;
       setBoxscores(null);
       return undefined;
     }
@@ -139,10 +141,16 @@ export function useLabBoxscores(enabled = true, matchIds = null) {
       loading = true;
       try {
         const data = await loadLabBoxscores(ids, { forceIndex });
-        if (active) setBoxscores(previous => ({ ...(previous || {}), ...data }));
+        if (active) {
+          boxscoresRef.current = { ...(boxscoresRef.current || {}), ...data };
+          setBoxscores(boxscoresRef.current);
+        }
       } catch (error) {
         console.error("No se pudieron cargar las planillas LAB:", error);
-        if (active) setBoxscores(previous => previous || {});
+        if (active && !boxscoresRef.current) {
+          boxscoresRef.current = {};
+          setBoxscores(boxscoresRef.current);
+        }
       } finally {
         loading = false;
       }
@@ -153,11 +161,11 @@ export function useLabBoxscores(enabled = true, matchIds = null) {
     // la pantalla, volver a consultar sin exigir cerrar y reabrir la PWA.
     const retry = ids
       ? window.setInterval(() => {
-          if (ids.some(id => !boxscores?.[id])) void load(true);
+          if (ids.some(id => !boxscoresRef.current?.[id])) void load(true);
         }, 15_000)
       : null;
     const refreshOnFocus = () => {
-      if (document.visibilityState === "visible" && ids && ids.some(id => !boxscores?.[id])) {
+      if (document.visibilityState === "visible" && ids && ids.some(id => !boxscoresRef.current?.[id])) {
         void load(true);
       }
     };
