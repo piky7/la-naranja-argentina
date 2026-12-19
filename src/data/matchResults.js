@@ -1602,5 +1602,21 @@ export const matchResults = {
       "type": "official-final-status",
       "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2CXabiI0LIvUv2FR_VrvbG2LvSX3RNdvkhuxmxW8IOhVLW5-BqsPoxg==/racing-ch-vs-san-lorenzo"
     }
+  },
+  "2026-12-18-regatas-independiente-oliva": {
+    "status": "finished",
+    "homeScore": 98,
+    "awayScore": 94,
+    "time": "21:30",
+    "homeTeam": "regatas",
+    "awayTeam": "independiente-oliva",
+    "venue": null,
+    "tv": [],
+    "source": "Liga Nacional",
+    "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2kMNf0FpRWBPCFKn0XtJBw7USWiIfP4oVXyP7v58HHAYa3VhyO1LpHg==/regatas-c-vs-independiente-o",
+    "finalEvidence": {
+      "type": "official-final-status",
+      "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2kMNf0FpRWBPCFKn0XtJBw7USWiIfP4oVXyP7v58HHAYa3VhyO1LpHg==/regatas-c-vs-independiente-o"
+    }
   }
 };
