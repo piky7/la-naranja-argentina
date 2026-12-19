@@ -93,8 +93,8 @@ async function loadOne(matchId, version = "") {
   return request;
 }
 
-export async function loadLabBoxscores(matchIds = null) {
-  const index = await getPublishedMatchIndex();
+export async function loadLabBoxscores(matchIds = null, { forceIndex = false } = {}) {
+  const index = await getPublishedMatchIndex({ force: forceIndex });
   const requestedIds = matchIds == null
     ? index.matchIds
     : [...new Set(matchIds.map(String))];
@@ -133,13 +133,42 @@ export function useLabBoxscores(enabled = true, matchIds = null) {
     }
     let active = true;
     const ids = idsKey === "*" ? null : idsKey ? idsKey.split("|") : [];
-    loadLabBoxscores(ids)
-      .then(data => { if (active) setBoxscores(data); })
-      .catch(error => {
+    let loading = false;
+    const load = async forceIndex => {
+      if (loading) return;
+      loading = true;
+      try {
+        const data = await loadLabBoxscores(ids, { forceIndex });
+        if (active) setBoxscores(previous => ({ ...(previous || {}), ...data }));
+      } catch (error) {
         console.error("No se pudieron cargar las planillas LAB:", error);
-        if (active) setBoxscores({});
-      });
-    return () => { active = false; };
+        if (active) setBoxscores(previous => previous || {});
+      } finally {
+        loading = false;
+      }
+    };
+    void load(false);
+
+    // Si el índice o una planilla todavía no estaban publicados cuando se abrió
+    // la pantalla, volver a consultar sin exigir cerrar y reabrir la PWA.
+    const retry = ids
+      ? window.setInterval(() => {
+          if (ids.some(id => !boxscores?.[id])) void load(true);
+        }, 15_000)
+      : null;
+    const refreshOnFocus = () => {
+      if (document.visibilityState === "visible" && ids && ids.some(id => !boxscores?.[id])) {
+        void load(true);
+      }
+    };
+    window.addEventListener("focus", refreshOnFocus);
+    document.addEventListener("visibilitychange", refreshOnFocus);
+    return () => {
+      active = false;
+      if (retry !== null) window.clearInterval(retry);
+      window.removeEventListener("focus", refreshOnFocus);
+      document.removeEventListener("visibilitychange", refreshOnFocus);
+    };
   }, [enabled, idsKey]);
   return boxscores;
 }
