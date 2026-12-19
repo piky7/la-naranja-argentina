@@ -1,7 +1,7 @@
 {
   "source": "Liga Nacional",
   "dateFrom": "2026-09-01",
-  "dateTo": "2027-01-17",
+  "dateTo": "2027-01-18",
   "matches": [
     {
       "date": "2026-09-28",
@@ -1906,8 +1906,8 @@
         "officialClubId": 80,
         "officialTeamId": 112549
       },
-      "homeScore": 0,
-      "awayScore": 0,
+      "homeScore": 42,
+      "awayScore": 35,
       "status": "unverified",
       "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v28RyLMQd9f8_nEYdpDGbYWWLv8Edlofgnnx3xo81I6dnVq6qvVWxzXg==/instituto-vs-platense"
     },
@@ -1924,8 +1924,8 @@
         "officialClubId": 1869,
         "officialTeamId": 112657
       },
-      "homeScore": 0,
-      "awayScore": 0,
+      "homeScore": 8,
+      "awayScore": 5,
       "status": "unverified",
       "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2MtT9HB87UXNtgutA3GyBkBRtkDPrNvgepoi1aaXHVZ5nsYk9fJ3zkw==/obera-vs-quimsa"
     },
@@ -1942,8 +1942,8 @@
         "officialClubId": 88,
         "officialTeamId": 113373
       },
-      "homeScore": 0,
-      "awayScore": 0,
+      "homeScore": 4,
+      "awayScore": 2,
       "status": "unverified",
       "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2CXabiI0LIvUv2FR_VrvbG2LvSX3RNdvkhuxmxW8IOhVLW5-BqsPoxg==/racing-ch-vs-san-lorenzo"
     },
@@ -2522,6 +2522,42 @@
       "awayScore": 0,
       "status": "unverified",
       "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v21RZhiy9La43dPrkT-lA1Y5w4d4Xmy-I0xqRAbYIQeLIfXfw_ySXOAw==/instituto-vs-penarol-mdp"
+    },
+    {
+      "date": "2027-01-19",
+      "time": "00:00",
+      "home": {
+        "name": "PLATENSE",
+        "officialClubId": 80,
+        "officialTeamId": 112549
+      },
+      "away": {
+        "name": "REGATAS (C)",
+        "officialClubId": 1424,
+        "officialTeamId": 114561
+      },
+      "homeScore": 0,
+      "awayScore": 0,
+      "status": "unverified",
+      "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2gg9T8FAbvlVp9YFYCw5ehMPNLJMeKf_ZwDChR_Qj0FlSMQenlxUBYQ==/platense-vs-regatas-c"
+    },
+    {
+      "date": "2027-01-19",
+      "time": "00:00",
+      "home": {
+        "name": "SAN LORENZO",
+        "officialClubId": 88,
+        "officialTeamId": 113373
+      },
+      "away": {
+        "name": "LA UNION FSA",
+        "officialClubId": 1541,
+        "officialTeamId": 114763
+      },
+      "homeScore": 0,
+      "awayScore": 0,
+      "status": "unverified",
+      "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2YGaS-I6S8cjxv0w8DHb6bjhtmJnuRHhil4Ks0Mfyvj2p8LCDEI6UdA==/san-lorenzo-vs-la-union-fsa"
     }
   ]
 }

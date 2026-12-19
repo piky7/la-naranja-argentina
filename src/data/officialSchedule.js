@@ -1118,5 +1118,21 @@ export const officialSchedule = [
     "homeTeam": "instituto",
     "awayTeam": "penarol",
     "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v21RZhiy9La43dPrkT-lA1Y5w4d4Xmy-I0xqRAbYIQeLIfXfw_ySXOAw==/instituto-vs-penarol-mdp"
+  },
+  {
+    "id": "2027-01-19-platense-regatas",
+    "date": "2027-01-19",
+    "time": null,
+    "homeTeam": "platense",
+    "awayTeam": "regatas",
+    "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2gg9T8FAbvlVp9YFYCw5ehMPNLJMeKf_ZwDChR_Qj0FlSMQenlxUBYQ==/platense-vs-regatas-c"
+  },
+  {
+    "id": "2027-01-19-san-lorenzo-la-union",
+    "date": "2027-01-19",
+    "time": null,
+    "homeTeam": "san-lorenzo",
+    "awayTeam": "la-union",
+    "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2YGaS-I6S8cjxv0w8DHb6bjhtmJnuRHhil4Ks0Mfyvj2p8LCDEI6UdA==/san-lorenzo-vs-la-union-fsa"
   }
 ];
