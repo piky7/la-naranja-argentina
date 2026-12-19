@@ -13,25 +13,29 @@ test("la instalación del service worker no precarga imágenes ni fuentes", () =
   assert.match(vite, /handler: "CacheFirst"/);
 });
 
-test("la PWA registra el service worker y comprueba actualizaciones en segundo plano", () => {
-  assert.match(main, /registerSW\(\{/);
-  assert.match(main, /immediate:\s*true/);
-  assert.match(main, /registration\.update\(\)/);
-  assert.match(vite, /registerType:\s*"prompt"/);
-  assert.match(main, /onNeedRefresh\(\)/);
+test("la PWA registra el service worker y comprueba actualizaciones al abrir", () => {
+  assert.match(main, /registerSW\\(\\{/);
+  assert.match(main, /immediate:\\s*true/);
+  assert.match(main, /registration\\.update\\(\\)/);
+  assert.match(vite, /registerType:\\s*"prompt"/);
+  assert.match(main, /onNeedRefresh\\(\\)/);
 });
 
-test("la apertura no espera la descarga ni instalación de una actualización", () => {
-  assert.match(main, /const startupFallback = window\.setTimeout\(openApp, 1800\)/);
-  assert.match(main, /onNeedRefresh\(\)\s*\{/);
-  assert.match(main, /updateSW\(true\)/);
+test("la apertura mantiene Abriendo LNA durante la comprobación con un límite de seguridad", () => {
+  assert.match(main, /window\\.setTimeout\\(\\(\\) => \\{/);
+  assert.match(main, /if \\(!updateActivationStarted\\) openApp\\(\\)/);
+  assert.match(main, /\\}, 7000\\)/);
+  assert.match(main, /await registration\\.update\\(\\)/);
   assert.doesNotMatch(main, /waitForInstallingWorker/);
 });
 
-test("una actualización detectada se activa automáticamente para evitar bundles obsoletos", () => {
-  assert.match(main, /let updateSW = \(\) => Promise\.resolve\(\)/);
-  assert.match(main, /void updateSW\(true\)\.catch\(handleStartupError\)/);
-  assert.match(main, /registration\.update\(\)/);
+test("una versión nueva en espera se activa antes de mostrar la aplicación", () => {
+  assert.match(main, /async function activateWaitingVersion\\(updateSW, registration\\)/);
+  assert.match(main, /if \\(updateActivationStarted \\|\\| !registration\\?\\.waiting\\) return false/);
+  assert.match(main, /await updateSW\\(true\\)/);
+  assert.match(main, /onNeedRefresh\\(\\) \\{/);
+  assert.match(main, /await activateWaitingVersion\\(updateSW, registration\\)/);
+  assert.match(main, /onRegisterError: handleStartupError/);
 });
 
 test("la pantalla de apertura muestra el spinner y el texto acordado", () => {
@@ -43,12 +47,12 @@ test("la pantalla de apertura muestra el spinner y el texto acordado", () => {
 
 test("la aplicación abre aunque el service worker no esté disponible", () => {
   assert.match(main, /'serviceWorker' in navigator/);
-  assert.match(main, /onRegisterError:\s*handleStartupError/);
+  assert.match(main, /onRegisterError:\\s*handleStartupError/);
   assert.match(main, /appRendered/);
-  assert.match(main, /else \{\s*openApp\(\)/);
+  assert.match(main, /else \\{\\s*openApp\\(\\)/);
 });
 
 test("la pantalla de apertura se retira una sola vez cuando React está listo", () => {
-  assert.match(main, /if \(appRendered\) return/);
-  assert.match(main, /document\.getElementById\('lna-startup'\)\?\.remove\(\)/);
+  assert.match(main, /if \\(appRendered\\) return/);
+  assert.match(main, /document\\.getElementById\\('lna-startup'\\)\\?\\.remove\\(\\)/);
 });
