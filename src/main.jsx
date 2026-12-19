@@ -6,6 +6,7 @@ import App from './App.jsx'
 
 const root = createRoot(document.getElementById('root'))
 let appRendered = false
+let updateActivationStarted = false
 
 function openApp() {
   if (appRendered) return
@@ -23,10 +24,26 @@ function handleStartupError(error) {
   openApp()
 }
 
-// La aplicación abre inmediatamente con la versión disponible. Si durante
-// la comprobación aparece una versión nueva, se activa automáticamente:
-// el navegador recarga una sola vez y arranca con el bundle actualizado.
-const startupFallback = window.setTimeout(openApp, 1800)
+async function activateWaitingVersion(updateSW, registration) {
+  if (updateActivationStarted || !registration?.waiting) return false
+  updateActivationStarted = true
+  try {
+    // No mostrar la versión anterior mientras ya existe una nueva esperando.
+    await updateSW(true)
+    return true
+  } catch (error) {
+    updateActivationStarted = false
+    handleStartupError(error)
+    return false
+  }
+}
+
+// Mantener "Abriendo LNA" visible mientras se registra el SW y se consulta
+// si hay una versión nueva. Solo se muestra la app cuando sabemos que no hay
+// una actualización pendiente, o cuando la nueva versión ya tomó el control.
+const startupFallback = window.setTimeout(() => {
+  if (!updateActivationStarted) openApp()
+}, 7000)
 
 if ('serviceWorker' in navigator) {
   let updateSW = () => Promise.resolve()
@@ -34,14 +51,21 @@ if ('serviceWorker' in navigator) {
   updateSW = registerSW({
     immediate: true,
     onNeedRefresh() {
-      // Evita que la PWA quede indefinidamente ejecutando un bundle anterior.
-      // updateSW(true) activa el SW nuevo y recarga cuando ya está instalado.
-      void updateSW(true).catch(handleStartupError)
+      void activateWaitingVersion(updateSW, navigator.serviceWorker.controller ? { waiting: navigator.serviceWorker.controller } : null)
     },
-    onRegisteredSW: (_swUrl, registration) => {
-      openApp()
-      if (registration && navigator.onLine) {
-        void registration.update().catch(handleStartupError)
+    onRegisteredSW: async (_swUrl, registration) => {
+      try {
+        if (registration && navigator.onLine) {
+          await registration.update()
+          // La actualización puede terminar de instalarse durante update().
+          if (registration.waiting) {
+            await activateWaitingVersion(updateSW, registration)
+            return
+          }
+        }
+        openApp()
+      } catch (error) {
+        handleStartupError(error)
       }
     },
     onRegisterError: handleStartupError,
