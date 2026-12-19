@@ -1586,5 +1586,21 @@ export const matchResults = {
       "type": "official-final-status",
       "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2MtT9HB87UXNtgutA3GyBkBRtkDPrNvgepoi1aaXHVZ5nsYk9fJ3zkw==/obera-vs-quimsa"
     }
+  },
+  "2026-12-18-racing-chivilcoy-san-lorenzo": {
+    "status": "finished",
+    "homeScore": 78,
+    "awayScore": 71,
+    "time": "21:00",
+    "homeTeam": "racing-chivilcoy",
+    "awayTeam": "san-lorenzo",
+    "venue": null,
+    "tv": [],
+    "source": "Liga Nacional",
+    "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2CXabiI0LIvUv2FR_VrvbG2LvSX3RNdvkhuxmxW8IOhVLW5-BqsPoxg==/racing-ch-vs-san-lorenzo",
+    "finalEvidence": {
+      "type": "official-final-status",
+      "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2CXabiI0LIvUv2FR_VrvbG2LvSX3RNdvkhuxmxW8IOhVLW5-BqsPoxg==/racing-ch-vs-san-lorenzo"
+    }
   }
 };

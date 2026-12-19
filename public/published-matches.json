@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T01:52:39.868Z",
+  "generatedAt": "2026-12-19T01:56:54.067Z",
   "matches": {
     "2026-10-08-san-lorenzo-gimnasia": {
       "status": "published",
@@ -855,6 +855,14 @@
       "awayScore": 86,
       "homeTeam": "obera",
       "awayTeam": "quimsa",
+      "hasStats": true
+    },
+    "2026-12-18-racing-chivilcoy-san-lorenzo": {
+      "status": "published",
+      "homeScore": 78,
+      "awayScore": 71,
+      "homeTeam": "racing-chivilcoy",
+      "awayTeam": "san-lorenzo",
       "hasStats": true
     }
   }

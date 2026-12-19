@@ -1,10 +1,4 @@
 {
-  "racing-ch-vs-san-lorenzo": {
-    "attempts": 2,
-    "lastAttemptAt": "2026-12-19T01:29:52.592Z",
-    "nextRetryAt": "2026-12-19T03:29:52.592Z",
-    "lastOutcome": "not_final"
-  },
   "regatas-c-vs-independiente-o": {
     "attempts": 4,
     "lastAttemptAt": "2026-12-19T00:06:07.777Z",
