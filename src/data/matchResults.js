@@ -1554,5 +1554,21 @@ export const matchResults = {
       "type": "official-final-status",
       "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v284ck6Z3rcbwCbZgsxCVNInwYgvhoWziu7pPPj6m77_ZGkPhku9za8g==/penarol-mdp-vs-boca"
     }
+  },
+  "2026-12-18-instituto-platense": {
+    "status": "finished",
+    "homeScore": 75,
+    "awayScore": 72,
+    "time": "20:05",
+    "homeTeam": "instituto",
+    "awayTeam": "platense",
+    "venue": null,
+    "tv": [],
+    "source": "Liga Nacional",
+    "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v28RyLMQd9f8_nEYdpDGbYWWLv8Edlofgnnx3xo81I6dnVq6qvVWxzXg==/instituto-vs-platense",
+    "finalEvidence": {
+      "type": "official-final-status",
+      "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v28RyLMQd9f8_nEYdpDGbYWWLv8Edlofgnnx3xo81I6dnVq6qvVWxzXg==/instituto-vs-platense"
+    }
   }
 };
