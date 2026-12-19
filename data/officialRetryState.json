@@ -1,14 +1,14 @@
 {
   "obera-vs-quimsa": {
-    "attempts": 1,
-    "lastAttemptAt": "2026-12-19T00:06:06.395Z",
-    "nextRetryAt": "2026-12-19T01:06:06.395Z",
+    "attempts": 2,
+    "lastAttemptAt": "2026-12-19T01:29:51.562Z",
+    "nextRetryAt": "2026-12-19T03:29:51.562Z",
     "lastOutcome": "not_final"
   },
   "racing-ch-vs-san-lorenzo": {
-    "attempts": 1,
-    "lastAttemptAt": "2026-12-19T00:06:07.328Z",
-    "nextRetryAt": "2026-12-19T01:06:07.328Z",
+    "attempts": 2,
+    "lastAttemptAt": "2026-12-19T01:29:52.592Z",
+    "nextRetryAt": "2026-12-19T03:29:52.592Z",
     "lastOutcome": "not_final"
   },
   "regatas-c-vs-independiente-o": {
