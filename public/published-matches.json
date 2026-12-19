@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T01:35:35.034Z",
+  "generatedAt": "2026-12-19T01:52:39.868Z",
   "matches": {
     "2026-10-08-san-lorenzo-gimnasia": {
       "status": "published",
@@ -847,6 +847,14 @@
       "awayScore": 72,
       "homeTeam": "instituto",
       "awayTeam": "platense",
+      "hasStats": true
+    },
+    "2026-12-18-obera-quimsa": {
+      "status": "published",
+      "homeScore": 98,
+      "awayScore": 86,
+      "homeTeam": "obera",
+      "awayTeam": "quimsa",
       "hasStats": true
     }
   }
