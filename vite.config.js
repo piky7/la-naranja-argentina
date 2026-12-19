@@ -90,13 +90,9 @@ export default defineConfig({
             // El índice es relativamente grande y se actualiza con cada sincronización.
             // Mantener una sola copia reciente y preferir siempre la versión de red.
             urlPattern: /\/lab-boxscores\/index\.json$/,
-            handler: "NetworkFirst",
-            options: {
-              cacheName: "lna-lab-boxscores-index-v1",
-              networkTimeoutSeconds: 3,
-              cacheableResponse: { statuses: [0, 200] },
-              expiration: { maxEntries: 1, maxAgeSeconds: 7 * 24 * 60 * 60 },
-            },
+            // El índice decide qué boxscores existen y qué versión descargar.
+            // Nunca servir una copia vieja al abrir la app: consultar siempre la red.
+            handler: "NetworkOnly",
           },
           {
             // Los shards tienen URL versionada por SHA-256: si cambia la planilla,
