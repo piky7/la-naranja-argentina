@@ -19,15 +19,16 @@ test("Workbox excluye del precache los shards JSON públicos de LAB", () => {
   assert.match(splitter, /shardVersions,/);
 });
 
-test("Workbox separa índice LAB y shards con caché acotada y actualizable", () => {
+test("Workbox consulta el índice LAB siempre en red y conserva caché versionada para shards", () => {
   const routes = vite.split("urlPattern:").slice(1).map(route => route.split("\\n")[0]);
   assert.ok(routes.some(route => route.includes("lab-boxscores") && route.includes("index")));
   assert.ok(routes.some(route => route.includes("lab-boxscores") && route.includes("[^/]+") && route.includes(".json")));
   const shardPattern = /\/lab-boxscores\/[^/]+\.json(?:\?.*)?$/;
   assert.ok(shardPattern.test("https://lanaranjaargentina.com.ar/lab-boxscores/123.json?v=abcdef1234567890"));
   assert.ok(shardPattern.test("https://lanaranjaargentina.com.ar/lab-boxscores/123.json"));
-  assert.match(vite, /cacheName: "lna-lab-boxscores-index-v1"/);
-  assert.ok(vite.includes("expiration: { maxEntries: 1, maxAgeSeconds: 7 * 24 * 60 * 60 }"));
+  const indexRoute = vite.slice(vite.indexOf("urlPattern: /\\/lab-boxscores\\/index\\.json$/"));
+  assert.match(indexRoute, /handler: "NetworkOnly"/);
+  assert.doesNotMatch(indexRoute.split("urlPattern:")[0], /cacheName:/);
   assert.match(vite, /cacheName: "lna-lab-boxscores-shards-v4"/);
   assert.match(vite, /handler: "CacheFirst"/);
   assert.ok(vite.includes("expiration: { maxEntries: 400, maxAgeSeconds: 30 * 24 * 60 * 60 }"));
