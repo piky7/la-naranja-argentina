@@ -7,6 +7,7 @@ import App from './App.jsx'
 const root = createRoot(document.getElementById('root'))
 let appRendered = false
 let updateActivationStarted = false
+let currentRegistration = null
 
 function openApp() {
   if (appRendered) return
@@ -41,7 +42,7 @@ async function activateWaitingVersion(updateSW, registration) {
 // Mantener "Abriendo LNA" visible mientras se registra el SW y se consulta
 // si hay una versión nueva. Solo se muestra la app cuando sabemos que no hay
 // una actualización pendiente, o cuando la nueva versión ya tomó el control.
-const startupFallback = window.setTimeout(() => {
+window.setTimeout(() => {
   if (!updateActivationStarted) openApp()
 }, 7000)
 
@@ -51,9 +52,10 @@ if ('serviceWorker' in navigator) {
   updateSW = registerSW({
     immediate: true,
     onNeedRefresh() {
-      void activateWaitingVersion(updateSW, navigator.serviceWorker.controller ? { waiting: navigator.serviceWorker.controller } : null)
+      void activateWaitingVersion(updateSW, currentRegistration)
     },
     onRegisteredSW: async (_swUrl, registration) => {
+      currentRegistration = registration
       try {
         if (registration && navigator.onLine) {
           await registration.update()
