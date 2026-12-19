@@ -1924,8 +1924,8 @@
         "officialClubId": 1869,
         "officialTeamId": 112657
       },
-      "homeScore": 79,
-      "awayScore": 64,
+      "homeScore": 98,
+      "awayScore": 86,
       "status": "unverified",
       "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2MtT9HB87UXNtgutA3GyBkBRtkDPrNvgepoi1aaXHVZ5nsYk9fJ3zkw==/obera-vs-quimsa"
     },
@@ -1942,8 +1942,8 @@
         "officialClubId": 88,
         "officialTeamId": 113373
       },
-      "homeScore": 59,
-      "awayScore": 56,
+      "homeScore": 78,
+      "awayScore": 71,
       "status": "unverified",
       "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2CXabiI0LIvUv2FR_VrvbG2LvSX3RNdvkhuxmxW8IOhVLW5-BqsPoxg==/racing-ch-vs-san-lorenzo"
     },
@@ -1960,8 +1960,8 @@
         "officialClubId": 2025,
         "officialTeamId": 114628
       },
-      "homeScore": 48,
-      "awayScore": 38,
+      "homeScore": 98,
+      "awayScore": 94,
       "status": "unverified",
       "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2kMNf0FpRWBPCFKn0XtJBw7USWiIfP4oVXyP7v58HHAYa3VhyO1LpHg==/regatas-c-vs-independiente-o"
     },
@@ -2473,24 +2473,6 @@
       "date": "2027-01-17",
       "time": "00:00",
       "home": {
-        "name": "ARGENTINO (J)",
-        "officialClubId": 1932,
-        "officialTeamId": 115240
-      },
-      "away": {
-        "name": "OLIMPICO (LB)",
-        "officialClubId": 1882,
-        "officialTeamId": 113870
-      },
-      "homeScore": 0,
-      "awayScore": 0,
-      "status": "unverified",
-      "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2LBPx6aHqwT1wzbSaBW9ppwz1njpFd-2ntDXwgZnosAaoYMpsuWg5CA==/argentino-j-vs-olimpico-lb"
-    },
-    {
-      "date": "2027-01-17",
-      "time": "00:00",
-      "home": {
         "name": "LANÚS",
         "officialClubId": 63,
         "officialTeamId": 112600
@@ -2504,6 +2486,24 @@
       "awayScore": 0,
       "status": "unverified",
       "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2ZiIYMRpHrNI9WLjKFk9iEufoQxPBseJ0d55k5pPSUu19FyLIgCC_Xw==/lanus-vs-ferro"
+    },
+    {
+      "date": "2027-01-17",
+      "time": "00:00",
+      "home": {
+        "name": "ARGENTINO (J)",
+        "officialClubId": 1932,
+        "officialTeamId": 115240
+      },
+      "away": {
+        "name": "OLIMPICO (LB)",
+        "officialClubId": 1882,
+        "officialTeamId": 113870
+      },
+      "homeScore": 0,
+      "awayScore": 0,
+      "status": "unverified",
+      "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2LBPx6aHqwT1wzbSaBW9ppwz1njpFd-2ntDXwgZnosAaoYMpsuWg5CA==/argentino-j-vs-olimpico-lb"
     },
     {
       "date": "2027-01-18",

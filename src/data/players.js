@@ -1658,7 +1658,7 @@ export const players = [
   name: "Nicolás Martínez",
   teamId: "quimsa",
   position: "Alero",
-  number: 30,
+  number: 20,
   nationality: "Uruguay",
   category: "E",
 },

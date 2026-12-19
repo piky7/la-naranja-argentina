@@ -1,1 +1,8 @@
-{}
+{
+  "olimpico-lb-vs-gimnasia-cr": {
+    "attempts": 1,
+    "lastAttemptAt": "2026-12-19T06:06:07.844Z",
+    "nextRetryAt": "2026-12-19T06:36:07.844Z",
+    "lastOutcome": "error"
+  }
+}
