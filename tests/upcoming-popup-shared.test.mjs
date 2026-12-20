@@ -17,21 +17,17 @@ test("Home y Liga usan un solo popup de próximos partidos",()=>{
   }
 });
 
-test("Popup compartido conserva comparativa, jugadores y votación con MVP",()=>{
+test("Popup compartido conserva comparativa y jugadores sin votaciones",()=>{
   for(const term of [
     "COMPARATIVA COLECTIVA · 2026/27",
     "ÚLTIMOS 2 PARTIDOS",
     "JUGADORES DESTACADOS",
-    "Votación",
-    "<MatchVote",
-    "<MvpPrediction",
-    "upcoming-prode-status",
     "upcoming-tabs-three",
   ]) assert.ok(popup.includes(term),"Se perdió: "+term);
 });
 
 test("El popup compartido conserva quintetos y Mi voto durante partidos LIVE",()=>{
-  for(const term of ["<LiveMatchInfo","<LiveStartingFive","<LiveRosters","<LiveMyVote","upcoming-live-tabs","formatLiveRemaining"]) {
+  for(const term of ["<LiveMatchInfo","<LiveStartingFive","<LiveRosters","upcoming-live-tabs","formatLiveRemaining"]) {
     assert.ok(popup.includes(term),"Se perdió: "+term);
   }
 });
