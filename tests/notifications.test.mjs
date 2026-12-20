@@ -2,17 +2,14 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
-const read = path => readFileSync(new URL(path, import.meta.url), "utf8");
-const profileAccess = read("../src/components/ProdeProfileAccess.jsx");
-const admin = read("../src/pages/Admin.jsx");
+const read = path => readFileSync(new URL("../" + path, import.meta.url), "utf8");
 
-test("el perfil ya no muestra la campanita ni carga la bandeja de notificaciones", () => {
-  assert.doesNotMatch(profileAccess, /NotificationBell/);
-  assert.doesNotMatch(profileAccess, /prode\/notifications/);
-  assert.doesNotMatch(profileAccess, /requestPrediction/);
+test("el encabezado no ofrece acceso a cuenta ni notificaciones personales", () => {
+  const header = read("src/components/Header.jsx");
+  assert.doesNotMatch(header, /ProdeProfileAccess|NotificationBell|\/perfil/);
 });
 
-test("el panel administrador ya no ofrece envíos de notificaciones", () => {
-  assert.doesNotMatch(admin, /AdminNotifications/);
-  assert.doesNotMatch(admin, /admin\/notifications/);
+test("la aplicación no expone rutas de administración o autenticación", () => {
+  const app = read("src/App.jsx");
+  assert.doesNotMatch(app, /path="\/(admin|perfil|invitacion|prode)"/);
 });
