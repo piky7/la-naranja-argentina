@@ -45,11 +45,10 @@ test("Ambas pantallas pasan los mismos datos oficiales al popup",()=>{
   }
 });
 
-test("No se muestran ventanas duplicadas de votación al abrir el próximo partido desde Liga",()=>{
-  assert.doesNotMatch(liga,/<MatchVote\s+match=\{selectedUpcomingMatch\}/);
-  assert.match(popup,/<MatchVote match=\{selectedUpcomingMatch\}/);
+test("Los popups no contienen componentes ni pestañas de votación",()=>{
+  for (const source of [popup, liga]) assert.doesNotMatch(source,/MatchVote|MvpPrediction|LiveMyVote|Votación|upcoming-prode-status/);
+  assert.match(popup,/upcoming-tabs-three/);
 });
-
 test("El popup de próximo partido respeta el viewport dinámico y las áreas seguras del navegador móvil",()=>{
   const css=read("src/components/PopupDeferredOverrides.css");
   assert.match(css,/\.match-modal-overlay:has\(> \.match-modal-upcoming\)/);
