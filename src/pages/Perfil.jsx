@@ -28,9 +28,17 @@ export default function Perfil(){
  const loadProfile=useCallback(async()=>{
   if(!user){setProfile(null);return}
   setProfileLoading(true);
-  const next=await fetchProdeProfile().catch(()=>null);
+  setLoadError("");
+  let next=null;
+  try{
+   next=await Promise.race([
+    fetchProdeProfile(),
+    new Promise((_,reject)=>window.setTimeout(()=>reject(new Error("La consulta está tardando demasiado. Revisá tu conexión e intentá nuevamente.")),12000))
+   ]);
+  }catch(error){
+   setLoadError(error?.message||"No se pudo cargar el perfil.");
+  }
   setProfile(next);
-  setLoadError(next? "":"No se pudo cargar el perfil.");
   if(next){const design=parseSportsDesign(next.crestSymbol);if(!design.label)design.label=next.username||"";setDraft({username:next.username||"",primary:next.crestPrimary||"#7de83d",secondary:next.crestSecondary||"#10283c",text:next.crestText||"#ffffff",font:next.crestFont||"sport",design});}
   setProfileLoading(false);
  },[user]);
