@@ -1,6 +1,6 @@
 # La Naranja Argentina
 
-Portal y PWA de básquet argentino. Reúne información de la **Liga Nacional (LNB)**, la **Liga Argentina (LAB)** y la **Liga Federal**, junto con estadísticas, seguimiento de partidos, pronósticos y herramientas para la comunidad.
+Portal y PWA de básquet argentino. Reúne información de la **Liga Nacional (LNB)**, la **Liga Argentina (LAB)** y la **Liga Federal**, con resultados, calendarios, equipos, jugadores y estadísticas.
 
 **Sitio:** https://lanaranjaargentina.com.ar
 
@@ -10,7 +10,6 @@ Portal y PWA de básquet argentino. Reúne información de la **Liga Nacional (L
 - Equipos, planteles y fichas de jugadores.
 - Estadísticas individuales y colectivas.
 - Datos de partidos y boxscores de la Liga Argentina.
-- Prode LNA: ligas privadas, invitaciones y rankings.
 - Mi Carrera: pronósticos, MVP, puntos, rachas y categorías.
 
 La disponibilidad de datos y funciones puede variar según la competencia y la fuente oficial.
@@ -23,7 +22,7 @@ La aplicación está organizada en cuatro partes:
 |---|---|---|
 | Web / PWA | React, Vite | Interfaz, navegación y experiencia móvil |
 | Publicación de datos | GitHub Actions | Sincronizar, validar y publicar fixture, resultados, planteles y estadísticas |
-| APIs | Cloudflare Workers | LIVE, votaciones/Mi Carrera y Prode |
+| APIs | Cloudflare Workers | LIVE y sincronización deportiva |
 | Persistencia | Cloudflare D1 y KV | Datos de usuarios, grupos, votos, historial y snapshots LIVE |
 
 ### Frontend
@@ -41,7 +40,7 @@ La PWA se configura desde Vite y Workbox. El sitio comprueba actualizaciones del
 | `lna-prode-api` | `workers/prode/` | Gestiona perfiles, escudos, ligas privadas, invitaciones, membresías y rankings del Prode; utiliza Firebase Authentication y D1 |
 | `lna-sync` | `worker/lna-sync/` | Worker con despliegue y cron propios. Su responsabilidad funcional debe documentarse tras revisar su implementación vigente |
 
-**Bases y almacenamiento:** `lna-votaciones` y `lna-prode` son bases D1 separadas. El Worker LIVE utiliza KV para conservar el estado publicado de los partidos.
+**Bases y almacenamiento:** el Worker LIVE utiliza KV para conservar el estado publicado de los partidos. La aplicación pública no requiere cuentas ni perfiles personales.
 
 ### Flujo de actualización deportiva
 
