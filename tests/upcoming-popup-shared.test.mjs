@@ -6,6 +6,7 @@ const read = path => readFileSync(new URL("../"+path,import.meta.url),"utf8");
 const home=read("src/pages/Home.jsx");
 const liga=read("src/pages/Liga.jsx");
 const popup=read("src/components/UpcomingMatchModal.jsx");
+// El popup ya no incluye cuenta, Prode ni votaciones.
 
 test("Home y Liga usan un solo popup de próximos partidos",()=>{
   for(const [name,source] of [["Home",home],["Liga",liga]]) {
