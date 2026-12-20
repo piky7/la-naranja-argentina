@@ -1,14 +1,14 @@
 {
   "atenas-c-vs-platense": {
-    "attempts": 1,
-    "lastAttemptAt": "2026-12-20T06:06:24.263Z",
-    "nextRetryAt": "2026-12-20T06:36:24.263Z",
+    "attempts": 2,
+    "lastAttemptAt": "2026-12-20T18:06:06.986Z",
+    "nextRetryAt": "2026-12-20T19:06:06.986Z",
     "lastOutcome": "error"
   },
   "regatas-c-vs-la-union-fsa": {
-    "attempts": 1,
-    "lastAttemptAt": "2026-12-20T06:06:24.672Z",
-    "nextRetryAt": "2026-12-20T06:36:24.672Z",
+    "attempts": 2,
+    "lastAttemptAt": "2026-12-20T18:06:07.432Z",
+    "nextRetryAt": "2026-12-20T19:06:07.432Z",
     "lastOutcome": "error"
   }
 }
