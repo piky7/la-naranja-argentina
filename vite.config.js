@@ -71,7 +71,6 @@ export default defineConfig({
             handler: "NetworkFirst",
             options: {
               cacheName: "lna-navigation-v2",
-              networkTimeoutSeconds: 4,
               expiration: { maxEntries: 10, maxAgeSeconds: 86400 },
             },
           },
