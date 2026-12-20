@@ -11,8 +11,8 @@ const LabPlayerModal = lazy(() => import("../pages/HomeLigaArgentina").then(modu
 const labCrest = team => team?.teamId ? "/lab-team-logos/" + team.teamId + ".webp" : "";
 import "./GlobalSearch.css";
 
-const normalize = value => String(value || "").normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLocaleLowerCase("es-AR").trim();
-const cleanLabName = value => String(value || "").replace(/\\s+\\([^)]*\\)$/i, "").trim();
+const normalize = value => String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("es-AR").trim();
+const cleanLabName = value => String(value || "").replace(/\s+\([^)]*\)$/i, "").trim();
 
 export default function GlobalSearch({ tournament = "lnb", onClose }) {
   const navigate = useNavigate();
