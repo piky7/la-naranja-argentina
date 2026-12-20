@@ -21,11 +21,10 @@ function Privacidad() {
 
       <h2>2. Datos y funcionalidades</h2>
       <p>
-        Algunas funcionalidades, como Prode, pueden permitir iniciar sesión
-        mediante una cuenta de Google y utilizar servicios de Firebase para
-        autenticación y funcionamiento. Cuando utilizás esas funciones, se
-        procesan los datos necesarios para identificar tu sesión y guardar tu
-        actividad dentro del servicio.
+        La Naranja Argentina no ofrece registro de usuarios, inicio de sesión
+        ni perfiles personales. El sitio está orientado a consultar información
+        deportiva pública: calendarios, resultados, equipos, jugadores y
+        estadísticas de las competencias cubiertas.
       </p>
 
       <h2>3. Alojamiento y datos técnicos</h2>
