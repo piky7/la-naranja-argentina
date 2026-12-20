@@ -4,7 +4,6 @@ import { Search, X, UsersRound, UserRound } from "lucide-react";
 import { players } from "../data/players";
 import { teams } from "../data/teams";
 import { playerStats } from "../data/stats";
-import { matches } from "../data/matches";
 import PlayerModal from "./PlayerModal";
 import labFixture from "../../data/lab/labSchedule.json";
 import labRosters from "../../data/lab/labRosters.json";
