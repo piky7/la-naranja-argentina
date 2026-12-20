@@ -21,11 +21,12 @@ test("la PWA registra el service worker y comprueba actualizaciones al abrir", (
   assert.ok(main.includes("onNeedRefresh()"));
 });
 
-test("la apertura mantiene Abriendo LNA durante la comprobación con un límite de seguridad", () => {
-  assert.ok(main.includes("window.setTimeout(() => {"));
-  assert.ok(main.includes("if (!updateActivationStarted) openApp()"));
-  assert.ok(main.includes("}, 7000)"));
+test("la apertura espera la comprobación de actualización y no libera la interfaz por temporizador", () => {
   assert.ok(main.includes("await registration.update()"));
+  assert.ok(main.includes("if (registration.waiting)"));
+  assert.ok(main.includes("await activateWaitingVersion(updateSW, registration)"));
+  assert.ok(main.includes("openApp()"));
+  assert.ok(!main.includes("window.setTimeout"));
   assert.ok(!main.includes("waitForInstallingWorker"));
 });
 
