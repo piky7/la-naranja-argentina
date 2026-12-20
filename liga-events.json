@@ -1,7 +1,7 @@
 {
   "source": "Liga Nacional",
   "dateFrom": "2026-09-01",
-  "dateTo": "2027-01-18",
+  "dateTo": "2027-01-19",
   "matches": [
     {
       "date": "2026-09-28",
@@ -1978,8 +1978,8 @@
         "officialClubId": 1474,
         "officialTeamId": 112553
       },
-      "homeScore": 38,
-      "awayScore": 47,
+      "homeScore": 73,
+      "awayScore": 94,
       "status": "unverified",
       "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2rQM7TLyPXGkRgUQoTqzu964-BZQJHpVi62yVJwUjcjesxVTKL3-t-Q==/olimpico-lb-vs-gimnasia-cr"
     },
