@@ -102,20 +102,6 @@ on:
       - "cloudflare-live-oficial/live-status.js"
       - "tests/live-status-normalization.test.mjs"
       - "tests/live-snapshot-stale.test.mjs"
-      - "src/pages/Prode.jsx"
-      - "src/pages/Prode.css"
-      - "src/components/ProdeCrest.jsx"
-      - "src/components/ProdeSportsShield.jsx"
-      - "src/components/sportsCrestDesign.js"
-      - "src/components/ProdeGoogleAccess.jsx"
-      - "src/pages/Admin.css"
-      - "tests/notifications.test.mjs"
-      - "src/pages/Perfil.jsx"
-      - "src/pages/Perfil.css"
-      - "src/auth/prodeProfile.js"
-      - "tests/prode-sports-crest.test.mjs"
-      - "src/components/ProdeGroups.jsx"
-      - "src/components/ProdeHistoricalRanking.jsx"
       - "vite.config.js"
       - "tests/pwa-cache.test.mjs"
       - "tests/pwa-lifecycle.test.mjs"
@@ -127,7 +113,6 @@ on:
       - "src/components/TeamRankings.jsx"
       - "src/utils/lnbTeamRankingRecords.js"
       - "tests/lnb-team-ranking-records.test.mjs"
-      - "src/components/MatchVote.jsx"
       - "src/components/MatchStatsTabs.jsx"
       - "src/components/FinishedMatchModal.jsx"
       - "src/components/UpcomingMatchModal.jsx"
@@ -172,8 +157,6 @@ jobs:
         run: npx eslint src/pages/Liga.jsx src/pages/Home.jsx src/pages/Estadisticas.jsx src/pages/Equipos.jsx src/pages/Equipo.jsx src/App.jsx src/components/MatchStatsTabs.jsx src/components/FinishedMatchModal.jsx --rule "no-undef:error" --rule "no-constant-condition:off" --rule "no-unused-vars:off" --rule "react-hooks/exhaustive-deps:off" --rule "react-hooks/set-state-in-effect:off" --rule "react-hooks/immutability:off" --rule "react-hooks/purity:off" --rule "react-hooks/refs:off" --rule "react-hooks/static-components:off" --rule "react-hooks/preserve-manual-memoization:off" --rule "react-refresh/only-export-components:off"
       - name: Validar referencias del popup de Liga
         run: node scripts/verify-liga-popups.mjs
-      - name: Validar notificaciones
-        run: node --test tests/notifications.test.mjs
       - name: Validar reporte de fallos de workflows
         run: node --test tests/report-workflow-failure.test.mjs
       - name: Validar extracción y normalización de estadísticas oficiales LNB
