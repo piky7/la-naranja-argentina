@@ -18,6 +18,7 @@ export default function GlobalSearch({ tournament = "lnb", onClose }) {
   const navigate = useNavigate();
   const [query, setQuery] = useState("");
   const [kind, setKind] = useState("all");
+  const [searchVisible, setSearchVisible] = useState(true);
   const [selectedLnbPlayer, setSelectedLnbPlayer] = useState(null);
   const [selectedLabPlayer, setSelectedLabPlayer] = useState(null);
 
@@ -74,18 +75,20 @@ export default function GlobalSearch({ tournament = "lnb", onClose }) {
         labFixture.matches.find(item => Number(item.homeTeam.teamId) === Number(player.teamId) || Number(item.awayTeam.teamId) === Number(player.teamId));
       if (!match) return;
       setSelectedLabPlayer({ player: roster, match, team: { ...team, name: cleanLabName(team.name), logo: labCrest(team) } });
+      setSearchVisible(false);
       return;
     }
     const team = teams.find(item => item.id === player.teamId);
     const stats = playerStats.find(item => item.playerId === player.id) || null;
     setSelectedLnbPlayer({ player, team, stats });
+    setSearchVisible(false);
   };
 
   const title = tournament === "lab" ? "LIGA ARGENTINA" : tournament === "federal" ? "LIGA FEDERAL" : "LIGA NACIONAL";
   const hasResults = teamResults.length || playerResults.length;
 
   return <>
-    <div className="lna-search-backdrop" onMouseDown={event => { if (event.target === event.currentTarget) onClose(); }}>
+    {searchVisible && <div className="lna-search-backdrop" onMouseDown={event => { if (event.target === event.currentTarget) onClose(); }}>
       <section className="lna-search-dialog" role="dialog" aria-modal="true" aria-label="Buscar equipos y jugadores">
         <header className="lna-search-heading">
           <div><span>BUSCADOR LNA</span><strong>{title}</strong></div>
@@ -118,8 +121,8 @@ export default function GlobalSearch({ tournament = "lnb", onClose }) {
           </div>}
         <footer className="lna-search-footer">Resultados de {title} · La Naranja Argentina</footer>
       </section>
-    </div>
-    {selectedLnbPlayer && <PlayerModal player={selectedLnbPlayer.player} team={selectedLnbPlayer.team} stats={selectedLnbPlayer.stats} recentMatches={[]} onClose={() => setSelectedLnbPlayer(null)} onTeamClick={teamId => { setSelectedLnbPlayer(null); onClose(); navigate("/equipos/" + teamId); }}/>}
-    {selectedLabPlayer && <Suspense fallback={null}><LabPlayerModal player={selectedLabPlayer.player} match={selectedLabPlayer.match} team={selectedLabPlayer.team} initialTab="season" onClose={() => setSelectedLabPlayer(null)}/></Suspense>}
+    </div>}
+    {selectedLnbPlayer && <PlayerModal player={selectedLnbPlayer.player} team={selectedLnbPlayer.team} stats={selectedLnbPlayer.stats} recentMatches={[]} onClose={onClose} onTeamClick={teamId => { setSelectedLnbPlayer(null); onClose(); navigate("/equipos/" + teamId); }}/>}
+    {selectedLabPlayer && <Suspense fallback={null}><LabPlayerModal player={selectedLabPlayer.player} match={selectedLabPlayer.match} team={selectedLabPlayer.team} initialTab="season" onClose={onClose}/></Suspense>}
   </>;
 }
