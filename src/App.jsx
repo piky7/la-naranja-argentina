@@ -16,7 +16,6 @@ const loadLigaArgentina = () => import("./pages/LigaArgentina");
 const LigaArgentinaEquipos = lazy(() => import("./pages/LigaArgentinaEquipos"));
 const LigaArgentinaEstadisticas = lazy(() => import("./pages/LigaArgentinaEstadisticas"));
 const LigaArgentina = lazy(loadLigaArgentina);
-const loadProde = () => import("./pages/Prode");
 const Liga = lazy(loadLiga);
 const Equipos = lazy(() => import("./pages/Equipos"));
 const Equipo = lazy(() => import("./pages/Equipo"));
@@ -25,9 +24,6 @@ const loadEstadisticas = () => import("./pages/Estadisticas");
 const Estadisticas = lazy(loadEstadisticas);
 const Privacidad = lazy(() => import("./pages/Privacidad"));
 const Acerca = lazy(() => import("./pages/Acerca"));
-const Prode = lazy(loadProde);
-const Perfil = lazy(() => import("./pages/Perfil"));
-const Admin = lazy(() => import("./pages/Admin"));
 
 // Precarga solo el código de las secciones desde Inicio, sin consultar APIs
 // autenticadas ni D1 hasta que el usuario abra cada sección.
@@ -50,7 +46,7 @@ function PreloadSections() {
     const preload = () => {
       if (!active || preloadStarted.current || document.visibilityState !== "visible") return;
       preloadStarted.current = true;
-      void Promise.allSettled([loadLiga(), loadEstadisticas(), loadProde()]);
+      void Promise.allSettled([loadLiga(), loadEstadisticas()]);
     };
     timerId = window.setTimeout(() => {
       if ("requestIdleCallback" in window) {
@@ -159,26 +155,7 @@ function RouteLoading() {
 
 function AnimatedRoutes({ selectedTournament, onTournamentChange }) {
   const location = useLocation();
-  // Mantener Prode montado después de la primera visita: no repetir la carga
-  // de Firebase, ligas y rankings cada vez que cambia la pestaña.
-  const isProde = location.pathname === "/prode";
-  const [prodeVisited, setProdeVisited] = useState(isProde);
   const [animation, setAnimation] = useState("");
-  const prodeLeftAt = useRef(null);
-
-  useEffect(() => {
-    if (!isProde && prodeVisited && prodeLeftAt.current === null) {
-      prodeLeftAt.current = Date.now();
-    } else if (isProde && prodeLeftAt.current !== null) {
-      const elapsed = Date.now() - prodeLeftAt.current;
-      prodeLeftAt.current = null;
-      if (elapsed > 60_000) window.dispatchEvent(new Event("prode-page-reopened"));
-    }
-  }, [isProde, prodeVisited]);
-
-  useEffect(() => {
-    if (isProde) setProdeVisited(true);
-  }, [isProde]);
 
   useEffect(() => {
     const direction = location.state?.swipeDirection;
@@ -198,24 +175,11 @@ function AnimatedRoutes({ selectedTournament, onTournamentChange }) {
         <Route path="/equipos/:teamId" element={selectedTournament === "lab" ? <LigaArgentinaEquipos /> : <Equipo />} />
         <Route path="/jugadores" element={selectedTournament === "lab" ? <Navigate to="/estadisticas" replace /> : <Jugadores />} />
         <Route path="/estadisticas" element={selectedTournament === "lab" ? <LigaArgentinaEstadisticas /> : <Estadisticas />} />
-        <Route path="/prode" element={null} />
-        <Route path="/perfil" element={<Perfil />} />
-        <Route path="/admin" element={<Admin />} />
-        <Route path="/invitacion" element={<Navigate to={"/prode" + (() => {
-          const params = new URLSearchParams(location.search);
-          const token = params.get("token") || params.get("invite");
-          return token && /^[a-f0-9]{64}$/i.test(token) ? "?invite=" + encodeURIComponent(token) : "";
-        })()} replace />} />
         <Route path="/privacidad" element={<Privacidad />} />
         <Route path="/acerca" element={<Acerca />} />
       </Routes>
       </Suspense>
     </div>
-    {prodeVisited && <div style={{ display: isProde ? undefined : "none" }} aria-hidden={!isProde}>
-      <Suspense fallback={isProde ? <RouteLoading /> : null}>
-        <Prode />
-      </Suspense>
-    </div>}
     </>
   );
 }
