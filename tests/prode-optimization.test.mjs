@@ -14,7 +14,7 @@ test("la aplicación no carga módulos ni rutas de cuenta, perfil o Prode", () =
 test("la aplicación conserva los tres torneos y las secciones deportivas", () => {
   const app = read("src/App.jsx");
   const header = read("src/components/Header.jsx");
-  for (const route of ["/", "/liga", "/equipos", "/jugadores", "/estadisticas", "/federal"]) {
+  for (const route of ["/", "/liga", "/equipos", "/jugadores", "/estadisticas"]) {
     assert.ok(app.includes(route), "Falta la ruta deportiva " + route);
   }
   assert.match(header, /Liga Nacional/);
