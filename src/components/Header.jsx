@@ -3,7 +3,8 @@ import { useEffect, useRef, useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import "./Header.css";
 import { useLiveSnapshot } from "../hooks/useLiveSnapshot";
-import { House, Trophy, ChartNoAxesColumn, Download, Share2, PlusSquare, X, UsersRound } from "lucide-react";
+import { House, Trophy, ChartNoAxesColumn, Download, Share2, PlusSquare, X, UsersRound, Search } from "lucide-react";
+import GlobalSearch from "./GlobalSearch";
 
 function Header({ selectedTournament = "lnb", onTournamentChange = () => {} }) {
   const [navCompact, setNavCompact] = useState(false);
@@ -12,6 +13,7 @@ function Header({ selectedTournament = "lnb", onTournamentChange = () => {} }) {
   const [installOpen, setInstallOpen] = useState(false);
   const [installPrompt, setInstallPrompt] = useState(null);
   const [installDismissed, setInstallDismissed] = useState(true);
+  const [searchOpen, setSearchOpen] = useState(false);
 
   const { liveMatches = [] } = useLiveSnapshot();
   const hasLnbLive = liveMatches.some(match => match.competition === "LNB" && match.status === "live" && match.isStale !== true);
@@ -98,6 +100,10 @@ function Header({ selectedTournament = "lnb", onTournamentChange = () => {} }) {
             <div className="header-league" aria-hidden="true">{selectedTournament === "lab" ? "LIGA ARGENTINA" : selectedTournament === "federal" ? "LIGA FEDERAL" : "LIGA NACIONAL"}</div>
           </div>
 
+          <button type="button" className="header-search-button" onClick={() => setSearchOpen(true)} aria-label="Buscar equipos o jugadores">
+            <Search size={23} strokeWidth={2.2} aria-hidden="true" />
+          </button>
+
           {/* DECORACIÓN */}
           <div className="header-ball" aria-hidden="true">
             <div className="header-ball-line header-ball-line-1"></div>
@@ -135,6 +141,8 @@ function Header({ selectedTournament = "lnb", onTournamentChange = () => {} }) {
         </div>
 
       </header>
+
+      {searchOpen && <GlobalSearch tournament={selectedTournament} onClose={() => setSearchOpen(false)} />}
 
       {installPlatform && !installDismissed && !installOpen && (
         <aside className="lna-install-tip" aria-label="Instalar La Naranja Argentina">
