@@ -1048,7 +1048,7 @@ onClick={() => {
         </div>
       </section>
 
-{/* El mismo popup de próximos partidos de Home, incluyendo LIVE y Votación. */}
+{/* Popup compartido de próximos partidos, comparativas y datos LIVE. */}
       <Suspense fallback={<PopupLoading />}>
       {selectedUpcomingMatch && !selectedMatch && (
         <UpcomingMatchModal
