@@ -289,7 +289,11 @@ function AppContent() {
     // Antes de montar LAB, esperar una lectura oficial LIVE reciente. Así la
     // primera renderización usa el snapshot actualizado y no el horario del fixture.
     if (nextTournament === "lab" && selectedTournament !== "lab") {
-      await refreshLiveSnapshot({ force: true });
+      // La consulta LIVE actualiza los datos en segundo plano, pero nunca debe
+      // bloquear el cambio de competencia si el Worker tarda o no responde.
+      void refreshLiveSnapshot({ force: true }).catch(error => {
+        console.warn("No se pudo refrescar LIVE al abrir LAB:", error);
+      });
     }
     setSelectedTournament(nextTournament);
     try {
