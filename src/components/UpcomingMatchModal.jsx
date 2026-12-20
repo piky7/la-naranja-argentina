@@ -5,11 +5,7 @@ import useLiveMatch from "../hooks/useLiveMatch";
 import LiveMatchInfo from "./LiveMatchInfo";
 import LiveRosters from "./LiveRosters";
 import LiveStartingFive from "./LiveStartingFive";
-import LiveMyVote from "./LiveMyVote";
 import CategoryBalance from "./CategoryBalance";
-import MatchVote from "./MatchVote";
-import MvpPrediction from "./MvpPrediction";
-import { requestPrediction } from "../auth/prodeBallot";
 import { getMatchColorStyle } from "../data/teams";
 import "../pages/Home.css";
 import "./UpcomingHeader.css";
@@ -30,7 +26,7 @@ function defaultFormatLiveRemaining(live) {
 
 /**
  * Popup único de próximos partidos para Home y Liga.
- * La interfaz se conserva de Home, incluyendo voto, MVP, jugadores y LIVE.
+ * La interfaz conserva comparativas, jugadores y datos LIVE.
  * La página que lo abre solo aporta datos y callbacks.
  */
 export default function UpcomingMatchModal({
@@ -46,41 +42,8 @@ export default function UpcomingMatchModal({
 }) {
   const upcomingLive = useLiveMatch(selectedUpcomingMatch);
   const [upcomingTab, setUpcomingTab] = useState("comparativa");
-  const [upcomingVoteStatus, setUpcomingVoteStatus] = useState(null);
-  const [upcomingMvpStatus, setUpcomingMvpStatus] = useState(null);
-
-  useEffect(() => {
-    if (!selectedUpcomingMatch || upcomingLive) return;
-    const id = `${selectedUpcomingMatch.date}-${selectedUpcomingMatch.homeTeam}-${selectedUpcomingMatch.awayTeam}`;
-    let cancelled = false;
-    const check = async () => {
-      const [winnerResult, mvpResult] = await Promise.allSettled([
-        requestPrediction("winner", id),
-        requestPrediction("mvp", id),
-      ]);
-      if (!cancelled) {
-        setUpcomingVoteStatus(winnerResult.status === "fulfilled" ? {
-          voted: winnerResult.value.voted, open: winnerResult.value.open,
-        } : { error: true });
-        setUpcomingMvpStatus(mvpResult.status === "fulfilled" ? {
-          voted: mvpResult.value.voted, open: mvpResult.value.open,
-        } : { error: true });
-      }
-    };
-    check();
-    window.addEventListener("lna-vote-updated", check);
-    window.addEventListener("career-auth-updated", check);
-    return () => {
-      cancelled = true;
-      window.removeEventListener("lna-vote-updated", check);
-      window.removeEventListener("career-auth-updated", check);
-    };
-  }, [selectedUpcomingMatch?.date, selectedUpcomingMatch?.homeTeam, selectedUpcomingMatch?.awayTeam, Boolean(upcomingLive)]);
-
   useEffect(() => {
     setUpcomingTab(upcomingLive ? "quintetos" : "comparativa");
-    setUpcomingVoteStatus(null);
-    setUpcomingMvpStatus(null);
   }, [selectedUpcomingMatch?.id, Boolean(upcomingLive)]);
 
   return createPortal(
@@ -223,37 +186,18 @@ export default function UpcomingMatchModal({
                 <button type="button" role="tab" aria-selected={upcomingTab === "quintetos"} className={upcomingTab === "quintetos" ? "is-active" : ""} onClick={() => setUpcomingTab("quintetos")}>🏀 Quintetos</button>
                 <button type="button" role="tab" aria-selected={upcomingTab === "planteles"} className={upcomingTab === "planteles" ? "is-active" : ""} onClick={() => setUpcomingTab("planteles")}>♟ Planteles</button>
                 <button type="button" role="tab" aria-selected={upcomingTab === "comparativa"} className={upcomingTab === "comparativa" ? "is-active" : ""} onClick={() => setUpcomingTab("comparativa")}>▥ Comparativa</button>
-                <button type="button" role="tab" aria-selected={upcomingTab === "mi-voto"} className={upcomingTab === "mi-voto" ? "is-active live-my-vote-tab" : "live-my-vote-tab"} onClick={() => setUpcomingTab("mi-voto")}>◎ Mi voto</button>
               </div>
               {upcomingTab === "quintetos" && selectedUpcomingHomeTeam && selectedUpcomingAwayTeam &&
                 <LiveStartingFive live={upcomingLive} homeTeam={selectedUpcomingHomeTeam} awayTeam={selectedUpcomingAwayTeam} onPlayerClick={setSelectedPlayer} />}
               {upcomingTab === "planteles" && selectedUpcomingHomeTeam && selectedUpcomingAwayTeam &&
                 <LiveRosters homeTeam={selectedUpcomingHomeTeam} awayTeam={selectedUpcomingAwayTeam} matches={matches} onPlayerClick={setSelectedPlayer} />}
-              {upcomingTab === "mi-voto" && <LiveMyVote match={selectedUpcomingMatch} />}
             </>}
             {!upcomingLive && <>
             <div className="upcoming-tabs upcoming-tabs-three" role="tablist" aria-label="Información del próximo partido">
               <button type="button" role="tab" aria-selected={upcomingTab === "comparativa"} className={upcomingTab === "comparativa" ? "is-active" : ""} onClick={() => setUpcomingTab("comparativa")}>▥ Comparativa</button>
               <button type="button" role="tab" aria-selected={upcomingTab === "jugadores"} className={upcomingTab === "jugadores" ? "is-active" : ""} onClick={() => setUpcomingTab("jugadores")}>♟ Jugadores</button>
-              <button type="button" role="tab" aria-selected={upcomingTab === "prode"} className={upcomingTab === "prode" ? "is-active" : "is-vote-glowing"} onClick={() => setUpcomingTab("prode")}><span className="upcoming-vote-tab-title">◎ Votación</span></button>
             </div>
             </>}
-            {!upcomingLive && upcomingTab === "prode" && <div className="upcoming-tab-panel upcoming-prode-panel upcoming-voting-redesign" role="tabpanel">
-              <div className="upcoming-voting-head">
-                <div><strong>◎ TU VOTACIÓN</strong><small>Pronósticos de Prode LNA</small></div>
-                <span className="upcoming-voting-rewards">Ganador <b>+15</b> · Error <b>+5</b> · MVP <b>+20</b></span>
-              </div>
-              <div className="upcoming-voting-subhead"><span>PRODE LNA</span><small>Se guarda automáticamente al elegir.</small></div>
-
-
-              <MatchVote match={selectedUpcomingMatch} onStatusChange={setUpcomingVoteStatus} />
-              <MvpPrediction match={selectedUpcomingMatch} onStatusChange={setUpcomingMvpStatus} />
-              <button type="button" className={`upcoming-prode-status ${upcomingVoteStatus?.voted && upcomingMvpStatus?.voted ? "is-voted" : ""}`} onClick={() => setUpcomingTab("prode")}>
-              <span>{upcomingVoteStatus === null || upcomingMvpStatus === null ? "◷ CONSULTANDO…" : upcomingVoteStatus?.voted && upcomingMvpStatus?.voted ? "✓ VOTACIÓN COMPLETA" : upcomingVoteStatus?.voted || upcomingMvpStatus?.voted ? "◷ VOTACIÓN INCOMPLETA" : upcomingVoteStatus?.error && upcomingMvpStatus?.error ? "◷ NO DISPONIBLE" : upcomingVoteStatus?.open === false && upcomingMvpStatus?.open === false ? "◷ VOTACIÓN CERRADA" : "● SIN VOTAR"}</span>
-              <small>{`Ganador: ${upcomingVoteStatus === null ? "consultando" : upcomingVoteStatus?.error ? "sin datos" : upcomingVoteStatus?.voted ? "✓ votado" : "pendiente"} · MVP: ${upcomingMvpStatus === null ? "consultando" : upcomingMvpStatus?.error ? "sin datos" : upcomingMvpStatus?.voted ? "✓ votado" : "pendiente"}`}</small>
-              <span aria-hidden="true">›</span>
-            </button>
-            </div>}
             {(upcomingTab === "comparativa" || (!upcomingLive && upcomingTab === "jugadores")) && <section className="match-highlighted-section">
               {(upcomingTab === "comparativa") && (<div className="upcoming-tab-panel" role="tabpanel">
               {/* COMPARATIVA DE EQUIPOS */}
