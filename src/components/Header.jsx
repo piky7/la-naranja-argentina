@@ -2,9 +2,8 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import "./Header.css";
-import ProdeProfileAccess from "./ProdeProfileAccess";
 import { useLiveSnapshot } from "../hooks/useLiveSnapshot";
-import { House, Trophy, ChartNoAxesColumn, Download, Share2, PlusSquare, X, Target, UsersRound } from "lucide-react";
+import { House, Trophy, ChartNoAxesColumn, Download, Share2, PlusSquare, X, UsersRound } from "lucide-react";
 
 function Header({ selectedTournament = "lnb", onTournamentChange = () => {} }) {
   const [navCompact, setNavCompact] = useState(false);
@@ -106,7 +105,6 @@ function Header({ selectedTournament = "lnb", onTournamentChange = () => {} }) {
             <div className="header-ball-line header-ball-line-3"></div>
           </div>
 
-          {selectedTournament !== "federal" && <ProdeProfileAccess />}
 
           <div className="tournament-selector" role="group" aria-label="Seleccionar torneo">
             <button type="button" className={selectedTournament === "lnb" ? "tournament-option active" : "tournament-option"} aria-pressed={selectedTournament === "lnb"} aria-label={hasLnbLive ? "Liga Nacional, hay un partido en vivo" : "Liga Nacional"} onClick={() => onTournamentChange("lnb")}>
@@ -132,7 +130,6 @@ function Header({ selectedTournament = "lnb", onTournamentChange = () => {} }) {
             <Link to="/equipos">Equipos</Link>
             <Link to="/jugadores">Jugadores</Link>
             <Link to="/estadisticas">Estadísticas</Link>
-            <Link to="/prode" className="prode-desktop-link">Prode</Link>
           </nav>
 
         </div>
@@ -220,16 +217,6 @@ function Header({ selectedTournament = "lnb", onTournamentChange = () => {} }) {
   >
     <ChartNoAxesColumn size={22} strokeWidth={2} aria-hidden="true" />
     <span>Estadísticas</span>
-  </NavLink>
-
-  <NavLink
-    to="/prode"
-    className={({ isActive }) =>
-      `bottom-nav-link prode-nav-link ${isActive ? "active" : ""}`
-    }
-  >
-    <Target size={22} strokeWidth={2} aria-hidden="true" />
-    <span>Prode</span>
   </NavLink>
 
 </nav>}
