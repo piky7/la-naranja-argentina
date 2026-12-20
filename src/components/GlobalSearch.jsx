@@ -17,7 +17,6 @@ const cleanLabName = value => String(value || "").replace(/\s+\([^)]*\)$/i, "").
 export default function GlobalSearch({ tournament = "lnb", onClose }) {
   const navigate = useNavigate();
   const [query, setQuery] = useState("");
-  const [kind, setKind] = useState("all");
   const [searchVisible, setSearchVisible] = useState(true);
   const [selectedLnbPlayer, setSelectedLnbPlayer] = useState(null);
   const [selectedLabPlayer, setSelectedLabPlayer] = useState(null);
@@ -46,19 +45,19 @@ export default function GlobalSearch({ tournament = "lnb", onClose }) {
   const labPlayers = useMemo(() => Object.values(labRosters.teams || {}).flatMap(entry => entry.players || []), []);
 
   const teamResults = useMemo(() => {
-    if (!term || kind === "players") return [];
+    if (!term) return [];
     const source = tournament === "lab" ? labTeams : tournament === "lnb" ? teams : [];
     return source.filter(team => {
       const name = tournament === "lab" ? cleanLabName(team.name) : team.name;
       return normalize(name).includes(term) || normalize(team.shortName).includes(term) || normalize(team.city).includes(term);
     }).slice(0, 8);
-  }, [term, kind, tournament, labTeams]);
+  }, [term, tournament, labTeams]);
 
   const playerResults = useMemo(() => {
-    if (!term || kind === "teams") return [];
+    if (!term) return [];
     const source = tournament === "lab" ? labPlayers : tournament === "lnb" ? players : [];
     return source.filter(player => normalize(player.name).includes(term)).slice(0, 10);
-  }, [term, kind, tournament, labPlayers]);
+  }, [term, tournament, labPlayers]);
 
   const openTeam = team => {
     onClose();
@@ -99,11 +98,6 @@ export default function GlobalSearch({ tournament = "lnb", onClose }) {
           <input autoFocus value={query} onChange={event => setQuery(event.target.value)} placeholder="Buscar equipo o jugador..." aria-label="Buscar equipo o jugador"/>
           {query && <button type="button" onClick={() => setQuery("")} aria-label="Limpiar búsqueda"><X size={17}/></button>}
         </label>
-        <div className="lna-search-filters" role="group" aria-label="Filtrar resultados">
-          <button type="button" className={kind === "all" ? "active" : ""} onClick={() => setKind("all")}>Todo</button>
-          <button type="button" className={kind === "teams" ? "active" : ""} onClick={() => setKind("teams")}>Equipos</button>
-          <button type="button" className={kind === "players" ? "active" : ""} onClick={() => setKind("players")}>Jugadores</button>
-        </div>
         {!term ? <div className="lna-search-empty"><Search size={25}/><strong>¿Qué estás buscando?</strong><span>Escribí el nombre de un equipo o jugador.</span></div> :
           !hasResults ? <div className="lna-search-empty"><strong>Sin resultados</strong><span>No encontramos coincidencias en {title}.</span></div> :
           <div className="lna-search-results">
