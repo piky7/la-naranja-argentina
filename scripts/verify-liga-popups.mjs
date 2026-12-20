@@ -18,7 +18,6 @@ for (const [name, source] of [["Home", home], ["Liga", liga]]) {
 }
 assert(popup.includes("createPortal("), "El popup debe mostrarse en un portal");
 assert(popup.includes("<LiveMatchInfo"), "Falta información LIVE");
-assert(popup.includes("<MatchVote"), "Falta votación de ganador");
-assert(popup.includes("<MvpPrediction"), "Falta votación del MVP");
 assert(popup.includes("upcoming-tabs-three"), "Faltan pestañas unificadas");
-console.log("OK: Home y Liga usan el mismo popup completo y sus referencias son válidas.");
+assert(!/MatchVote|MvpPrediction|LiveMyVote|Votación/.test(popup), "El popup no debe incluir votaciones");
+console.log("OK: Home y Liga usan el mismo popup deportivo sin votaciones.");
