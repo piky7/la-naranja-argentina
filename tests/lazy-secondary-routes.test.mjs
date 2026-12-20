@@ -14,13 +14,11 @@ test("La portada permanece disponible como ruta inicial directa",()=>{
 });
 
 test("Las páginas secundarias se descargan solo cuando se navega a ellas",()=>{
-  for(const name of ["Equipos","Equipo","Jugadores","Privacidad","Acerca","Admin"]){
+  for(const name of ["Equipos","Equipo","Jugadores","Privacidad","Acerca"]){
     assert.match(source,new RegExp("const "+name+" = lazy\\(\\(\\) => import\\(\\\"\\.\\/pages/"+name+"\\\"\\)\\);"));
     assert.doesNotMatch(source,new RegExp("import "+name+" from "));
   }
-  assert.match(source,/const loadProde = \(\) => import\("\.\/pages\/Prode"\);/);
-  assert.match(source,/const Prode = lazy\(loadProde\);/);
-  assert.doesNotMatch(source,/import Prode from /);
+  assert.doesNotMatch(source,/Prode|Perfil|Admin|invitacion/);
 });
 
 test("La precarga de secciones solo se inicia desde Inicio",()=>{
@@ -35,26 +33,6 @@ test("La precarga de secciones solo se inicia desde Inicio",()=>{
   assert.match(source,/const Liga = lazy\(loadLiga\)/);
   assert.match(source,/const Estadisticas = lazy\(loadEstadisticas\)/);
 });
-
-test("Prode se mantiene montado tras primera visita, con Suspense propio",()=>{
-  assert.match(source,/prodeVisited && <div/);
-  assert.match(source,/display: isProde \? undefined : "none"/);
-  assert.match(source,/<Suspense fallback=\{isProde \? <RouteLoading \/> : null\}>/);
-  assert.match(source,/<Prode \/>/);
-  assert.match(source,/prode-page-reopened/);
-});
-
-test("Las fuentes externas de Prode se cargan de forma diferida al abrir la página",async()=>{
-  const page=await import("node:fs").then(({readFileSync})=>readFileSync(new URL("../src/pages/Prode.jsx",import.meta.url),"utf8"));
-  const styles=readFileSync(new URL("../src/pages/Prode.css",import.meta.url),"utf8");
-  assert.match(page,/id = "lna-prode-fonts"/);
-  assert.match(page,/fonts\.googleapis\.com\/css2\?family=Orbitron/);
-  assert.match(page,/link\.media = "print"/);
-  assert.match(page,/link\.onload = \(\) => \{ link\.media = "all"; \}/);
-  assert.doesNotMatch(styles,/@import\s+url\(['"]https:\/\/fonts\.googleapis\.com/);
-});
-
-
 
 test("Los tres popups se precargan juntos durante inactividad",()=>{
   const home=readFileSync(new URL("../src/pages/Home.jsx",import.meta.url),"utf8");
