@@ -93,6 +93,7 @@ on:
       - "tests/lab-fixture.test.mjs"
       - "src/main.jsx"
       - "tests/lazy-secondary-routes.test.mjs"
+      - "tests/prode-optimization.test.mjs"
       - "src/hooks/useLiveMatch.js"
       - "src/hooks/useLiveSnapshot.js"
       - "tests/live-shared.test.mjs"
