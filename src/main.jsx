@@ -39,13 +39,9 @@ async function activateWaitingVersion(updateSW, registration) {
   }
 }
 
-// Mantener "Abriendo LNA" visible mientras se registra el SW y se consulta
-// si hay una versión nueva. Solo se muestra la app cuando sabemos que no hay
-// una actualización pendiente, o cuando la nueva versión ya tomó el control.
-window.setTimeout(() => {
-  if (!updateActivationStarted) openApp()
-}, 7000)
-
+// No liberar la interfaz por un temporizador: el chequeo del Service Worker
+// puede tardar más que el timeout y terminar mostrando una versión vieja antes
+// de activar la nueva. Abrimos únicamente al completar el chequeo o ante error.
 if ('serviceWorker' in navigator) {
   let updateSW = () => Promise.resolve()
 
