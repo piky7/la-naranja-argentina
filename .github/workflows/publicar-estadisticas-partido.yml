@@ -209,7 +209,13 @@ jobs:
                 echo "::error::El JSON monolítico LAB sigue presente después de store; se cancela la publicación."
                 exit 1
               fi
-              git add -u -- data/lab/labBoxscores.json
+              # El monolito puede no haber estado versionado en main (migración a shards).
+              # Solo registrar su eliminación cuando Git realmente lo tenga trackeado.
+              if git ls-files --error-unmatch data/lab/labBoxscores.json >/dev/null 2>&1; then
+                git add -u -- data/lab/labBoxscores.json
+              else
+                echo "El monolito LAB ya no está versionado; se publican únicamente índice y shards."
+              fi
               # Separar el staging del índice y los shards evita depender de una
               # coincidencia parcial dentro de una lista de rutas.
               git add data/lab/boxscores-store
