@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Search, X, UsersRound, UserRound } from "lucide-react";
 import { players } from "../data/players";
@@ -8,7 +8,8 @@ import { matches } from "../data/matches";
 import PlayerModal from "./PlayerModal";
 import labFixture from "../../data/lab/labSchedule.json";
 import labRosters from "../../data/lab/labRosters.json";
-import { LabPlayerModal, labCrest } from "../pages/HomeLigaArgentina";
+const LabPlayerModal = lazy(() => import("../pages/HomeLigaArgentina").then(module => ({ default: module.LabPlayerModal })));
+const labCrest = team => team?.teamId ? "/lab-team-logos/" + team.teamId + ".webp" : "";
 import "./GlobalSearch.css";
 
 const normalize = value => String(value || "").normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLocaleLowerCase("es-AR").trim();
@@ -120,6 +121,6 @@ export default function GlobalSearch({ tournament = "lnb", onClose }) {
       </section>
     </div>
     {selectedLnbPlayer && <PlayerModal player={selectedLnbPlayer.player} team={selectedLnbPlayer.team} stats={selectedLnbPlayer.stats} recentMatches={[]} onClose={() => setSelectedLnbPlayer(null)} onTeamClick={teamId => { setSelectedLnbPlayer(null); onClose(); navigate("/equipos/" + teamId); }}/>}
-    {selectedLabPlayer && <LabPlayerModal player={selectedLabPlayer.player} match={selectedLabPlayer.match} team={selectedLabPlayer.team} initialTab="season" onClose={() => setSelectedLabPlayer(null)}/>}
+    {selectedLabPlayer && <Suspense fallback={null}><LabPlayerModal player={selectedLabPlayer.player} match={selectedLabPlayer.match} team={selectedLabPlayer.team} initialTab="season" onClose={() => setSelectedLabPlayer(null)}/></Suspense>}
   </>;
 }
