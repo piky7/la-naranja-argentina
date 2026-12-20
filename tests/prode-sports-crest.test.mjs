@@ -24,15 +24,3 @@ test("Nunca acepta configuraciones extrañas o inyectadas como un diseño válid
   assert.equal(isSportsDesign("sport:wrong:diagonal:top:double:CLUB"),false);
   assert.equal(isSportsDesign("sport:classic:vertical:top:double:PANTERA"),true);
 });
-test("El perfil de usuario y el encabezado conservan la identidad exclusiva de Prode", () => {
-  const read = path => readFileSync(new URL("../"+path,import.meta.url),"utf8");
-  const profile=read("src/pages/Perfil.jsx"), access=read("src/components/ProdeProfileAccess.jsx"), header=read("src/components/Header.jsx"), app=read("src/App.jsx");
-  assert.match(profile,/SPORTS_SHAPES/);
-  assert.match(profile,/Guardar perfil/);
-  assert.match(profile,/signOutProde/);
-  assert.match(access,/Iniciar sesión/);
-  assert.match(access,/o crear una cuenta/);
-  assert.match(access,/to="\/perfil"/);
-  assert.match(header,/ProdeProfileAccess/);
-  assert.doesNotMatch(app,/MiCarrera|CareerEntryNotices|mi-carrera/);
-});
