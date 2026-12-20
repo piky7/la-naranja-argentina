@@ -234,8 +234,7 @@ function AppContent() {
     if (routeRestoreAttempted.current) return;
     routeRestoreAttempted.current = true;
 
-    const isInvitation = location.pathname.startsWith("/invitacion");
-    if (!isDocumentReload() && !isInvitation) {
+    if (!isDocumentReload()) {
       try {
         localStorage.setItem("lna-selected-tournament", "lnb");
         sessionStorage.setItem("lna-selected-tournament", "lnb");
