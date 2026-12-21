@@ -196,6 +196,7 @@ export default function UpcomingMatchModal({
             <div className="upcoming-tabs upcoming-tabs-three" role="tablist" aria-label="Información del próximo partido">
               <button type="button" role="tab" aria-selected={upcomingTab === "comparativa"} className={upcomingTab === "comparativa" ? "is-active" : ""} onClick={() => setUpcomingTab("comparativa")}>▥ Comparativa</button>
               <button type="button" role="tab" aria-selected={upcomingTab === "jugadores"} className={upcomingTab === "jugadores" ? "is-active" : ""} onClick={() => setUpcomingTab("jugadores")}>♟ Jugadores</button>
+              <button type="button" role="tab" aria-selected={upcomingTab === "ultimos"} className={upcomingTab === "ultimos" ? "is-active" : ""} onClick={() => setUpcomingTab("ultimos")}>▤ Últimos partidos</button>
             </div>
             </>}
             {(upcomingTab === "comparativa" || (!upcomingLive && upcomingTab === "jugadores")) && <section className="match-highlighted-section">
@@ -233,73 +234,7 @@ export default function UpcomingMatchModal({
     </>;
   })()}
 </div>
-{!upcomingLive && (<div className="upcoming-last-matches">
-  <h3>ÚLTIMOS 2 PARTIDOS</h3>
 
-  <div className="upcoming-last-matches-grid">
-    {[
-      selectedUpcomingMatch.homeTeam,
-      selectedUpcomingMatch.awayTeam,
-    ].map((teamId) => (
-      <div className="upcoming-last-team" key={teamId}>
-        <strong>{getTeam(teamId)?.shortName}</strong>
-
-        {getTeamLastTwoMatches(teamId).map((match) => {
-          const hasStats = Boolean(getMatchStats(match));
-
-          return (
-            <button
-              type="button"
-              key={match.id}
-              className="upcoming-last-result"
-              disabled={!hasStats}
-             onClick={() => {
-  setSelectedMatch(match);
-}}
-              title={
-                hasStats
-                  ? "Ver estadísticas del partido"
-                  : "Estadísticas no disponibles"
-              }
-            >
-              <span>{formatDate(match.date)}</span>
-
-             <div className="upcoming-last-score">
-  <div className="upcoming-last-score-team">
-    {match.home?.logo && (
-      <img src={match.home.logo} alt="" />
-    )}
-    <span>{match.home?.shortName || match.homeTeam}</span>
-  </div>
-
-  <strong>
-    {match.homeScore} - {match.awayScore}
-  </strong>
-
-  <div className="upcoming-last-score-team">
-    {match.away?.logo && (
-      <img src={match.away.logo} alt="" />
-    )}
-    <span>{match.away?.shortName || match.awayTeam}</span>
-  </div>
-</div>
-
-              <span className={
-                match.result === "G" ? "is-win" : "is-loss"
-              }>
-                {match.result}
-              </span>
-            </button>
-          );
-        })}
-
-        {getTeamLastTwoMatches(teamId).length === 0 && (
-          <p>Sin resultados recientes</p>
-        )}
-      </div>
-    ))}
-  </div>
-</div>)}
               </div>)}
               {!upcomingLive && upcomingTab === "jugadores" && (
                 <div className="upcoming-tab-panel upcoming-players-comparison" role="tabpanel">
@@ -350,11 +285,37 @@ export default function UpcomingMatchModal({
               )}
             </section>}
 
+
+            {!upcomingLive && upcomingTab === "ultimos" && <section className="upcoming-tab-panel upcoming-last-matches" role="tabpanel">
+              <h3>ÚLTIMOS 5 PARTIDOS</h3>
+              <div className="upcoming-last-matches-grid">
+                {[selectedUpcomingMatch.homeTeam, selectedUpcomingMatch.awayTeam].map((teamId) => (
+                  <div className="upcoming-last-team" key={teamId}>
+                    <strong>{getTeam(teamId)?.shortName}</strong>
+                    {getTeamLastTwoMatches(teamId).map((match) => {
+                      const hasStats = Boolean(getMatchStats(match));
+                      return <button type="button" key={match.id} className="upcoming-last-result" disabled={!hasStats}
+                        onClick={() => setSelectedMatch(match)}
+                        title={hasStats ? "Ver estadísticas del partido" : "Estadísticas no disponibles"}>
+                        <span>{formatDate(match.date)}</span>
+                        <div className="upcoming-last-score">
+                          <div className="upcoming-last-score-team">{match.home?.logo && <img src={match.home.logo} alt="" />}<span>{match.home?.shortName || match.homeTeam}</span></div>
+                          <strong>{match.homeScore} - {match.awayScore}</strong>
+                          <div className="upcoming-last-score-team">{match.away?.logo && <img src={match.away.logo} alt="" />}<span>{match.away?.shortName || match.awayTeam}</span></div>
+                        </div>
+                        <span className={match.result === "G" ? "is-win" : "is-loss"}>{match.result}</span>
+                      </button>;
+                    })}
+                    {getTeamLastTwoMatches(teamId).length === 0 && <p>Sin resultados recientes</p>}
+                  </div>
+                ))}
+              </div>
+            </section>}
             <div className="match-modal-footer">
               <span>LNA</span>
 
               <strong>
-                PROMEDIOS DE TEMPORADA
+                {upcomingTab === "ultimos" ? "ÚLTIMOS PARTIDOS" : "PROMEDIOS DE TEMPORADA"}
               </strong>
             </div>
           </div>
