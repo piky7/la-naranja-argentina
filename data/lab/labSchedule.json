@@ -3,7 +3,7 @@
   "season": "2026-2027",
   "source": "Liga Nacional oficial",
   "sourceUrl": "https://www.laliganacional.com.ar/laligaargentina/fixture?handler=ProximosPartidos&fechaInicio=2026-09-01&fechaFin=2027-06-30",
-  "importedAt": "2026-12-21T00:07:12.694Z",
+  "importedAt": "2026-12-21T01:58:45.983Z",
   "range": {
     "start": "2026-09-01",
     "end": "2027-06-30"
@@ -6787,12 +6787,13 @@
         "url": "https://www.laliganacional.com.ar/laligaargentina/equipo/1420/113925/la-union-c/inicio",
         "crestUrl": "https://www.laliganacional.com.ar/escudos/1420/113925"
       },
-      "homeScore": 6,
-      "awayScore": 4,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "homeScore": 80,
+      "awayScore": 68,
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2TtuOtcnkHvWVCfWO5sS5pxKzF-BidAMRalJrhIYkdDq2O6Zocvph8A==/river-vs-la-union-c",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-21T01:58:42.397Z"
     },
     {
       "id": "v2tjyUj_0cDT4G2xI4To4dz2OIdhDWBrZPGwhXZf7UluBqeYOy4sJpQw==",
@@ -16665,6 +16666,6 @@
       "source": "Liga Nacional oficial"
     }
   ],
-  "finished": 208,
-  "pending": 331
+  "finished": 209,
+  "pending": 330
 }
