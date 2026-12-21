@@ -6578,9 +6578,11 @@
 
 @media (max-width: 520px) {
   .match-modal-upcoming .upcoming-last-matches-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr 1fr;
     gap: 8px;
   }
+  .match-modal-upcoming .upcoming-last-team { padding: 7px; }
+  .match-modal-upcoming .upcoming-last-result { padding: 7px 4px; }
 }
 /* Escudos y marcador de últimos partidos */
 
