@@ -1,10 +1,4 @@
 {
-  "atenas-c-vs-platense": {
-    "attempts": 1,
-    "lastAttemptAt": "2026-12-21T00:04:20.113Z",
-    "nextRetryAt": "2026-12-21T01:04:20.113Z",
-    "lastOutcome": "not_final"
-  },
   "regatas-c-vs-la-union-fsa": {
     "attempts": 1,
     "lastAttemptAt": "2026-12-21T00:04:19.140Z",
