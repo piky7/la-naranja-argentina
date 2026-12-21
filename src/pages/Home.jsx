@@ -306,7 +306,7 @@ const lnbLiveMatches = liveMatches.filter((liveMatch) => liveMatch.competition !
 
       return dateB.localeCompare(dateA);
     })
-    .slice(0, 2)
+    .slice(0, 5)
     .map((match) => {
       const isHome = match.homeTeam === teamId;
 
