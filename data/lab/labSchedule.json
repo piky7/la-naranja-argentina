@@ -3,7 +3,7 @@
   "season": "2026-2027",
   "source": "Liga Nacional oficial",
   "sourceUrl": "https://www.laliganacional.com.ar/laligaargentina/fixture?handler=ProximosPartidos&fechaInicio=2026-09-01&fechaFin=2027-06-30",
-  "importedAt": "2026-12-21T02:09:42.491Z",
+  "importedAt": "2026-12-21T02:12:44.542Z",
   "range": {
     "start": "2026-09-01",
     "end": "2027-06-30"
@@ -6849,12 +6849,13 @@
         "url": "https://www.laliganacional.com.ar/laligaargentina/equipo/2043/114446/san-isidro/inicio",
         "crestUrl": "https://www.laliganacional.com.ar/escudos/2043/114446"
       },
-      "homeScore": 0,
-      "awayScore": 0,
-      "status": "scheduled",
-      "statusSource": "score_presence_only",
+      "homeScore": 88,
+      "awayScore": 87,
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v251a34pEeedrZ18stfUtZTPi4G6CBmyFOIUAdj9SCWjTu01I1RYe3qA==/riachuelo-lr-vs-san-isidro",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-21T02:12:41.706Z"
     },
     {
       "id": "v24isnknAvxuyuKzi5NKAlJ1O_bPywrgiKRLEfexuzg7QtRl4IdZf0yQ==",
@@ -16667,6 +16668,6 @@
       "source": "Liga Nacional oficial"
     }
   ],
-  "finished": 210,
-  "pending": 329
+  "finished": 211,
+  "pending": 328
 }
