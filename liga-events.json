@@ -1,7 +1,7 @@
 {
   "source": "Liga Nacional",
   "dateFrom": "2026-09-01",
-  "dateTo": "2027-01-19",
+  "dateTo": "2027-01-20",
   "matches": [
     {
       "date": "2026-09-28",
@@ -1996,8 +1996,8 @@
         "officialClubId": 80,
         "officialTeamId": 112549
       },
-      "homeScore": 33,
-      "awayScore": 27,
+      "homeScore": 87,
+      "awayScore": 77,
       "status": "unverified",
       "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2lHH9AqFR7bjSBo6SHoigQz5N3-gtP85i8WQWfF7rMDbignpM8eMIog==/atenas-c-vs-platense"
     },
@@ -2014,8 +2014,8 @@
         "officialClubId": 1541,
         "officialTeamId": 114763
       },
-      "homeScore": 5,
-      "awayScore": 2,
+      "homeScore": 89,
+      "awayScore": 79,
       "status": "unverified",
       "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v206kIKg6_B6ug-93MF2M3QDe-aYLiKcMAIfkijJfFkZPZY_YKQ4G0oQ==/regatas-c-vs-la-union-fsa"
     },
@@ -2473,24 +2473,6 @@
       "date": "2027-01-17",
       "time": "00:00",
       "home": {
-        "name": "LANÚS",
-        "officialClubId": 63,
-        "officialTeamId": 112600
-      },
-      "away": {
-        "name": "FERRO",
-        "officialClubId": 46,
-        "officialTeamId": 112566
-      },
-      "homeScore": 0,
-      "awayScore": 0,
-      "status": "unverified",
-      "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2ZiIYMRpHrNI9WLjKFk9iEufoQxPBseJ0d55k5pPSUu19FyLIgCC_Xw==/lanus-vs-ferro"
-    },
-    {
-      "date": "2027-01-17",
-      "time": "00:00",
-      "home": {
         "name": "ARGENTINO (J)",
         "officialClubId": 1932,
         "officialTeamId": 115240
@@ -2504,6 +2486,24 @@
       "awayScore": 0,
       "status": "unverified",
       "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2LBPx6aHqwT1wzbSaBW9ppwz1njpFd-2ntDXwgZnosAaoYMpsuWg5CA==/argentino-j-vs-olimpico-lb"
+    },
+    {
+      "date": "2027-01-17",
+      "time": "00:00",
+      "home": {
+        "name": "LANÚS",
+        "officialClubId": 63,
+        "officialTeamId": 112600
+      },
+      "away": {
+        "name": "FERRO",
+        "officialClubId": 46,
+        "officialTeamId": 112566
+      },
+      "homeScore": 0,
+      "awayScore": 0,
+      "status": "unverified",
+      "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2ZiIYMRpHrNI9WLjKFk9iEufoQxPBseJ0d55k5pPSUu19FyLIgCC_Xw==/lanus-vs-ferro"
     },
     {
       "date": "2027-01-18",
@@ -2558,6 +2558,42 @@
       "awayScore": 0,
       "status": "unverified",
       "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2YGaS-I6S8cjxv0w8DHb6bjhtmJnuRHhil4Ks0Mfyvj2p8LCDEI6UdA==/san-lorenzo-vs-la-union-fsa"
+    },
+    {
+      "date": "2027-01-21",
+      "time": "00:00",
+      "home": {
+        "name": "GIMNASIA (CR)",
+        "officialClubId": 1474,
+        "officialTeamId": 112553
+      },
+      "away": {
+        "name": "REGATAS (C)",
+        "officialClubId": 1424,
+        "officialTeamId": 114561
+      },
+      "homeScore": 0,
+      "awayScore": 0,
+      "status": "unverified",
+      "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2F5cYA01hjRvbtZOuJGY8Qim1unTJ5cAnV4RKgfNCAJOjamYAkQBIrg==/gimnasia-cr-vs-regatas-c"
+    },
+    {
+      "date": "2027-01-21",
+      "time": "00:00",
+      "home": {
+        "name": "FERRO",
+        "officialClubId": 46,
+        "officialTeamId": 112566
+      },
+      "away": {
+        "name": "LA UNION FSA",
+        "officialClubId": 1541,
+        "officialTeamId": 114763
+      },
+      "homeScore": 0,
+      "awayScore": 0,
+      "status": "unverified",
+      "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2alZduTryGbdcSAop1TT27Dh32gtVC8uOYRlxg-RM4QnPF__w3ZVgjw==/ferro-vs-la-union-fsa"
     }
   ]
 }

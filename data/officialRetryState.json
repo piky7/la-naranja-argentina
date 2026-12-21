@@ -1,1 +1,14 @@
-{}
+{
+  "boca-vs-ferro": {
+    "attempts": 1,
+    "lastAttemptAt": "2026-12-21T06:06:03.109Z",
+    "nextRetryAt": "2026-12-21T06:36:03.109Z",
+    "lastOutcome": "error"
+  },
+  "quimsa-vs-gimnasia-cr": {
+    "attempts": 1,
+    "lastAttemptAt": "2026-12-21T06:06:03.499Z",
+    "nextRetryAt": "2026-12-21T06:36:03.499Z",
+    "lastOutcome": "error"
+  }
+}

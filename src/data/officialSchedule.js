@@ -1096,20 +1096,20 @@ export const officialSchedule = [
     "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2ecfTU8XsXD4CE1hGu-4Ab-o9zgWp6MYABCr0hXCrdbKXPW-x973BQw==/atenas-c-vs-penarol-mdp"
   },
   {
-    "id": "2027-01-17-lanus-ferro",
-    "date": "2027-01-17",
-    "time": null,
-    "homeTeam": "lanus",
-    "awayTeam": "ferro",
-    "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2ZiIYMRpHrNI9WLjKFk9iEufoQxPBseJ0d55k5pPSUu19FyLIgCC_Xw==/lanus-vs-ferro"
-  },
-  {
     "id": "2027-01-17-argentino-olimpico",
     "date": "2027-01-17",
     "time": null,
     "homeTeam": "argentino",
     "awayTeam": "olimpico",
     "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2LBPx6aHqwT1wzbSaBW9ppwz1njpFd-2ntDXwgZnosAaoYMpsuWg5CA==/argentino-j-vs-olimpico-lb"
+  },
+  {
+    "id": "2027-01-17-lanus-ferro",
+    "date": "2027-01-17",
+    "time": null,
+    "homeTeam": "lanus",
+    "awayTeam": "ferro",
+    "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2ZiIYMRpHrNI9WLjKFk9iEufoQxPBseJ0d55k5pPSUu19FyLIgCC_Xw==/lanus-vs-ferro"
   },
   {
     "id": "2027-01-18-instituto-penarol",
@@ -1134,5 +1134,21 @@ export const officialSchedule = [
     "homeTeam": "san-lorenzo",
     "awayTeam": "la-union",
     "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2YGaS-I6S8cjxv0w8DHb6bjhtmJnuRHhil4Ks0Mfyvj2p8LCDEI6UdA==/san-lorenzo-vs-la-union-fsa"
+  },
+  {
+    "id": "2027-01-21-gimnasia-regatas",
+    "date": "2027-01-21",
+    "time": null,
+    "homeTeam": "gimnasia",
+    "awayTeam": "regatas",
+    "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2F5cYA01hjRvbtZOuJGY8Qim1unTJ5cAnV4RKgfNCAJOjamYAkQBIrg==/gimnasia-cr-vs-regatas-c"
+  },
+  {
+    "id": "2027-01-21-ferro-la-union",
+    "date": "2027-01-21",
+    "time": null,
+    "homeTeam": "ferro",
+    "awayTeam": "la-union",
+    "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2alZduTryGbdcSAop1TT27Dh32gtVC8uOYRlxg-RM4QnPF__w3ZVgjw==/ferro-vs-la-union-fsa"
   }
 ];
