@@ -2694,4 +2694,12 @@ export const players = [
     teamId: "penarol",
     number: 33,
   },
+  // Incorporaciones detectadas en planillas oficiales
+  {
+    id: "oficial-154782",
+    officialPlayerId: 154782,
+    name: "Joaquin Almozni Franco",
+    teamId: "regatas",
+    number: 9,
+  },
 ];

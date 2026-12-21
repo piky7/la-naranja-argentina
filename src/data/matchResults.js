@@ -1650,5 +1650,21 @@ export const matchResults = {
       "type": "official-final-status",
       "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2lHH9AqFR7bjSBo6SHoigQz5N3-gtP85i8WQWfF7rMDbignpM8eMIog==/atenas-c-vs-platense"
     }
+  },
+  "2026-12-20-regatas-la-union": {
+    "status": "finished",
+    "homeScore": 89,
+    "awayScore": 79,
+    "time": "21:00",
+    "homeTeam": "regatas",
+    "awayTeam": "la-union",
+    "venue": null,
+    "tv": [],
+    "source": "Liga Nacional",
+    "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v206kIKg6_B6ug-93MF2M3QDe-aYLiKcMAIfkijJfFkZPZY_YKQ4G0oQ==/regatas-c-vs-la-union-fsa",
+    "finalEvidence": {
+      "type": "official-final-status",
+      "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v206kIKg6_B6ug-93MF2M3QDe-aYLiKcMAIfkijJfFkZPZY_YKQ4G0oQ==/regatas-c-vs-la-union-fsa"
+    }
   }
 };
