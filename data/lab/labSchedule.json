@@ -3,7 +3,7 @@
   "season": "2026-2027",
   "source": "Liga Nacional oficial",
   "sourceUrl": "https://www.laliganacional.com.ar/laligaargentina/fixture?handler=ProximosPartidos&fechaInicio=2026-09-01&fechaFin=2027-06-30",
-  "importedAt": "2026-12-22T01:54:47.398Z",
+  "importedAt": "2026-12-22T01:56:15.013Z",
   "range": {
     "start": "2026-09-01",
     "end": "2027-06-30"
@@ -6880,12 +6880,13 @@
         "url": "https://www.laliganacional.com.ar/laligaargentina/equipo/2254/114918/pergamino-basquet/inicio",
         "crestUrl": "https://www.laliganacional.com.ar/escudos/2254/114918"
       },
-      "homeScore": 10,
-      "awayScore": 7,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "homeScore": 79,
+      "awayScore": 78,
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2daDI_HLRvXonamMhlnSibOfkv4-izriOCqw9Ky1aYth6uUpdMLM6uQ==/provincial-r-vs-pergamino-basquet",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-22T01:56:11.919Z"
     },
     {
       "id": "v2KVbxhmoMAY2oWk88bkpBtNJH9KHQlIk_oiFNRKRCCey1M5wm4d33jA==",
@@ -16669,6 +16670,6 @@
       "source": "Liga Nacional oficial"
     }
   ],
-  "finished": 212,
-  "pending": 327
+  "finished": 213,
+  "pending": 326
 }
