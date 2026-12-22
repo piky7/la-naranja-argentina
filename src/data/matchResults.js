@@ -1666,5 +1666,21 @@ export const matchResults = {
       "type": "official-final-status",
       "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v206kIKg6_B6ug-93MF2M3QDe-aYLiKcMAIfkijJfFkZPZY_YKQ4G0oQ==/regatas-c-vs-la-union-fsa"
     }
+  },
+  "2026-12-21-boca-ferro": {
+    "status": "finished",
+    "homeScore": 71,
+    "awayScore": 82,
+    "time": "20:05",
+    "homeTeam": "boca",
+    "awayTeam": "ferro",
+    "venue": null,
+    "tv": [],
+    "source": "Liga Nacional",
+    "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2YSR1g_CIz72-2BuBRgi2T-mJ1Z6HmgjysInm6SrZ22gDQJAF7Yn6iA==/boca-vs-ferro",
+    "finalEvidence": {
+      "type": "official-final-status",
+      "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2YSR1g_CIz72-2BuBRgi2T-mJ1Z6HmgjysInm6SrZ22gDQJAF7Yn6iA==/boca-vs-ferro"
+    }
   }
 };
