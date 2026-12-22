@@ -288,27 +288,43 @@ export default function UpcomingMatchModal({
 
             {!upcomingLive && upcomingTab === "ultimos" && <section className="upcoming-tab-panel upcoming-last-matches" role="tabpanel">
               <h3>ÚLTIMOS 5 PARTIDOS</h3>
-              <div className="upcoming-last-matches-grid">
-                {[selectedUpcomingMatch.homeTeam, selectedUpcomingMatch.awayTeam].map((teamId) => (
-                  <div className="upcoming-last-team" key={teamId}>
-                    <strong>{getTeam(teamId)?.shortName}</strong>
-                    {getTeamLastTwoMatches(teamId).map((match) => {
-                      const hasStats = Boolean(getMatchStats(match));
-                      return <button type="button" key={match.id} className="upcoming-last-result" disabled={!hasStats}
-                        onClick={() => setSelectedMatch(match)}
-                        title={hasStats ? "Ver estadísticas del partido" : "Estadísticas no disponibles"}>
-                        <span>{formatDate(match.date)}</span>
-                        <div className="upcoming-last-score">
-                          <div className="upcoming-last-score-team">{match.home?.logo && <img src={match.home.logo} alt="" />}<span>{match.home?.shortName || match.homeTeam}</span></div>
-                          <strong>{match.homeScore} - {match.awayScore}</strong>
-                          <div className="upcoming-last-score-team">{match.away?.logo && <img src={match.away.logo} alt="" />}<span>{match.away?.shortName || match.awayTeam}</span></div>
-                        </div>
-                        <span className={match.result === "G" ? "is-win" : "is-loss"}>{match.result}</span>
-                      </button>;
-                    })}
-                    {getTeamLastTwoMatches(teamId).length === 0 && <p>Sin resultados recientes</p>}
-                  </div>
-                ))}
+              <div className="upcoming-last-matches-grid upcoming-last-matches-stacked">
+                {[selectedUpcomingMatch.homeTeam, selectedUpcomingMatch.awayTeam].map((teamId) => {
+                  const team = getTeam(teamId);
+                  const recentMatches = getTeamLastTwoMatches(teamId);
+                  return (
+                    <div className="upcoming-last-team" key={teamId}>
+                      <div className="upcoming-last-team-heading">
+                        {team?.logo && <img src={team.logo} alt="" />}
+                        <strong>{team?.shortName || team?.name || teamId}</strong>
+                      </div>
+                      <div className="upcoming-last-team-results">
+                        {recentMatches.map((match) => {
+                          const isHome = String(match.homeTeam) === String(teamId);
+                          const opponent = isHome
+                            ? (match.away || getTeam(match.awayTeam))
+                            : (match.home || getTeam(match.homeTeam));
+                          const hasStats = Boolean(getMatchStats(match));
+                          return (
+                            <button type="button" key={match.id} className="upcoming-last-result" disabled={!hasStats}
+                              onClick={() => setSelectedMatch(match)}
+                              title={hasStats ? "Ver estadísticas del partido" : "Estadísticas no disponibles"}>
+                              <span className="upcoming-last-date">{formatDate(match.date)}</span>
+                              <span className="upcoming-last-divider" aria-hidden="true" />
+                              <span className="upcoming-last-opponent">
+                                {opponent?.logo && <img src={opponent.logo} alt="" />}
+                                <strong>{opponent?.shortName || opponent?.name || (isHome ? match.awayTeam : match.homeTeam)}</strong>
+                              </span>
+                              <strong className="upcoming-last-score">{match.homeScore} - {match.awayScore}</strong>
+                              <span className={`upcoming-last-outcome ${match.result === "G" ? "is-win" : "is-loss"}`}>{match.result}</span>
+                            </button>
+                          );
+                        })}
+                        {recentMatches.length === 0 && <p>Sin resultados recientes</p>}
+                      </div>
+                    </div>
+                  );
+                })}
               </div>
             </section>}
             <div className="match-modal-footer">
