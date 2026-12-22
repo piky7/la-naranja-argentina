@@ -483,3 +483,100 @@
   .match-modal.match-modal-upcoming .upcoming-last-score {font-size:12px}
   .match-modal.match-modal-upcoming .upcoming-last-outcome {width:23px;height:23px}
 }
+
+
+/* Ajuste compacto de últimos partidos: filas más bajas y columnas sin solapamiento. */
+.match-modal.match-modal-upcoming .upcoming-last-matches {
+  padding: 5px 10px 8px;
+}
+.match-modal.match-modal-upcoming .upcoming-last-matches > h3 {
+  margin: 0 0 6px;
+  font-size: 12px;
+  line-height: 1.2;
+}
+.match-modal.match-modal-upcoming .upcoming-last-matches-stacked {
+  gap: 7px;
+}
+.match-modal.match-modal-upcoming .upcoming-last-team {
+  border-radius: 9px;
+}
+.match-modal.match-modal-upcoming .upcoming-last-team-heading {
+  min-height: 34px;
+  padding: 3px 9px;
+  gap: 7px;
+}
+.match-modal.match-modal-upcoming .upcoming-last-team-heading img {
+  width: 25px;
+  height: 25px;
+}
+.match-modal.match-modal-upcoming .upcoming-last-team-heading strong {
+  font-size: 12px;
+}
+.match-modal.match-modal-upcoming .upcoming-last-team-results {
+  padding: 2px 8px;
+}
+.match-modal.match-modal-upcoming .upcoming-last-result {
+  grid-template-columns: 45px 2px minmax(0,1fr) 68px 23px;
+  gap: 6px;
+  min-height: 34px;
+  padding: 2px 1px;
+}
+.match-modal.match-modal-upcoming .upcoming-last-date {
+  font-size: 9px;
+  line-height: 1.15;
+}
+.match-modal.match-modal-upcoming .upcoming-last-divider {
+  height: 22px;
+}
+.match-modal.match-modal-upcoming .upcoming-last-opponent {
+  gap: 5px;
+}
+.match-modal.match-modal-upcoming .upcoming-last-opponent img {
+  flex-basis: 23px;
+  width: 23px;
+  height: 23px;
+}
+.match-modal.match-modal-upcoming .upcoming-last-opponent strong {
+  font-size: 10px;
+}
+.match-modal.match-modal-upcoming .upcoming-last-score {
+  display: block;
+  width: 68px;
+  min-width: 68px;
+  text-align: right;
+  font-size: 12px;
+  letter-spacing: -.2px;
+}
+.match-modal.match-modal-upcoming .upcoming-last-outcome {
+  width: 22px;
+  height: 22px;
+  box-sizing: border-box;
+  font-size: 11px;
+}
+.match-modal.match-modal-upcoming .upcoming-last-outcome.is-win {
+  color: #48d58a;
+  border-color: #48d58a;
+  background: rgba(31,169,99,.12);
+}
+.match-modal.match-modal-upcoming .upcoming-last-outcome.is-loss {
+  color: #ff9b40;
+  border-color: #ff9b40;
+  background: rgba(237,126,34,.13);
+}
+@media(max-width:420px) {
+  .match-modal.match-modal-upcoming .upcoming-last-matches {padding-inline:7px}
+  .match-modal.match-modal-upcoming .upcoming-last-result {
+    grid-template-columns: 42px 2px minmax(0,1fr) 64px 22px;
+    gap: 5px;
+    min-height: 32px;
+  }
+  .match-modal.match-modal-upcoming .upcoming-last-score {
+    width:64px;
+    min-width:64px;
+    font-size:11px;
+  }
+  .match-modal.match-modal-upcoming .upcoming-last-opponent img {
+    flex-basis:21px;width:21px;height:21px;
+  }
+  .match-modal.match-modal-upcoming .upcoming-last-opponent strong {font-size:9px}
+}
