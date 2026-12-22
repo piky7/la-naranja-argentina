@@ -2702,4 +2702,12 @@ export const players = [
     teamId: "regatas",
     number: 9,
   },
+  // Incorporaciones detectadas en planillas oficiales
+  {
+    id: "oficial-430653",
+    officialPlayerId: 430653,
+    name: "Yoscar Dinza Barrientos",
+    teamId: "gimnasia",
+    number: 1,
+  },
 ];

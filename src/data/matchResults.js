@@ -1682,5 +1682,21 @@ export const matchResults = {
       "type": "official-final-status",
       "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2YSR1g_CIz72-2BuBRgi2T-mJ1Z6HmgjysInm6SrZ22gDQJAF7Yn6iA==/boca-vs-ferro"
     }
+  },
+  "2026-12-21-quimsa-gimnasia": {
+    "status": "finished",
+    "homeScore": 72,
+    "awayScore": 81,
+    "time": "21:30",
+    "homeTeam": "quimsa",
+    "awayTeam": "gimnasia",
+    "venue": null,
+    "tv": [],
+    "source": "Liga Nacional",
+    "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2KQP7LRFHmQAX9D8PifcQA2rWCKBDuKZrCkdRqPevZDoIzGKrB_tJBw==/quimsa-vs-gimnasia-cr",
+    "finalEvidence": {
+      "type": "official-final-status",
+      "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2KQP7LRFHmQAX9D8PifcQA2rWCKBDuKZrCkdRqPevZDoIzGKrB_tJBw==/quimsa-vs-gimnasia-cr"
+    }
   }
 };
