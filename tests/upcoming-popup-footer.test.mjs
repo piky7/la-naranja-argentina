@@ -6,7 +6,7 @@ const css = readFileSync(new URL("../src/components/PopupDeferredOverrides.css",
 const popup = readFileSync(new URL("../src/components/UpcomingMatchModal.jsx",import.meta.url),"utf8");
 
 test("El pie del popup próximo partido conserva ambas leyendas",()=>{
-  assert.match(popup,/<div className="match-modal-footer">\s*<span>LNA<\/span>\s*<strong>\s*PROMEDIOS DE TEMPORADA\s*<\/strong>/);
+  assert.match(popup,/upcomingTab === "ultimos" \\? "ÚLTIMOS PARTIDOS" : "PROMEDIOS DE TEMPORADA"/);
 });
 
 test("El pie tiene distribución, altura, padding y tipografía específica",()=>{
