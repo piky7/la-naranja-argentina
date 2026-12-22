@@ -3,7 +3,7 @@
   "season": "2026-2027",
   "source": "Liga Nacional oficial",
   "sourceUrl": "https://www.laliganacional.com.ar/laligaargentina/fixture?handler=ProximosPartidos&fechaInicio=2026-09-01&fechaFin=2027-06-30",
-  "importedAt": "2026-12-22T01:56:15.013Z",
+  "importedAt": "2026-12-22T02:14:38.401Z",
   "range": {
     "start": "2026-09-01",
     "end": "2027-06-30"
@@ -6942,12 +6942,13 @@
         "url": "https://www.laliganacional.com.ar/laligaargentina/equipo/1672/113545/bochas-cc/inicio",
         "crestUrl": "https://www.laliganacional.com.ar/escudos/1672/113545"
       },
-      "homeScore": 0,
-      "awayScore": 0,
-      "status": "scheduled",
-      "statusSource": "score_presence_only",
+      "homeScore": 76,
+      "awayScore": 52,
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2QskWjEfY1FLIr1BIMJw-PPIcnlQ8LbrICncNaaAtrb39gEr0RpjsZg==/barrio-parque-vs-bochas-cc",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-22T02:14:35.860Z"
     },
     {
       "id": "v2kh6YMV3l75f6vCeRizXPOLV4I75ii21MnRPdZLwG6M9OEOvaE_zKow==",
@@ -16670,6 +16671,6 @@
       "source": "Liga Nacional oficial"
     }
   ],
-  "finished": 213,
-  "pending": 326
+  "finished": 214,
+  "pending": 325
 }
