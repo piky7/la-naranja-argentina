@@ -25,7 +25,7 @@ test("Popup compartido conserva comparativa y jugadores sin votaciones",()=>{
     "Últimos partidos",
     "upcomingTab === \"ultimos\"",
     "JUGADORES DESTACADOS",
-    "upcoming-tabs-four",
+    "upcoming-tabs-three",
   ]) assert.ok(popup.includes(term),"Se perdió: "+term);
 });
 
