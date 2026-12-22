@@ -7,6 +7,7 @@ import LiveRosters from "./LiveRosters";
 import LiveStartingFive from "./LiveStartingFive";
 import CategoryBalance from "./CategoryBalance";
 import { getMatchColorStyle } from "../data/teams";
+import { players } from "../data/players";
 import "../pages/Home.css";
 import "./UpcomingHeader.css";
 
@@ -197,6 +198,7 @@ export default function UpcomingMatchModal({
               <button type="button" role="tab" aria-selected={upcomingTab === "comparativa"} className={upcomingTab === "comparativa" ? "is-active" : ""} onClick={() => setUpcomingTab("comparativa")}>▥ Comparativa</button>
               <button type="button" role="tab" aria-selected={upcomingTab === "jugadores"} className={upcomingTab === "jugadores" ? "is-active" : ""} onClick={() => setUpcomingTab("jugadores")}>♟ Jugadores</button>
               <button type="button" role="tab" aria-selected={upcomingTab === "ultimos"} className={upcomingTab === "ultimos" ? "is-active" : ""} onClick={() => setUpcomingTab("ultimos")}>▤ Últimos partidos</button>
+              <button type="button" role="tab" aria-selected={upcomingTab === "planteles"} className={upcomingTab === "planteles" ? "is-active" : ""} onClick={() => setUpcomingTab("planteles")}>▤ Planteles</button>
             </div>
             </>}
             {(upcomingTab === "comparativa" || (!upcomingLive && upcomingTab === "jugadores")) && <section className="match-highlighted-section">
@@ -327,11 +329,36 @@ export default function UpcomingMatchModal({
                 })}
               </div>
             </section>}
+
+            {!upcomingLive && upcomingTab === "planteles" && selectedUpcomingHomeTeam && selectedUpcomingAwayTeam && <section className="upcoming-tab-panel upcoming-rosters-panel" role="tabpanel">
+              <h3>PLANTELES · 2026/27</h3>
+              <div className="upcoming-rosters-grid">
+                {[selectedUpcomingHomeTeam, selectedUpcomingAwayTeam].map(team => {
+                  const roster = players.filter(player => player.teamId === team.id)
+                    .filter((player, index, all) => all.findIndex(item => item.officialPlayerId != null && player.officialPlayerId != null ? item.officialPlayerId === player.officialPlayerId : item.id === player.id) === index)
+                    .sort((a, b) => (a.number ?? 999) - (b.number ?? 999) || a.name.localeCompare(b.name, "es"));
+                  return <div className="upcoming-roster-team" key={team.id}>
+                    <div className="upcoming-roster-heading">
+                      {team.logo && <img src={team.logo} alt="" />}
+                      <strong>{team.shortName || team.name}</strong>
+                    </div>
+                    <div className="upcoming-roster-labels"><span>#</span><span>JUGADOR</span><span>POS.</span></div>
+                    {roster.map(player => <button type="button" className="upcoming-roster-row" key={player.id}
+                      onClick={() => setSelectedPlayer({ ...player, team })}>
+                      <span className="upcoming-roster-number">{player.number ?? "—"}</span>
+                      <strong className="upcoming-roster-name">{player.name}</strong>
+                      <span className="upcoming-roster-position">{({Base:"B",Escolta:"E",Alero:"A","Ala-pívot":"AP",Pívot:"P"})[player.position] || player.position || "—"}</span>
+                    </button>)}
+                    {!roster.length && <p className="upcoming-roster-empty">Sin jugadores registrados</p>}
+                  </div>;
+                })}
+              </div>
+            </section>}
             <div className="match-modal-footer">
               <span>LNA</span>
 
               <strong>
-                {upcomingTab === "ultimos" ? "ÚLTIMOS PARTIDOS" : "PROMEDIOS DE TEMPORADA"}
+                {upcomingTab === "ultimos" ? "ÚLTIMOS PARTIDOS" : upcomingTab === "planteles" ? "PLANTELES" : "PROMEDIOS DE TEMPORADA"}
               </strong>
             </div>
           </div>
