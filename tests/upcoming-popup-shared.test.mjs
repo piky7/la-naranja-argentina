@@ -21,7 +21,9 @@ test("Home y Liga usan un solo popup de próximos partidos",()=>{
 test("Popup compartido conserva comparativa y jugadores sin votaciones",()=>{
   for(const term of [
     "COMPARATIVA COLECTIVA · 2026/27",
-    "ÚLTIMOS 2 PARTIDOS",
+    "ÚLTIMOS 5 PARTIDOS",
+    "Últimos partidos",
+    "upcomingTab === \"ultimos\"",
     "JUGADORES DESTACADOS",
     "upcoming-tabs-three",
   ]) assert.ok(popup.includes(term),"Se perdió: "+term);
