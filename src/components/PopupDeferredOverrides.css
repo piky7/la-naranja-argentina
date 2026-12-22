@@ -345,3 +345,141 @@
   line-height: 1 !important;
   flex: 0 0 34px !important;
 }
+
+
+/* Últimos partidos: dos paneles independientes, uno por equipo. */
+.match-modal.match-modal-upcoming .upcoming-last-matches {
+  padding: 8px 12px 12px;
+}
+.match-modal.match-modal-upcoming .upcoming-last-matches > h3 {
+  margin: 0 0 10px;
+  color: #ff9634;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: .07em;
+}
+.match-modal.match-modal-upcoming .upcoming-last-matches-stacked {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  gap: 10px;
+}
+.match-modal.match-modal-upcoming .upcoming-last-team {
+  min-width: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #34495c;
+  border-radius: 11px;
+  background: linear-gradient(180deg,#102638,#0b1824);
+}
+.match-modal.match-modal-upcoming .upcoming-last-team-heading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 42px;
+  padding: 6px 11px;
+  border-bottom: 1px solid #34495c;
+  background: linear-gradient(105deg,rgba(237,126,34,.16),rgba(11,28,43,.9) 55%);
+}
+.match-modal.match-modal-upcoming .upcoming-last-team-heading img {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+}
+.match-modal.match-modal-upcoming .upcoming-last-team-heading strong {
+  color: #f5f8fc;
+  font-size: 13px;
+  font-weight: 900;
+}
+.match-modal.match-modal-upcoming .upcoming-last-team-results {
+  padding: 4px 9px;
+}
+.match-modal.match-modal-upcoming .upcoming-last-result {
+  display: grid;
+  grid-template-columns: 52px 2px minmax(0,1fr) auto 27px;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  min-height: 43px;
+  margin: 0;
+  padding: 5px 2px;
+  border: 0;
+  border-bottom: 1px solid rgba(115,139,160,.24);
+  border-radius: 0;
+  background: transparent;
+  color: #eef3f8;
+  text-align: left;
+  cursor: pointer;
+}
+.match-modal.match-modal-upcoming .upcoming-last-result:last-child {border-bottom:0}
+.match-modal.match-modal-upcoming .upcoming-last-result:disabled {opacity:1;cursor:default}
+.match-modal.match-modal-upcoming .upcoming-last-date {
+  color: #b6c5d2;
+  font-size: 10px;
+  line-height: 1.25;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.match-modal.match-modal-upcoming .upcoming-last-divider {
+  width: 2px;
+  height: 27px;
+  border-radius: 2px;
+  background: #f28a2e;
+}
+.match-modal.match-modal-upcoming .upcoming-last-opponent {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+.match-modal.match-modal-upcoming .upcoming-last-opponent img {
+  flex: 0 0 27px;
+  width: 27px;
+  height: 27px;
+  object-fit: contain;
+}
+.match-modal.match-modal-upcoming .upcoming-last-opponent strong {
+  overflow: hidden;
+  color: #e8eef4;
+  font-size: 11px;
+  font-weight: 750;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.match-modal.match-modal-upcoming .upcoming-last-score {
+  color: #f7f9fc;
+  font-size: 13px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.match-modal.match-modal-upcoming .upcoming-last-outcome {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 25px;
+  height: 25px;
+  border: 1px solid currentColor;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 950;
+}
+.match-modal.match-modal-upcoming .upcoming-last-outcome.is-win {color:#48d58a;background:rgba(31,169,99,.12)}
+.match-modal.match-modal-upcoming .upcoming-last-outcome.is-loss {color:#ff6574;background:rgba(220,56,77,.12)}
+.match-modal.match-modal-upcoming .upcoming-last-result:focus-visible {
+  outline: 2px solid #ff9634;
+  outline-offset: -2px;
+}
+@media(max-width:420px) {
+  .match-modal.match-modal-upcoming .upcoming-last-matches {padding-inline:8px}
+  .match-modal.match-modal-upcoming .upcoming-last-result {
+    grid-template-columns: 46px 2px minmax(0,1fr) auto 24px;
+    gap: 6px;
+    min-height: 41px;
+  }
+  .match-modal.match-modal-upcoming .upcoming-last-opponent img {width:24px;height:24px;flex-basis:24px}
+  .match-modal.match-modal-upcoming .upcoming-last-opponent strong {font-size:10px}
+  .match-modal.match-modal-upcoming .upcoming-last-score {font-size:12px}
+  .match-modal.match-modal-upcoming .upcoming-last-outcome {width:23px;height:23px}
+}
