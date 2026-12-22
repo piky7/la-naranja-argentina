@@ -179,7 +179,18 @@ export default function LigaFederal() {
       <p className="federal-calendar-intro">Resultados recientes y series que todavía pueden modificar la lista de clasificados.</p>
       <div className="federal-calendar-grid">
         <article className="federal-calendar-card">
-          <header><div><span>ASCENSO · FINAL EN JUEGO</span><h3>NEUQUÉN / RÍO NEGRO</h3></div><b>POR DEFINIR</b></header>
+          <header><div><span>BUENOS AIRES · LIGA PROVINCIAL</span><h3>REPECHAJE Y FINAL FOUR</h3></div><b>DEFINIDO</b></header>
+          <div className="federal-calendar-body">
+            <div className="federal-series"><strong>Independiente de Tandil 2-0 Kimberley</strong><p>86-85 y 76-65 · clasificación de Independiente.</p></div>
+            <div className="federal-series"><strong>Defensores de Belgrano 2-0 Riberas del Paraná</strong><p>76-70 y 72-67 · clasificación de Defensores.</p></div>
+            <div className="federal-series"><strong>San Martín de Junín 2-1 Náutico de San Pedro</strong><p>San Martín revirtió la serie y cerró 83-71 en el tercer juego.</p></div>
+            <div className="federal-series"><strong>Gimnasia de Pergamino 2-1 Porteño de Chacabuco</strong><p>Gimnasia ganó el tercer partido 76-59 y se quedó con la plaza.</p></div>
+            <div className="federal-series"><strong>Final provincial: Somisa 89-74 Estudiantes de Olavarría</strong><p>Somisa campeón; Estudiantes de La Plata venció 70-63 a Belgrano y terminó tercero.</p></div>
+            <small>Con estos resultados quedaron definidos los 12 clasificados de la Liga Provincial. Se suman CADU y Colón de Chivilcoy, que habían obtenido sus plazas por la etapa regional.</small>
+          </div>
+        </article>
+        <article className="federal-calendar-card">
+          <header><div><span>ASCENSO · FINAL DEFINIDA</span><h3>NEUQUÉN / RÍO NEGRO</h3></div><b>BIGUÁ CLASIFICADO</b></header>
           <div className="federal-calendar-body">
             <div className="federal-series"><strong>Biguá 81–59 Unión Alem Progresista</strong><span className="federal-series-status">Biguá campeón · serie 2-1</span><p>Biguá consiguió el ascenso directo a la Liga Federal 2027.</p><p>Unión Alem Progresista disputará la promoción ante Club Plottier por la plaza restante.</p></div>
             <small>El tercer partido se disputó el 11/12 en Neuquén. Biguá ya fue incorporado a la nómina de clasificados; la promoción regional continúa pendiente.</small>
