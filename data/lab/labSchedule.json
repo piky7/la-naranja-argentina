@@ -3,7 +3,7 @@
   "season": "2026-2027",
   "source": "Liga Nacional oficial",
   "sourceUrl": "https://www.laliganacional.com.ar/laligaargentina/fixture?handler=ProximosPartidos&fechaInicio=2026-09-01&fechaFin=2027-06-30",
-  "importedAt": "2026-12-22T00:06:22.218Z",
+  "importedAt": "2026-12-22T01:54:47.398Z",
   "range": {
     "start": "2026-09-01",
     "end": "2027-06-30"
@@ -6910,12 +6910,13 @@
         "url": "https://www.laliganacional.com.ar/laligaargentina/equipo/1458/113317/central-entrerriano/inicio",
         "crestUrl": "https://www.laliganacional.com.ar/escudos/1458/113317"
       },
-      "homeScore": 7,
-      "awayScore": 0,
-      "status": "score_available",
-      "statusSource": "score_presence_only",
+      "homeScore": 92,
+      "awayScore": 85,
+      "status": "finished",
+      "statusSource": "official-final-and-complete-boxscore",
       "officialUrl": "https://www.laliganacional.com.ar/laligaargentina/partido/v2KVbxhmoMAY2oWk88bkpBtNJH9KHQlIk_oiFNRKRCCey1M5wm4d33jA==/dep-viedma-vs-central-entrerriano",
-      "source": "Liga Nacional oficial"
+      "source": "Liga Nacional oficial",
+      "boxscoreImportedAt": "2026-12-22T01:54:45.284Z"
     },
     {
       "id": "v2QskWjEfY1FLIr1BIMJw-PPIcnlQ8LbrICncNaaAtrb39gEr0RpjsZg==",
@@ -16668,6 +16669,6 @@
       "source": "Liga Nacional oficial"
     }
   ],
-  "finished": 211,
-  "pending": 328
+  "finished": 212,
+  "pending": 327
 }
