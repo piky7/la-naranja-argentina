@@ -1150,5 +1150,13 @@ export const officialSchedule = [
     "homeTeam": "ferro",
     "awayTeam": "la-union",
     "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2alZduTryGbdcSAop1TT27Dh32gtVC8uOYRlxg-RM4QnPF__w3ZVgjw==/ferro-vs-la-union-fsa"
+  },
+  {
+    "id": "2027-01-22-boca-lanus",
+    "date": "2027-01-22",
+    "time": null,
+    "homeTeam": "boca",
+    "awayTeam": "lanus",
+    "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v26jxbwBmy9Rj9c2B7iiQdcGnUoMLJqyFUX7ia-6tHFGJCZjflX5O4jA==/boca-vs-lanus"
   }
 ];

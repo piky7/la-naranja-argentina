@@ -1,7 +1,7 @@
 {
   "source": "Liga Nacional",
   "dateFrom": "2026-09-01",
-  "dateTo": "2027-01-20",
+  "dateTo": "2027-01-21",
   "matches": [
     {
       "date": "2026-09-28",
@@ -2032,8 +2032,8 @@
         "officialClubId": 46,
         "officialTeamId": 112566
       },
-      "homeScore": 0,
-      "awayScore": 0,
+      "homeScore": 27,
+      "awayScore": 38,
       "status": "unverified",
       "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2YSR1g_CIz72-2BuBRgi2T-mJ1Z6HmgjysInm6SrZ22gDQJAF7Yn6iA==/boca-vs-ferro"
     },
@@ -2594,6 +2594,24 @@
       "awayScore": 0,
       "status": "unverified",
       "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2alZduTryGbdcSAop1TT27Dh32gtVC8uOYRlxg-RM4QnPF__w3ZVgjw==/ferro-vs-la-union-fsa"
+    },
+    {
+      "date": "2027-01-22",
+      "time": "00:00",
+      "home": {
+        "name": "BOCA",
+        "officialClubId": 19,
+        "officialTeamId": 114735
+      },
+      "away": {
+        "name": "LANÚS",
+        "officialClubId": 63,
+        "officialTeamId": 112600
+      },
+      "homeScore": 0,
+      "awayScore": 0,
+      "status": "unverified",
+      "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v26jxbwBmy9Rj9c2B7iiQdcGnUoMLJqyFUX7ia-6tHFGJCZjflX5O4jA==/boca-vs-lanus"
     }
   ]
 }
