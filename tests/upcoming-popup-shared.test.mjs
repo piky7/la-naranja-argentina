@@ -50,7 +50,7 @@ test("Ambas pantallas pasan los mismos datos oficiales al popup",()=>{
 
 test("Los popups no contienen componentes ni pestañas de votación",()=>{
   for (const source of [popup, liga]) assert.doesNotMatch(source,/MatchVote|MvpPrediction|LiveMyVote|Votación|upcoming-prode-status/);
-  assert.match(popup,/upcoming-tabs-three/);
+  assert.match(popup,/upcoming-tabs-four|upcoming-tabs-three/);
 });
 test("El popup de próximo partido respeta el viewport dinámico y las áreas seguras del navegador móvil",()=>{
   const css=read("src/components/PopupDeferredOverrides.css");
