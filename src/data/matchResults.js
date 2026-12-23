@@ -1746,5 +1746,21 @@ export const matchResults = {
       "type": "official-final-status",
       "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2EQop1tJk00cWM5-VduZ3fOUC-BCkY4nAM5tjsi7gBb3AvDyB5RhDNw==/san-martin-c-vs-la-union-fsa"
     }
+  },
+  "2026-12-22-lanus-san-lorenzo": {
+    "status": "finished",
+    "homeScore": 67,
+    "awayScore": 69,
+    "time": "22:05",
+    "homeTeam": "lanus",
+    "awayTeam": "san-lorenzo",
+    "venue": null,
+    "tv": [],
+    "source": "Liga Nacional",
+    "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2SPNcNOBEPghHsqALsN0COUK72z9TP5UkSbJ0VZ1DQTiu3y25glMuPA==/lanus-vs-san-lorenzo",
+    "finalEvidence": {
+      "type": "official-final-status",
+      "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2SPNcNOBEPghHsqALsN0COUK72z9TP5UkSbJ0VZ1DQTiu3y25glMuPA==/lanus-vs-san-lorenzo"
+    }
   }
 };
