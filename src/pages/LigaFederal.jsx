@@ -6,7 +6,7 @@ const zones = [
   { name: "Chaco", short: "CHA", color: "#e3a72f", teams: ["Don Bosco de Resistencia","Hindú Club de Resistencia","Asociación Italiana de Charata","Hércules de Charata","Asociación Española de Charata","Unión Progresista de Villa Ángela"] },
   { name: "Corrientes", short: "COR", color: "#5b8fc9", teams: ["San Lorenzo de Monte Caseros","San Martín de Curuzú Cuatiá"] },
   { name: "Formosa", short: "FOR", color: "#b36bbd", teams: ["Sarmiento de Formosa"] },
-  { name: "Santa Fe", short: "SF", color: "#3c82bd", teams: ["Sanjustino","Almagro de Esperanza","Gimnasia de Santa Fe","Rivadavia Juniors de Santa Fe","Atlético Sastre"] },
+  { name: "Santa Fe", short: "SF", color: "#3c82bd", teams: ["Temperley de Rosario","Gimnasia y Esgrima de Rosario","Sportsmen Unidos","Atalaya","Náutico Sportivo Avellaneda","El Tala de Rosario","Sanjustino","Gimnasia y Esgrima de Santa Fe","Almagro de Esperanza","Rivadavia Juniors","Atlético María Juana","Atlético Sastre","Argentino de Marcos Juárez","San Martín de Marcos Juárez","Sportivo Rivadavia de San Genaro","Atlético Carcarañá","Atlético de Rafaela","Independiente de Rafaela","Atlético Tostado","Platense Porvenir","Olimpia BBC"] },
   { name: "Córdoba", short: "CBA", color: "#7b6bc5", teams: ["Complejo Deportivo de Justiniano Posse","Banda Norte de Río Cuarto","Sportivo 9 de Julio de Río Tercero","Sparta de Villa María","Matienzo de Córdoba","Unión Central de Villa María","Unión de San Guillermo","El Tala de San Francisco"] },
   { name: "Neuquén / Río Negro", short: "PAT", color: "#2b9fa4", teams: ["Deportivo Roca","Centro Español de Plottier","Pérfora (Plaza Huincul)","Pacífico (Neuquén)","Independiente de Neuquén","Atlético Regina","Biguá"] },
   { name: "La Pampa", short: "LP", color: "#c18a42", teams: ["All Boys de Santa Rosa","Independiente de General Pico","Ferro de General Pico","Estudiantes de Santa Rosa"] },
@@ -90,7 +90,7 @@ const pending = [
   { name: "Corrientes", detail: "San Lorenzo de Monte Caseros y San Martín de Curuzú Cuatiá aparecen como representantes. Córdoba y Colón, ambos de Corrientes Capital, todavía requieren confirmación definitiva.", teams: ["Córdoba (Corrientes)", "Colón (Corrientes)"] },
   { name: "Chubut", detail: "La CAB asignó tres plazas. En el cuadrangular provincial, Deportivo Madryn y Gimnasia y Esgrima consiguieron los dos primeros boletos. La tercera plaza quedó abierta entre Federación Deportiva y Guillermo Brown; Brown comunicó que no participará, por lo que resta confirmar la resolución federativa.", teams: ["Deportivo Madryn","Gimnasia y Esgrima","Federación Deportiva","Guillermo Brown"] },
   { name: "Neuquén / Río Negro", detail: "Biguá venció 81-59 a Unión Alem Progresista y ganó la final del Ascenso 2-1: clasificó a la Liga Federal. Unión Alem jugará una promoción ante Club Plottier por la última plaza regional todavía en disputa.", teams: ["Unión Alem Progresista","Club Plottier"] },
-  { name: "Santa Fe", detail: "La plaza de 18 equipos es un cupo regional, pero varias instituciones aún evalúan participar y otras liberaron su lugar. El relevamiento del 17/12 identifica candidatos por asociación; las federaciones deben confirmar la nómina definitiva antes del 15 de enero.", teams: ["Rosarina: Temperley, Gimnasia y Esgrima, Sportsmen Unidos, Atalaya, Náutico y El Tala (evalúan); Rosario Central y Regatas de Rosario manifestaron interés.","Santafesina: Sanjustino, Gimnasia y Esgrima, Almagro y Rivadavia Juniors.","Oeste: Atlético María Juana y Atlético Sastre.","Cañadense: Argentino y San Martín de Marcos Juárez, Sportivo Rivadavia y Atlético Carcarañá; Cremería desistió.","Rafaelina: Atlético de Rafaela confirmó; Independiente reemplaza a Unión de Sunchales.","Noroeste: Atlético Tostado; Reconquista: Platense Porvenir; Venadense: Olimpia BBC. Deportivo Atenas presentó carta de intención."] },
+  { name: "Santa Fe", detail: "La CAB asignó 18 plazas a Santa Fe, pero el relevamiento provincial del 17/12 detectó más clubes con derecho deportivo que cupos disponibles. No equivale a una lista de participantes confirmados: varios evalúan jugar, Cremería desistió y Rosario Central, Regatas y Deportivo Atenas manifestaron interés o presentaron cartas de intención. Las federaciones deben informar la nómina definitiva antes del 15 de enero.", teams: ["Rosarina: Temperley, Gimnasia y Esgrima, Sportsmen Unidos, Atalaya, Náutico y El Tala (evalúan); Rosario Central y Regatas de Rosario manifestaron interés.","Santafesina: Sanjustino, Gimnasia y Esgrima, Almagro y Rivadavia Juniors.","Oeste: Atlético María Juana y Atlético Sastre.","Cañadense: Argentino y San Martín de Marcos Juárez, Sportivo Rivadavia y Atlético Carcarañá; Cremería desistió.","Rafaelina: Atlético de Rafaela confirmó; Independiente reemplaza a Unión de Sunchales.","Noroeste: Atlético Tostado; Reconquista: Platense Porvenir; Venadense: Olimpia BBC. Deportivo Atenas presentó carta de intención."] },
 ];
 
 function Shield({ name, color }) {
@@ -119,12 +119,12 @@ export default function LigaFederal() {
       <div className="federal-hero-stats">
         <div><strong>{total}</strong><span>CLUBES CONFIRMADOS POR CAB</span></div>
         <div><strong>{pending.length}</strong><span>REGIONES CON PLAZAS PENDIENTES</span></div>
-        <div><strong>16 DIC</strong><span>ÚLTIMA ACTUALIZACIÓN LNA</span></div>
+        <div><strong>23 DIC</strong><span>ÚLTIMA ACTUALIZACIÓN LNA</span></div>
       </div>
     </section>
 
     <section className="federal-section federal-conference-overview">
-      <div className="federal-section-title"><div><span>DATOS OFICIALES · CAB 02/12/2026</span><h2>MAPA DE LAS 7 CONFERENCIAS</h2></div><strong>108 CLUBES</strong></div>
+      <div className="federal-section-title"><div><span>DISTRIBUCIÓN INICIAL OFICIAL · CAB 02/12/2026</span><h2>MAPA DE LAS 7 CONFERENCIAS</h2></div><strong>108 CLUBES</strong></div>
       <div className="federal-zones-grid">
         {[["Metropolitana","24","FeBAMBA"],["Centro / Litoral","37","Santa Fe 18 · Córdoba 9 · Entre Ríos 10"],["Sudeste","16","Buenos Aires 12 · La Pampa 4"],["NEA","12","Chaco 6 · Corrientes 3 · Misiones 2 · Formosa 1"],["Sur","11","Regiones 6 y 7: 8 · Chubut 3"],["NOA","8","Tucumán 4 · Catamarca 2 · Jujuy 1 · Salta 1"]].map(([name,count,detail])=><article className="federal-pending-card" key={name}><div><h3>{name}</h3><span>{count} EQUIPOS</span></div><p>{detail}</p></article>)}
       </div>
@@ -197,13 +197,13 @@ export default function LigaFederal() {
           </div>
         </article>
       </div>
-      <p className="federal-calendar-footnote">Información actualizada al 22/12/2026. Se incorporaron las definiciones bonaerenses, el ascenso de Biguá, los cambios de participación de Santa Fe y la confirmación de los cuatro clubes pampeanos.</p>
+      <p className="federal-calendar-footnote">Información actualizada al 23/12/2026. Se incorporaron las definiciones bonaerenses, el ascenso de Biguá, los cambios de participación de Santa Fe y la confirmación de los cuatro clubes pampeanos.</p>
     </section>
 
     <section className="federal-info">
       <div><span>FORMATO DE CLASIFICACIÓN</span><h2>EL TORNEO FEDERAL</h2><p>La CAB informó 108 clubes confirmados distribuidos en siete conferencias. La competencia comenzará a fines de febrero de 2027. Cada equipo podrá conformar una plantilla de 12 jugadores: 6 mayores, 3 U21 y 3 juveniles. Los campeones de los Pre-Federales clasificados tendrán bonificada la totalidad de la inscripción.</p></div>
-      <div className="federal-info-note"><strong>ACTUALIZACIÓN LNA · 22/12/2026</strong><p>La cifra de 108 y el reparto regional son datos oficiales de CAB. Los nombres visibles se separan entre representantes identificados y plazas cuya participación o asignación definitiva todavía requiere confirmación. No se completan cupos con nombres no verificados.</p><small>Organismo: Confederación Argentina de Básquet (CAB).</small></div>
+      <div className="federal-info-note"><strong>ACTUALIZACIÓN LNA · 23/12/2026</strong><p>La cifra de 108 y el reparto regional son datos oficiales de CAB. Los nombres visibles se separan entre representantes identificados y plazas cuya participación o asignación definitiva todavía requiere confirmación. No se completan cupos con nombres no verificados.</p><small>Organismo: Confederación Argentina de Básquet (CAB).</small></div>
     </section>
-    <footer className="federal-disclaimer">Los escudos oficiales se muestran en los equipos cuyos archivos fueron incorporados; los demás identificadores son provisorios. Datos generales: CAB (02/12/2026). Relevamiento de resultados provinciales: 22/12/2026.</footer>
+    <footer className="federal-disclaimer">Los escudos oficiales se muestran en los equipos cuyos archivos fueron incorporados; los demás identificadores son provisorios. Datos generales: CAB (02/12/2026). Relevamiento de resultados provinciales: 23/12/2026.</footer>
   </main>;
 }
