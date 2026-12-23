@@ -1,26 +1,26 @@
 {
   "independiente-o-vs-platense": {
-    "attempts": 3,
-    "lastAttemptAt": "2026-12-22T18:06:06.620Z",
-    "nextRetryAt": "2026-12-22T20:06:06.620Z",
-    "lastOutcome": "error"
+    "attempts": 1,
+    "lastAttemptAt": "2026-12-23T00:06:14.313Z",
+    "nextRetryAt": "2026-12-23T01:06:14.313Z",
+    "lastOutcome": "not_final"
   },
   "penarol-mdp-vs-argentino-j": {
-    "attempts": 3,
-    "lastAttemptAt": "2026-12-22T18:06:07.023Z",
-    "nextRetryAt": "2026-12-22T20:06:07.023Z",
-    "lastOutcome": "error"
+    "attempts": 1,
+    "lastAttemptAt": "2026-12-23T00:06:15.344Z",
+    "nextRetryAt": "2026-12-23T01:06:15.344Z",
+    "lastOutcome": "not_final"
   },
   "san-martin-c-vs-la-union-fsa": {
-    "attempts": 3,
-    "lastAttemptAt": "2026-12-22T18:06:07.487Z",
-    "nextRetryAt": "2026-12-22T20:06:07.487Z",
+    "attempts": 4,
+    "lastAttemptAt": "2026-12-23T00:06:15.825Z",
+    "nextRetryAt": "2026-12-23T04:06:15.825Z",
     "lastOutcome": "error"
   },
   "lanus-vs-san-lorenzo": {
-    "attempts": 3,
-    "lastAttemptAt": "2026-12-22T18:06:07.881Z",
-    "nextRetryAt": "2026-12-22T20:06:07.881Z",
+    "attempts": 4,
+    "lastAttemptAt": "2026-12-23T00:06:16.299Z",
+    "nextRetryAt": "2026-12-23T04:06:16.299Z",
     "lastOutcome": "error"
   }
 }

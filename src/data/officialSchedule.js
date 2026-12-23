@@ -1158,5 +1158,21 @@ export const officialSchedule = [
     "homeTeam": "boca",
     "awayTeam": "lanus",
     "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v26jxbwBmy9Rj9c2B7iiQdcGnUoMLJqyFUX7ia-6tHFGJCZjflX5O4jA==/boca-vs-lanus"
+  },
+  {
+    "id": "2027-01-23-platense-argentino",
+    "date": "2027-01-23",
+    "time": null,
+    "homeTeam": "platense",
+    "awayTeam": "argentino",
+    "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2mq_R3ekahXCuSAW51AY3yzI_hKxH38ATTgMRSUGJp-6WkZfIGw3umw==/platense-vs-argentino-j"
+  },
+  {
+    "id": "2027-01-23-obera-san-martin",
+    "date": "2027-01-23",
+    "time": null,
+    "homeTeam": "obera",
+    "awayTeam": "san-martin",
+    "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2daLj0aALmXslvGdMiDyAThDBZ9O22zEDWUNrG_5MAyu5ZaF2ys1RKQ==/obera-vs-san-martin-c"
   }
 ];
