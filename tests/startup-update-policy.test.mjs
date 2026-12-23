@@ -6,7 +6,8 @@ const main = readFileSync(new URL("../src/main.jsx", import.meta.url), "utf8");
 
 test("La interfaz espera la comprobación del snapshot de portada al iniciar", () => {
   assert.match(main, /import \{ loadHomeSnapshot \} from ["']\.\/utils\/homeSnapshot\.js["']/);
-  assert.match(main, /await loadHomeSnapshot\(\)/);
+  assert.match(main, /warmLabBoxscoreIndex/);
+  assert.match(main, /Promise\.allSettled\(\[loadHomeSnapshot\(\), warmLabBoxscoreIndex\(\)\]\)/);
   assert.match(main, /await openAppWhenReady\(\)/);
 });
 
