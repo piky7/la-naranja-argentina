@@ -3,12 +3,9 @@ import { createRoot } from 'react-dom/client'
 import { registerSW } from 'virtual:pwa-register'
 import './index.css'
 import App from './App.jsx'
-import { loadHomeSnapshot } from './utils/homeSnapshot.js'
-import { warmLabBoxscoreIndex } from './utils/labData.js'
 
 const root = createRoot(document.getElementById('root'))
 let appRendered = false
-let startupPromise = null
 let updateActivationStarted = false
 let currentRegistration = null
 
@@ -23,30 +20,16 @@ function openApp() {
   document.getElementById('lna-startup')?.remove()
 }
 
-// Antes de mostrar la interfaz, comprobar los datos de portada publicados.
-// loadHomeSnapshot conserva y devuelve el último snapshot local si la red falla.
-function openAppWhenReady() {
-  if (startupPromise) return startupPromise
-  startupPromise = (async () => {
-    try {
-      await Promise.allSettled([loadHomeSnapshot(), warmLabBoxscoreIndex()])
-    } catch (error) {
-      console.warn('LNA abre con los últimos datos disponibles:', error)
-    }
-    openApp()
-  })()
-  return startupPromise
-}
-
 function handleStartupError(error) {
   console.warn('LNA continúa con la versión disponible:', error)
-  void openAppWhenReady()
+  openApp()
 }
 
 async function activateWaitingVersion(updateSW, registration) {
-  if (appRendered || updateActivationStarted || !registration?.waiting) return false
+  if (updateActivationStarted || !registration?.waiting) return false
   updateActivationStarted = true
   try {
+    // No mostrar la versión anterior mientras ya existe una nueva esperando.
     await updateSW(true)
     return true
   } catch (error) {
@@ -56,29 +39,29 @@ async function activateWaitingVersion(updateSW, registration) {
   }
 }
 
-// Las versiones nuevas se activan durante el arranque. Si terminan de instalarse
-// cuando la persona ya está usando LNA, quedan esperando al próximo inicio para
-// evitar mezclar chunks de dos versiones o provocar una recarga inesperada.
+// No liberar la interfaz por un temporizador: el chequeo del Service Worker
+// puede tardar más que el timeout y terminar mostrando una versión vieja antes
+// de activar la nueva. Abrimos únicamente al completar el chequeo o ante error.
 if ('serviceWorker' in navigator) {
   let updateSW = () => Promise.resolve()
 
   updateSW = registerSW({
     immediate: true,
     onNeedRefresh() {
-      if (!appRendered) {
-        void activateWaitingVersion(updateSW, currentRegistration)
-      }
+      void activateWaitingVersion(updateSW, currentRegistration)
     },
     onRegisteredSW: async (_swUrl, registration) => {
       currentRegistration = registration
       try {
         if (registration && navigator.onLine) {
           await registration.update()
-          if (registration.waiting && !appRendered) {
+          // La actualización puede terminar de instalarse durante update().
+          if (registration.waiting) {
             await activateWaitingVersion(updateSW, registration)
+            return
           }
         }
-        await openAppWhenReady()
+        openApp()
       } catch (error) {
         handleStartupError(error)
       }
@@ -86,5 +69,5 @@ if ('serviceWorker' in navigator) {
     onRegisterError: handleStartupError,
   })
 } else {
-  void openAppWhenReady()
+  openApp()
 }
