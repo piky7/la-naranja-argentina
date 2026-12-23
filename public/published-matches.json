@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T02:16:33.215Z",
+  "generatedAt": "2026-12-23T02:29:32.477Z",
   "matches": {
     "2026-10-08-san-lorenzo-gimnasia": {
       "status": "published",
@@ -927,6 +927,14 @@
       "awayScore": 73,
       "homeTeam": "independiente-oliva",
       "awayTeam": "platense",
+      "hasStats": true
+    },
+    "2026-12-22-san-martin-la-union": {
+      "status": "published",
+      "homeScore": 78,
+      "awayScore": 65,
+      "homeTeam": "san-martin",
+      "awayTeam": "la-union",
       "hasStats": true
     }
   }

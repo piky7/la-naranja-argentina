@@ -1730,5 +1730,21 @@ export const matchResults = {
       "type": "official-final-status",
       "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2pbZ-hYBy2nVA7n07YcVChSkXI5Asu3JaOUJ57wNFuhnj2xiEJyOBEw==/independiente-o-vs-platense"
     }
+  },
+  "2026-12-22-san-martin-la-union": {
+    "status": "finished",
+    "homeScore": 78,
+    "awayScore": 65,
+    "time": "21:30",
+    "homeTeam": "san-martin",
+    "awayTeam": "la-union",
+    "venue": null,
+    "tv": [],
+    "source": "Liga Nacional",
+    "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2EQop1tJk00cWM5-VduZ3fOUC-BCkY4nAM5tjsi7gBb3AvDyB5RhDNw==/san-martin-c-vs-la-union-fsa",
+    "finalEvidence": {
+      "type": "official-final-status",
+      "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2EQop1tJk00cWM5-VduZ3fOUC-BCkY4nAM5tjsi7gBb3AvDyB5RhDNw==/san-martin-c-vs-la-union-fsa"
+    }
   }
 };
