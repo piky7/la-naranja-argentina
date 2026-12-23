@@ -93,6 +93,12 @@ async function loadOne(matchId, version = "") {
   return request;
 }
 
+// Consultar el índice durante el arranque permite que LAB conozca las versiones
+// publicadas antes de que el usuario entre a la sección. Los shards siguen bajo demanda.
+export async function warmLabBoxscoreIndex() {
+  return getPublishedMatchIndex({ force: true });
+}
+
 export async function loadLabBoxscores(matchIds = null, { forceIndex = false } = {}) {
   const index = await getPublishedMatchIndex({ force: forceIndex });
   const requestedIds = matchIds == null
