@@ -1698,5 +1698,21 @@ export const matchResults = {
       "type": "official-final-status",
       "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2KQP7LRFHmQAX9D8PifcQA2rWCKBDuKZrCkdRqPevZDoIzGKrB_tJBw==/quimsa-vs-gimnasia-cr"
     }
+  },
+  "2026-12-22-penarol-argentino": {
+    "status": "finished",
+    "homeScore": 85,
+    "awayScore": 76,
+    "time": "21:00",
+    "homeTeam": "penarol",
+    "awayTeam": "argentino",
+    "venue": null,
+    "tv": [],
+    "source": "Liga Nacional",
+    "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2qZdgNN8EXFXlLSGvuq8Eh1cSp7Oq7m9sNVXN0eMFRl1fUybY4UFc3A==/penarol-mdp-vs-argentino-j",
+    "finalEvidence": {
+      "type": "official-final-status",
+      "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2qZdgNN8EXFXlLSGvuq8Eh1cSp7Oq7m9sNVXN0eMFRl1fUybY4UFc3A==/penarol-mdp-vs-argentino-j"
+    }
   }
 };
