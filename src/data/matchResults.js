@@ -1714,5 +1714,21 @@ export const matchResults = {
       "type": "official-final-status",
       "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2qZdgNN8EXFXlLSGvuq8Eh1cSp7Oq7m9sNVXN0eMFRl1fUybY4UFc3A==/penarol-mdp-vs-argentino-j"
     }
+  },
+  "2026-12-22-independiente-oliva-platense": {
+    "status": "finished",
+    "homeScore": 75,
+    "awayScore": 73,
+    "time": "21:00",
+    "homeTeam": "independiente-oliva",
+    "awayTeam": "platense",
+    "venue": null,
+    "tv": [],
+    "source": "Liga Nacional",
+    "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2pbZ-hYBy2nVA7n07YcVChSkXI5Asu3JaOUJ57wNFuhnj2xiEJyOBEw==/independiente-o-vs-platense",
+    "finalEvidence": {
+      "type": "official-final-status",
+      "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2pbZ-hYBy2nVA7n07YcVChSkXI5Asu3JaOUJ57wNFuhnj2xiEJyOBEw==/independiente-o-vs-platense"
+    }
   }
 };
