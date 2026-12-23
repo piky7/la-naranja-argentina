@@ -4,6 +4,7 @@ import { registerSW } from 'virtual:pwa-register'
 import './index.css'
 import App from './App.jsx'
 import { loadHomeSnapshot } from './utils/homeSnapshot.js'
+import { warmLabBoxscoreIndex } from './utils/labData.js'
 
 const root = createRoot(document.getElementById('root'))
 let appRendered = false
@@ -28,7 +29,7 @@ function openAppWhenReady() {
   if (startupPromise) return startupPromise
   startupPromise = (async () => {
     try {
-      await loadHomeSnapshot()
+      await Promise.allSettled([loadHomeSnapshot(), warmLabBoxscoreIndex()])
     } catch (error) {
       console.warn('LNA abre con los últimos datos disponibles:', error)
     }
