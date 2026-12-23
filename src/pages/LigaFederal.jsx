@@ -141,7 +141,7 @@ export default function LigaFederal() {
       <div className="federal-section-title"><div><span>RELEVAMIENTO DE CLUBES</span><h2>CLASIFICADOS Y REGIONES</h2></div><strong>108 PLAZAS ANUNCIADAS</strong></div>
       <div className="federal-zones-grid">
         {zones.map(zone => <article className="federal-zone-card" key={zone.name} style={{"--zone-color":zone.color}}>
-          <header><div className="federal-zone-mark">{zone.short}</div><div><h3>{zone.name}</h3><span>{zone.teams.length} CLASIFICADOS</span></div><b>✓</b></header>
+          <header><div className="federal-zone-mark">{zone.short}</div><div><h3>{zone.name}</h3><span>{zone.name === "Santa Fe" ? "21 IDENTIFICADOS · CUPO CAB 18" : `${zone.teams.length} CLASIFICADOS`}</span></div><b>✓</b></header>
           <div className="federal-team-list">
             {zone.teams.map((team,index) => <div className="federal-team-row" key={team}>
               <Shield name={team} color={zone.color}/>
