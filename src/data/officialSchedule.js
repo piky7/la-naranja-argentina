@@ -1174,5 +1174,29 @@ export const officialSchedule = [
     "homeTeam": "obera",
     "awayTeam": "san-martin",
     "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2daLj0aALmXslvGdMiDyAThDBZ9O22zEDWUNrG_5MAyu5ZaF2ys1RKQ==/obera-vs-san-martin-c"
+  },
+  {
+    "id": "2027-01-25-boca-racing-chivilcoy",
+    "date": "2027-01-25",
+    "time": null,
+    "homeTeam": "boca",
+    "awayTeam": "racing-chivilcoy",
+    "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2KawNRfXuxgEqfGDcnT0CGMeD4ZKpI-hG3MganDnLdLeWE8KVZrAucg==/boca-vs-racing-ch"
+  },
+  {
+    "id": "2027-01-25-ferro-argentino",
+    "date": "2027-01-25",
+    "time": null,
+    "homeTeam": "ferro",
+    "awayTeam": "argentino",
+    "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2pAtl75LsdUfxDaMpdoN0KhXPc-VH8AVcLS5iMzr3vV8n-q7bK8Mt_w==/ferro-vs-argentino-j"
+  },
+  {
+    "id": "2027-01-25-olimpico-independiente-oliva",
+    "date": "2027-01-25",
+    "time": null,
+    "homeTeam": "olimpico",
+    "awayTeam": "independiente-oliva",
+    "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2lDo88joxxKPH7K0TX8GIu8-aTRRKgcUZ6dpxsqHk1a4FMq8za8zHfw==/olimpico-lb-vs-independiente-o"
   }
 ];
