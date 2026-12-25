@@ -42,7 +42,7 @@ test("una versión nueva en espera se activa antes de mostrar la aplicación", (
 
 test("una actualización detectada durante la navegación queda pendiente para el próximo inicio", () => {
   assert.ok(main.includes("if (!appRendered) void activateWaitingVersion(updateSW, currentRegistration)"));
-  assert.ok(main.includes("// Si la app ya está abierta, no activar ni recargar: se aplicará al próximo inicio."));
+  assert.ok(main.includes("// Si la app ya está en uso, no activar ni recargar: se aplicará al próximo inicio."));
   assert.ok(main.includes("if (appRendered || updateActivationStarted || !registration?.waiting) return false"));
 });
 
