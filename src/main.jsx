@@ -26,10 +26,11 @@ function handleStartupError(error) {
 }
 
 async function activateWaitingVersion(updateSW, registration) {
-  if (updateActivationStarted || !registration?.waiting) return false
+  // Una versión nueva solo se activa durante el arranque. Una vez visible la app,
+  // queda esperando a la próxima apertura para no provocar una recarga en navegación.
+  if (appRendered || updateActivationStarted || !registration?.waiting) return false
   updateActivationStarted = true
   try {
-    // No mostrar la versión anterior mientras ya existe una nueva esperando.
     await updateSW(true)
     return true
   } catch (error) {
@@ -37,6 +38,30 @@ async function activateWaitingVersion(updateSW, registration) {
     handleStartupError(error)
     return false
   }
+}
+
+function waitForInstallingWorker(registration, timeoutMs = 15000) {
+  const worker = registration?.installing
+  if (!worker || ["installed", "activated", "redundant"].includes(worker.state)) {
+    return Promise.resolve()
+  }
+
+  return new Promise(resolve => {
+    let finished = false
+    const finish = () => {
+      if (finished) return
+      finished = true
+      clearTimeout(timeout)
+      worker.removeEventListener("statechange", onStateChange)
+      resolve()
+    }
+    const onStateChange = () => {
+      if (["installed", "activated", "redundant"].includes(worker.state)) finish()
+    }
+    const timeout = window.setTimeout(finish, timeoutMs)
+    worker.addEventListener("statechange", onStateChange)
+    onStateChange()
+  })
 }
 
 // No liberar la interfaz por un temporizador: el chequeo del Service Worker
@@ -48,14 +73,17 @@ if ('serviceWorker' in navigator) {
   updateSW = registerSW({
     immediate: true,
     onNeedRefresh() {
-      void activateWaitingVersion(updateSW, currentRegistration)
+      // Si la app ya está en uso, no activar ni recargar: se aplicará al próximo inicio.
+      if (!appRendered) void activateWaitingVersion(updateSW, currentRegistration)
     },
     onRegisteredSW: async (_swUrl, registration) => {
       currentRegistration = registration
       try {
         if (registration && navigator.onLine) {
           await registration.update()
-          // La actualización puede terminar de instalarse durante update().
+          // update() puede resolver mientras el nuevo worker todavía se instala.
+          // Esperar su estado final antes de mostrar la interfaz evita arrancar con código viejo.
+          await waitForInstallingWorker(registration)
           if (registration.waiting) {
             await activateWaitingVersion(updateSW, registration)
             return
