@@ -64,3 +64,12 @@ test("la pantalla de apertura se retira una sola vez cuando React está listo", 
   assert.ok(main.includes("if (appRendered) return"));
   assert.ok(main.includes("document.getElementById('lna-startup')?.remove()"));
 });
+
+
+test("React se prepara detrás de la pantalla de apertura mientras se verifica la versión", () => {
+  assert.ok(main.includes("let appMounted = false"));
+  assert.ok(main.includes("function mountApp()"));
+  assert.ok(main.includes("mountApp()\n\n// No liberar la interfaz"));
+  assert.ok(main.includes("function openApp()"));
+  assert.ok(main.includes("document.getElementById('lna-startup')?.remove()"));
+});
