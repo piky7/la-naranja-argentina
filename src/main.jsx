@@ -6,17 +6,24 @@ import App from './App.jsx'
 
 const root = createRoot(document.getElementById('root'))
 let appRendered = false
+let appMounted = false
 let updateActivationStarted = false
 let currentRegistration = null
 
-function openApp() {
-  if (appRendered) return
-  appRendered = true
+function mountApp() {
+  if (appMounted) return
+  appMounted = true
   root.render(
     <StrictMode>
       <App />
     </StrictMode>,
   )
+}
+
+function openApp() {
+  if (appRendered) return
+  appRendered = true
+  mountApp()
   document.getElementById('lna-startup')?.remove()
 }
 
@@ -63,6 +70,11 @@ function waitForInstallingWorker(registration, timeoutMs = 15000) {
     onStateChange()
   })
 }
+
+// Montar React mientras se comprueba el Service Worker, pero mantener la pantalla
+// de apertura por encima. Así se preparan componentes y datos en paralelo; la
+// interfaz solo queda visible cuando termina el chequeo y se activa la versión pendiente.
+mountApp()
 
 // No liberar la interfaz por un temporizador: el chequeo del Service Worker
 // puede tardar más que el timeout y terminar mostrando una versión vieja antes
