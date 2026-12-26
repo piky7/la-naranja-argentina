@@ -1198,5 +1198,29 @@ export const officialSchedule = [
     "homeTeam": "olimpico",
     "awayTeam": "independiente-oliva",
     "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2lDo88joxxKPH7K0TX8GIu8-aTRRKgcUZ6dpxsqHk1a4FMq8za8zHfw==/olimpico-lb-vs-independiente-o"
+  },
+  {
+    "id": "2027-01-26-obera-platense",
+    "date": "2027-01-26",
+    "time": null,
+    "homeTeam": "obera",
+    "awayTeam": "platense",
+    "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2DFVy05819UeYYdL-eoDnnSktg55AVLDUvqvOzTVILDNkRlK0-bxoRA==/obera-vs-platense"
+  },
+  {
+    "id": "2027-01-26-instituto-atenas",
+    "date": "2027-01-26",
+    "time": null,
+    "homeTeam": "instituto",
+    "awayTeam": "atenas",
+    "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2FKq__QZomomgVQ6-60PW5XdqCePRjjV3X1Mzuc8YZv5da_kwZVmuPQ==/instituto-vs-atenas-c"
+  },
+  {
+    "id": "2027-01-26-la-union-san-martin",
+    "date": "2027-01-26",
+    "time": null,
+    "homeTeam": "la-union",
+    "awayTeam": "san-martin",
+    "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v27xc1OpwGdTnAftDNWb-sXpv22pnIB6XVIJf8wYg-5vj9x4nUAtMkWg==/la-union-fsa-vs-san-martin-c"
   }
 ];

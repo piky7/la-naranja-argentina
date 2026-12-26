@@ -1,7 +1,7 @@
 {
   "source": "Liga Nacional",
   "dateFrom": "2026-09-01",
-  "dateTo": "2027-01-24",
+  "dateTo": "2027-01-25",
   "matches": [
     {
       "date": "2026-09-28",
@@ -2702,6 +2702,60 @@
       "awayScore": 0,
       "status": "unverified",
       "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2lDo88joxxKPH7K0TX8GIu8-aTRRKgcUZ6dpxsqHk1a4FMq8za8zHfw==/olimpico-lb-vs-independiente-o"
+    },
+    {
+      "date": "2027-01-26",
+      "time": "00:00",
+      "home": {
+        "name": "OBERÁ",
+        "officialClubId": 2305,
+        "officialTeamId": 113652
+      },
+      "away": {
+        "name": "PLATENSE",
+        "officialClubId": 80,
+        "officialTeamId": 112549
+      },
+      "homeScore": 0,
+      "awayScore": 0,
+      "status": "unverified",
+      "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2DFVy05819UeYYdL-eoDnnSktg55AVLDUvqvOzTVILDNkRlK0-bxoRA==/obera-vs-platense"
+    },
+    {
+      "date": "2027-01-26",
+      "time": "00:00",
+      "home": {
+        "name": "INSTITUTO",
+        "officialClubId": 1790,
+        "officialTeamId": 112809
+      },
+      "away": {
+        "name": "ATENAS (C)",
+        "officialClubId": 1498,
+        "officialTeamId": 112793
+      },
+      "homeScore": 0,
+      "awayScore": 0,
+      "status": "unverified",
+      "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2FKq__QZomomgVQ6-60PW5XdqCePRjjV3X1Mzuc8YZv5da_kwZVmuPQ==/instituto-vs-atenas-c"
+    },
+    {
+      "date": "2027-01-26",
+      "time": "00:00",
+      "home": {
+        "name": "LA UNION FSA",
+        "officialClubId": 1541,
+        "officialTeamId": 114763
+      },
+      "away": {
+        "name": "SAN MARTÍN (C)",
+        "officialClubId": 1426,
+        "officialTeamId": 113546
+      },
+      "homeScore": 0,
+      "awayScore": 0,
+      "status": "unverified",
+      "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v27xc1OpwGdTnAftDNWb-sXpv22pnIB6XVIJf8wYg-5vj9x4nUAtMkWg==/la-union-fsa-vs-san-martin-c"
     }
   ]
 }
