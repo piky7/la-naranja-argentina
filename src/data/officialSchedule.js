@@ -1222,5 +1222,21 @@ export const officialSchedule = [
     "homeTeam": "la-union",
     "awayTeam": "san-martin",
     "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v27xc1OpwGdTnAftDNWb-sXpv22pnIB6XVIJf8wYg-5vj9x4nUAtMkWg==/la-union-fsa-vs-san-martin-c"
+  },
+  {
+    "id": "2027-01-27-quimsa-independiente-oliva",
+    "date": "2027-01-27",
+    "time": null,
+    "homeTeam": "quimsa",
+    "awayTeam": "independiente-oliva",
+    "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2rNh1emTzcURtERnizixXIVcQhDowqVJGJzO2NBIUkwR3mO0ADGjLRA==/quimsa-vs-independiente-o"
+  },
+  {
+    "id": "2027-01-27-lanus-racing-chivilcoy",
+    "date": "2027-01-27",
+    "time": null,
+    "homeTeam": "lanus",
+    "awayTeam": "racing-chivilcoy",
+    "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2aL37fEf0y7MJKD9H856kx26yKoLfv4l95EMOLQaK5xe5MblVvqzHew==/lanus-vs-racing-ch"
   }
 ];

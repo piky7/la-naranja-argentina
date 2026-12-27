@@ -1,7 +1,7 @@
 {
   "source": "Liga Nacional",
   "dateFrom": "2026-09-01",
-  "dateTo": "2027-01-25",
+  "dateTo": "2027-01-26",
   "matches": [
     {
       "date": "2026-09-28",
@@ -2756,6 +2756,42 @@
       "awayScore": 0,
       "status": "unverified",
       "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v27xc1OpwGdTnAftDNWb-sXpv22pnIB6XVIJf8wYg-5vj9x4nUAtMkWg==/la-union-fsa-vs-san-martin-c"
+    },
+    {
+      "date": "2027-01-27",
+      "time": "00:00",
+      "home": {
+        "name": "QUIMSA",
+        "officialClubId": 1869,
+        "officialTeamId": 112657
+      },
+      "away": {
+        "name": "INDEPENDIENTE (O)",
+        "officialClubId": 2025,
+        "officialTeamId": 114628
+      },
+      "homeScore": 0,
+      "awayScore": 0,
+      "status": "unverified",
+      "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2rNh1emTzcURtERnizixXIVcQhDowqVJGJzO2NBIUkwR3mO0ADGjLRA==/quimsa-vs-independiente-o"
+    },
+    {
+      "date": "2027-01-27",
+      "time": "00:00",
+      "home": {
+        "name": "LANÚS",
+        "officialClubId": 63,
+        "officialTeamId": 112600
+      },
+      "away": {
+        "name": "RACING (CH)",
+        "officialClubId": 1992,
+        "officialTeamId": 114607
+      },
+      "homeScore": 0,
+      "awayScore": 0,
+      "status": "unverified",
+      "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2aL37fEf0y7MJKD9H856kx26yKoLfv4l95EMOLQaK5xe5MblVvqzHew==/lanus-vs-racing-ch"
     }
   ]
 }

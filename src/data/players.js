@@ -2454,7 +2454,7 @@ export const players = [
     officialPlayerId: 385981,
     name: "Joaquin Bulchi Alessandrini",
     teamId: "penarol",
-    number: 78,
+    number: 9,
   },
   // Incorporaciones detectadas en planillas oficiales
   {
@@ -2504,7 +2504,7 @@ export const players = [
     officialPlayerId: 375107,
     name: "Franco Gaston Aguerre",
     teamId: "san-martin",
-    number: 33,
+    number: 27,
   },
   // Incorporaciones detectadas en planillas oficiales
   {
@@ -2669,7 +2669,7 @@ export const players = [
     officialPlayerId: 220536,
     name: "Jacinto Cangelosi",
     teamId: "argentino",
-    number: 10,
+    number: 6,
   },
   // Incorporaciones detectadas en planillas oficiales
   {
