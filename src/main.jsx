@@ -12,31 +12,23 @@ root.render(
   </StrictMode>,
 )
 
-// La interfaz no depende del Service Worker: la PWA abre con la versión disponible.
-// Las actualizaciones se descargan en segundo plano y el worker nuevo queda esperando
-// a que se cierre la sesión actual; así no se recarga ni se interrumpe la navegación.
-document.getElementById('lna-startup')?.remove()
-
+// LNA abre directamente. Las versiones nuevas se descargan en segundo plano
+// y se activan automáticamente cuando están listas; luego se recarga una vez.
 if ('serviceWorker' in navigator) {
-  registerSW({
+  const updateSW = registerSW({
     immediate: true,
     onRegisteredSW: (_swUrl, registration) => {
       if (!registration || !navigator.onLine) return
 
-      // Comprobar y descargar una versión nueva sin bloquear la apertura.
-      // No forzar skipWaiting: el worker pendiente se activará cuando no queden
-      // clientes usando la versión actual.
       void registration.update().catch(error => {
         console.warn('LNA: no se pudo comprobar si hay actualizaciones:', error)
       })
     },
     onNeedRefresh() {
-      // Hay una versión nueva descargada. Se aplicará al cerrar la app,
-      // evitando recargas inesperadas mientras el usuario está navegando.
-      console.info('LNA: actualización lista para la próxima apertura.')
+      console.info('LNA: nueva versión lista; aplicando actualización.')
+      void updateSW(true)
     },
     onRegisterError(error) {
-      // Un fallo del Service Worker nunca debe impedir usar la aplicación.
       console.warn('LNA continúa con la versión disponible:', error)
     },
   })
