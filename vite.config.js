@@ -26,7 +26,7 @@ export default defineConfig({
 
     VitePWA({
       registerType: "prompt",
-      // main.jsx decide cuándo activar una versión: solo durante la apertura inicial.
+      // main.jsx aplica automáticamente las versiones nuevas cuando terminan de descargarse.
       injectRegister: null,
 
       manifest: {
