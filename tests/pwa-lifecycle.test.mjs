@@ -13,36 +13,31 @@ test("la instalación del service worker no precarga imágenes ni fuentes", () =
   assert.ok(vite.includes('handler: "CacheFirst"'));
 });
 
-test("la aplicación se monta y retira la pantalla de apertura antes de registrar el service worker", () => {
+test("LNA no muestra una pantalla intermedia de apertura", () => {
+  assert.ok(!html.includes("lna-startup"));
+  assert.ok(!html.includes("Abriendo LNA"));
+  assert.ok(!main.includes("lna-startup"));
+});
+
+test("la app se monta antes de registrar el service worker", () => {
   const renderIndex = main.indexOf("root.render(");
-  const removeIndex = main.indexOf("document.getElementById('lna-startup')?.remove()");
   const registerIndex = main.indexOf("registerSW({");
   assert.ok(renderIndex >= 0);
-  assert.ok(removeIndex > renderIndex);
-  assert.ok(registerIndex > removeIndex);
+  assert.ok(registerIndex > renderIndex);
 });
 
-test("el chequeo de actualizaciones se ejecuta en segundo plano", () => {
-  assert.ok(main.includes("registerSW({"));
+test("las actualizaciones se comprueban en segundo plano y se aplican automáticamente", () => {
   assert.ok(main.includes("immediate: true"));
   assert.ok(main.includes("void registration.update().catch"));
+  assert.ok(main.includes("onNeedRefresh()"));
+  assert.ok(main.includes("void updateSW(true)"));
   assert.ok(!main.includes("await registration.update()"));
   assert.ok(!main.includes("waitForInstallingWorker"));
-  assert.ok(!main.includes("updateSW(true)"));
 });
 
-test("una actualización descargada no recarga ni interrumpe la sesión actual", () => {
-  assert.ok(main.includes("onNeedRefresh()"));
-  assert.ok(main.includes("actualización lista para la próxima apertura"));
-  assert.ok(main.includes("No forzar skipWaiting"));
+test("la PWA conserva la estrategia prompt para activar la nueva versión al estar lista", () => {
   assert.ok(vite.includes('registerType: "prompt"'));
-});
-
-test("la pantalla de apertura muestra el spinner y el texto acordado", () => {
-  assert.ok(html.includes('id="lna-startup"'));
-  assert.ok(html.includes('class="lna-spinner"'));
-  assert.ok(html.includes("Abriendo LNA"));
-  assert.ok(!html.includes("Comprobando actualizaciones"));
+  assert.ok(vite.includes('navigateFallback: "/index.html"'));
 });
 
 test("un fallo del service worker no impide usar la aplicación", () => {
