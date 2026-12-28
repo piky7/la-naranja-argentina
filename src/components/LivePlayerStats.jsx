@@ -28,7 +28,7 @@ function TeamStats({ team, players: livePlayers, onPlayerClick, match }) {
       {livePlayers.length ? livePlayers.map(player => {
         const matchedPlayer = resolvePlayer(player);
         return (
-        <button type="button" className="live-player-stats-grid live-player-stats-row" key={player.officialPlayerId} onClick={() => matchedPlayer && onPlayerClick?.({ ...matchedPlayer, team, matchContext: { match, teamId: team.id, playerStats: { points: player.points, rebounds: player.rebounds, assists: player.assists, minutes: player.minutes } } })} disabled={!matchedPlayer} aria-label={matchedPlayer ? "Ver estadísticas de " + matchedPlayer.name : "Ficha de jugador no disponible"}>
+        <button type="button" className="live-player-stats-grid live-player-stats-row" key={player.officialPlayerId} onClick={() => matchedPlayer && onPlayerClick?.({ ...matchedPlayer, team, matchContext: { match, teamId: team.id, playerStats: { points: player.points, rebounds: player.rebounds, assists: player.assists, minutes: player.minutes, twoPointers: player.twoPointers, threePointers: player.threePointers, freeThrows: player.freeThrows, valuation: player.valuation, offensiveRebounds: player.offensiveRebounds, defensiveRebounds: player.defensiveRebounds, steals: player.steals, blocks: player.blocks, turnovers: player.turnovers, fouls: player.fouls, plusMinus: player.plusMinus } } })} disabled={!matchedPlayer} aria-label={matchedPlayer ? "Ver estadísticas de " + matchedPlayer.name : "Ficha de jugador no disponible"}>
           <span className="live-player-stats-name">
             {player.number != null && <small>#{player.number}</small>}
             <strong title={player.name}>{player.name}</strong>
