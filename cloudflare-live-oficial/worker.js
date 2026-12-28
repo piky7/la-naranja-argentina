@@ -331,42 +331,35 @@ function extraerQuintetos(html) {
 
 
 // Estadísticas colectivas provisionales de la planilla oficial.
-// Solo publica comparativas cuando encuentra las dos tablas de equipo con valores explícitos.
+// Usa el bloque de comparativa del HTML oficial; no deriva valores de estadísticas individuales.
 function extraerEstadisticasEquipos(html, status) {
   if (status !== "live") return null;
-  const normalize = value => String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
-  const labels = {
-    fieldGoals: ["tirosdecampo","campototal","tc"],
-    twoPoints: ["tirosdedos","dobles"],
-    threePoints: ["tirosdetriples","triples"],
-    freeThrows: ["tiroslibres","libres"],
-    rebounds: ["rebotes","rebtestotales"],
-    assists: ["asistencias"],
-    turnovers: ["perdidas","balonesperdidos"],
+  const start = html.search(/id\\s*=\\s*['"]scroll-comparativa['"]/i);
+  if (start < 0) return null;
+  const root = html.slice(start, start + 50000);
+  const aliases = {"TC":"fieldGoals","2P":"twoPoints","3P":"threePoints","TL":"freeThrows","Reb.":"rebounds","As.":"assists","Pér.":"turnovers"};
+  const home = {}, away = {};
+  const parseValue = value => {
+    const shot = value.match(/(\\d+)\\s*\\/\\s*(\\d+)\\s*([\\d.,]+)?\\s*%?/);
+    if (shot) return { made:Number(shot[1]), attempted:Number(shot[2]), percentage:Number(String(shot[3] || "0").replace(",", ".")) };
+    const numeric = value.match(/-?\\d+(?:[.,]\\d+)?/);
+    return numeric ? Number(numeric[0].replace(",", ".")) : null;
   };
-  const strip = value => String(value || "").replace(/<[^>]+>/g, " ").replace(/&nbsp;|&#160;/gi, " ").replace(/&amp;/gi, "&").replace(/&aacute;/gi,"á").replace(/&eacute;/gi,"é").replace(/&iacute;/gi,"í").replace(/&oacute;/gi,"ó").replace(/&uacute;/gi,"ú").replace(/&ntilde;/gi,"ñ").replace(/\s+/g," ").trim();
-  const parseSide = table => {
-    const stats = {};
-    for (const row of table.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi)) {
-      const cells = [...row[1].matchAll(/<t[dh]\b[^>]*>([\s\S]*?)<\/t[dh]>/gi)].map(cell => strip(cell[1]));
-      if (cells.length < 2) continue;
-      const label = normalize(cells[0]);
-      const key = Object.keys(labels).find(name => labels[name].some(alias => label === alias || label.startsWith(alias)));
-      if (!key) continue;
-      const numbers = cells.slice(1).map(value => {
-        const match = value.match(/(\d+(?:[,.]\d+)?)(?:\s*%?)?/);
-        return match ? Number(match[1].replace(",", ".")) : null;
-      }).filter(value => value != null);
-      if (numbers.length >= 2) stats[key] = { made: numbers[0], attempted: numbers[1] };
-      else if (numbers.length === 1) stats[key] = numbers[0];
-    }
-    return stats;
-  };
-  const tables = [...html.matchAll(/<table\b[^>]*>([\s\S]*?)<\/table>/gi)].map(match => parseSide(match[1]));
-  const valid = tables.filter(stats => Object.keys(stats).length >= 5);
-  if (valid.length < 2) return null;
-  const home = valid[0], away = valid[1];
-  return { source: "official-live-boxscore", home, away };
+  for (const line of extraerBloquesClaseLab(root, "linea")) {
+    const cols = extraerBloquesClaseLab(line, "col");
+    if (cols.length < 3) continue;
+    const labelBlock = cols[1];
+    const label = textoPlanoLab(labelBlock.match(/class=["'][^"']*stat-nombre-abrev[^"']*["'][^>]*>([\\s\\S]*?)<\\//i)?.[1]
+      || labelBlock.match(/class=["'][^"']*stat-nombre-completo[^"']*["'][^>]*>([\\s\\S]*?)<\\//i)?.[1]
+      || labelBlock);
+    const key = aliases[label];
+    if (!key) continue;
+    home[key] = parseValue(textoPlanoLab(cols[0]));
+    away[key] = parseValue(textoPlanoLab(cols[2]));
+  }
+  const required = Object.values(aliases);
+  if (!required.every(key => home[key] != null && away[key] != null)) return null;
+  return { source:"official-live-team-comparison", home, away };
 }
 
 
