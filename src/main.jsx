@@ -2,6 +2,12 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { registerSW } from 'virtual:pwa-register'
 import './index.css'
+// Estilos críticos de los paneles LIVE: cargarlos desde el entrypoint evita
+// que una precarga CSS de un chunk lazy deje el popup con HTML sin estilos.
+import './components/LiveStartingFive.css'
+import './components/LivePlayerStats.css'
+import './components/LiveTeamStats.css'
+import './components/LiveMatchInfo.css'
 import App from './App.jsx'
 
 // Recuperación ante despliegues donde el HTML y los chunks CSS/JS quedan
