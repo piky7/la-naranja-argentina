@@ -2,15 +2,15 @@
 .live-player-stats-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
 .live-player-stats-heading h3{margin:0;color:#ff922e;font-size:13px;letter-spacing:.04em}
 .live-player-stats-heading>span{color:#93a7ba;font-size:9px;font-weight:800;letter-spacing:.06em;white-space:nowrap}
-.live-player-stats-team{overflow:hidden;border:1px solid #263b4d;border-radius:9px;background:rgba(13,31,46,.72)}
+.live-player-stats-team{overflow:hidden;border:1px solid color-mix(in srgb,var(--live-team-color,#49677f) 34%,#263b4d);border-radius:9px;background:linear-gradient(112deg,color-mix(in srgb,var(--live-team-color,#49677f) 13%,#0b1d2b),rgba(9,25,38,.92) 58%,color-mix(in srgb,var(--live-team-color,#49677f) 9%,#0b1d2b))}
 .live-player-stats-team+.live-player-stats-team{margin-top:10px}
-.live-player-stats-team-head{display:flex;align-items:center;gap:8px;min-height:38px;padding:5px 9px;background:linear-gradient(100deg,rgba(255,143,42,.13),transparent)}
+.live-player-stats-team-head{display:flex;align-items:center;gap:8px;min-height:38px;padding:5px 9px;background:linear-gradient(100deg,color-mix(in srgb,var(--live-team-color,#49677f) 38%,#102334),color-mix(in srgb,var(--live-team-color,#49677f) 17%,#102334) 58%,rgba(8,24,37,.72));border-bottom:1px solid color-mix(in srgb,var(--live-team-color,#49677f) 32%,#263b4d)}
 .live-player-stats-team-head img{width:29px;height:29px;object-fit:contain}
 .live-player-stats-team-head strong{font-size:14px}
 .live-player-stats-grid{display:grid;grid-template-columns:minmax(0,2.1fr) repeat(3,minmax(25px,.48fr)) minmax(43px,.78fr);gap:5px;align-items:center;padding:6px 8px;text-align:right;font-variant-numeric:tabular-nums}
 .live-player-stats-grid>span:first-child{min-width:0;text-align:left}
 .live-player-stats-labels{border-top:1px solid #253849;border-bottom:1px solid #253849;color:#91a5b8;font-size:9px;font-weight:800}
-.live-player-stats-row{min-height:30px;border-bottom:1px solid rgba(48,68,85,.6);font-size:11px}
+.live-player-stats-row{min-height:30px;border-bottom:1px solid color-mix(in srgb,var(--live-team-color,#49677f) 15%,rgba(48,68,85,.6));background:linear-gradient(90deg,color-mix(in srgb,var(--live-team-color,#49677f) 7%,transparent),transparent 72%);font-size:11px}
 .live-player-stats-row:last-child{border-bottom:0}
 .live-player-stats-name{display:flex;align-items:center;gap:5px;min-width:0;text-align:left!important}
 .live-player-stats-name small{flex:none;color:#9cb0c3;font-size:9px}
