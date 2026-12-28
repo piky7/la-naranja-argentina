@@ -1,20 +1,20 @@
 {
   "ferro-vs-san-lorenzo": {
-    "attempts": 2,
-    "lastAttemptAt": "2026-12-28T12:06:12.592Z",
-    "nextRetryAt": "2026-12-28T13:06:12.592Z",
+    "attempts": 3,
+    "lastAttemptAt": "2026-12-28T18:06:30.723Z",
+    "nextRetryAt": "2026-12-28T20:06:30.723Z",
     "lastOutcome": "error"
   },
   "racing-ch-vs-argentino-j": {
-    "attempts": 2,
-    "lastAttemptAt": "2026-12-28T12:06:13.002Z",
-    "nextRetryAt": "2026-12-28T13:06:13.002Z",
+    "attempts": 3,
+    "lastAttemptAt": "2026-12-28T18:06:31.149Z",
+    "nextRetryAt": "2026-12-28T20:06:31.149Z",
     "lastOutcome": "error"
   },
   "platense-vs-boca": {
-    "attempts": 2,
-    "lastAttemptAt": "2026-12-28T12:06:13.398Z",
-    "nextRetryAt": "2026-12-28T13:06:13.398Z",
+    "attempts": 3,
+    "lastAttemptAt": "2026-12-28T18:06:31.575Z",
+    "nextRetryAt": "2026-12-28T20:06:31.575Z",
     "lastOutcome": "error"
   }
 }
