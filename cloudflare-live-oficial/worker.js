@@ -334,14 +334,14 @@ function extraerQuintetos(html) {
 // Se exponen únicamente durante LIVE; nunca forman parte del boxscore final.
 function extraerEstadisticasJugadores(html, status) {
   if (status !== "live") return null;
-  const tables = [...html.matchAll(/<table\\b[^>]*class=["'][^"']*tabla-estadisticas[^"']*["'][^>]*>[\\s\\S]*?<\\/table>/gi)];
+  const tables = [...html.matchAll(/<table\b[^>]*class=["'][^"']*tabla-estadisticas[^"']*["'][^>]*>[\s\S]*?<\/table>/gi)];
   if (tables.length !== 2) return null;
   const decode = value => String(value || "")
     .replace(/&quot;|&#34;|&#x22;/gi, '"')
     .replace(/&#39;|&#x27;/gi, "'")
     .replace(/&amp;/gi, "&")
     .replace(/&nbsp;|&#160;/gi, " ")
-    .replace(/<[^>]+>/g, " ").replace(/\\s+/g, " ").trim();
+    .replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
   const parseNumber = value => {
     if (value == null || value === "") return null;
     const number = Number(value);
@@ -349,8 +349,8 @@ function extraerEstadisticasJugadores(html, status) {
   };
   const parseSide = table => {
     const rows = [];
-    for (const row of table.matchAll(/<tr\\b([^>]*)>([\\s\\S]*?)<\\/tr>/gi)) {
-      const onclick = row[1].match(/\\bonclick=("|')([\\s\\S]*?)\\1/i)?.[2];
+    for (const row of table.matchAll(/<tr\b([^>]*)>([\s\S]*?)<\/tr>/gi)) {
+      const onclick = row[1].match(/\bonclick=("|')([\s\S]*?)\1/i)?.[2];
       if (!onclick) continue;
       const start = onclick.indexOf("{"), end = onclick.lastIndexOf("}");
       if (start < 0 || end <= start) continue;
