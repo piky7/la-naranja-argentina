@@ -329,6 +329,54 @@ function extraerQuintetos(html) {
   return home && away ? { home, away } : null;
 }
 
+
+// Estadísticas individuales provisionales de la planilla oficial.
+// Se exponen únicamente durante LIVE; nunca forman parte del boxscore final.
+function extraerEstadisticasJugadores(html, status) {
+  if (status !== "live") return null;
+  const tables = [...html.matchAll(/<table\\b[^>]*class=["'][^"']*tabla-estadisticas[^"']*["'][^>]*>[\\s\\S]*?<\\/table>/gi)];
+  if (tables.length !== 2) return null;
+  const decode = value => String(value || "")
+    .replace(/&quot;|&#34;|&#x22;/gi, '"')
+    .replace(/&#39;|&#x27;/gi, "'")
+    .replace(/&amp;/gi, "&")
+    .replace(/&nbsp;|&#160;/gi, " ")
+    .replace(/<[^>]+>/g, " ").replace(/\\s+/g, " ").trim();
+  const parseNumber = value => {
+    if (value == null || value === "") return null;
+    const number = Number(value);
+    return Number.isFinite(number) ? number : null;
+  };
+  const parseSide = table => {
+    const rows = [];
+    for (const row of table.matchAll(/<tr\\b([^>]*)>([\\s\\S]*?)<\\/tr>/gi)) {
+      const onclick = row[1].match(/\\bonclick=("|')([\\s\\S]*?)\\1/i)?.[2];
+      if (!onclick) continue;
+      const start = onclick.indexOf("{"), end = onclick.lastIndexOf("}");
+      if (start < 0 || end <= start) continue;
+      let player;
+      try { player = JSON.parse(decode(onclick.slice(start, end + 1))); }
+      catch (_) { continue; }
+      const points = parseNumber(player.Puntos);
+      const rebounds = parseNumber(player.RebotesTotales);
+      const assists = parseNumber(player.Asistencias);
+      const minutesRaw = player.TiempoJuego;
+      const minutes = minutesRaw == null || String(minutesRaw).trim() === "" ? null : String(minutesRaw).trim();
+      if (player.IdJugador == null || !(player.NombreCompleto || player.Nombre)) continue;
+      if (points == null && rebounds == null && assists == null && minutes == null) continue;
+      rows.push({
+        officialPlayerId: String(player.IdJugador),
+        name: decode(player.NombreCompleto || player.Nombre),
+        number: player.Dorsal == null ? null : String(player.Dorsal),
+        points, rebounds, assists, minutes,
+      });
+    }
+    return rows.sort((a, b) => (b.points ?? -1) - (a.points ?? -1) || a.name.localeCompare(b.name, "es"));
+  };
+  const home = parseSide(tables[0][0]), away = parseSide(tables[1][0]);
+  return home.length || away.length ? { source: "official-live-boxscore", home, away } : null;
+}
+
 async function obtenerMarcador(partido) {
   console.log(
     "Consultando marcador oficial:",
@@ -339,6 +387,7 @@ async function obtenerMarcador(partido) {
 
   const html = await descargar(partido.url);
   const quintetos = extraerQuintetos(html);
+  const playerStats = extraerEstadisticasJugadores(html, interpretarMarcador(html).status);
 
   const idEnc = html.match(
     /var\s+idEnc\s*=\s*['"]([^'"]+)['"]/
@@ -367,7 +416,7 @@ async function obtenerMarcador(partido) {
   const periodo = obtenerPeriodo(html, marcador.status);
 
   const quarterScores = obtenerParcialesOficiales(html, marcador, periodo);
-  return { ...marcador, ...periodo, ...(quarterScores ? { quarterScores } : {}), ...(quintetos ? { quintetos } : {}) };
+  return { ...marcador, ...periodo, ...(quarterScores ? { quarterScores } : {}), ...(quintetos ? { quintetos } : {}), ...(playerStats ? { playerStats } : {}) };
 }
 
 
@@ -666,6 +715,7 @@ if (anterior?.status === "finished") {
         lastActionTime: marcador.lastActionTime,
         quarterScores: marcador.quarterScores || null,
         quintetos: marcador.quintetos || anterior?.quintetos || null,
+        playerStats: marcador.status === "live" ? marcador.playerStats || null : null,
         timestamp: Math.floor(inicio / 1000),
         status: marcador.status,
         isLive: marcador.status === "live",
@@ -917,6 +967,7 @@ async function generarLiveLab(fecha, anteriores, env) {
       const html = await descargar(match.officialUrl, { headers: { Accept: "text/html", "User-Agent": "Mozilla/5.0 (compatible; LaNaranjaArgentina/1.0)" } });
       const score = interpretarMarcadorLab(html);
       const quintetos = extraerQuintetosLab(html);
+      const playerStats = extraerEstadisticasJugadores(html, score.status);
       const quarterScores = obtenerParcialesOficiales(html, score, score);
       const teamComparison = obtenerComparativaLab(html);
 
@@ -941,6 +992,7 @@ async function generarLiveLab(fecha, anteriores, env) {
         lastActionTime: score.lastActionTime, isHalftime: score.isHalftime,
         quarterScores: quarterScores || anterior?.quarterScores || null,
         quintetos: quintetos || anterior?.quintetos || null,
+        playerStats: score.status === "live" ? playerStats : null,
         teamComparison: teamComparison || anterior?.teamComparison || null,
         timestamp: Number.isFinite(start) ? Math.floor(start / 1000) : null,
         status: score.status, isLive: score.status === "live", officialUrl: match.officialUrl,
