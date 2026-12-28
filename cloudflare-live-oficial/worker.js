@@ -331,60 +331,42 @@ function extraerQuintetos(html) {
 
 
 // Estadísticas colectivas provisionales de la planilla oficial.
+// Solo publica comparativas cuando encuentra las dos tablas de equipo con valores explícitos.
 function extraerEstadisticasEquipos(html, status) {
   if (status !== "live") return null;
   const normalize = value => String(value || "").normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
-  const aliases = {
-    fieldGoalsMade: ["tirosdecampoconvertidos","tcconvertidos","campoconvertidos","fieldgoalsmade","fgm"],
-    fieldGoalsAttempted: ["tirosdecampointentados","tcintentados","campointentados","fieldgoalsattempted","fga"],
-    twoPointsMade: ["tirosdedosconvertidos","doblesconvertidos","2ptconvertidos","twopointsmade","2pm"],
-    twoPointsAttempted: ["tirosdedosintentados","doblesintentados","2ptintentados","twopointsattempted","2pa"],
-    threePointsMade: ["tirosdetriplesconvertidos","triplesconvertidos","3ptconvertidos","threepointsmade","3pm"],
-    threePointsAttempted: ["tirosdetriplesintentados","triplesintentados","3ptintentados","threepointsattempted","3pa"],
-    freeThrowsMade: ["tiroslibresconvertidos","libresconvertidos","freethrowsmade","ftm"],
-    freeThrowsAttempted: ["tiroslibresintentados","libresintentados","freethrowsattempted","fta"],
-    rebounds: ["rebotes","rebtestotales","totalrebounds"],
-    assists: ["asistencias","assists"],
-    turnovers: ["perdidas","balonesperdidos","turnovers"],
+  const labels = {
+    fieldGoals: ["tirosdecampo","campototal","tc"],
+    twoPoints: ["tirosdedos","dobles"],
+    threePoints: ["tirosdetriples","triples"],
+    freeThrows: ["tiroslibres","libres"],
+    rebounds: ["rebotes","rebtestotales"],
+    assists: ["asistencias"],
+    turnovers: ["perdidas","balonesperdidos"],
   };
-  const parseNumber = value => {
-    if (typeof value === "number" && Number.isFinite(value)) return value;
-    if (typeof value === "string" && /^\\d+(?:[.,]\\d+)?$/.test(value.trim())) return Number(value.replace(",", "."));
-    return null;
-  };
-  const candidates = [];
-  const addObject = object => {
-    if (!object || typeof object !== "object" || Array.isArray(object)) return;
-    const flat = {};
-    for (const [key, value] of Object.entries(object)) flat[normalize(key)] = value;
+  const strip = value => String(value || "").replace(/<[^>]+>/g, " ").replace(/&nbsp;|&#160;/gi, " ").replace(/&amp;/gi, "&").replace(/&aacute;/gi,"á").replace(/&eacute;/gi,"é").replace(/&iacute;/gi,"í").replace(/&oacute;/gi,"ó").replace(/&uacute;/gi,"ú").replace(/&ntilde;/gi,"ñ").replace(/\\s+/g," ").trim();
+  const parseSide = table => {
     const stats = {};
-    for (const [field, names] of Object.entries(aliases)) {
-      const key = Object.keys(flat).find(candidate => names.includes(candidate));
-      if (key) stats[field] = parseNumber(flat[key]);
+    for (const row of table.matchAll(/<tr\\b[^>]*>([\\s\\S]*?)<\\/tr>/gi)) {
+      const cells = [...row[1].matchAll(/<t[dh]\\b[^>]*>([\\s\\S]*?)<\\/t[dh]>/gi)].map(cell => strip(cell[1]));
+      if (cells.length < 2) continue;
+      const label = normalize(cells[0]);
+      const key = Object.keys(labels).find(name => labels[name].some(alias => label === alias || label.startsWith(alias)));
+      if (!key) continue;
+      const numbers = cells.slice(1).map(value => {
+        const match = value.match(/(\\d+(?:[,.]\\d+)?)(?:\\s*%?)?/);
+        return match ? Number(match[1].replace(",", ".")) : null;
+      }).filter(value => value != null);
+      if (numbers.length >= 2) stats[key] = { made: numbers[0], attempted: numbers[1] };
+      else if (numbers.length === 1) stats[key] = numbers[0];
     }
-    const count = Object.values(stats).filter(value => value != null).length;
-    if (count >= 3) candidates.push(stats);
+    return stats;
   };
-  const decode = value => String(value || "").replace(/&quot;|&#34;|&#x22;/gi, '"').replace(/&#39;|&#x27;/gi, "'").replace(/&amp;/gi, "&");
-  for (const match of html.matchAll(/(?:onclick|data-[a-z0-9_-]+)=(["'])([\\s\\S]*?)\\1/gi)) {
-    const raw = decode(match[2]);
-    const start = raw.indexOf("{");
-    if (start < 0) continue;
-    let depth = 0, quoted = false, escaped = false;
-    for (let i = start; i < raw.length; i++) {
-      const ch = raw[i];
-      if (quoted) { if (escaped) escaped = false; else if (ch === "\\\\") escaped = true; else if (ch === '"') quoted = false; continue; }
-      if (ch === '"') quoted = true;
-      else if (ch === "{") depth++;
-      else if (ch === "}" && --depth === 0) {
-        try { addObject(JSON.parse(raw.slice(start, i + 1))); } catch (_) {}
-        break;
-      }
-    }
-  }
-  const best = candidates.sort((a, b) => Object.values(b).filter(v => v != null).length - Object.values(a).filter(v => v != null).length)[0];
-  if (!best) return null;
-  return { source: "official-live-boxscore", stats: best };
+  const tables = [...html.matchAll(/<table\\b[^>]*>([\\s\\S]*?)<\\/table>/gi)].map(match => parseSide(match[1]));
+  const valid = tables.filter(stats => Object.keys(stats).length >= 5);
+  if (valid.length < 2) return null;
+  const home = valid[0], away = valid[1];
+  return { source: "official-live-boxscore", home, away };
 }
 
 
