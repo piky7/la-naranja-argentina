@@ -35,8 +35,9 @@ function TeamStats({ team, players: livePlayers, onPlayerClick, match }) {
           <span>{formatStat(player.rebounds)}</span>
           <span>{formatStat(player.assists)}</span>
           <span className="live-player-stats-minutes">{formatMinutes(player.minutes)}</span>
-        </div>
-      )) : <p className="live-player-stats-empty">Esperando estadísticas de la planilla oficial.</p>}
+        </button>
+      );
+      }) : <p className="live-player-stats-empty">Esperando estadísticas de la planilla oficial.</p>}
     </section>
   );
 }
