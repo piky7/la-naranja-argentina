@@ -395,6 +395,18 @@ function extraerEstadisticasJugadores(html, status) {
       const assists = parseNumber(player.Asistencias);
       const minutesRaw = player.TiempoJuego;
       const minutes = minutesRaw == null || String(minutesRaw).trim() === "" ? null : String(minutesRaw).trim();
+      const stat = (...keys) => {
+        for (const key of keys) {
+          const value = parseNumber(player[key]);
+          if (value != null) return value;
+        }
+        return null;
+      };
+      const shot = value => value && typeof value === "object" ? {
+        made: parseNumber(value.Aciertos ?? value.made),
+        attempted: parseNumber(value.Totales ?? value.attempted),
+        percentage: parseNumber(value.Porcentaje ?? value.percentage),
+      } : null;
       if (player.IdJugador == null || !(player.NombreCompleto || player.Nombre)) continue;
       if (points == null && rebounds == null && assists == null && minutes == null) continue;
       rows.push({
@@ -402,6 +414,17 @@ function extraerEstadisticasJugadores(html, status) {
         name: decode(player.NombreCompleto || player.Nombre),
         number: player.Dorsal == null ? null : String(player.Dorsal),
         points, rebounds, assists, minutes,
+        valuation: stat("Valoracion"),
+        offensiveRebounds: stat("ReboteOfensivo"),
+        defensiveRebounds: stat("ReboteDefensivo"),
+        steals: stat("Recuperaciones"),
+        blocks: stat("Tapones", "TaponesCometidos", "TaponesRealizados", "TaponesHechos", "Bloqueos"),
+        turnovers: stat("Perdidas"),
+        fouls: stat("FaltasCometidas", "FaltasPersonales", "Faltas", "FaltasRealizadas"),
+        plusMinus: stat("MasMenos"),
+        twoPointers: shot(player.TirosDos),
+        threePointers: shot(player.TirosTres),
+        freeThrows: shot(player.TirosLibres),
       });
     }
     return rows.sort((a, b) => (b.points ?? -1) - (a.points ?? -1) || a.name.localeCompare(b.name, "es"));
