@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 
 const home=readFileSync(new URL("../src/pages/Home.jsx",import.meta.url),"utf8");
 
-test("Los tres popups se importan bajo demanda y se preparan en inactividad",()=>{
+test("Los tres popups se importan bajo demanda sin precarga en segundo plano",()=>{
   for(const [name,loader] of [["UpcomingMatchModal","loadUpcomingModal"],["FinishedMatchModal","loadFinishedModal"],["PlayerModal","loadPlayerModal"]]){
     assert.ok(home.includes(`const ${loader} = () => import("../components/${name}");`));
     assert.ok(home.includes(`const ${name} = lazy(${loader});`));
