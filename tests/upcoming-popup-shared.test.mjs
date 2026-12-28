@@ -29,8 +29,8 @@ test("Popup compartido conserva comparativa y jugadores sin votaciones",()=>{
   ]) assert.ok(popup.includes(term),"Se perdió: "+term);
 });
 
-test("El popup compartido conserva quintetos y planteles durante partidos LIVE",()=>{
-  for(const term of ["<LiveMatchInfo","<LiveStartingFive","<LiveRosters","upcoming-live-tabs","formatLiveRemaining"]) {
+test("El popup compartido conserva quintetos, puntos y estadísticas colectivas durante partidos LIVE",()=>{
+  for(const term of ["<LiveMatchInfo","<LiveStartingFive","<LivePlayerStats","<LiveTeamStats","upcoming-live-tabs","formatLiveRemaining"]) {
     assert.ok(popup.includes(term),"Se perdió: "+term);
   }
 });
