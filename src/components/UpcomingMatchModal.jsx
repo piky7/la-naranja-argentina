@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import useLiveMatch from "../hooks/useLiveMatch";
 import LiveMatchInfo from "./LiveMatchInfo";
-import LiveRosters from "./LiveRosters";
+import LiveTeamStats from "./LiveTeamStats";
 import LivePlayerStats from "./LivePlayerStats";
 import LiveStartingFive from "./LiveStartingFive";
 import CategoryBalance from "./CategoryBalance";
@@ -185,14 +185,13 @@ export default function UpcomingMatchModal({
             {upcomingLive && <>
               <div className="upcoming-tabs upcoming-live-tabs" role="tablist" aria-label="Información del partido en vivo">
                 <button type="button" role="tab" aria-selected={upcomingTab === "quintetos"} className={upcomingTab === "quintetos" ? "is-active" : ""} onClick={() => setUpcomingTab("quintetos")}>🏀 Quintetos</button>
-                <button type="button" role="tab" aria-selected={upcomingTab === "planteles"} className={upcomingTab === "planteles" ? "is-active" : ""} onClick={() => setUpcomingTab("planteles")}>♟ Planteles</button>
+                <button type="button" role="tab" aria-selected={upcomingTab === "estadisticas"} className={upcomingTab === "estadisticas" ? "is-active" : ""} onClick={() => setUpcomingTab("estadisticas")}>▥ Estadísticas</button>
                 <button type="button" role="tab" aria-selected={upcomingTab === "puntos"} className={upcomingTab === "puntos" ? "is-active" : ""} onClick={() => setUpcomingTab("puntos")}>▤ Puntos</button>
                 <button type="button" role="tab" aria-selected={upcomingTab === "comparativa"} className={upcomingTab === "comparativa" ? "is-active" : ""} onClick={() => setUpcomingTab("comparativa")}>▥ Comparativa</button>
               </div>
               {upcomingTab === "quintetos" && selectedUpcomingHomeTeam && selectedUpcomingAwayTeam &&
                 <LiveStartingFive live={upcomingLive} homeTeam={selectedUpcomingHomeTeam} awayTeam={selectedUpcomingAwayTeam} onPlayerClick={setSelectedPlayer} />}
-              {upcomingTab === "planteles" && selectedUpcomingHomeTeam && selectedUpcomingAwayTeam &&
-                <LiveRosters homeTeam={selectedUpcomingHomeTeam} awayTeam={selectedUpcomingAwayTeam} matches={matches} onPlayerClick={setSelectedPlayer} />}
+              {upcomingTab === "estadisticas" && <LiveTeamStats live={upcomingLive} homeTeam={selectedUpcomingHomeTeam} awayTeam={selectedUpcomingAwayTeam} />}
               {upcomingTab === "puntos" && <LivePlayerStats live={upcomingLive} homeTeam={selectedUpcomingHomeTeam} awayTeam={selectedUpcomingAwayTeam} />}
             </>}
             {!upcomingLive && <>
