@@ -8,20 +8,13 @@ import LiveStaleBadge from "../components/LiveStaleBadge";
 
 import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 
-// Cargar cada popup únicamente cuando se solicita. Evita carreras entre
-// la precarga en inactividad y React.lazy durante cambios de versión/PWA.
-const UpcomingMatchModal = lazy(() => import("../components/UpcomingMatchModal").then(module => {
-  if (!module?.default) throw new Error("UpcomingMatchModal no exportó un componente default");
-  return { default: module.default };
-}));
-const FinishedMatchModal = lazy(() => import("../components/FinishedMatchModal").then(module => {
-  if (!module?.default) throw new Error("FinishedMatchModal no exportó un componente default");
-  return { default: module.default };
-}));
-const PlayerModal = lazy(() => import("../components/PlayerModal").then(module => {
-  if (!module?.default) throw new Error("PlayerModal no exportó un componente default");
-  return { default: module.default };
-}));
+// Los popups se descargan únicamente cuando el usuario los abre.
+const loadUpcomingModal = () => import("../components/UpcomingMatchModal");
+const loadFinishedModal = () => import("../components/FinishedMatchModal");
+const loadPlayerModal = () => import("../components/PlayerModal");
+const UpcomingMatchModal = lazy(loadUpcomingModal);
+const FinishedMatchModal = lazy(loadFinishedModal);
+const PlayerModal = lazy(loadPlayerModal);
 
 function PopupLoading() {
   return (
