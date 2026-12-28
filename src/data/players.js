@@ -2536,6 +2536,8 @@ export const players = [
     name: "Dayon Lynn Griffin",
     teamId: "regatas",
     number: 2,
+    position: "Alero",
+    nationality: "Estados Unidos",
   },
   // Incorporaciones detectadas en planillas oficiales
   {
@@ -2544,6 +2546,8 @@ export const players = [
     name: "Mojeed O Ewuosho",
     teamId: "la-union",
     number: 5,
+    position: "Escolta",
+    nationality: "Estados Unidos",
   },
   // Incorporaciones detectadas en planillas oficiales
   {
@@ -2654,6 +2658,8 @@ export const players = [
     name: "Thomas Cooper",
     teamId: "san-lorenzo",
     number: 3,
+    position: "Escolta",
+    nationality: "Estados Unidos",
   },
   // Incorporaciones detectadas en planillas oficiales
   {
