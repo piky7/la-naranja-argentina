@@ -2480,6 +2480,7 @@ export const players = [
     name: "Patricio Andres Cogliati",
     teamId: "quimsa",
     number: 0,
+    position: "Pívot",
   },
   // Incorporaciones detectadas en planillas oficiales
   {
@@ -2562,6 +2563,7 @@ export const players = [
     name: "Juan Bautista Aguilar Villalba",
     teamId: "instituto",
     number: 77,
+    position: "Alero",
   },
   // Incorporaciones detectadas en planillas oficiales
   {
