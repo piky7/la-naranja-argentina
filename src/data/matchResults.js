@@ -1794,5 +1794,21 @@ export const matchResults = {
       "type": "official-final-status",
       "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2KkU3yYH6QDahU2RoGHULpE3_eZF84G4pSLyiT7XsA7RzKjpAzIo_zw==/independiente-o-vs-atenas-c"
     }
+  },
+  "2026-12-27-olimpico-quimsa": {
+    "status": "finished",
+    "homeScore": 67,
+    "awayScore": 72,
+    "time": "22:05",
+    "homeTeam": "olimpico",
+    "awayTeam": "quimsa",
+    "venue": null,
+    "tv": [],
+    "source": "Liga Nacional",
+    "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2BiChVn3IoxW9YzfO6QCpst1ySujy_E9DuV-M_YB5lt5ey7U0aSSajw==/olimpico-lb-vs-quimsa",
+    "finalEvidence": {
+      "type": "official-final-status",
+      "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2BiChVn3IoxW9YzfO6QCpst1ySujy_E9DuV-M_YB5lt5ey7U0aSSajw==/olimpico-lb-vs-quimsa"
+    }
   }
 };
