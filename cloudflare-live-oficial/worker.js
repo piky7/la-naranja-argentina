@@ -387,7 +387,6 @@ async function obtenerMarcador(partido) {
 
   const html = await descargar(partido.url);
   const quintetos = extraerQuintetos(html);
-  const playerStats = extraerEstadisticasJugadores(html, interpretarMarcador(html).status);
 
   const idEnc = html.match(
     /var\s+idEnc\s*=\s*['"]([^'"]+)['"]/
@@ -413,6 +412,7 @@ async function obtenerMarcador(partido) {
   });
 
   const marcador = interpretarMarcador(marcadorHTML);
+  const playerStats = extraerEstadisticasJugadores(html, marcador.status);
   const periodo = obtenerPeriodo(html, marcador.status);
 
   const quarterScores = obtenerParcialesOficiales(html, marcador, periodo);
