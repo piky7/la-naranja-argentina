@@ -7,7 +7,7 @@
 .live-player-stats-team-head{display:flex;align-items:center;gap:8px;min-height:38px;padding:5px 9px;background:color-mix(in srgb,var(--live-team-color,#49677f) 20%,rgba(8,24,37,.68));border-bottom:1px solid color-mix(in srgb,var(--live-team-color,#49677f) 32%,#263b4d)}
 .live-player-stats-team-head img{width:29px;height:29px;object-fit:contain}
 .live-player-stats-team-head strong{font-size:14px}
-.live-player-stats-grid{display:grid;width:100%;box-sizing:border-box;grid-template-columns:minmax(0,2.1fr) repeat(3,minmax(25px,.48fr)) minmax(43px,.78fr);gap:5px;align-items:center;padding:6px 8px;text-align:right;font-variant-numeric:tabular-nums}
+.live-player-stats-grid{display:grid;width:100%;box-sizing:border-box;grid-template-columns:minmax(0,48%) 12% 12% 12% 16%;gap:5px;align-items:center;padding:6px 8px;text-align:right;font-variant-numeric:tabular-nums}
 .live-player-stats-grid>span:first-child{min-width:0;text-align:left}
 .live-player-stats-labels{border-top:1px solid #253849;border-bottom:1px solid #253849;color:#91a5b8;font-size:9px;font-weight:800}
 .live-player-stats-row{display:grid;appearance:none;width:100%;border:0;border-radius:0;color:inherit;font:inherit;cursor:pointer;text-align:inherit;min-height:30px;border-bottom:1px solid color-mix(in srgb,var(--live-team-color,#49677f) 15%,rgba(48,68,85,.6));background:transparent;font-size:11px}
@@ -23,6 +23,6 @@
 .live-player-stats-pending strong{font-size:13px;color:#f0f4f8}
 .live-player-stats-pending p{max-width:300px;margin:0;font-size:11px;line-height:1.45}
 .live-player-stats-note{margin:10px 2px 0;color:#91a5b8;font-size:10px;line-height:1.4}
-@media(max-width:600px){.live-player-stats{margin:7px 5px 12px;padding:7px}.live-player-stats-heading{align-items:flex-start;flex-direction:column;gap:3px;margin-bottom:7px}.live-player-stats-heading h3{font-size:11px}.live-player-stats-grid{grid-template-columns:minmax(0,1.8fr) repeat(3,minmax(23px,.45fr)) minmax(38px,.7fr);gap:3px;padding:5px 5px}.live-player-stats-labels{font-size:8px}.live-player-stats-row{min-height:28px;font-size:10px}.live-player-stats-name{gap:3px}.live-player-stats-name small{font-size:8px}.live-player-stats-name strong{font-size:10px}.live-player-stats-team-head{min-height:32px}.live-player-stats-team-head img{width:25px;height:25px}.live-player-stats-team-head strong{font-size:12px}.live-player-stats-note{font-size:9px}}
+@media(max-width:600px){.live-player-stats{margin:7px 5px 12px;padding:7px}.live-player-stats-heading{align-items:flex-start;flex-direction:column;gap:3px;margin-bottom:7px}.live-player-stats-heading h3{font-size:11px}.live-player-stats-grid{grid-template-columns:minmax(0,48%) 12% 12% 12% 16%;gap:3px;padding:5px 5px}.live-player-stats-labels{font-size:8px}.live-player-stats-row{min-height:28px;font-size:10px}.live-player-stats-name{gap:3px}.live-player-stats-name small{font-size:8px}.live-player-stats-name strong{font-size:10px}.live-player-stats-team-head{min-height:32px}.live-player-stats-team-head img{width:25px;height:25px}.live-player-stats-team-head strong{font-size:12px}.live-player-stats-note{font-size:9px}}
 
 .live-player-stats-row:disabled{cursor:default;opacity:1}.live-player-stats-row:not(:disabled):active{filter:brightness(1.18)}
