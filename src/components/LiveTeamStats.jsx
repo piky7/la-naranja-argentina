@@ -1,4 +1,5 @@
 import "./LiveTeamStats.css";
+import { getMatchColorStyle } from "../data/teams";
 
 const rows = [
   ["Tiros de campo", "fieldGoals", "shooting"],
@@ -39,7 +40,7 @@ export default function LiveTeamStats({ live, homeTeam, awayTeam }) {
   const data = live?.status === "live" && live?.isStale !== true ? live.teamStats : null;
   const available = data?.home && data?.away;
   return (
-    <section className="live-team-stats" aria-label="Comparativa de estadísticas colectivas en vivo">
+    <section className="live-team-stats" style={getMatchColorStyle(homeTeam?.id, awayTeam?.id)} aria-label="Comparativa de estadísticas colectivas en vivo">
       <div className="live-team-stats-heading">
         <h3>ESTADÍSTICAS DE EQUIPO</h3>
         <span>PLANILLA OFICIAL · EN VIVO</span>
