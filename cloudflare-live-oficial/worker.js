@@ -334,23 +334,23 @@ function extraerQuintetos(html) {
 // Usa el bloque de comparativa del HTML oficial; no deriva valores de estadísticas individuales.
 function extraerEstadisticasEquipos(html, status) {
   if (status !== "live") return null;
-  const start = html.search(/id\\s*=\\s*['"]scroll-comparativa['"]/i);
+  const start = html.search(/id\s*=\s*['"]scroll-comparativa['"]/i);
   if (start < 0) return null;
   const root = html.slice(start, start + 50000);
   const aliases = {"TC":"fieldGoals","2P":"twoPoints","3P":"threePoints","TL":"freeThrows","Reb.":"rebounds","As.":"assists","Pér.":"turnovers"};
   const home = {}, away = {};
   const parseValue = value => {
-    const shot = value.match(/(\\d+)\\s*\\/\\s*(\\d+)\\s*([\\d.,]+)?\\s*%?/);
+    const shot = value.match(/(\d+)\s*\/\s*(\d+)\s*([\d.,]+)?\s*%?/);
     if (shot) return { made:Number(shot[1]), attempted:Number(shot[2]), percentage:Number(String(shot[3] || "0").replace(",", ".")) };
-    const numeric = value.match(/-?\\d+(?:[.,]\\d+)?/);
+    const numeric = value.match(/-?\d+(?:[.,]\d+)?/);
     return numeric ? Number(numeric[0].replace(",", ".")) : null;
   };
   for (const line of extraerBloquesClaseLab(root, "linea")) {
     const cols = extraerBloquesClaseLab(line, "col");
     if (cols.length < 3) continue;
     const labelBlock = cols[1];
-    const label = textoPlanoLab(labelBlock.match(/class=["'][^"']*stat-nombre-abrev[^"']*["'][^>]*>([\\s\\S]*?)<\\//i)?.[1]
-      || labelBlock.match(/class=["'][^"']*stat-nombre-completo[^"']*["'][^>]*>([\\s\\S]*?)<\\//i)?.[1]
+    const label = textoPlanoLab(labelBlock.match(/class=["'][^"']*stat-nombre-abrev[^"']*["'][^>]*>([\s\S]*?)<\//i)?.[1]
+      || labelBlock.match(/class=["'][^"']*stat-nombre-completo[^"']*["'][^>]*>([\s\S]*?)<\//i)?.[1]
       || labelBlock);
     const key = aliases[label];
     if (!key) continue;
