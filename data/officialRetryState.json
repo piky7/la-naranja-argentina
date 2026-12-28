@@ -1,14 +1,14 @@
 {
   "independiente-o-vs-atenas-c": {
-    "attempts": 1,
-    "lastAttemptAt": "2026-12-28T00:06:13.386Z",
-    "nextRetryAt": "2026-12-28T01:06:13.386Z",
+    "attempts": 2,
+    "lastAttemptAt": "2026-12-28T01:26:33.498Z",
+    "nextRetryAt": "2026-12-28T03:26:33.498Z",
     "lastOutcome": "not_final"
   },
   "obera-vs-regatas-c": {
-    "attempts": 1,
-    "lastAttemptAt": "2026-12-28T00:06:14.330Z",
-    "nextRetryAt": "2026-12-28T01:06:14.330Z",
+    "attempts": 2,
+    "lastAttemptAt": "2026-12-28T01:26:34.475Z",
+    "nextRetryAt": "2026-12-28T03:26:34.475Z",
     "lastOutcome": "not_final"
   },
   "olimpico-lb-vs-quimsa": {
