@@ -334,7 +334,7 @@ function extraerQuintetos(html) {
 // Solo publica comparativas cuando encuentra las dos tablas de equipo con valores explícitos.
 function extraerEstadisticasEquipos(html, status) {
   if (status !== "live") return null;
-  const normalize = value => String(value || "").normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
+  const normalize = value => String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
   const labels = {
     fieldGoals: ["tirosdecampo","campototal","tc"],
     twoPoints: ["tirosdedos","dobles"],
@@ -344,17 +344,17 @@ function extraerEstadisticasEquipos(html, status) {
     assists: ["asistencias"],
     turnovers: ["perdidas","balonesperdidos"],
   };
-  const strip = value => String(value || "").replace(/<[^>]+>/g, " ").replace(/&nbsp;|&#160;/gi, " ").replace(/&amp;/gi, "&").replace(/&aacute;/gi,"á").replace(/&eacute;/gi,"é").replace(/&iacute;/gi,"í").replace(/&oacute;/gi,"ó").replace(/&uacute;/gi,"ú").replace(/&ntilde;/gi,"ñ").replace(/\\s+/g," ").trim();
+  const strip = value => String(value || "").replace(/<[^>]+>/g, " ").replace(/&nbsp;|&#160;/gi, " ").replace(/&amp;/gi, "&").replace(/&aacute;/gi,"á").replace(/&eacute;/gi,"é").replace(/&iacute;/gi,"í").replace(/&oacute;/gi,"ó").replace(/&uacute;/gi,"ú").replace(/&ntilde;/gi,"ñ").replace(/\s+/g," ").trim();
   const parseSide = table => {
     const stats = {};
-    for (const row of table.matchAll(/<tr\\b[^>]*>([\\s\\S]*?)<\\/tr>/gi)) {
-      const cells = [...row[1].matchAll(/<t[dh]\\b[^>]*>([\\s\\S]*?)<\\/t[dh]>/gi)].map(cell => strip(cell[1]));
+    for (const row of table.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi)) {
+      const cells = [...row[1].matchAll(/<t[dh]\b[^>]*>([\s\S]*?)<\/t[dh]>/gi)].map(cell => strip(cell[1]));
       if (cells.length < 2) continue;
       const label = normalize(cells[0]);
       const key = Object.keys(labels).find(name => labels[name].some(alias => label === alias || label.startsWith(alias)));
       if (!key) continue;
       const numbers = cells.slice(1).map(value => {
-        const match = value.match(/(\\d+(?:[,.]\\d+)?)(?:\\s*%?)?/);
+        const match = value.match(/(\d+(?:[,.]\d+)?)(?:\s*%?)?/);
         return match ? Number(match[1].replace(",", ".")) : null;
       }).filter(value => value != null);
       if (numbers.length >= 2) stats[key] = { made: numbers[0], attempted: numbers[1] };
@@ -362,7 +362,7 @@ function extraerEstadisticasEquipos(html, status) {
     }
     return stats;
   };
-  const tables = [...html.matchAll(/<table\\b[^>]*>([\\s\\S]*?)<\\/table>/gi)].map(match => parseSide(match[1]));
+  const tables = [...html.matchAll(/<table\b[^>]*>([\s\S]*?)<\/table>/gi)].map(match => parseSide(match[1]));
   const valid = tables.filter(stats => Object.keys(stats).length >= 5);
   if (valid.length < 2) return null;
   const home = valid[0], away = valid[1];
