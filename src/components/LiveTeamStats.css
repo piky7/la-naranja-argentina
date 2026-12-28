@@ -1,0 +1,19 @@
+.live-team-stats{margin:10px 12px 16px;padding:12px;border:1px solid #263b4d;border-radius:12px;background:#071522;color:#edf4ff}
+.live-team-stats-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.live-team-stats-heading h3{margin:0;color:#ff922e;font-size:13px;letter-spacing:.04em}
+.live-team-stats-heading>span{color:#93a7ba;font-size:9px;font-weight:800;letter-spacing:.06em;white-space:nowrap}
+.live-team-stats-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.live-team-stats-side{min-width:0;overflow:hidden;border:1px solid #263b4d;border-radius:9px;background:#0c1a2b}
+.live-team-stats-home{background-image:linear-gradient(90deg,color-mix(in srgb,var(--match-home-color,#18334b) 40%,transparent),transparent),linear-gradient(180deg,#112338,#0c1a2b)}
+.live-team-stats-away{background-image:linear-gradient(90deg,color-mix(in srgb,var(--match-away-color,#18334b) 40%,transparent),transparent),linear-gradient(180deg,#112338,#0c1a2b)}
+.live-team-stats-team{min-height:38px;padding:6px 8px;display:flex;align-items:center;gap:6px;border-bottom:1px solid #31465a}
+.live-team-stats-team img{width:25px;height:25px;object-fit:contain}
+.live-team-stats-team strong{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}
+.live-team-stats-row{min-height:39px;padding:6px 8px;display:flex;flex-direction:column;justify-content:center;gap:3px;border-bottom:1px solid rgba(60,82,102,.55)}
+.live-team-stats-row:last-child{border-bottom:0}
+.live-team-stats-row span{color:#9eb1c2;font-size:9px;font-weight:700}
+.live-team-stats-row strong{font-size:15px;font-variant-numeric:tabular-nums}
+.live-team-stats-pending{padding:28px 12px;text-align:center;color:#f0f4f8}
+.live-team-stats-pending p{margin:6px auto 0;max-width:280px;color:#a8b8c8;font-size:11px;line-height:1.45}
+.live-team-stats-note{margin:10px 2px 0;color:#91a5b8;font-size:10px;line-height:1.4}
+@media(max-width:600px){.live-team-stats{margin:7px 5px 12px;padding:7px}.live-team-stats-heading{align-items:flex-start;flex-direction:column;gap:3px}.live-team-stats-heading h3{font-size:11px}.live-team-stats-columns{gap:6px}.live-team-stats-team{min-height:34px;padding:5px}.live-team-stats-team img{width:21px;height:21px}.live-team-stats-team strong{font-size:10px}.live-team-stats-row{min-height:37px;padding:5px 6px}.live-team-stats-row span{font-size:8px}.live-team-stats-row strong{font-size:14px}.live-team-stats-note{font-size:9px}}
