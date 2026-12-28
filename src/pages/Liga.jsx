@@ -10,25 +10,6 @@ const UpcomingMatchModal = lazy(loadUpcomingModal);
 const FinishedMatchModal = lazy(loadFinishedModal);
 const PlayerModal = lazy(loadPlayerModal);
 
-function useIdlePopupPreload() {
-  useEffect(() => {
-    const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
-    if (connection?.saveData || /^(slow-2g|2g)$/i.test(connection?.effectiveType || "")) return;
-    let idle = null;
-    const timer = window.setTimeout(() => {
-      const prepare = () => {
-        void Promise.allSettled([loadUpcomingModal(), loadFinishedModal(), loadPlayerModal()]);
-      };
-      if ("requestIdleCallback" in window) idle = window.requestIdleCallback(prepare, { timeout: 12000 });
-      else prepare();
-    }, 2800);
-    return () => {
-      window.clearTimeout(timer);
-      if (idle !== null && "cancelIdleCallback" in window) window.cancelIdleCallback(idle);
-    };
-  }, []);
-}
-
 function PopupLoading() {
   return (
     <div role="status" aria-live="polite" style={{
@@ -123,7 +104,6 @@ const PLAYER_STATS_BY_ID = new Map();
 for (const stats of playerStats) if (!PLAYER_STATS_BY_ID.has(stats.playerId)) PLAYER_STATS_BY_ID.set(stats.playerId, stats);
 
 function Liga() {
-  useIdlePopupPreload();
   const getLocalDate = () => {
     const date = new Date();
 
