@@ -34,14 +34,15 @@ test("La precarga de secciones solo se inicia desde Inicio",()=>{
   assert.match(source,/const Estadisticas = lazy\(loadEstadisticas\)/);
 });
 
-test("Los tres popups se precargan juntos durante inactividad",()=>{
+test("Los popups se cargan solo cuando el usuario los solicita",()=>{
   const home=readFileSync(new URL("../src/pages/Home.jsx",import.meta.url),"utf8");
-  assert.match(home,/Promise\.allSettled\(\[loadUpcomingModal\(\), loadFinishedModal\(\), loadPlayerModal\(\)\]\)/);
-  assert.match(home,/requestIdleCallback\(prepare, \{ timeout: 12000 \}\)/);
-  assert.match(home,/}, 2800\)/);
-  assert.doesNotMatch(home,/void loadUpcomingModal\(\);/);
+  for(const [name,loader] of [["UpcomingMatchModal","loadUpcomingModal"],["FinishedMatchModal","loadFinishedModal"],["PlayerModal","loadPlayerModal"]]){
+    assert.ok(home.includes(`const ${loader} = () => import("../components/${name}");`));
+    assert.ok(home.includes(`const ${name} = lazy(${loader});`));
+  }
+  assert.doesNotMatch(home,/requestIdleCallback|Promise\\.allSettled|useIdlePopupPreload/);
+  assert.doesNotMatch(source,/useIdlePopupPreload/);
 });
-
 
 test("los errores de chunks antiguos permiten renovar service worker y caché de app shell",()=>{
   assert.match(source,/async function recoverStaleAppShell\(\)/);
