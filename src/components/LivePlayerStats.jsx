@@ -25,7 +25,9 @@ function TeamStats({ team, players: livePlayers, onPlayerClick, match }) {
       <div className="live-player-stats-grid live-player-stats-labels" aria-hidden="true">
         <span>JUGADOR</span><span>PTS</span><span>REB</span><span>AST</span><span>MIN</span>
       </div>
-      {livePlayers.length ? livePlayers.map(player => {\n        const matchedPlayer = resolvePlayer(player);\n        return (
+      {livePlayers.length ? livePlayers.map(player => {
+        const matchedPlayer = resolvePlayer(player);
+        return (
         <button type="button" className="live-player-stats-grid live-player-stats-row" key={player.officialPlayerId} onClick={() => matchedPlayer && onPlayerClick?.({ ...matchedPlayer, team, matchContext: { match, teamId: team.id, playerStats: { points: player.points, rebounds: player.rebounds, assists: player.assists, minutes: player.minutes } } })} disabled={!matchedPlayer} aria-label={matchedPlayer ? "Ver estadísticas de " + matchedPlayer.name : "Ficha de jugador no disponible"}>
           <span className="live-player-stats-name">
             {player.number != null && <small>#{player.number}</small>}
