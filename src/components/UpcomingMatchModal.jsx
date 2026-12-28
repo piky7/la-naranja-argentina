@@ -192,7 +192,7 @@ export default function UpcomingMatchModal({
               {upcomingTab === "quintetos" && selectedUpcomingHomeTeam && selectedUpcomingAwayTeam &&
                 <LiveStartingFive live={upcomingLive} homeTeam={selectedUpcomingHomeTeam} awayTeam={selectedUpcomingAwayTeam} onPlayerClick={setSelectedPlayer} />}
               {upcomingTab === "estadisticas" && <LiveTeamStats live={upcomingLive} homeTeam={selectedUpcomingHomeTeam} awayTeam={selectedUpcomingAwayTeam} />}
-              {upcomingTab === "puntos" && <LivePlayerStats live={upcomingLive} homeTeam={selectedUpcomingHomeTeam} awayTeam={selectedUpcomingAwayTeam} />}
+              {upcomingTab === "puntos" && <LivePlayerStats live={upcomingLive} homeTeam={selectedUpcomingHomeTeam} awayTeam={selectedUpcomingAwayTeam} match={{ ...selectedUpcomingMatch, homeScore: upcomingLive?.homeScore, awayScore: upcomingLive?.awayScore }} onPlayerClick={setSelectedPlayer} />}
             </>}
             {!upcomingLive && <>
             <div className="upcoming-tabs upcoming-tabs-three" role="tablist" aria-label="Información del próximo partido">
