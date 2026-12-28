@@ -6,7 +6,7 @@ const formatStat = value => Number.isFinite(value) ? String(value) : "—";
 const formatMinutes = value => {
   if (value == null || value === "") return "—";
   const text = String(value).trim();
-  const match = text.match(/^(\\d{1,3}):(\\d{2})$/);
+  const match = text.match(/^(\d{1,3}):(\d{2})$/);
   if (match) return text;
   const numeric = Number(text);
   return Number.isFinite(numeric) ? String(numeric) : "—";
