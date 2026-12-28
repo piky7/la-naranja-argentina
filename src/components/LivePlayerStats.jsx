@@ -1,4 +1,5 @@
 import "./LivePlayerStats.css";
+import { teamMatchColors } from "../data/teams";
 
 const formatStat = value => Number.isFinite(value) ? String(value) : "—";
 const formatMinutes = value => {
@@ -11,8 +12,9 @@ const formatMinutes = value => {
 };
 
 function TeamStats({ team, players }) {
+  const teamColor = teamMatchColors[team?.id] || "#49677f";
   return (
-    <section className="live-player-stats-team">
+    <section className="live-player-stats-team" style={{ "--live-team-color": teamColor }}>
       <header className="live-player-stats-team-head">
         {team?.logo && <img src={team.logo} alt="" />}
         <strong>{team?.shortName || team?.name || "Equipo"}</strong>
