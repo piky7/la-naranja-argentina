@@ -1,5 +1,6 @@
 import "./LivePlayerStats.css";
 import { teamMatchColors } from "../data/teams";
+import { players as rosterPlayers } from "../data/players";
 
 const formatStat = value => Number.isFinite(value) ? String(value) : "—";
 const formatMinutes = value => {
@@ -11,7 +12,9 @@ const formatMinutes = value => {
   return Number.isFinite(numeric) ? String(numeric) : "—";
 };
 
-function TeamStats({ team, players }) {
+function TeamStats({ team, players: livePlayers, onPlayerClick, match }) {
+  const roster = rosterPlayers.filter(player => player.teamId === team?.id);
+  const resolvePlayer = livePlayer => roster.find(player => livePlayer.officialPlayerId != null && player.officialPlayerId != null && String(player.officialPlayerId) === String(livePlayer.officialPlayerId)) || roster.find(player => player.number != null && String(player.number) === String(livePlayer.number)) || roster.find(player => player.name?.trim().toLowerCase() === livePlayer.name?.trim().toLowerCase());
   const teamColor = teamMatchColors[team?.id] || "#49677f";
   return (
     <section className="live-player-stats-team" style={{ "--live-team-color": teamColor }}>
@@ -22,8 +25,8 @@ function TeamStats({ team, players }) {
       <div className="live-player-stats-grid live-player-stats-labels" aria-hidden="true">
         <span>JUGADOR</span><span>PTS</span><span>REB</span><span>AST</span><span>MIN</span>
       </div>
-      {players.length ? players.map(player => (
-        <div className="live-player-stats-grid live-player-stats-row" key={player.officialPlayerId}>
+      {livePlayers.length ? livePlayers.map(player => {\n        const matchedPlayer = resolvePlayer(player);\n        return (
+        <button type="button" className="live-player-stats-grid live-player-stats-row" key={player.officialPlayerId} onClick={() => matchedPlayer && onPlayerClick?.({ ...matchedPlayer, team, matchContext: { match, teamId: team.id, playerStats: { points: player.points, rebounds: player.rebounds, assists: player.assists, minutes: player.minutes } } })} disabled={!matchedPlayer} aria-label={matchedPlayer ? "Ver estadísticas de " + matchedPlayer.name : "Ficha de jugador no disponible"}>
           <span className="live-player-stats-name">
             {player.number != null && <small>#{player.number}</small>}
             <strong title={player.name}>{player.name}</strong>
@@ -38,7 +41,7 @@ function TeamStats({ team, players }) {
   );
 }
 
-export default function LivePlayerStats({ live, homeTeam, awayTeam }) {
+export default function LivePlayerStats({ live, homeTeam, awayTeam, match, onPlayerClick }) {
   const data = live?.status === "live" && live?.isStale !== true ? live.playerStats : null;
   const hasData = Array.isArray(data?.home) || Array.isArray(data?.away);
   return (
@@ -48,8 +51,8 @@ export default function LivePlayerStats({ live, homeTeam, awayTeam }) {
         <span>PLANILLA OFICIAL · EN VIVO</span>
       </div>
       {hasData ? <>
-        <TeamStats team={homeTeam} players={Array.isArray(data.home) ? data.home : []} />
-        <TeamStats team={awayTeam} players={Array.isArray(data.away) ? data.away : []} />
+        <TeamStats team={homeTeam} players={Array.isArray(data.home) ? data.home : []} onPlayerClick={onPlayerClick} match={match} />
+        <TeamStats team={awayTeam} players={Array.isArray(data.away) ? data.away : []} onPlayerClick={onPlayerClick} match={match} />
       </> : <div className="live-player-stats-pending">
         <span aria-hidden="true">◷</span>
         <strong>Esperando datos oficiales</strong>
