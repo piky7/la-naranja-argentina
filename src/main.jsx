@@ -4,6 +4,22 @@ import { registerSW } from 'virtual:pwa-register'
 import './index.css'
 import App from './App.jsx'
 
+// Recuperación ante despliegues donde el HTML y los chunks CSS/JS quedan
+// temporalmente desincronizados (vite:preloadError). Reintentar una sola vez
+// por ventana corta evita dejar la PWA bloqueada por un asset con hash viejo.
+const PRELOAD_RECOVERY_KEY = 'lna-vite-preload-recovery'
+window.addEventListener('vite:preloadError', (event) => {
+  event.preventDefault()
+  const lastAttempt = Number(sessionStorage.getItem(PRELOAD_RECOVERY_KEY) || 0)
+  const now = Date.now()
+  if (now - lastAttempt > 30000) {
+    sessionStorage.setItem(PRELOAD_RECOVERY_KEY, String(now))
+    window.location.reload()
+    return
+  }
+  console.error('LNA: no se pudo recuperar un recurso de la versión actual.', event.payload)
+})
+
 const root = createRoot(document.getElementById('root'))
 
 root.render(
