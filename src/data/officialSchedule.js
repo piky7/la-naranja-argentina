@@ -1238,5 +1238,21 @@ export const officialSchedule = [
     "homeTeam": "lanus",
     "awayTeam": "racing-chivilcoy",
     "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2aL37fEf0y7MJKD9H856kx26yKoLfv4l95EMOLQaK5xe5MblVvqzHew==/lanus-vs-racing-ch"
+  },
+  {
+    "id": "2027-01-28-regatas-ferro",
+    "date": "2027-01-28",
+    "time": null,
+    "homeTeam": "regatas",
+    "awayTeam": "ferro",
+    "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2SqxPRXnDpa4UvRPJc1kF0DEM5oPcdO6CV2tMy61sk_wXPmJuJ7WVlw==/regatas-c-vs-ferro"
+  },
+  {
+    "id": "2027-01-28-la-union-platense",
+    "date": "2027-01-28",
+    "time": null,
+    "homeTeam": "la-union",
+    "awayTeam": "platense",
+    "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v24D-MQw0RAVW9AMIi6NIRtrZXjxzVhM5RvNwXHVmjsViRhqxlqPQw1g==/la-union-fsa-vs-platense"
   }
 ];
