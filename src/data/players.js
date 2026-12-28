@@ -2430,6 +2430,7 @@ export const players = [
     name: "Gino Jesus Gramaglia",
     teamId: "racing-chivilcoy",
     number: 15,
+    nationality: "Argentina",
   },
   // Incorporaciones detectadas en planillas oficiales
   {
@@ -2438,6 +2439,7 @@ export const players = [
     name: "Joaquin Bulchi Alessandrini",
     teamId: "penarol",
     number: 9,
+    nationality: "Argentina",
   },
   // Incorporaciones detectadas en planillas oficiales
   {
@@ -2464,6 +2466,7 @@ export const players = [
     name: "Felipe Serio Roldan",
     teamId: "racing-chivilcoy",
     number: 30,
+    nationality: "Argentina",
   },
   // Incorporaciones detectadas en planillas oficiales
   {
@@ -2489,6 +2492,7 @@ export const players = [
     name: "Franco Gaston Aguerre",
     teamId: "san-martin",
     number: 27,
+    nationality: "Argentina",
   },
   // Incorporaciones detectadas en planillas oficiales
   {
@@ -2512,6 +2516,7 @@ export const players = [
     name: "Luke Edward Anderson",
     teamId: "san-martin",
     number: 11,
+    nationality: "Estados Unidos",
   },
   // Incorporaciones detectadas en planillas oficiales
   {
@@ -2540,6 +2545,7 @@ export const players = [
     name: "Juan Ignacio Farias",
     teamId: "atenas",
     number: 15,
+    nationality: "Argentina",
   },
   // Incorporaciones detectadas en planillas oficiales
   {
@@ -2548,6 +2554,7 @@ export const players = [
     name: "Roman Moravansky",
     teamId: "ferro",
     number: 20,
+    nationality: "Argentina",
   },
   {
     id: "oficial-385806",
@@ -2555,6 +2562,7 @@ export const players = [
     name: "Juan Cruz Locatelli",
     teamId: "penarol",
     number: 20,
+    nationality: "Argentina",
   },
   // Incorporaciones detectadas en planillas oficiales
   {
@@ -2572,6 +2580,7 @@ export const players = [
     name: "Juan Martín Estremero",
     teamId: "lanus",
     number: 66,
+    nationality: "Argentina",
   },
   // Incorporaciones detectadas en planillas oficiales
   {
@@ -2580,6 +2589,7 @@ export const players = [
     name: "Elias Garcia Infante",
     teamId: "independiente-oliva",
     number: 5,
+    nationality: "Argentina",
   },
   // Incorporaciones detectadas en planillas oficiales
   {
@@ -2595,6 +2605,7 @@ export const players = [
     name: "Emiliano Guillermo Basabe",
     teamId: "olimpico",
     number: 17,
+    nationality: "Argentina",
   },
   // Incorporaciones detectadas en planillas oficiales
   {
@@ -2611,6 +2622,7 @@ export const players = [
     name: "Augusto Moresco",
     teamId: "la-union",
     number: 21,
+    nationality: "Argentina",
   },
   // Incorporaciones detectadas en planillas oficiales
   {
@@ -2627,6 +2639,7 @@ export const players = [
     name: "Jerome Dieu Donne Meyinsse",
     teamId: "racing-chivilcoy",
     number: 55,
+    nationality: "Estados Unidos",
   },
   // Incorporaciones detectadas en planillas oficiales
   {
@@ -2635,6 +2648,7 @@ export const players = [
     name: "Richard Samuel Granberry Jr.",
     teamId: "olimpico",
     number: 32,
+    nationality: "Estados Unidos",
   },
   // Incorporaciones detectadas en planillas oficiales
   {
@@ -2653,6 +2667,7 @@ export const players = [
     name: "Luciano Agustín González",
     teamId: "lanus",
     number: 8,
+    nationality: "Argentina",
   },
   // Incorporaciones detectadas en planillas oficiales
   {
