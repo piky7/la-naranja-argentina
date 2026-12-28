@@ -1778,5 +1778,21 @@ export const matchResults = {
       "type": "official-final-status",
       "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v20EwD-uidPW06MQuds9O_Pyi_YyOqBRGTvio0xSfocUjpkjp8Jx3BDQ==/obera-vs-regatas-c"
     }
+  },
+  "2026-12-27-independiente-oliva-atenas": {
+    "status": "finished",
+    "homeScore": 69,
+    "awayScore": 78,
+    "time": "21:00",
+    "homeTeam": "independiente-oliva",
+    "awayTeam": "atenas",
+    "venue": null,
+    "tv": [],
+    "source": "Liga Nacional",
+    "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2KkU3yYH6QDahU2RoGHULpE3_eZF84G4pSLyiT7XsA7RzKjpAzIo_zw==/independiente-o-vs-atenas-c",
+    "finalEvidence": {
+      "type": "official-final-status",
+      "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2KkU3yYH6QDahU2RoGHULpE3_eZF84G4pSLyiT7XsA7RzKjpAzIo_zw==/independiente-o-vs-atenas-c"
+    }
   }
 };

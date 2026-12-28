@@ -1,10 +1,4 @@
 {
-  "independiente-o-vs-atenas-c": {
-    "attempts": 2,
-    "lastAttemptAt": "2026-12-28T01:26:33.498Z",
-    "nextRetryAt": "2026-12-28T03:26:33.498Z",
-    "lastOutcome": "not_final"
-  },
   "olimpico-lb-vs-quimsa": {
     "attempts": 4,
     "lastAttemptAt": "2026-12-28T00:06:14.776Z",
