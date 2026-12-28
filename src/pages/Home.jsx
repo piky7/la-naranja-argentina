@@ -8,45 +8,21 @@ import LiveStaleBadge from "../components/LiveStaleBadge";
 
 import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 
-// Las importaciones son compartidas por React.lazy y la precarga en inactividad.
-const loadUpcomingModal = () => import("../components/UpcomingMatchModal");
-const loadFinishedModal = () => import("../components/FinishedMatchModal");
-const loadPlayerModal = () => import("../components/PlayerModal");
-const UpcomingMatchModal = lazy(loadUpcomingModal);
-const FinishedMatchModal = lazy(loadFinishedModal);
-const PlayerModal = lazy(loadPlayerModal);
+// Cargar cada popup únicamente cuando se solicita. Evita carreras entre
+// la precarga en inactividad y React.lazy durante cambios de versión/PWA.
+const UpcomingMatchModal = lazy(() => import("../components/UpcomingMatchModal").then(module => {
+  if (!module?.default) throw new Error("UpcomingMatchModal no exportó un componente default");
+  return { default: module.default };
+}));
+const FinishedMatchModal = lazy(() => import("../components/FinishedMatchModal").then(module => {
+  if (!module?.default) throw new Error("FinishedMatchModal no exportó un componente default");
+  return { default: module.default };
+}));
+const PlayerModal = lazy(() => import("../components/PlayerModal").then(module => {
+  if (!module?.default) throw new Error("PlayerModal no exportó un componente default");
+  return { default: module.default };
+}));
 
-function useIdlePopupPreload() {
-  useEffect(() => {
-    const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
-    if (connection?.saveData || /^(slow-2g|2g)$/i.test(connection?.effectiveType || "")) return;
-    let timer = null;
-    let idle = null;
-    let cancelled = false;
-    const prepare = () => {
-      if (cancelled) return;
-      void Promise.allSettled([loadUpcomingModal(), loadFinishedModal(), loadPlayerModal()]);
-    };
-    const schedule = () => {
-      timer = window.setTimeout(() => {
-        if (cancelled) return;
-        if ("requestIdleCallback" in window) {
-          idle = window.requestIdleCallback(prepare, { timeout: 12000 });
-        } else {
-          prepare();
-        }
-      }, 2800);
-    };
-    if (document.readyState === "complete") schedule();
-    else window.addEventListener("load", schedule, { once: true });
-    return () => {
-      cancelled = true;
-      window.removeEventListener("load", schedule);
-      if (timer !== null) window.clearTimeout(timer);
-      if (idle !== null && "cancelIdleCallback" in window) window.cancelIdleCallback(idle);
-    };
-  }, []);
-}
 function PopupLoading() {
   return (
     <div className="match-modal-overlay" role="status" aria-live="polite"
@@ -138,7 +114,6 @@ function getUpcomingCollectives() {
 }
 
 function Home() {
-  useIdlePopupPreload();
   const [homeSnapshot, setHomeSnapshot] = useState(null);
   useEffect(() => {
     let active = true;
