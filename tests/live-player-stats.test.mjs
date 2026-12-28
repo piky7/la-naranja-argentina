@@ -28,3 +28,21 @@ test("La solapa Puntos solo se integra al panel LIVE y no al boxscore final", ()
   assert.match(component, /AST/);
   assert.match(component, /MIN/);
 });
+
+test("La solapa Planteles se reemplaza por Estadísticas colectivas LIVE", () => {
+  const worker = read("cloudflare-live-oficial/worker.js");
+  const popup = read("src/components/UpcomingMatchModal.jsx");
+  const component = read("src/components/LiveTeamStats.jsx");
+  assert.match(worker, /function extraerEstadisticasEquipos\(html, status\)/);
+  assert.match(worker, /scroll-comparativa/);
+  assert.match(worker, /teamStats: marcador\.status === "live"/);
+  assert.match(popup, /upcomingTab === "estadisticas"/);
+  assert.doesNotMatch(popup, /Planteles/);
+  assert.match(component, /fieldGoals/);
+  assert.match(component, /twoPoints/);
+  assert.match(component, /threePoints/);
+  assert.match(component, /freeThrows/);
+  assert.match(component, /rebounds/);
+  assert.match(component, /assists/);
+  assert.match(component, /turnovers/);
+});
