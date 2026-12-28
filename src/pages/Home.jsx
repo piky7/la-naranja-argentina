@@ -8,7 +8,7 @@ import LiveStaleBadge from "../components/LiveStaleBadge";
 
 import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 
-// Los popups se descargan únicamente cuando el usuario los abre.
+// Los popups se descargan únicamente cuando el usuario los abre. Sin precarga en inactividad para evitar carreras con la PWA.
 const loadUpcomingModal = () => import("../components/UpcomingMatchModal");
 const loadFinishedModal = () => import("../components/FinishedMatchModal");
 const loadPlayerModal = () => import("../components/PlayerModal");
