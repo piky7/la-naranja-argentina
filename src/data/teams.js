@@ -183,7 +183,7 @@ export const teams = [
     name: "San Lorenzo",
     shortName: "San Lorenzo",
     abbreviation: "SL",
-    coach: "Gonzalo García",
+    coach: "Sebastián Calio",
     city: "Buenos Aires",
     province: "Buenos Aires",
     logo: sanLorenzoLogo,
