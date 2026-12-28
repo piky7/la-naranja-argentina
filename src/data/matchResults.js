@@ -1762,5 +1762,21 @@ export const matchResults = {
       "type": "official-final-status",
       "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2SPNcNOBEPghHsqALsN0COUK72z9TP5UkSbJ0VZ1DQTiu3y25glMuPA==/lanus-vs-san-lorenzo"
     }
+  },
+  "2026-12-27-obera-regatas": {
+    "status": "finished",
+    "homeScore": 81,
+    "awayScore": 80,
+    "time": "21:00",
+    "homeTeam": "obera",
+    "awayTeam": "regatas",
+    "venue": null,
+    "tv": [],
+    "source": "Liga Nacional",
+    "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v20EwD-uidPW06MQuds9O_Pyi_YyOqBRGTvio0xSfocUjpkjp8Jx3BDQ==/obera-vs-regatas-c",
+    "finalEvidence": {
+      "type": "official-final-status",
+      "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v20EwD-uidPW06MQuds9O_Pyi_YyOqBRGTvio0xSfocUjpkjp8Jx3BDQ==/obera-vs-regatas-c"
+    }
   }
 };
