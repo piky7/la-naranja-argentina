@@ -11,6 +11,10 @@ test("LIVE incorpora estadísticas individuales provisionales desde la planilla 
   assert.match(worker, /player\.RebotesTotales/);
   assert.match(worker, /player\.Asistencias/);
   assert.match(worker, /player\.TiempoJuego/);
+  assert.match(worker, /player\.TiempoJugado/);
+  assert.match(worker, /player\.MinutosJugados/);
+  assert.match(worker, /extraerEstadisticasJugadores\(marcadorHTML, marcador\.status\)/);
+  assert.match(worker, /extraerEstadisticasJugadores\(html, marcador\.status\)/);
   assert.match(worker, /status !== "live"\) return null/);
   assert.match(worker, /playerStats: marcador\.status === "live" \? marcador\.playerStats \|\| null : null/);
   assert.match(worker, /playerStats: score\.status === "live" \? playerStats : null/);
@@ -27,6 +31,9 @@ test("La solapa Puntos solo se integra al panel LIVE y no al boxscore final", ()
   assert.match(component, /REB/);
   assert.match(component, /AST/);
   assert.match(component, /MIN/);
+  const styles = read("src/components/LivePlayerStats.css");
+  assert.match(styles, /grid-template-columns:minmax\(0,1fr\) repeat\(4,38px\)/);
+  assert.match(styles, /grid-template-columns:minmax\(0,1fr\) repeat\(4,34px\)/);
 });
 
 test("La solapa Planteles se reemplaza por Estadísticas colectivas LIVE", () => {
