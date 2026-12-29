@@ -1,20 +1,20 @@
 {
   "obera-vs-la-union-fsa": {
-    "attempts": 2,
-    "lastAttemptAt": "2026-12-29T12:06:19.859Z",
-    "nextRetryAt": "2026-12-29T13:06:19.859Z",
+    "attempts": 3,
+    "lastAttemptAt": "2026-12-29T18:06:11.796Z",
+    "nextRetryAt": "2026-12-29T20:06:11.796Z",
     "lastOutcome": "error"
   },
   "instituto-vs-independiente-o": {
-    "attempts": 2,
-    "lastAttemptAt": "2026-12-29T12:06:20.244Z",
-    "nextRetryAt": "2026-12-29T13:06:20.244Z",
+    "attempts": 3,
+    "lastAttemptAt": "2026-12-29T18:06:12.250Z",
+    "nextRetryAt": "2026-12-29T20:06:12.250Z",
     "lastOutcome": "error"
   },
   "san-martin-c-vs-regatas-c": {
-    "attempts": 2,
-    "lastAttemptAt": "2026-12-29T12:06:20.623Z",
-    "nextRetryAt": "2026-12-29T13:06:20.623Z",
+    "attempts": 3,
+    "lastAttemptAt": "2026-12-29T18:06:12.725Z",
+    "nextRetryAt": "2026-12-29T20:06:12.725Z",
     "lastOutcome": "error"
   }
 }
