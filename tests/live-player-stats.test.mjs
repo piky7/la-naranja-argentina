@@ -14,10 +14,10 @@ test("LIVE incorpora estadísticas individuales provisionales desde la planilla 
   assert.match(worker, /player\.TiempoJugado/);
   assert.match(worker, /player\.MinutosJugados/);
   assert.match(worker, /valuation: stat\("Valoracion", "Val", "VAL", "val"\)/);
-  assert.match(worker, /blocks: columnValue\(row\[2\], \["taponescom", "tapcom"\]\) \?\? stat\("TaponesCometidos"/);
-  assert.match(worker, /fouls: columnValue\(row\[2\], \["faltascom"\]\),/);
+  assert.match(worker, /blocks: columnValue\(row\[2\], "tapones", "com"\)/);
+  assert.match(worker, /fouls: columnValue\(row\[2\], "faltas", "com"\),/);
   assert.doesNotMatch(worker, /fouls: [^\n]*stat\("FaltasCometidas"/);
-  assert.match(worker, /columnValue\(row\[2\], \["taponescom", "tapcom"\]\)/);
+  assert.match(worker, /headerGrid/);\n  assert.match(worker, /cell\\.colspan/);\n  assert.match(worker, /cell\\.rowspan/);
   assert.doesNotMatch(worker, /fouls: stat\([^\n]*"Com"/);
   assert.doesNotMatch(worker, /fouls: [^\n]*columnValue\(row\[2\], \["faltascometidas", "faltaspersonales", "faltas"\]\)/);
   assert.match(worker, /const columnValue = \(rowHtml, aliases\)/);
