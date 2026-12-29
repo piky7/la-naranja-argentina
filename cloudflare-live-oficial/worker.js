@@ -401,7 +401,7 @@ function extraerEstadisticasJugadores(html, status) {
       const formatMinutes = value => {
         if (value == null || String(value).trim() === "") return null;
         const raw = String(value).trim();
-        const clock = raw.match(/^(\\d{1,3}):(\\d{2})(?::(\\d{2}))?$/);
+        const clock = raw.match(/^(\d{1,3}):(\d{2})(?::(\d{2}))?$/);
         if (clock) return clock[3] == null ? raw : `${Number(clock[1]) * 60 + Number(clock[2])}:${clock[3]}`;
         const numeric = Number(raw.replace(",", "."));
         return Number.isFinite(numeric) && numeric >= 0 ? String(numeric) : null;
