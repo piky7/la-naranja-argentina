@@ -385,17 +385,51 @@ function extraerEstadisticasJugadores(html, status) {
     const normalizeLabel = value => decode(String(value || "").replace(/<[^>]+>/g, " "))
       .normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
     const tableRows = [...table.matchAll(/<tr\b([^>]*)>([\s\S]*?)<\/tr>/gi)];
-    // Algunas versiones no incluyen TAP/COM en onclick, pero sí en las celdas.
-    const headerRow = tableRows.find(row => /<th\b/i.test(row[2])) ||
-      tableRows.find(row => /<td\b/i.test(row[2]) && /jugador/i.test(decode(row[2])));
-    const headers = headerRow
-      ? [...headerRow[2].matchAll(/<t[hd]\b[^>]*>([\s\S]*?)<\/t[hd]>/gi)].map(cell => normalizeLabel(cell[1]))
-      : [];
-    const columnValue = (rowHtml, aliases) => {
-      const index = headers.findIndex(header => aliases.includes(header));
+    const parseCells = rowHtml => [...rowHtml.matchAll(/<(t[hd])\b([^>]*)>([\s\S]*?)<\/\1>/gi)].map(cell => ({
+      tag: cell[1].toLowerCase(),
+      attrs: cell[2] || "",
+      html: cell[3] || "",
+      text: decode(cell[3]),
+      colspan: Math.max(1, Number(cell[2].match(/\bcolspan=["']?(\d+)/i)?.[1] || 1)),
+      rowspan: Math.max(1, Number(cell[2].match(/\browspan=["']?(\d+)/i)?.[1] || 1)),
+    }));
+    // Reconstruir encabezados multinivel respetando colspan/rowspan.
+    // "Com." solo identifica la métrica cuando está agrupado bajo Tapones/Faltas.
+    const headerRows = [];
+    for (const row of tableRows) {
+      const cells = parseCells(row[2]);
+      if (cells.some(cell => cell.tag === "th") || (!headerRows.length && /jugador/i.test(decode(row[2])))) {
+        headerRows.push(cells);
+        continue;
+      }
+      if (row[1].match(/\bonclick=(["'])/i)) break;
+      if (headerRows.length) break;
+    }
+    const headerGrid = [];
+    headerRows.forEach((cells, rowIndex) => {
+      headerGrid[rowIndex] ||= [];
+      let col = 0;
+      for (const cell of cells) {
+        while (headerGrid[rowIndex][col] != null) col++;
+        for (let r = rowIndex; r < rowIndex + cell.rowspan; r++) {
+          headerGrid[r] ||= [];
+          for (let c = col; c < col + cell.colspan; c++) headerGrid[r][c] = cell.text;
+        }
+        col += cell.colspan;
+      }
+    });
+    const headerColumns = [];
+    for (let col = 0; col < Math.max(0, ...headerGrid.map(row => row.length)); col++) {
+      headerColumns[col] = [...new Set(headerGrid.map(row => row[col]).filter(Boolean).map(normalizeLabel))];
+    }
+    const expandDataCells = rowHtml => parseCells(rowHtml).flatMap(cell => Array(cell.colspan).fill(cell.text));
+    const columnValue = (rowHtml, group, subcolumn) => {
+      const index = headerColumns.findIndex(labels =>
+        labels.includes(normalizeLabel(group)) && labels.includes(normalizeLabel(subcolumn))
+      );
       if (index < 0) return null;
-      const cells = [...rowHtml.matchAll(/<t[hd]\b[^>]*>([\s\S]*?)<\/t[hd]>/gi)];
-      return cells[index] ? parseNumber(decode(cells[index][1]).replace(",", ".")) : null;
+      const cells = expandDataCells(rowHtml);
+      return cells[index] == null ? null : parseNumber(cells[index].replace(",", "."));
     };
     for (const row of table.matchAll(/<tr\b([^>]*)>([\s\S]*?)<\/tr>/gi)) {
       const onclick = row[1].match(/\bonclick=("|')([\s\S]*?)\1/i)?.[2];
@@ -445,9 +479,9 @@ function extraerEstadisticasJugadores(html, status) {
         offensiveRebounds: stat("ReboteOfensivo"),
         defensiveRebounds: stat("ReboteDefensivo"),
         steals: stat("Recuperaciones"),
-        blocks: columnValue(row[2], ["taponescom", "tapcom"]) ?? stat("TaponesCometidos", "TaponesRealizados", "TaponesHechos") ?? stat("Tapones", "TAP", "tap", "Bloqueos") ?? columnValue(row[2], ["tapones", "tap", "bloqueos"]),
+        blocks: columnValue(row[2], "tapones", "com"),
         turnovers: stat("Perdidas"),
-        fouls: columnValue(row[2], ["faltascom"]),
+        fouls: columnValue(row[2], "faltas", "com"),
         plusMinus: stat("MasMenos"),
         twoPointers: shot(player.TirosDos),
         threePointers: shot(player.TirosTres),
