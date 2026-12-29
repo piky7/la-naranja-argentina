@@ -486,7 +486,7 @@ export const players = [
   name: "Eduardo Vasirani",
   teamId: "ferro",
   position: "Pívot",
-  number: null,
+  number: 32,
   nationality: "Argentina",
 },
 
