@@ -447,7 +447,7 @@ function extraerEstadisticasJugadores(html, status) {
         steals: stat("Recuperaciones"),
         blocks: columnValue(row[2], ["taponescom", "tapcom"]) ?? stat("TaponesCometidos", "TaponesRealizados", "TaponesHechos") ?? stat("Tapones", "TAP", "tap", "Bloqueos") ?? columnValue(row[2], ["tapones", "tap", "bloqueos"]),
         turnovers: stat("Perdidas"),
-        fouls: columnValue(row[2], ["faltascom"]) ?? stat("FaltasCometidas", "FaltasPersonales", "Faltas", "FaltasRealizadas") ?? columnValue(row[2], ["faltascometidas", "faltaspersonales", "faltas"]),
+        fouls: columnValue(row[2], ["faltascom"]),
         plusMinus: stat("MasMenos"),
         twoPointers: shot(player.TirosDos),
         threePointers: shot(player.TirosTres),
