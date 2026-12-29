@@ -393,8 +393,20 @@ function extraerEstadisticasJugadores(html, status) {
       const points = parseNumber(player.Puntos);
       const rebounds = parseNumber(player.RebotesTotales);
       const assists = parseNumber(player.Asistencias);
-      const minutesRaw = player.TiempoJuego;
-      const minutes = minutesRaw == null || String(minutesRaw).trim() === "" ? null : String(minutesRaw).trim();
+      // La planilla puede publicar el tiempo con nombres distintos según
+      // el endpoint/actualización. Priorizar siempre el campo oficial disponible.
+      const minutesRaw = player.TiempoJuego ?? player.TiempoJugado ??
+        player.MinutosJugados ?? player.Minutos ?? player.TiempoEnCancha ??
+        player.MIN ?? player.min;
+      const formatMinutes = value => {
+        if (value == null || String(value).trim() === "") return null;
+        const raw = String(value).trim();
+        const clock = raw.match(/^(\\d{1,3}):(\\d{2})(?::(\\d{2}))?$/);
+        if (clock) return clock[3] == null ? raw : `${Number(clock[1]) * 60 + Number(clock[2])}:${clock[3]}`;
+        const numeric = Number(raw.replace(",", "."));
+        return Number.isFinite(numeric) && numeric >= 0 ? String(numeric) : null;
+      };
+      const minutes = formatMinutes(minutesRaw);
       const stat = (...keys) => {
         for (const key of keys) {
           const value = parseNumber(player[key]);
@@ -468,7 +480,29 @@ async function obtenerMarcador(partido) {
   });
 
   const marcador = interpretarMarcador(marcadorHTML);
-  const playerStats = extraerEstadisticasJugadores(html, marcador.status);
+  // El endpoint de recarga puede contener una planilla más reciente que el
+  // HTML inicial. Usarlo primero y conservar el HTML de ficha como respaldo.
+  const statsActualizadas = extraerEstadisticasJugadores(marcadorHTML, marcador.status);
+  const statsIniciales = extraerEstadisticasJugadores(html, marcador.status);
+  const combinarJugadores = (actualizados = [], iniciales = []) => {
+    const respaldo = new Map(iniciales.map(player => [player.officialPlayerId, player]));
+    return actualizados.map(player => {
+      const anterior = respaldo.get(player.officialPlayerId);
+      if (!anterior) return player;
+      const combinado = { ...anterior, ...player };
+      for (const key of ["points", "rebounds", "assists", "minutes"]) {
+        if (player[key] == null) combinado[key] = anterior[key];
+      }
+      return combinado;
+    }).concat(iniciales.filter(player => !actualizados.some(item => item.officialPlayerId === player.officialPlayerId)));
+  };
+  const playerStats = statsActualizadas || statsIniciales
+    ? {
+        source: "official-live-boxscore",
+        home: combinarJugadores(statsActualizadas?.home, statsIniciales?.home),
+        away: combinarJugadores(statsActualizadas?.away, statsIniciales?.away),
+      }
+    : null;
   const teamStats = extraerEstadisticasEquipos(html, marcador.status);
   const periodo = obtenerPeriodo(html, marcador.status);
 
