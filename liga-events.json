@@ -2617,24 +2617,6 @@
       "date": "2027-01-23",
       "time": "00:00",
       "home": {
-        "name": "OBERÁ",
-        "officialClubId": 2305,
-        "officialTeamId": 113652
-      },
-      "away": {
-        "name": "SAN MARTÍN (C)",
-        "officialClubId": 1426,
-        "officialTeamId": 113546
-      },
-      "homeScore": 0,
-      "awayScore": 0,
-      "status": "unverified",
-      "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2daLj0aALmXslvGdMiDyAThDBZ9O22zEDWUNrG_5MAyu5ZaF2ys1RKQ==/obera-vs-san-martin-c"
-    },
-    {
-      "date": "2027-01-23",
-      "time": "00:00",
-      "home": {
         "name": "PLATENSE",
         "officialClubId": 80,
         "officialTeamId": 112549
@@ -2650,22 +2632,22 @@
       "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2mq_R3ekahXCuSAW51AY3yzI_hKxH38ATTgMRSUGJp-6WkZfIGw3umw==/platense-vs-argentino-j"
     },
     {
-      "date": "2027-01-25",
+      "date": "2027-01-23",
       "time": "00:00",
       "home": {
-        "name": "FERRO",
-        "officialClubId": 46,
-        "officialTeamId": 112566
+        "name": "OBERÁ",
+        "officialClubId": 2305,
+        "officialTeamId": 113652
       },
       "away": {
-        "name": "ARGENTINO (J)",
-        "officialClubId": 1932,
-        "officialTeamId": 115240
+        "name": "SAN MARTÍN (C)",
+        "officialClubId": 1426,
+        "officialTeamId": 113546
       },
       "homeScore": 0,
       "awayScore": 0,
       "status": "unverified",
-      "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2pAtl75LsdUfxDaMpdoN0KhXPc-VH8AVcLS5iMzr3vV8n-q7bK8Mt_w==/ferro-vs-argentino-j"
+      "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2daLj0aALmXslvGdMiDyAThDBZ9O22zEDWUNrG_5MAyu5ZaF2ys1RKQ==/obera-vs-san-martin-c"
     },
     {
       "date": "2027-01-25",
@@ -2684,6 +2666,24 @@
       "awayScore": 0,
       "status": "unverified",
       "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2KawNRfXuxgEqfGDcnT0CGMeD4ZKpI-hG3MganDnLdLeWE8KVZrAucg==/boca-vs-racing-ch"
+    },
+    {
+      "date": "2027-01-25",
+      "time": "00:00",
+      "home": {
+        "name": "FERRO",
+        "officialClubId": 46,
+        "officialTeamId": 112566
+      },
+      "away": {
+        "name": "ARGENTINO (J)",
+        "officialClubId": 1932,
+        "officialTeamId": 115240
+      },
+      "homeScore": 0,
+      "awayScore": 0,
+      "status": "unverified",
+      "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2pAtl75LsdUfxDaMpdoN0KhXPc-VH8AVcLS5iMzr3vV8n-q7bK8Mt_w==/ferro-vs-argentino-j"
     },
     {
       "date": "2027-01-25",
