@@ -506,6 +506,7 @@ const navigate = useNavigate();
 
   const [selectedPlayer, setSelectedPlayer] =
     useState(null);
+  const [expandedPlayerId, setExpandedPlayerId] = useState(null);
   const [showHonoursModal, setShowHonoursModal] = useState(false);
   const [showRelegationsModal, setShowRelegationsModal] = useState(false);
 
@@ -957,45 +958,50 @@ const selectedUpcomingAwayTeam = selectedUpcomingMatch
               {teamPlayers.length > 0 ? (
 
                
-<div className="team-roster-table">
-
-  <div className="team-roster-head">
-    <span>JUGADOR</span>
-    <span>POS</span>
-    <span>PJ</span>
-    <span>PTS</span>
-    <span>REB</span>
-    <span>AST</span>
-    <span>MIN</span>
-    <span>VAL</span>
-  </div>
-
+<div className="team-roster-cards">
   {teamPlayers.map((player) => {
     const stats = getPlayerStats(player.id);
+    const expanded = expandedPlayerId === player.id;
+    const minutes = Number.isFinite(stats?.minutes)
+      ? `${String(Math.floor(Math.round(stats.minutes * 60) / 60)).padStart(2, "0")}:${String(Math.round(stats.minutes * 60) % 60).padStart(2, "0")}`
+      : "—";
 
     return (
-      <button
-        key={player.id}
-        type="button"
-        className="team-roster-row"
-        onClick={() => setSelectedPlayer(player)}
-      >
-        <span className="team-roster-name"><img className="team-roster-crest" src={team.logo} alt="" aria-hidden="true" /><span>{player.name}</span></span>
-
-        <span className="team-roster-pos">
-          {player.position}
-        </span>
-
-        <span>{stats?.gamesPlayed ?? 0}</span>
-        <span>{stats?.points?.toFixed(1) ?? "—"}</span>
-        <span>{stats?.rebounds?.toFixed(1) ?? "—"}</span>
-        <span>{stats?.assists?.toFixed(1) ?? "—"}</span>
-        <span className="team-roster-min">{Number.isFinite(stats?.minutes) ? `${String(Math.floor(Math.round(stats.minutes * 60) / 60)).padStart(2, "0")}:${String(Math.round(stats.minutes * 60) % 60).padStart(2, "0")}` : "—"}</span>
-        <span className="team-roster-val">{getPlayerValuationAverage(player)}</span>
-      </button>
+      <article className={`team-roster-card${expanded ? " is-expanded" : ""}`} key={player.id}>
+        <button
+          type="button"
+          className="team-roster-card-main"
+          aria-expanded={expanded}
+          onClick={() => setExpandedPlayerId(expanded ? null : player.id)}
+        >
+          <img className="team-roster-card-crest" src={team.logo} alt="" aria-hidden="true" />
+          <span className="team-roster-card-info">
+            <strong>{player.name}</strong>
+            <small>{player.position}</small>
+          </span>
+          <span className="team-roster-card-games">{stats?.gamesPlayed ?? 0} <small>PJ</small></span>
+          <span className="team-roster-card-averages">
+            <span><strong>{stats?.points?.toFixed(1) ?? "—"}</strong><small>PTS</small></span>
+            <i />
+            <span><strong>{stats?.rebounds?.toFixed(1) ?? "—"}</strong><small>REB</small></span>
+            <i />
+            <span><strong>{stats?.assists?.toFixed(1) ?? "—"}</strong><small>AST</small></span>
+          </span>
+          <span className="team-roster-card-chevron" aria-hidden="true">{expanded ? "⌃" : "⌄"}</span>
+        </button>
+        {expanded && (
+          <div className="team-roster-card-details">
+            <div><small>MIN</small><strong>{minutes}</strong></div>
+            <div><small>VAL</small><strong>{getPlayerValuationAverage(player)}</strong></div>
+            <div><small>ROB</small><strong>{stats?.steals?.toFixed(1) ?? "—"}</strong></div>
+            <div><small>TAP</small><strong>{stats?.blocks?.toFixed(1) ?? "—"}</strong></div>
+            <div><small>PÉR</small><strong>{stats?.turnovers?.toFixed(1) ?? "—"}</strong></div>
+            <button type="button" onClick={() => setSelectedPlayer(player)}>Ver ficha completa</button>
+          </div>
+        )}
+      </article>
     );
   })}
-
 </div>
 
 
