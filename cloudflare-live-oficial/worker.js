@@ -382,6 +382,21 @@ function extraerEstadisticasJugadores(html, status) {
   };
   const parseSide = table => {
     const rows = [];
+    const normalizeLabel = value => decode(String(value || "").replace(/<[^>]+>/g, " "))
+      .normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
+    const tableRows = [...table.matchAll(/<tr\\b([^>]*)>([\\s\\S]*?)<\\/tr>/gi)];
+    // Algunas versiones no incluyen TAP/COM en onclick, pero sí en las celdas.
+    const headerRow = tableRows.find(row => /<th\\b/i.test(row[2])) ||
+      tableRows.find(row => /<td\\b/i.test(row[2]) && /jugador/i.test(decode(row[2])));
+    const headers = headerRow
+      ? [...headerRow[2].matchAll(/<t[hd]\\b[^>]*>([\\s\\S]*?)<\\/t[hd]>/gi)].map(cell => normalizeLabel(cell[1]))
+      : [];
+    const columnValue = (rowHtml, aliases) => {
+      const index = headers.findIndex(header => aliases.includes(header));
+      if (index < 0) return null;
+      const cells = [...rowHtml.matchAll(/<t[hd]\\b[^>]*>([\\s\\S]*?)<\\/t[hd]>/gi)];
+      return cells[index] ? parseNumber(decode(cells[index][1]).replace(",", ".")) : null;
+    };
     for (const row of table.matchAll(/<tr\b([^>]*)>([\s\S]*?)<\/tr>/gi)) {
       const onclick = row[1].match(/\bonclick=("|')([\s\S]*?)\1/i)?.[2];
       if (!onclick) continue;
@@ -426,13 +441,13 @@ function extraerEstadisticasJugadores(html, status) {
         name: decode(player.NombreCompleto || player.Nombre),
         number: player.Dorsal == null ? null : String(player.Dorsal),
         points, rebounds, assists, minutes,
-        valuation: stat("Valoracion", "Val", "VAL", "val"),
+        valuation: stat("Valoracion", "Val", "VAL", "val") ?? columnValue(row[2], ["val", "valoracion"]),
         offensiveRebounds: stat("ReboteOfensivo"),
         defensiveRebounds: stat("ReboteDefensivo"),
         steals: stat("Recuperaciones"),
-        blocks: stat("Tapones", "TAP", "tap", "TaponesCometidos", "TaponesRealizados", "TaponesHechos", "Bloqueos"),
+        blocks: stat("Tapones", "TAP", "tap", "TaponesCometidos", "TaponesRealizados", "TaponesHechos", "Bloqueos") ?? columnValue(row[2], ["tapones", "tap", "bloqueos"]),
         turnovers: stat("Perdidas"),
-        fouls: stat("FaltasCometidas", "Com", "COM", "com", "FaltasPersonales", "Faltas", "FaltasRealizadas"),
+        fouls: stat("FaltasCometidas", "Com", "COM", "com", "FaltasPersonales", "Faltas", "FaltasRealizadas") ?? columnValue(row[2], ["com", "faltascometidas", "faltaspersonales", "faltas"]),
         plusMinus: stat("MasMenos"),
         twoPointers: shot(player.TirosDos),
         threePointers: shot(player.TirosTres),
