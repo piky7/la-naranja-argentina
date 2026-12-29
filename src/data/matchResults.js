@@ -1810,5 +1810,21 @@ export const matchResults = {
       "type": "official-final-status",
       "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2BiChVn3IoxW9YzfO6QCpst1ySujy_E9DuV-M_YB5lt5ey7U0aSSajw==/olimpico-lb-vs-quimsa"
     }
+  },
+  "2026-12-28-racing-chivilcoy-argentino": {
+    "status": "finished",
+    "homeScore": 89,
+    "awayScore": 72,
+    "time": "21:00",
+    "homeTeam": "racing-chivilcoy",
+    "awayTeam": "argentino",
+    "venue": null,
+    "tv": [],
+    "source": "Liga Nacional",
+    "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2lrYKFgaCYaY7KNeAvWk4J8EKGjHWs8AP2yoQdL1qre8iExVg5BL8HA==/racing-ch-vs-argentino-j",
+    "finalEvidence": {
+      "type": "official-final-status",
+      "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2lrYKFgaCYaY7KNeAvWk4J8EKGjHWs8AP2yoQdL1qre8iExVg5BL8HA==/racing-ch-vs-argentino-j"
+    }
   }
 };
