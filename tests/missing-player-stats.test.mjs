@@ -233,3 +233,28 @@ test("el agregado publicado LNB conserva el denominador real de cada estadístic
   assert.match(home, /const getPlayerStats = playerId => PLAYER_STATS_BY_ID\.get\(playerId\)/);
   assert.doesNotMatch(home, /const totalsByPlayer = new Map\(\)/);
 });
+
+
+test("el agregado individual publica promedios de tapones y pérdidas con muestras válidas", () => {
+  const match = {
+    source: "Liga Nacional",
+    officialUrl: "https://www.laliganacional.com.ar/laliga/partido/test/blocks-turnovers",
+    homeTeam: 1,
+    awayTeam: 2,
+    1: [
+      { id: 9301, minutes: "20:00", points: 8, blocks: 2, turnovers: 3 },
+      { id: 9301, minutes: "15:00", points: 6, blocks: 0, turnovers: null },
+      { id: 9302, minutes: "12:00", points: 4, blocks: null, turnovers: 1 }
+    ],
+    2: []
+  };
+  const totals = aggregatePlayerStats({ "2026-12-03-1-2": match });
+  assert.equal(totals[9301].blocksGames, 2);
+  assert.equal(totals[9301].blocks, 2);
+  assert.equal(totals[9301].turnoversGames, 1);
+  assert.equal(totals[9301].turnovers, 3);
+  assert.equal(totals[9302].blocksGames, 0);
+  assert.equal(totals[9302].blocks, 0);
+  assert.equal(totals[9302].turnoversGames, 1);
+  assert.equal(totals[9302].turnovers, 1);
+});
