@@ -44,7 +44,7 @@ export default function UpcomingMatchModal({
   const upcomingLive = useLiveMatch(selectedUpcomingMatch);
   const [upcomingTab, setUpcomingTab] = useState("comparativa");
   useEffect(() => {
-    setUpcomingTab(upcomingLive ? "quintetos" : "comparativa");
+    setUpcomingTab(upcomingLive ? "puntos" : "comparativa");
   }, [selectedUpcomingMatch?.id, Boolean(upcomingLive)]);
 
   return createPortal(
