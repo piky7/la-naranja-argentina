@@ -6,7 +6,7 @@ const zones = [
   { name: "Chaco", short: "CHA", color: "#e3a72f", teams: ["Don Bosco de Resistencia","Hindú Club de Resistencia","Asociación Italiana de Charata","Hércules de Charata","Asociación Española de Charata","Unión Progresista de Villa Ángela"] },
   { name: "Corrientes", short: "COR", color: "#5b8fc9", teams: ["San Lorenzo de Monte Caseros","San Martín de Curuzú Cuatiá"] },
   { name: "Formosa", short: "FOR", color: "#b36bbd", teams: ["Sarmiento de Formosa"] },
-  { name: "Santa Fe", short: "SF", color: "#3c82bd", teams: ["Temperley de Rosario","Gimnasia y Esgrima de Rosario","Sportsmen Unidos","Atalaya","Náutico Sportivo Avellaneda","El Tala de Rosario","Sanjustino","Gimnasia y Esgrima de Santa Fe","Almagro de Esperanza","Rivadavia Juniors","Atlético María Juana","Atlético Sastre","Argentino de Marcos Juárez","San Martín de Marcos Juárez","Sportivo Rivadavia de San Genaro","Atlético Carcarañá","Atlético de Rafaela","Independiente de Rafaela","Atlético Tostado","Platense Porvenir","Olimpia BBC"] },
+  { name: "Santa Fe", short: "SF", color: "#3c82bd", teams: ["Temperley de Rosario","Gimnasia y Esgrima de Rosario","Sportsmen Unidos","Atalaya","Náutico Sportivo Avellaneda","El Tala de Rosario","Sanjustino","Gimnasia y Esgrima de Santa Fe","Almagro de Esperanza","Rivadavia Juniors","Atlético María Juana","Atlético Sastre","CECI BBC de Gálvez","Argentino de Marcos Juárez","San Martín de Marcos Juárez","Sportivo Rivadavia de San Genaro","Atlético Carcarañá","Atlético de Rafaela","Independiente de Rafaela","Atlético Tostado","Platense Porvenir","Olimpia BBC"] },
   { name: "Córdoba", short: "CBA", color: "#7b6bc5", teams: ["Complejo Deportivo de Justiniano Posse","Banda Norte de Río Cuarto","Sportivo 9 de Julio de Río Tercero","Sparta de Villa María","Matienzo de Córdoba","Unión Central de Villa María","Unión de San Guillermo","El Tala de San Francisco"] },
   { name: "Neuquén / Río Negro", short: "PAT", color: "#2b9fa4", teams: ["Deportivo Roca","Centro Español de Plottier","Pérfora (Plaza Huincul)","Pacífico (Neuquén)","Independiente de Neuquén","Atlético Regina","Biguá"] },
   { name: "La Pampa", short: "LP", color: "#c18a42", teams: ["All Boys de Santa Rosa","Independiente de General Pico","Ferro de General Pico","Estudiantes de Santa Rosa"] },
@@ -87,10 +87,10 @@ const teamLogos = {
 };
 
 const pending = [
-  { name: "Corrientes", detail: "San Lorenzo de Monte Caseros y San Martín de Curuzú Cuatiá aparecen como representantes. Córdoba y Colón, ambos de Corrientes Capital, todavía requieren confirmación definitiva.", teams: ["Córdoba (Corrientes)", "Colón (Corrientes)"] },
+  { name: "Corrientes", detail: "San Lorenzo de Monte Caseros confirmó su participación. San Martín de Curuzú Cuatiá mantiene la intención de jugar, pero al 29/12 todavía trabaja para cerrar el presupuesto. Córdoba y Colón, ambos de Corrientes Capital, aún no confirmaron su presencia.", teams: ["San Lorenzo de Monte Caseros · confirmado","San Martín de Curuzú Cuatiá · presupuesto en definición","Córdoba (Corrientes) · pendiente","Colón (Corrientes) · interesado, sin confirmación"] },
   { name: "Chubut", detail: "La CAB asignó tres plazas. En el cuadrangular provincial, Deportivo Madryn y Gimnasia y Esgrima consiguieron los dos primeros boletos. La tercera plaza quedó abierta entre Federación Deportiva y Guillermo Brown; Brown comunicó que no participará, por lo que resta confirmar la resolución federativa.", teams: ["Deportivo Madryn","Gimnasia y Esgrima","Federación Deportiva","Guillermo Brown"] },
   { name: "Neuquén / Río Negro", detail: "Biguá venció 81-59 a Unión Alem Progresista y ganó la final del Ascenso 2-1: clasificó a la Liga Federal. Unión Alem jugará una promoción ante Club Plottier por la última plaza regional todavía en disputa.", teams: ["Unión Alem Progresista","Club Plottier"] },
-  { name: "Santa Fe", detail: "La CAB asignó 18 plazas a Santa Fe, pero el relevamiento provincial del 17/12 detectó más clubes con derecho deportivo que cupos disponibles. No equivale a una lista de participantes confirmados: varios evalúan jugar, Cremería desistió y Rosario Central, Regatas y Deportivo Atenas manifestaron interés o presentaron cartas de intención. Las federaciones deben informar la nómina definitiva antes del 15 de enero.", teams: ["Rosarina: Temperley, Gimnasia y Esgrima, Sportsmen Unidos, Atalaya, Náutico y El Tala (evalúan); Rosario Central y Regatas de Rosario manifestaron interés.","Santafesina: Sanjustino, Gimnasia y Esgrima, Almagro y Rivadavia Juniors.","Oeste: Atlético María Juana y Atlético Sastre.","Cañadense: Argentino y San Martín de Marcos Juárez, Sportivo Rivadavia y Atlético Carcarañá; Cremería desistió.","Rafaelina: Atlético de Rafaela confirmó; Independiente reemplaza a Unión de Sunchales.","Noroeste: Atlético Tostado; Reconquista: Platense Porvenir; Venadense: Olimpia BBC. Deportivo Atenas presentó carta de intención."] },
+  { name: "Santa Fe", detail: "La CAB asignó 18 plazas a Santa Fe. El panorama provincial sigue abierto y no debe leerse como nómina definitiva: varios clasificados evalúan su participación, Cremería desistió y Rosario Central, Regatas de Rosario y Deportivo Atenas aparecen como interesados o con carta de intención. Atlético Sastre accede como campeón de la Copa Centenario y su lugar en la representación del Oeste será ocupado por CECI BBC de Gálvez. La Federación Santafesina debe elevar la nómina definitiva antes del 15 de enero.", teams: ["Rosarina: Temperley, Gimnasia y Esgrima, Sportsmen Unidos, Atalaya, Náutico y El Tala evalúan jugar; Rosario Central tiene interés y Regatas presentó carta de intención.","Santafesina: Sanjustino, Gimnasia y Esgrima, Almagro y Rivadavia Juniors.","Oeste: Atlético María Juana y Atlético Sastre; CECI BBC de Gálvez ocupa el lugar asociativo de Sastre.","Cañadense: Argentino y San Martín de Marcos Juárez, Sportivo Rivadavia y Atlético Carcarañá; Cremería desistió.","Rafaelina: Atlético de Rafaela e Independiente de Rafaela, que ocupa el lugar de Unión de Sunchales.","Noroeste: Atlético Tostado; Reconquista: Platense Porvenir; Venadense: Olimpia BBC. Deportivo Atenas presentó carta de intención."] },
 ];
 
 function Shield({ name, color }) {
@@ -119,7 +119,7 @@ export default function LigaFederal() {
       <div className="federal-hero-stats">
         <div><strong>{total}</strong><span>CLUBES CONFIRMADOS POR CAB</span></div>
         <div><strong>{pending.length}</strong><span>REGIONES CON PLAZAS PENDIENTES</span></div>
-        <div><strong>23 DIC</strong><span>ÚLTIMA ACTUALIZACIÓN LNA</span></div>
+        <div><strong>29 DIC</strong><span>ÚLTIMA ACTUALIZACIÓN LNA</span></div>
       </div>
     </section>
 
@@ -197,13 +197,13 @@ export default function LigaFederal() {
           </div>
         </article>
       </div>
-      <p className="federal-calendar-footnote">Información actualizada al 23/12/2026. Se incorporaron las definiciones bonaerenses, el ascenso de Biguá, los cambios de participación de Santa Fe y la confirmación de los cuatro clubes pampeanos.</p>
+      <p className="federal-calendar-footnote">Información actualizada al 29/12/2026. Se incorporaron las definiciones bonaerenses, el ascenso de Biguá, los cambios de participación de Santa Fe y la confirmación de los cuatro clubes pampeanos.</p>
     </section>
 
     <section className="federal-info">
       <div><span>FORMATO DE CLASIFICACIÓN</span><h2>EL TORNEO FEDERAL</h2><p>La CAB informó 108 clubes confirmados distribuidos en siete conferencias. La competencia comenzará a fines de febrero de 2027. Cada equipo podrá conformar una plantilla de 12 jugadores: 6 mayores, 3 U21 y 3 juveniles. Los campeones de los Pre-Federales clasificados tendrán bonificada la totalidad de la inscripción.</p></div>
-      <div className="federal-info-note"><strong>ACTUALIZACIÓN LNA · 23/12/2026</strong><p>La cifra de 108 y el reparto regional son datos oficiales de CAB. Los nombres visibles se separan entre representantes identificados y plazas cuya participación o asignación definitiva todavía requiere confirmación. No se completan cupos con nombres no verificados.</p><small>Organismo: Confederación Argentina de Básquet (CAB).</small></div>
+      <div className="federal-info-note"><strong>ACTUALIZACIÓN LNA · 29/12/2026</strong><p>La cifra de 108 y el reparto regional son datos oficiales de CAB. Los nombres visibles se separan entre representantes identificados y plazas cuya participación o asignación definitiva todavía requiere confirmación. No se completan cupos con nombres no verificados.</p><small>Organismo: Confederación Argentina de Básquet (CAB).</small></div>
     </section>
-    <footer className="federal-disclaimer">Los escudos oficiales se muestran en los equipos cuyos archivos fueron incorporados; los demás identificadores son provisorios. Datos generales: CAB (02/12/2026). Relevamiento de resultados provinciales: 23/12/2026.</footer>
+    <footer className="federal-disclaimer">Los escudos oficiales se muestran en los equipos cuyos archivos fueron incorporados; los demás identificadores son provisorios. Datos generales: CAB (02/12/2026). Relevamiento provincial: 29/12/2026.</footer>
   </main>;
 }
