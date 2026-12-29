@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T01:51:32.986Z",
+  "generatedAt": "2026-12-29T02:04:56.658Z",
   "matches": {
     "2026-10-08-san-lorenzo-gimnasia": {
       "status": "published",
@@ -975,6 +975,14 @@
       "awayScore": 72,
       "homeTeam": "racing-chivilcoy",
       "awayTeam": "argentino",
+      "hasStats": true
+    },
+    "2026-12-28-ferro-san-lorenzo": {
+      "status": "published",
+      "homeScore": 91,
+      "awayScore": 80,
+      "homeTeam": "ferro",
+      "awayTeam": "san-lorenzo",
       "hasStats": true
     }
   }

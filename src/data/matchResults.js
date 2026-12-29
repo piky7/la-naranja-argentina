@@ -1826,5 +1826,21 @@ export const matchResults = {
       "type": "official-final-status",
       "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2lrYKFgaCYaY7KNeAvWk4J8EKGjHWs8AP2yoQdL1qre8iExVg5BL8HA==/racing-ch-vs-argentino-j"
     }
+  },
+  "2026-12-28-ferro-san-lorenzo": {
+    "status": "finished",
+    "homeScore": 91,
+    "awayScore": 80,
+    "time": "20:05",
+    "homeTeam": "ferro",
+    "awayTeam": "san-lorenzo",
+    "venue": null,
+    "tv": [],
+    "source": "Liga Nacional",
+    "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2JTlIGVqiA8Eo5TruuNTmcyKfOq4yvJJj62JiZ8z7EWnG6YDWa4fStg==/ferro-vs-san-lorenzo",
+    "finalEvidence": {
+      "type": "official-final-status",
+      "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2JTlIGVqiA8Eo5TruuNTmcyKfOq4yvJJj62JiZ8z7EWnG6YDWa4fStg==/ferro-vs-san-lorenzo"
+    }
   }
 };
