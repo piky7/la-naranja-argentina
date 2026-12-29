@@ -100,6 +100,7 @@ on:
       - "cloudflare-live-oficial/worker.js"
       - "cloudflare-live-oficial/live-snapshot.js"
       - "cloudflare-live-oficial/live-status.js"
+      - "tests/live-player-stats.test.mjs"
       - "tests/live-status-normalization.test.mjs"
       - "tests/live-snapshot-stale.test.mjs"
       - "vite.config.js"
