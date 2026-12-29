@@ -1842,5 +1842,21 @@ export const matchResults = {
       "type": "official-final-status",
       "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2JTlIGVqiA8Eo5TruuNTmcyKfOq4yvJJj62JiZ8z7EWnG6YDWa4fStg==/ferro-vs-san-lorenzo"
     }
+  },
+  "2026-12-28-platense-boca": {
+    "status": "finished",
+    "homeScore": 85,
+    "awayScore": 92,
+    "time": "22:05",
+    "homeTeam": "platense",
+    "awayTeam": "boca",
+    "venue": null,
+    "tv": [],
+    "source": "Liga Nacional",
+    "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2XAXgiz9iaVXGRu1MtINyurpt0S_5Mjry28LwsQcpVrjuYC2rKuYDqg==/platense-vs-boca",
+    "finalEvidence": {
+      "type": "official-final-status",
+      "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2XAXgiz9iaVXGRu1MtINyurpt0S_5Mjry28LwsQcpVrjuYC2rKuYDqg==/platense-vs-boca"
+    }
   }
 };
