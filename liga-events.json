@@ -1,7 +1,7 @@
 {
   "source": "Liga Nacional",
   "dateFrom": "2026-09-01",
-  "dateTo": "2027-01-27",
+  "dateTo": "2027-01-28",
   "matches": [
     {
       "date": "2026-09-28",
@@ -2194,8 +2194,8 @@
         "officialClubId": 88,
         "officialTeamId": 113373
       },
-      "homeScore": 0,
-      "awayScore": 0,
+      "homeScore": 54,
+      "awayScore": 41,
       "status": "unverified",
       "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2JTlIGVqiA8Eo5TruuNTmcyKfOq4yvJJj62JiZ8z7EWnG6YDWa4fStg==/ferro-vs-san-lorenzo"
     },
@@ -2212,8 +2212,8 @@
         "officialClubId": 1932,
         "officialTeamId": 115240
       },
-      "homeScore": 0,
-      "awayScore": 0,
+      "homeScore": 15,
+      "awayScore": 10,
       "status": "unverified",
       "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2lrYKFgaCYaY7KNeAvWk4J8EKGjHWs8AP2yoQdL1qre8iExVg5BL8HA==/racing-ch-vs-argentino-j"
     },
@@ -2617,24 +2617,6 @@
       "date": "2027-01-23",
       "time": "00:00",
       "home": {
-        "name": "PLATENSE",
-        "officialClubId": 80,
-        "officialTeamId": 112549
-      },
-      "away": {
-        "name": "ARGENTINO (J)",
-        "officialClubId": 1932,
-        "officialTeamId": 115240
-      },
-      "homeScore": 0,
-      "awayScore": 0,
-      "status": "unverified",
-      "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2mq_R3ekahXCuSAW51AY3yzI_hKxH38ATTgMRSUGJp-6WkZfIGw3umw==/platense-vs-argentino-j"
-    },
-    {
-      "date": "2027-01-23",
-      "time": "00:00",
-      "home": {
         "name": "OBERÁ",
         "officialClubId": 2305,
         "officialTeamId": 113652
@@ -2650,22 +2632,22 @@
       "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2daLj0aALmXslvGdMiDyAThDBZ9O22zEDWUNrG_5MAyu5ZaF2ys1RKQ==/obera-vs-san-martin-c"
     },
     {
-      "date": "2027-01-25",
+      "date": "2027-01-23",
       "time": "00:00",
       "home": {
-        "name": "BOCA",
-        "officialClubId": 19,
-        "officialTeamId": 114735
+        "name": "PLATENSE",
+        "officialClubId": 80,
+        "officialTeamId": 112549
       },
       "away": {
-        "name": "RACING (CH)",
-        "officialClubId": 1992,
-        "officialTeamId": 114607
+        "name": "ARGENTINO (J)",
+        "officialClubId": 1932,
+        "officialTeamId": 115240
       },
       "homeScore": 0,
       "awayScore": 0,
       "status": "unverified",
-      "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2KawNRfXuxgEqfGDcnT0CGMeD4ZKpI-hG3MganDnLdLeWE8KVZrAucg==/boca-vs-racing-ch"
+      "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2mq_R3ekahXCuSAW51AY3yzI_hKxH38ATTgMRSUGJp-6WkZfIGw3umw==/platense-vs-argentino-j"
     },
     {
       "date": "2027-01-25",
@@ -2684,6 +2666,24 @@
       "awayScore": 0,
       "status": "unverified",
       "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2pAtl75LsdUfxDaMpdoN0KhXPc-VH8AVcLS5iMzr3vV8n-q7bK8Mt_w==/ferro-vs-argentino-j"
+    },
+    {
+      "date": "2027-01-25",
+      "time": "00:00",
+      "home": {
+        "name": "BOCA",
+        "officialClubId": 19,
+        "officialTeamId": 114735
+      },
+      "away": {
+        "name": "RACING (CH)",
+        "officialClubId": 1992,
+        "officialTeamId": 114607
+      },
+      "homeScore": 0,
+      "awayScore": 0,
+      "status": "unverified",
+      "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2KawNRfXuxgEqfGDcnT0CGMeD4ZKpI-hG3MganDnLdLeWE8KVZrAucg==/boca-vs-racing-ch"
     },
     {
       "date": "2027-01-25",
@@ -2828,6 +2828,60 @@
       "awayScore": 0,
       "status": "unverified",
       "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v24D-MQw0RAVW9AMIi6NIRtrZXjxzVhM5RvNwXHVmjsViRhqxlqPQw1g==/la-union-fsa-vs-platense"
+    },
+    {
+      "date": "2027-01-29",
+      "time": "00:00",
+      "home": {
+        "name": "QUIMSA",
+        "officialClubId": 1869,
+        "officialTeamId": 112657
+      },
+      "away": {
+        "name": "OBERÁ",
+        "officialClubId": 2305,
+        "officialTeamId": 113652
+      },
+      "homeScore": 0,
+      "awayScore": 0,
+      "status": "unverified",
+      "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2Hq4S91HqErHkMuWabTv1zy54tbrEDmhenHLO9mSjgLwkmjGopQwRrg==/quimsa-vs-obera"
+    },
+    {
+      "date": "2027-01-29",
+      "time": "00:00",
+      "home": {
+        "name": "PEÑAROL (MDP)",
+        "officialClubId": 2376,
+        "officialTeamId": 114902
+      },
+      "away": {
+        "name": "RACING (CH)",
+        "officialClubId": 1992,
+        "officialTeamId": 114607
+      },
+      "homeScore": 0,
+      "awayScore": 0,
+      "status": "unverified",
+      "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2c-4odE_liUo6G11GhhXOMyaJ5OFS8fYmL1YmUFf3YabaxhgbmsI2kA==/penarol-mdp-vs-racing-ch"
+    },
+    {
+      "date": "2027-01-29",
+      "time": "00:00",
+      "home": {
+        "name": "BOCA",
+        "officialClubId": 19,
+        "officialTeamId": 114735
+      },
+      "away": {
+        "name": "SAN LORENZO",
+        "officialClubId": 88,
+        "officialTeamId": 113373
+      },
+      "homeScore": 0,
+      "awayScore": 0,
+      "status": "unverified",
+      "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2HgJah6WjaCaesFesJcvZouLBmfN4ytYgA9p9XUv0S6eyu1f-qoyv8Q==/boca-vs-san-lorenzo"
     }
   ]
 }
