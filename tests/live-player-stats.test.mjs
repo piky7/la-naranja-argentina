@@ -13,6 +13,9 @@ test("LIVE incorpora estadísticas individuales provisionales desde la planilla 
   assert.match(worker, /player\.TiempoJuego/);
   assert.match(worker, /player\.TiempoJugado/);
   assert.match(worker, /player\.MinutosJugados/);
+  assert.match(worker, /valuation: stat\("Valoracion", "Val", "VAL", "val"\)/);
+  assert.match(worker, /blocks: stat\("Tapones", "TAP", "tap"/);
+  assert.match(worker, /fouls: stat\("FaltasCometidas", "Com", "COM", "com"/);
   assert.match(worker, /extraerEstadisticasJugadores\(marcadorHTML, marcador\.status\)/);
   assert.match(worker, /extraerEstadisticasJugadores\(html, marcador\.status\)/);
   assert.match(worker, /status !== "live"\) return null/);
@@ -31,6 +34,10 @@ test("La solapa Puntos solo se integra al panel LIVE y no al boxscore final", ()
   assert.match(component, /REB/);
   assert.match(component, /AST/);
   assert.match(component, /MIN/);
+  const modal = read("src/components/PlayerModal.jsx");
+  assert.match(modal, /\["VAL", gameMetric\("valuation"\)\]/);
+  assert.match(modal, /gameMetric\("blocks"\)/);
+  assert.match(modal, /gameMetric\("fouls"\)/);
   const styles = read("src/components/LivePlayerStats.css");
   assert.match(styles, /grid-template-columns:minmax\(0,1fr\) repeat\(4,minmax\(32px,40px\)\)/);
   assert.match(styles, /grid-template-columns:minmax\(0,1fr\) repeat\(4,minmax\(30px,36px\)\)/);
