@@ -12,8 +12,8 @@ test("Los tres popups se importan bajo demanda sin precarga en segundo plano",()
     assert.ok(home.includes("<"+name),name);
   }
   assert.match(home,/<Suspense fallback=\{<PopupLoading \/>\}>/);
-  assert.match(home,/requestIdleCallback\(prepare/);
-  assert.match(home,/connection\?\.saveData/);
+  assert.doesNotMatch(home,/requestIdleCallback\s*\(/);
+  assert.doesNotMatch(home,/prepare\(\).*loadUpcomingModal/s);
   assert.match(home,/Cargando partido/);
   assert.doesNotMatch(home,/import "\.\.\/components\/UpcomingHeader\.css"/);
   assert.doesNotMatch(home,/import MatchStatsTabs from/);
