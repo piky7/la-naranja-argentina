@@ -32,8 +32,8 @@ test("La solapa Puntos solo se integra al panel LIVE y no al boxscore final", ()
   assert.match(component, /AST/);
   assert.match(component, /MIN/);
   const styles = read("src/components/LivePlayerStats.css");
-  assert.match(styles, /grid-template-columns:minmax\(0,1fr\) repeat\(4,38px\)/);
-  assert.match(styles, /grid-template-columns:minmax\(0,1fr\) repeat\(4,34px\)/);
+  assert.match(styles, /grid-template-columns:minmax\(0,1fr\) repeat\(4,minmax\(32px,40px\)\)/);
+  assert.match(styles, /grid-template-columns:minmax\(0,1fr\) repeat\(4,minmax\(30px,36px\)\)/);
 });
 
 test("La solapa Planteles se reemplaza por Estadísticas colectivas LIVE", () => {
