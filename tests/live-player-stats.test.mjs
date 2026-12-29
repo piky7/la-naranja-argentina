@@ -16,6 +16,9 @@ test("LIVE incorpora estadísticas individuales provisionales desde la planilla 
   assert.match(worker, /valuation: stat\("Valoracion", "Val", "VAL", "val"\)/);
   assert.match(worker, /blocks: stat\("Tapones", "TAP", "tap"/);
   assert.match(worker, /fouls: stat\("FaltasCometidas", "Com", "COM", "com"/);
+  assert.match(worker, /const columnValue = \(rowHtml, aliases\)/);
+  assert.match(worker, /columnValue\(row\[2\], \["tapones", "tap", "bloqueos"\]\)/);
+  assert.match(worker, /columnValue\(row\[2\], \["com", "faltascometidas", "faltaspersonales", "faltas"\]\)/);
   assert.match(worker, /extraerEstadisticasJugadores\(marcadorHTML, marcador\.status\)/);
   assert.match(worker, /extraerEstadisticasJugadores\(html, marcador\.status\)/);
   assert.match(worker, /status !== "live"\) return null/);
