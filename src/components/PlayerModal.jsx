@@ -219,7 +219,7 @@ export default function PlayerModal({
             <div className="lna-player-match-main">
               {[
                 ["PTS", matchStat.points], ["REB", matchStat.rebounds],
-                ["AST", matchStat.assists], ["VAL", matchContext.valuation],
+                ["AST", matchStat.assists], ["VAL", gameMetric("valuation")],
                 ["MIN", matchStat.minutes]
               ].map(([label, value]) => (
                 <div key={label} className={label === "PTS" ? "is-primary" : ""}>
