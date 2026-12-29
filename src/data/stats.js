@@ -40,6 +40,8 @@ export function aggregatePlayerStats(matchesByKey) {
           minutes: 0, minutesGames: 0,
           valuation: 0, valuationGames: 0,
           steals: 0, stealsGames: 0,
+          blocks: 0, blocksGames: 0,
+          turnovers: 0, turnoversGames: 0,
           threePointersMade: 0, threePointersGames: 0,
           mvpAwards: 0,
         };
@@ -48,9 +50,10 @@ export function aggregatePlayerStats(matchesByKey) {
           totals.valuation += Number(player.valuation);
           totals.valuationGames += 1;
         }
-        if (isValidStatValue(player.steals)) {
-          totals.steals += Number(player.steals);
-          totals.stealsGames += 1;
+        for (const stat of ["steals", "blocks", "turnovers"]) {
+          if (!isValidStatValue(player[stat])) continue;
+          totals[stat] += Number(player[stat]);
+          totals[stat + "Games"] += 1;
         }
         const madeThrees = player.threePointers?.made ?? player.threePointers?.Aciertos;
         if (isValidStatValue(madeThrees) && Number(madeThrees) >= 0) {
@@ -98,6 +101,10 @@ export const playerStats = players.map((player) => {
       valuationGames: 0,
       steals: null,
       stealsGames: 0,
+      blocks: null,
+      blocksGames: 0,
+      turnovers: null,
+      turnoversGames: 0,
       threePointersMade: 0,
       threePointersGames: 0,
       mvpAwards: 0,
@@ -115,6 +122,8 @@ export const playerStats = players.map((player) => {
     minutesGames: totals.minutesGames,
     valuationGames: totals.valuationGames,
     stealsGames: totals.stealsGames,
+    blocksGames: totals.blocksGames,
+    turnoversGames: totals.turnoversGames,
     threePointersGames: totals.threePointersGames,
     threePointersMade: totals.threePointersMade,
     mvpAwards: totals.mvpAwards,
@@ -125,5 +134,7 @@ export const playerStats = players.map((player) => {
     minutes: totals.minutesGames ? totals.minutes / totals.minutesGames / 60 : null,
     valuation: totals.valuationGames ? totals.valuation / totals.valuationGames : null,
     steals: totals.stealsGames ? totals.steals / totals.stealsGames : null,
+    blocks: totals.blocksGames ? totals.blocks / totals.blocksGames : null,
+    turnovers: totals.turnoversGames ? totals.turnovers / totals.turnoversGames : null,
   };
 });
