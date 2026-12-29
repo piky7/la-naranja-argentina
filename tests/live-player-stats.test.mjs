@@ -17,10 +17,11 @@ test("LIVE incorpora estadísticas individuales provisionales desde la planilla 
   assert.match(worker, /blocks: columnValue\(row\[2\], "tapones", "com"\)/);
   assert.match(worker, /fouls: columnValue\(row\[2\], "faltas", "com"\),/);
   assert.doesNotMatch(worker, /fouls: [^\n]*stat\("FaltasCometidas"/);
-  assert.match(worker, /headerGrid/);\n  assert.match(worker, /cell\\.colspan/);\n  assert.match(worker, /cell\\.rowspan/);
+  assert.match(worker, /headerGrid/);
+  assert.match(worker, /cell\\.colspan/);
+  assert.match(worker, /cell\\.rowspan/);
   assert.doesNotMatch(worker, /fouls: stat\([^\n]*"Com"/);
   assert.doesNotMatch(worker, /fouls: [^\n]*columnValue\(row\[2\], \["faltascometidas", "faltaspersonales", "faltas"\]\)/);
-  assert.match(worker, /const columnValue = \(rowHtml, aliases\)/);
 
 
   assert.match(worker, /extraerEstadisticasJugadores\(marcadorHTML, marcador\.status\)/);
