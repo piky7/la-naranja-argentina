@@ -1368,3 +1368,81 @@
     overflow: hidden !important;
   }
 }
+
+
+/* Desktop split view: player boxscores and collective comparison visible together. */
+@media (min-width: 900px) {
+  .match-modal-finished .match-stats-tabs {
+    display: grid !important;
+    grid-template-columns: minmax(0,1fr) minmax(0,1fr) !important;
+    grid-template-rows: minmax(0,1fr) !important;
+    column-gap: 10px !important;
+    align-items: start !important;
+    overflow: hidden !important;
+  }
+  .match-modal-finished .match-stats-tabs > .match-stats-switch {
+    display: none !important;
+  }
+  .match-modal-finished .match-stats-tabs > [role="tabpanel"] {
+    display: block !important;
+    grid-row: 1 !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    height: 100% !important;
+    overflow: hidden !important;
+    border: 1px solid #29465b !important;
+    border-radius: 11px !important;
+    background: linear-gradient(155deg,#0d2232 0%,#091725 72%,#0b1926 100%) !important;
+  }
+  .match-modal-finished .match-stats-tabs > [role="tabpanel"][id$="-players"] {
+    grid-column: 1 !important;
+  }
+  .match-modal-finished .match-stats-tabs > [role="tabpanel"][id$="-teams"] {
+    grid-column: 2 !important;
+    padding: 0 8px 8px !important;
+  }
+  .match-modal-finished .match-player-tables {
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: 100% !important;
+    align-items: start !important;
+    overflow: hidden !important;
+  }
+  .match-modal-finished .match-player-tables > .match-modal-content {
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: 100% !important;
+    align-items: start !important;
+    overflow: hidden !important;
+  }
+  .match-modal-finished .match-player-tables .match-stats-team {
+    height: auto !important;
+    min-height: 0 !important;
+    align-self: start !important;
+    background: #0b1a28 !important;
+  }
+  .match-modal-finished .match-player-tables .match-stats-list {
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    background: transparent !important;
+  }
+  .match-modal-finished .match-stats-tabs > [role="tabpanel"][id$="-teams"] .match-team-comparison-intro {
+    margin: 8px 8px 7px !important;
+  }
+  .match-modal-finished .match-stats-tabs > [role="tabpanel"][id$="-teams"] .match-team-comparison-card {
+    width: calc(100% - 16px) !important;
+    margin: 0 8px !important;
+    border-color: rgba(112,145,170,.32) !important;
+    background: linear-gradient(150deg,#10283a,#091725) !important;
+  }
+  .match-modal-finished .match-stats-tabs > [role="tabpanel"][id$="-teams"] .match-team-comparison-row {
+    min-height: 39px !important;
+    padding-block: 4px !important;
+  }
+  .match-modal-finished .match-stats-tabs > [role="tabpanel"][id$="-teams"] .match-team-source {
+    margin: 5px 8px !important;
+  }
+}
