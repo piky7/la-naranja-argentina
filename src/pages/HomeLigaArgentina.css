@@ -1475,3 +1475,29 @@
 @media (max-width: 1099px) {
   .lab-home-page .lab-desktop-results-panel { display: none !important; }
 }
+
+
+/* FIX: Home.css convierte el dashboard LNB en display:contents en PC.
+   LAB necesita conservar su propia grilla de tres paneles dentro del contenedor. */
+@media (min-width: 1100px) {
+  .home-page.lab-home-page .home-container {
+    display: block !important;
+    width: min(calc(100% - 48px), 1540px) !important;
+  }
+  .home-page.lab-home-page .lab-home-dashboard {
+    display: grid !important;
+    grid-template-columns: minmax(0,.92fr) minmax(0,1.28fr) minmax(0,1fr) !important;
+    gap: 18px !important;
+    align-items: start !important;
+    width: 100% !important;
+  }
+  .home-page.lab-home-page .lab-home-dashboard > .standings-panel,
+  .home-page.lab-home-page .lab-home-dashboard > .fixture-panel,
+  .home-page.lab-home-page .lab-home-dashboard > .lab-desktop-results-panel {
+    display: block !important;
+    grid-area: auto !important;
+    min-width: 0 !important;
+    width: 100% !important;
+    height: auto !important;
+  }
+}
