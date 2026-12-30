@@ -12261,36 +12261,46 @@
 .home-results-ticker-score strong .home-results-winner{color:#ff922e}
 
 
-/* Carrusel LNA — presentación tipo transmisión deportiva con resultados laterales. */
-.home-results-ticker-window{overflow:hidden;padding:12px 0 8px;background:radial-gradient(ellipse at 50% 45%,rgba(255,140,32,.09),transparent 62%)}
-.home-results-ticker-stage{position:relative;display:block;height:154px;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none}
-.home-results-ticker-card{position:absolute;top:7px;left:50%;height:138px;box-sizing:border-box;border:1px solid rgba(255,145,48,.48);border-radius:17px;background:linear-gradient(145deg,#10283a 0%,#071522 58%,#0b1c2b 100%);box-shadow:0 8px 24px rgba(0,0,0,.24);transition:left .55s cubic-bezier(.22,.7,.2,1),right .55s cubic-bezier(.22,.7,.2,1),width .55s cubic-bezier(.22,.7,.2,1),opacity .45s ease,transform .55s cubic-bezier(.22,.7,.2,1);padding:12px 10px;display:flex;flex-direction:column;justify-content:center;gap:0}
-.home-results-ticker-card.is-active{width:76%;z-index:2;left:50%;transform:translateX(-50%);opacity:1;border:2px solid #ff922e;box-shadow:0 0 0 1px rgba(255,146,46,.12),0 8px 28px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.06)}
-.home-results-ticker-card.is-side{width:57%;z-index:1;opacity:.72;filter:saturate(.78);cursor:pointer}
-.home-results-ticker-card.is-side:first-child{left:-31%;transform:scale(.91)}
-.home-results-ticker-card.is-side:last-child{left:auto;right:-31%;transform:scale(.91)}
-.home-results-ticker-card.is-side .home-results-ticker-team img{width:clamp(26px,5.8vw,34px);height:clamp(26px,5.8vw,34px)}
-.home-results-ticker-card.is-side .home-results-ticker-team strong{font-size:10px}
-.home-results-ticker-card.is-side .home-results-ticker-score strong{font-size:clamp(20px,5.2vw,25px)}
-.home-results-ticker-card.is-side .home-results-ticker-score small{font-size:8px}
-.home-results-ticker-card.is-active .home-results-ticker-team img{width:clamp(36px,8vw,48px);height:clamp(36px,8vw,48px)}
-.home-results-ticker-card.is-active .home-results-ticker-team strong{font-size:12px}
-.home-results-ticker-card.is-active .home-results-ticker-score strong{font-size:clamp(27px,7vw,35px)}
-.home-results-ticker-card.is-active .home-results-ticker-leaders{margin-top:9px;padding-top:8px}
-.home-results-ticker-card.is-active .home-results-ticker-player strong{font-size:11px}
-.home-results-ticker-card.is-active .home-results-ticker-player span{font-size:9px}
-.home-results-ticker-dots{padding:0 0 10px;gap:8px}
-.home-results-ticker-dots span{width:7px;height:7px}
-.home-results-ticker-dots span.active{width:18px;border-radius:8px}
+
+/* Carrusel LNA — boceto 3: marcador protagonista, estética premium de competición. */
+.home-results-ticker{overflow:hidden!important;padding:0!important;border:1px solid rgba(255,140,32,.82)!important;background:radial-gradient(ellipse at 50% 55%,rgba(255,132,30,.12),transparent 58%),linear-gradient(135deg,#10283b 0%,#061522 54%,#0c2031 100%)!important;box-shadow:0 10px 28px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.06)}
+.home-results-ticker-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-bottom:1px solid rgba(255,140,32,.3);background:linear-gradient(90deg,rgba(255,140,32,.08),transparent 58%)}
+.home-results-ticker-heading h2{margin:0;font-size:clamp(13px,3.2vw,17px);font-weight:900;letter-spacing:.015em;color:#f4f5f7}
+.home-results-ticker-heading h2 span{color:#ff922e}
+.home-results-ticker-heading small{color:#b8c2ce;font-size:9px;font-weight:900;letter-spacing:.1em}
+.home-results-ticker-window{position:relative;overflow:hidden;padding:12px 34px 8px;background:linear-gradient(135deg,rgba(255,140,32,.035),transparent 30%,transparent 70%,rgba(255,140,32,.04))}
+.home-results-ticker-window:before,.home-results-ticker-window:after{content:"";position:absolute;top:0;bottom:0;width:25%;pointer-events:none;opacity:.45}
+.home-results-ticker-window:before{left:0;background:linear-gradient(130deg,rgba(255,145,48,.14),transparent 60%);clip-path:polygon(0 0,100% 0,45% 100%,0 100%)}
+.home-results-ticker-window:after{right:0;background:linear-gradient(130deg,transparent,rgba(255,145,48,.12));clip-path:polygon(55% 0,100% 0,100% 100%,0 100%)}
+.home-results-ticker-track{display:flex;transition:transform .65s cubic-bezier(.22,.7,.2,1);will-change:transform;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.home-results-ticker-card{position:relative;flex:0 0 100%;width:100%;min-width:0;min-height:176px;box-sizing:border-box;border:0!important;border-radius:0!important;background:transparent!important;color:inherit;padding:10px 4px 8px;text-align:inherit;cursor:pointer;display:flex;flex-direction:column;justify-content:center;gap:0}
+.home-results-ticker-scoreline{display:grid;grid-template-columns:1fr 1.35fr 1fr;align-items:center;gap:5px;max-width:540px;width:100%;margin:0 auto}
+.home-results-ticker-team{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-width:0}
+.home-results-ticker-team img{width:clamp(48px,12vw,70px);height:clamp(48px,12vw,70px);object-fit:contain;filter:drop-shadow(0 4px 8px rgba(0,0,0,.35))}
+.home-results-ticker-team strong{font-size:clamp(12px,3.2vw,16px);font-weight:900;white-space:nowrap}
+.home-results-ticker-score{display:flex;flex-direction:column;align-items:center;gap:5px}
+.home-results-ticker-score small{background:linear-gradient(180deg,#ff9d3d,#b94d0b);color:#fff;padding:4px 13px;border-radius:7px;font-size:10px;font-weight:950;letter-spacing:.08em;box-shadow:0 3px 10px rgba(255,121,0,.2)}
+.home-results-ticker-score strong{font-size:clamp(36px,10vw,54px);line-height:1;font-weight:950;letter-spacing:-.035em;white-space:nowrap;text-shadow:0 3px 16px rgba(0,0,0,.28)}
+.home-results-ticker-score strong .home-results-winner{color:#ff922e}
+.home-results-ticker-leaders{display:grid;grid-template-columns:1fr 1px 1fr;align-items:center;gap:10px;max-width:540px;width:100%;margin:13px auto 0;padding-top:10px;border-top:1px solid rgba(180,190,205,.25)}
+.home-results-ticker-player{display:flex;flex-direction:column;gap:4px;min-width:0;text-align:center}
+.home-results-ticker-player strong{font-size:clamp(11px,2.9vw,14px);font-weight:850;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.home-results-ticker-player span{font-size:clamp(9px,2.5vw,11px);color:#b9c5d1;white-space:nowrap}
+.home-results-ticker-divider{height:34px;background:rgba(180,190,205,.32)}
+.home-results-ticker-arrow{position:absolute;z-index:3;top:50%;transform:translateY(-50%);width:30px;height:46px;display:grid;place-items:center;padding:0;border:1px solid rgba(255,146,46,.48);border-radius:18px;background:rgba(5,17,28,.82);color:#f5f7fa;font-size:31px;line-height:1;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+.home-results-ticker-arrow.prev{left:5px}
+.home-results-ticker-arrow.next{right:5px}
+.home-results-ticker-dots{display:flex;justify-content:center;gap:8px;padding:0 0 11px}
+.home-results-ticker-dots span{width:7px;height:7px;border-radius:50%;background:#647080}
+.home-results-ticker-dots span.active{width:19px;border-radius:8px;background:#ff922e;box-shadow:0 0 9px rgba(255,146,46,.35)}
 @media(max-width:420px){
- .home-results-ticker-stage{height:146px}
- .home-results-ticker-card{top:7px;height:130px;padding:10px 7px}
- .home-results-ticker-card.is-active{width:78%}
- .home-results-ticker-card.is-side{width:58%}
- .home-results-ticker-card.is-side:first-child{left:-35%}
- .home-results-ticker-card.is-side:last-child{right:-35%}
- .home-results-ticker-card.is-active .home-results-ticker-leaders{gap:5px}
- .home-results-ticker-card.is-active .home-results-ticker-player strong{font-size:10px}
- .home-results-ticker-card.is-active .home-results-ticker-player span{font-size:8px}
+ .home-results-ticker-window{padding:10px 29px 6px}
+ .home-results-ticker-card{min-height:164px;padding:8px 2px 6px}
+ .home-results-ticker-team img{width:clamp(42px,11vw,54px);height:clamp(42px,11vw,54px)}
+ .home-results-ticker-score strong{font-size:clamp(33px,9.5vw,42px)}
+ .home-results-ticker-leaders{gap:6px;margin-top:11px;padding-top:8px}
+ .home-results-ticker-player strong{font-size:10px}
+ .home-results-ticker-player span{font-size:8px;letter-spacing:-.02em}
+ .home-results-ticker-arrow{width:25px;height:40px;font-size:27px}
 }
-@media(prefers-reduced-motion:reduce){.home-results-ticker-card{transition:none}}
+@media(prefers-reduced-motion:reduce){.home-results-ticker-track{transition:none}}
