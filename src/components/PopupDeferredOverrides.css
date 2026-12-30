@@ -1031,3 +1031,139 @@
   .match-modal-finished .match-mvp-card { min-height: 54px !important; }
   .match-modal-finished .match-stats-switch { margin-block: 5px !important; }
 }
+
+
+/* Ajustes finales desktop: liberar altura para mostrar más filas de ambas plantillas. */
+@media (min-width: 900px) {
+  .match-modal-finished .match-finished-watermarks { display: none !important; }
+  .match-modal-finished > .match-modal-header {
+    padding: 7px 48px 8px !important;
+  }
+  .match-modal-finished .match-finished-compact-heading {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 12px !important;
+    margin: 0 0 7px !important;
+    line-height: 1.1 !important;
+  }
+  .match-modal-finished .match-modal-label {
+    font-size: 11px !important;
+    letter-spacing: .65px !important;
+  }
+  .match-modal-finished .match-finished-date-status {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    font-size: 11px !important;
+  }
+  .match-modal-finished .match-modal-teams {
+    min-height: 70px !important;
+    padding-block: 5px !important;
+  }
+  .match-modal-finished .home-modal-team-logo-button {
+    width: 50px !important;
+    height: 50px !important;
+    min-width: 50px !important;
+    min-height: 50px !important;
+    flex-basis: 50px !important;
+  }
+  .match-modal-finished .home-modal-team-logo-button img {
+    width: 40px !important;
+    height: 40px !important;
+    max-width: 40px !important;
+    max-height: 40px !important;
+  }
+  .match-modal-finished .match-modal-coaches {
+    min-height: 27px !important;
+    padding: 3px 12px !important;
+  }
+  .match-modal-finished .match-quarters-inline {
+    display: flex !important;
+    align-items: stretch !important;
+    justify-content: space-around !important;
+    gap: 5px !important;
+    min-width: 0 !important;
+    min-height: 66px !important;
+    margin: 0 !important;
+    padding: 7px 8px !important;
+    border: 1px solid rgba(255,145,46,.72) !important;
+    border-radius: 11px !important;
+    background: linear-gradient(120deg,#10283a,#081723) !important;
+  }
+  .match-modal-finished .match-quarter-inline-item {
+    display: flex !important;
+    flex: 1 1 0 !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 5px !important;
+    min-width: 0 !important;
+    border-right: 1px solid rgba(130,158,180,.3) !important;
+  }
+  .match-modal-finished .match-quarter-inline-item:last-child { border-right: 0 !important; }
+  .match-modal-finished .match-quarter-inline-label {
+    color: #a9bac8 !important;
+    font-size: 10px !important;
+    font-weight: 800 !important;
+  }
+  .match-modal-finished .match-quarter-inline-item strong {
+    font-size: 17px !important;
+    font-weight: 900 !important;
+    white-space: nowrap !important;
+  }
+  .match-modal-finished .match-desktop-summary {
+    display: grid !important;
+    grid-template-columns: minmax(0,.9fr) minmax(0,1.35fr) !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+    padding: 7px 10px 0 !important;
+  }
+  .match-modal-finished .match-mvp-card {
+    height: 66px !important;
+    min-height: 66px !important;
+    box-sizing: border-box !important;
+    padding: 6px 9px !important;
+  }
+  .match-modal-finished .match-mvp-heading { font-size: 9px !important; }
+  .match-modal-finished .match-mvp-identity img {
+    width: 34px !important;
+    height: 34px !important;
+  }
+  .match-modal-finished .match-mvp-name strong { font-size: 12px !important; }
+  .match-modal-finished .match-mvp-name small { font-size: 9px !important; }
+  .match-modal-finished .match-mvp-numbers { gap: 4px !important; }
+  .match-modal-finished .match-mvp-numbers > span {
+    min-width: 43px !important;
+    padding: 4px 5px !important;
+  }
+  .match-modal-finished .match-mvp-numbers > span strong { font-size: 13px !important; }
+  .match-modal-finished .match-mvp-numbers > span small { font-size: 8px !important; }
+  .match-modal-finished .match-stats-tabs {
+    padding: 0 10px 8px !important;
+  }
+  .match-modal-finished .match-stats-switch {
+    margin: 6px 0 !important;
+  }
+  .match-modal-finished .match-stats-switch button {
+    min-height: 34px !important;
+    padding: 6px 10px !important;
+  }
+  .match-modal-finished .match-stats-team-header { min-height: 40px !important; }
+  .match-modal-finished .match-stats-team-header img {
+    width: 32px !important;
+    height: 32px !important;
+    max-width: 32px !important;
+    max-height: 32px !important;
+    flex-basis: 32px !important;
+  }
+  .match-modal-finished .match-stats-head {
+    min-height: 21px !important;
+    padding-block: 2px !important;
+  }
+  .match-modal-finished .match-stat-player {
+    min-height: 23px !important;
+    padding-block: 2px !important;
+  }
+}
