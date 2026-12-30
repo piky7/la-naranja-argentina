@@ -12631,3 +12631,97 @@
     font-size: 6.5px !important;
   }
 }
+
+/* HOME PC: dashboard reorganizado en dos filas, sin duplicar resultados. */
+@media (min-width: 1100px) {
+  .home-container {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    align-items: start;
+  }
+
+  /* Los módulos pasan a compartir una única grilla de escritorio. */
+  .home-dashboard,
+  .lna-desktop-secondary {
+    display: contents;
+  }
+
+  .home-container {
+    grid-template-areas:
+      "standings today recent"
+      "upcoming upcoming scorers";
+    grid-template-columns:
+      minmax(0, 1.08fr)
+      minmax(0, .92fr)
+      minmax(0, 1.08fr);
+  }
+
+  .home-dashboard > .standings-panel {
+    grid-area: standings;
+    min-width: 0;
+    height: 100%;
+  }
+
+  .home-dashboard > .fixture-panel {
+    grid-area: today;
+    min-width: 0;
+    height: 100%;
+  }
+
+  /* El carrusel se mantiene en móvil; en PC ya existe Últimos resultados. */
+  .home-dashboard > .home-results-ticker {
+    display: none !important;
+  }
+
+  .home-dashboard > .lna-upcoming-panel {
+    grid-area: upcoming;
+    min-width: 0;
+    margin: 0;
+    height: 100%;
+  }
+
+  .lna-desktop-secondary > .lna-desktop-panel:first-child {
+    grid-area: recent;
+    min-width: 0;
+    height: 100%;
+  }
+
+  .lna-desktop-secondary > .lna-desktop-panel:last-child {
+    grid-area: scorers;
+    min-width: 0;
+    height: 100%;
+  }
+
+  .lna-desktop-upcoming-row {
+    grid-template-columns: 68px minmax(0, 1fr) 92px;
+    min-height: 70px;
+  }
+
+  .lna-desktop-result-row {
+    grid-template-columns: 66px minmax(0, 1fr) 76px minmax(0, 1fr);
+    gap: 7px;
+    min-height: 70px;
+    padding-inline: 11px;
+  }
+
+  .lna-desktop-scorer-row {
+    min-height: 70px;
+  }
+}
+
+@media (min-width: 1100px) and (max-width: 1270px) {
+  .home-container {
+    grid-template-areas:
+      "standings today"
+      "recent recent"
+      "upcoming upcoming"
+      "scorers scorers";
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+  }
+
+  .lna-desktop-secondary > .lna-desktop-panel:first-child,
+  .lna-desktop-secondary > .lna-desktop-panel:last-child {
+    min-width: 0;
+  }
+}
