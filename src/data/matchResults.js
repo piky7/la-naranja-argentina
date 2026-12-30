@@ -1874,5 +1874,21 @@ export const matchResults = {
       "type": "official-final-status",
       "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2aWnwFclAYUNU0qTyYNaPWY4OzcRVtR_HwJWC6WqQa3Z3C1zpbn9HeA==/obera-vs-la-union-fsa"
     }
+  },
+  "2026-12-29-instituto-independiente-oliva": {
+    "status": "finished",
+    "homeScore": 62,
+    "awayScore": 71,
+    "time": "21:00",
+    "homeTeam": "instituto",
+    "awayTeam": "independiente-oliva",
+    "venue": null,
+    "tv": [],
+    "source": "Liga Nacional",
+    "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2_R7yemdEq4W58RmIujpZhwtymVPoMXNXvwayEiJOJcNsYFSlowJniQ==/instituto-vs-independiente-o",
+    "finalEvidence": {
+      "type": "official-final-status",
+      "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2_R7yemdEq4W58RmIujpZhwtymVPoMXNXvwayEiJOJcNsYFSlowJniQ==/instituto-vs-independiente-o"
+    }
   }
 };
