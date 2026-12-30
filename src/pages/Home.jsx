@@ -1442,12 +1442,18 @@ const finishedMatch = {
                   const away = getTeam(match.awayTeam);
                   return (
                     <button key={match.id} type="button" className="lna-desktop-upcoming-row" onClick={() => setSelectedUpcomingMatch(match)}>
-                      <time dateTime={match.date}>{formatDate(match.date)}</time>
-                      <span className="lna-desktop-upcoming-teams">
-                        <span>{home && <img src={home.logo} alt="" loading="lazy" />}{home?.shortName || match.homeTeam}</span>
-                        <span>{away && <img src={away.logo} alt="" loading="lazy" />}{away?.shortName || match.awayTeam}</span>
+                      <span className="lna-desktop-upcoming-team lna-desktop-upcoming-home">
+                        {home && <img src={home.logo} alt="" loading="lazy" />}
+                        <strong>{home?.shortName || match.homeTeam}</strong>
                       </span>
-                      <strong>{match.time || "A confirmar"}</strong>
+                      <span className="lna-desktop-upcoming-center">
+                        <time dateTime={match.date}>{formatDate(match.date)}</time>
+                        <strong>{match.time || "A confirmar"}</strong>
+                      </span>
+                      <span className="lna-desktop-upcoming-team lna-desktop-upcoming-away">
+                        {away && <img src={away.logo} alt="" loading="lazy" />}
+                        <strong>{away?.shortName || match.awayTeam}</strong>
+                      </span>
                     </button>
                   );
                 }) : <p className="lna-desktop-empty">No hay próximos partidos confirmados.</p>}
@@ -1470,7 +1476,11 @@ const finishedMatch = {
                     <button key={match.id} type="button" className="lna-desktop-result-row" disabled={!hasStats} onClick={() => setSelectedMatch(match)}>
                       <time dateTime={match.date}>{formatDate(match.date)}</time>
                       <span className="lna-desktop-result-team">{home && <img src={home.logo} alt="" loading="lazy" />}{home?.shortName || match.homeTeam}</span>
-                      <strong>{match.homeScore} - {match.awayScore}</strong>
+                      <strong className="lna-desktop-result-score">
+                        <span className={Number(match.homeScore) > Number(match.awayScore) ? "is-winner" : "is-loser"}>{match.homeScore}</span>
+                        <i>–</i>
+                        <span className={Number(match.awayScore) > Number(match.homeScore) ? "is-winner" : "is-loser"}>{match.awayScore}</span>
+                      </strong>
                       <span className="lna-desktop-result-team">{away && <img src={away.logo} alt="" loading="lazy" />}{away?.shortName || match.awayTeam}</span>
                     </button>
                   );
