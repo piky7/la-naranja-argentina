@@ -12555,3 +12555,79 @@
   .home-results-ticker-player span{font-size:8px!important}
   .home-results-ticker-divider{height:21px!important}
 }
+
+/* Home LNB: el ticker de resultados acompaña al fixture, sin dominar la portada. */
+.home-results-ticker {
+  border-radius: 16px !important;
+  box-shadow: 0 5px 14px rgba(0,0,0,.16), inset 0 1px 0 rgba(255,255,255,.035) !important;
+}
+.home-results-ticker-heading {
+  min-height: 34px !important;
+  padding: 5px 11px !important;
+}
+.home-results-ticker-heading h2 {
+  font-size: clamp(11px, 2.8vw, 14px) !important;
+}
+.home-results-ticker-heading small {
+  font-size: 8px !important;
+}
+.home-results-ticker-card {
+  min-height: 76px !important;
+  padding: 2px 5px !important;
+}
+.home-results-ticker-team img {
+  width: 30px !important;
+  height: 30px !important;
+}
+.home-results-ticker-score small {
+  padding: 1px 9px !important;
+  font-size: 7px !important;
+}
+.home-results-ticker-score strong {
+  font-size: 27px !important;
+}
+.home-results-ticker-leaders {
+  margin-top: 3px !important;
+  padding-top: 3px !important;
+  gap: 6px !important;
+}
+.home-results-ticker-player {
+  gap: 1px !important;
+}
+.home-results-ticker-player strong {
+  font-size: 9px !important;
+}
+.home-results-ticker-player span {
+  font-size: 7px !important;
+}
+.home-results-ticker-divider {
+  height: 18px !important;
+}
+.home-results-ticker-dots {
+  padding: 0 0 4px !important;
+}
+.home-results-ticker-dots span {
+  width: 5px !important;
+  height: 5px !important;
+}
+.home-results-ticker-dots span.active {
+  width: 13px !important;
+}
+@media (max-width: 420px) {
+  .home-results-ticker-card {
+    min-height: 72px !important;
+  }
+  .home-results-ticker-team img {
+    width: 28px !important;
+    height: 28px !important;
+  }
+  .home-results-ticker-score strong {
+    font-size: 25px !important;
+  }
+  .home-results-ticker-player strong {
+    font-size: 8px !important;
+  }
+  .home-results-ticker-player span {
+    font-size: 6.5px !important;
+  }
+}
