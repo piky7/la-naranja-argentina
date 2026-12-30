@@ -12304,3 +12304,30 @@
  .home-results-ticker-arrow{width:25px;height:40px;font-size:27px}
 }
 @media(prefers-reduced-motion:reduce){.home-results-ticker-track{transition:none}}
+
+
+/* Ajuste compacto del carrusel: reducir altura y preservar jerarquía de Partidos de hoy. */
+.home-results-ticker-heading{padding:8px 12px!important}
+.home-results-ticker-window{padding:5px 30px 3px!important}
+.home-results-ticker-card{min-height:132px!important;padding:5px 3px 4px!important}
+.home-results-ticker-team{gap:3px!important}
+.home-results-ticker-team img{width:clamp(38px,9vw,54px)!important;height:clamp(38px,9vw,54px)!important}
+.home-results-ticker-team strong{font-size:clamp(11px,2.9vw,14px)!important}
+.home-results-ticker-score{gap:3px!important}
+.home-results-ticker-score small{padding:3px 10px!important;font-size:9px!important}
+.home-results-ticker-score strong{font-size:clamp(31px,8.5vw,44px)!important}
+.home-results-ticker-leaders{margin-top:8px!important;padding-top:7px!important;gap:7px!important}
+.home-results-ticker-player strong{font-size:clamp(10px,2.7vw,12px)!important}
+.home-results-ticker-player span{font-size:clamp(8px,2.2vw,10px)!important}
+.home-results-ticker-divider{height:27px!important}
+.home-results-ticker-arrow{width:24px!important;height:38px!important;font-size:25px!important}
+.home-results-ticker-dots{padding:0 0 7px!important}
+@media(max-width:420px){
+ .home-results-ticker-window{padding:4px 27px 2px!important}
+ .home-results-ticker-card{min-height:124px!important}
+ .home-results-ticker-team img{width:40px!important;height:40px!important}
+ .home-results-ticker-score strong{font-size:34px!important}
+ .home-results-ticker-leaders{margin-top:7px!important;padding-top:6px!important}
+ .home-results-ticker-player strong{font-size:10px!important}
+ .home-results-ticker-player span{font-size:8px!important}
+}
