@@ -12256,3 +12256,6 @@
 .home-results-ticker-dots span{width:6px;height:6px;border-radius:50%;background:#59616d}
 .home-results-ticker-dots span.active{background:#ff922e}
 @media (prefers-reduced-motion:reduce){.home-results-ticker-track{transition:none}}
+
+/* Destacar en naranja el tanteador del equipo ganador en el ticker */
+.home-results-ticker-score strong .home-results-winner{color:#ff922e}
