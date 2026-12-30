@@ -60,6 +60,8 @@ function buildAliases(boxes, fixtureFile) {
   return aliases;
 }
 
+const MAX_PUBLIC_SHARD_BYTES = 4 * 1024 * 1024;
+
 function splitBoxscores(sourceFile, outputDir, publicDir = null, fixtureFile = path.join(__dirname, "../data/lab/labSchedule.json")) {
   if (!fs.existsSync(sourceFile)) throw new Error("No existe la base histórica LAB: " + sourceFile);
   const raw = fs.readFileSync(sourceFile, "utf8");
@@ -69,42 +71,59 @@ function splitBoxscores(sourceFile, outputDir, publicDir = null, fixtureFile = p
   }
   const entries = Object.entries(boxes);
   const aliases = buildAliases(boxes, fixtureFile);
-  const nextFiles = new Set();
   const shardVersions = {};
-  fs.mkdirSync(outputDir, { recursive: true });
-  if (publicDir) fs.mkdirSync(publicDir, { recursive: true });
+  const shardFiles = {};
+  const groups = [];
+  let group = {}, groupBytes = 2;
+
   for (const [matchId, box] of entries) {
     if (!matchId || !box || typeof box !== "object") throw new Error("Boxscore inválido: " + matchId);
-    const filename = "labBoxscores-" + encodeURIComponent(String(matchId)) + ".json";
-    const serializedBox = JSON.stringify(box) + "\n";
-    const version = crypto.createHash("sha256").update(serializedBox).digest("hex").slice(0, 16);
-    shardVersions[String(matchId)] = version;
-    fs.writeFileSync(path.join(outputDir, filename), serializedBox);
-    if (publicDir) fs.writeFileSync(path.join(publicDir, publicFilename(matchId)), serializedBox);
-    nextFiles.add(filename);
+    const serialized = JSON.stringify(box);
+    const entryBytes = Buffer.byteLength(JSON.stringify(matchId)) + Buffer.byteLength(serialized) + 2;
+    if (Object.keys(group).length && groupBytes + entryBytes > MAX_PUBLIC_SHARD_BYTES) {
+      groups.push(group);
+      group = {};
+      groupBytes = 2;
+    }
+    group[matchId] = box;
+    groupBytes += entryBytes;
+    const serializedBox = serialized + "\\n";
+    shardVersions[String(matchId)] = crypto.createHash("sha256").update(serializedBox).digest("hex").slice(0, 16);
   }
-  // No borrar shards históricos por diferencias con una copia incompleta.
-  // El índice solo publica los IDs presentes en la base maestra validada.
-  let publicFiles = new Set();
+  if (Object.keys(group).length) groups.push(group);
+
+  fs.mkdirSync(outputDir, { recursive: true });
+  if (publicDir) fs.mkdirSync(publicDir, { recursive: true });
+  let shardBytes = 0;
+  groups.forEach((shard, index) => {
+    const filename = "labBoxscores-" + String(index + 1).padStart(4, "0") + ".json";
+    const serializedShard = JSON.stringify(shard) + "\\n";
+    fs.writeFileSync(path.join(outputDir, filename), serializedShard);
+    if (publicDir) fs.writeFileSync(path.join(publicDir, filename), serializedShard);
+    shardBytes += Buffer.byteLength(serializedShard);
+    for (const matchId of Object.keys(shard)) shardFiles[String(matchId)] = filename;
+  });
+
+  // Los shards históricos anteriores no se borran automáticamente: una base parcial
+  // nunca debe destruir datos publicados. El índice solo referencia la base validada.
   if (publicDir) {
-    publicFiles = new Set([...entries.map(([matchId]) => publicFilename(matchId)), "index.json"]);
-    // Los shards que ya no figuren en la base maestra no se borran automáticamente.
-    // Así una ejecución con datos parciales no destruye archivos históricos.
     fs.writeFileSync(path.join(publicDir, "index.json"), JSON.stringify({
+      schemaVersion: 2,
       matchIds: entries.map(([matchId]) => String(matchId)),
       shardVersions,
+      shardFiles,
       aliases
-    }) + "\n");
+    }) + "\\n");
   }
   const result = {
     matches: entries.length,
     aliases: Object.keys(aliases).length,
     sourceBytes: Buffer.byteLength(raw),
-    shardBytes: [...nextFiles].reduce((sum, filename) => sum + fs.statSync(path.join(outputDir, filename)).size, 0),
-    files: nextFiles.size,
-    publicFiles: publicDir ? publicFiles.size : 0
+    shardBytes,
+    files: groups.length,
+    publicFiles: publicDir ? groups.length + 1 : 0
   };
-  console.log("BOX SCORES LAB PARTICIONADOS", JSON.stringify(result));
+  console.log("BOX SCORES LAB AGRUPADOS", JSON.stringify(result));
   return result;
 }
 
