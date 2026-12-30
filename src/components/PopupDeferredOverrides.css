@@ -1446,3 +1446,63 @@
     margin: 5px 8px !important;
   }
 }
+
+
+/* Desktop layout correction: each half must use its full width; comparison panel must render. */
+@media (min-width: 900px) {
+  .match-modal-finished .match-stats-tabs {
+    display: grid !important;
+    grid-template-columns: minmax(0,1fr) minmax(0,1fr) !important;
+    grid-template-rows: minmax(0,1fr) !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    overflow: hidden !important;
+  }
+  .match-modal-finished .match-stats-tabs > [role="tabpanel"][id$="-players"] {
+    display: block !important;
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    height: 100% !important;
+    overflow: hidden !important;
+  }
+  .match-modal-finished .match-stats-tabs > [role="tabpanel"][id$="-teams"] {
+    display: block !important;
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    height: 100% !important;
+    overflow: auto !important;
+    padding: 0 8px 8px !important;
+    box-sizing: border-box !important;
+  }
+  .match-modal-finished .match-stats-tabs > .match-stats-switch { display: none !important; }
+  .match-modal-finished .match-player-tables {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+  .match-modal-finished .match-player-tables > .match-modal-content {
+    display: grid !important;
+    grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+    width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    gap: 8px !important;
+    overflow: visible !important;
+  }
+  .match-modal-finished .match-player-tables .match-stats-team {
+    width: 100% !important;
+    min-width: 0 !important;
+    height: auto !important;
+  }
+  .match-modal-finished .match-player-tables .match-stats-team-header h3 {
+    white-space: normal !important;
+  }
+}
