@@ -582,3 +582,47 @@
 }
 
 
+
+
+/* Directores técnicos en el popup de partido finalizado */
+.match-modal-finished .match-modal-coaches{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:0;
+  padding:8px 12px;
+  background:linear-gradient(90deg,rgba(12,35,52,.98),rgba(18,28,40,.98));
+  border-top:1px solid rgba(255,145,46,.55);
+  border-bottom:1px solid rgba(255,145,46,.35);
+}
+.match-modal-finished .match-modal-coach-item{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  min-width:0;
+  padding:3px 8px;
+  color:#e8edf3;
+  font-size:clamp(11px,2.8vw,14px);
+  line-height:1.25;
+  text-align:center;
+}
+.match-modal-finished .match-modal-coach-item + .match-modal-coach-item{
+  border-left:1px solid rgba(255,145,46,.35);
+}
+.match-modal-finished .match-modal-coach-item span{
+  flex:0 0 auto;
+  color:#ff922e;
+  font-size:10px;
+  font-weight:900;
+  letter-spacing:.04em;
+}
+.match-modal-finished .match-modal-coach-item strong{
+  min-width:0;
+  color:#f4f6f8;
+  font-weight:750;
+  overflow-wrap:anywhere;
+}
+@media(max-width:520px){
+  .match-modal-finished .match-modal-coaches{padding:7px 5px}
+  .match-modal-finished .match-modal-coach-item{gap:4px;padding:3px 5px}
+}
