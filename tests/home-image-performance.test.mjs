@@ -12,7 +12,10 @@ const lock=JSON.parse(read("package-lock.json"));
 test("El logo de cabecera utiliza WebP y conserva el PNG original para metadatos",()=>{
   assert.ok(header.includes("/logo-lna.webp"));
   assert.ok(!header.includes("/logo-lna.png"));
-  assert.match(read("index.html"),/favicon-lna-64\.png/);
+  const html=read("index.html");
+  assert.match(html,/rel="icon" type="image\\/svg\\+xml" href="\\/favicon\\.svg"/);
+  assert.match(html,/rel="apple-touch-icon"[^>]*href="\\/pwa-192\\.png"/);
+  assert.match(html,/rel="icon" type="image\\/png" sizes="192x192" href="\\/pwa-192\\.png"/);
   assert.match(script,/sharp\(fileURLToPath\(input\)\)\.resize\(\{ width: 512/);
   assert.match(script,/\.webp\(\{/);
   assert.match(script,/favicon-lna-64\.png/);
