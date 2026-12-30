@@ -87,8 +87,6 @@ function splitBoxscores(sourceFile, outputDir, publicDir = null, fixtureFile = p
     }
     group[matchId] = box;
     groupBytes += entryBytes;
-    const serializedBox = serialized + "\n";
-    shardVersions[String(matchId)] = crypto.createHash("sha256").update(serializedBox).digest("hex").slice(0, 16);
   }
   if (Object.keys(group).length) groups.push(group);
 
@@ -101,7 +99,11 @@ function splitBoxscores(sourceFile, outputDir, publicDir = null, fixtureFile = p
     fs.writeFileSync(path.join(outputDir, filename), serializedShard);
     if (publicDir) fs.writeFileSync(path.join(publicDir, filename), serializedShard);
     shardBytes += Buffer.byteLength(serializedShard);
-    for (const matchId of Object.keys(shard)) shardFiles[String(matchId)] = filename;
+    const shardVersion = crypto.createHash("sha256").update(serializedShard).digest("hex").slice(0, 16);
+    for (const matchId of Object.keys(shard)) {
+      shardFiles[String(matchId)] = filename;
+      shardVersions[String(matchId)] = shardVersion;
+    }
   });
 
   // Los shards históricos anteriores no se borran automáticamente: una base parcial
