@@ -838,7 +838,7 @@ const standingsMatches = useMemo(() => {
     if (latestRoundResults.length < 2) return undefined;
     const timer = window.setInterval(() => {
       setResultTickerIndex(index => (index + 1) % latestRoundResults.length);
-    }, 4500);
+    }, 3000);
     return () => window.clearInterval(timer);
   }, [latestRoundResults.length, yesterday]);
 
