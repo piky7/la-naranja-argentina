@@ -138,6 +138,15 @@ const [homeStatsTab, setHomeStatsTab] = useState("posiciones");
     return () => media.removeEventListener("change", update);
   }, []);  const [selectedMatch, setSelectedMatch] = useState(null);
  const [selectedUpcomingMatch, setSelectedUpcomingMatch] = useState(null);
+
+  // Si el boxscore oficial aparece mientras el popup LIVE está abierto,
+  // reemplazarlo automáticamente por el popup de resultado final.
+  useEffect(() => {
+    if (!selectedUpcomingMatch || selectedUpcomingMatch.status !== "finished") return;
+    if (!getMatchStats(selectedUpcomingMatch)) return;
+    setSelectedUpcomingMatch(null);
+    setSelectedMatch(selectedUpcomingMatch);
+  }, [selectedUpcomingMatch, matches]);
   const { UPCOMING_COLLECTIVE_BY_TEAM, UPCOMING_COLLECTIVE_RANKS } =
     selectedTeam || selectedUpcomingMatch
       ? getUpcomingCollectives()
