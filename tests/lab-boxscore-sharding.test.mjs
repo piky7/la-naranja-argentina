@@ -61,3 +61,23 @@ test("la partición no borra shards históricos aunque no figuren en una base pa
   assert.deepEqual(fs.readdirSync(output).sort(), ["ANTIGUO.json", "labBoxscores-0001.json"]);
   fs.rmSync(root, { recursive: true, force: true });
 });
+
+test("la publicación LAB elimina JSON individuales obsoletos y conserva shards vigentes", () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "lna-lab-public-clean-"));
+  try {
+    const source = path.join(root, "labBoxscores.json");
+    const output = path.join(root, "boxscores");
+    const publicDir = path.join(root, "public");
+    fs.mkdirSync(publicDir, { recursive: true });
+    fs.writeFileSync(path.join(publicDir, "partido-antiguo.json"), "{}");
+    fs.writeFileSync(path.join(publicDir, "labBoxscores-0001.json"), "{}");
+    fs.writeFileSync(path.join(publicDir, "index.json"), "{}");
+    fs.writeFileSync(source, JSON.stringify({ "PARTIDO-1": { players: [{ id: 1 }] } }));
+    splitBoxscores(source, output, publicDir);
+    const files = fs.readdirSync(publicDir).sort();
+    assert.deepEqual(files, ["index.json", "labBoxscores-0001.json"]);
+    assert.equal(JSON.parse(fs.readFileSync(path.join(publicDir, "labBoxscores-0001.json"), "utf8"))["PARTIDO-1"].players.length, 1);
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});
