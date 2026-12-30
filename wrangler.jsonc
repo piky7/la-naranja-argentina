@@ -1,7 +1,5 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  
-
   "compatibility_date": "2026-10-01",
   "observability": {
     "enabled": true
@@ -9,5 +7,6 @@
   "assets": {
     "directory": "./dist",
     "not_found_handling": "single-page-application"
-  }
+  },
+  "name": "lanaranjaargentina"
 }
