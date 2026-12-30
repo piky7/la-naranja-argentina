@@ -210,6 +210,7 @@ export default function FinishedMatchModal({
                   {selectedMatchAwayTeam?.coach && <div className="match-modal-coach-item"><span>DT:</span><strong>{selectedMatchAwayTeam.coach}</strong></div>}
                 </div>
               )}
+              <div className="match-desktop-summary">
               {selectedMatchStats?.quarterScores?.length > 0 && (
                 <div className="match-quarters-inline" aria-label="Puntos por cuarto">
                   {selectedMatchStats.quarterScores.map((quarter) => (
@@ -226,7 +227,6 @@ export default function FinishedMatchModal({
                   ))}
                 </div>
               )}
-              <div className="match-desktop-summary">
               {selectedMatchMvp && (
                 <button
                   type="button"
