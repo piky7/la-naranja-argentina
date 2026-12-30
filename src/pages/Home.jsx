@@ -124,23 +124,6 @@ function Home() {
 
   const today = getLocalDateString();
   const yesterday = getLocalDateString(new Date(Date.now() - 86400000));
-  const [resultTickerIndex, setResultTickerIndex] = useState(0);
-  const yesterdayResults = useMemo(() => matches
-    .filter(match => match.date === yesterday && (match.status === "finished" || (match.homeScore != null && match.awayScore != null)) && getMatchStats(match))
-    .sort((a, b) => (a.time || "").localeCompare(b.time || ""))
-    .map(match => {
-      const stats = getMatchStats(match);
-      const leaderFor = teamId => (stats?.[teamId] || [])
-        .filter(player => player && Number.isFinite(Number(player.points)))
-        .slice().sort((a, b) => Number(b.points) - Number(a.points))[0] || null;
-      return { match, homeLeader: leaderFor(match.homeTeam), awayLeader: leaderFor(match.awayTeam) };
-    }), [yesterday]);
-
-  useEffect(() => {
-    if (yesterdayResults.length < 2) return;
-    const timer = window.setInterval(() => setResultTickerIndex(index => (index + 1) % yesterdayResults.length), 4500);
-    return () => window.clearInterval(timer);
-  }, [yesterdayResults.length]);
 
   const [selectedDate, setSelectedDate] = useState(today);
   const [selectedPlayer, setSelectedPlayer] = useState(null);
@@ -810,6 +793,24 @@ const standingsMatches = useMemo(() => {
         .slice(0, 5);
     })(),
   }), [today, homeSnapshot]);
+
+  const [resultTickerIndex, setResultTickerIndex] = useState(0);
+  const yesterdayResults = useMemo(() => matches
+    .filter(match => match.date === yesterday && (match.status === "finished" || (match.homeScore != null && match.awayScore != null)) && getMatchStats(match))
+    .sort((a, b) => (a.time || "").localeCompare(b.time || ""))
+    .map(match => {
+      const stats = getMatchStats(match);
+      const leaderFor = teamId => (stats?.[teamId] || [])
+        .filter(player => player && Number.isFinite(Number(player.points)))
+        .slice().sort((a, b) => Number(b.points) - Number(a.points))[0] || null;
+      return { match, homeLeader: leaderFor(match.homeTeam), awayLeader: leaderFor(match.awayTeam) };
+    }), [yesterday]);
+
+  useEffect(() => {
+    if (yesterdayResults.length < 2) return;
+    const timer = window.setInterval(() => setResultTickerIndex(index => (index + 1) % yesterdayResults.length), 4500);
+    return () => window.clearInterval(timer);
+  }, [yesterdayResults.length]);
 
   return (
     <main className="home-page">
