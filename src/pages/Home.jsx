@@ -1068,7 +1068,6 @@ const standingsMatches = useMemo(() => {
                   <small>{latestRoundResults.length} {latestRoundResults.length === 1 ? "PARTIDO" : "PARTIDOS"}</small>
                 </div>
                 <div className="home-results-ticker-window">
-                  <button className="home-results-ticker-arrow prev" type="button" aria-label="Resultado anterior" onClick={() => setResultTickerIndex(index => (index - 1 + latestRoundResults.length) % latestRoundResults.length)}>‹</button>
                   <div className="home-results-ticker-track" onTouchStart={handleTickerTouchStart} onTouchEnd={handleTickerTouchEnd} style={{ transform: `translateX(-${resultTickerIndex * 100}%)` }}>
                     {latestRoundResults.map(({ match, homeLeader, awayLeader }) => {
                       const home = getTeam(match.homeTeam);
@@ -1116,7 +1115,6 @@ const standingsMatches = useMemo(() => {
                       );
                     })}
                   </div>
-                  <button className="home-results-ticker-arrow next" type="button" aria-label="Resultado siguiente" onClick={() => setResultTickerIndex(index => (index + 1) % latestRoundResults.length)}>›</button>
                 </div>
                 {latestRoundResults.length > 1 && (
                   <div className="home-results-ticker-dots" aria-hidden="true">
