@@ -12358,3 +12358,28 @@
  .home-results-ticker-score strong{font-size:29px!important}
  .home-results-ticker-leaders{margin-top:5px!important;padding-top:5px!important}
 }
+
+
+/* FIX: cada resultado ocupa exactamente el viewport del carrusel; no asomar tarjetas vecinas. */
+.home-results-ticker-window{
+  width:100%!important;
+  max-width:100%!important;
+  padding:0!important;
+  overflow:hidden!important;
+  box-sizing:border-box!important;
+  contain:paint;
+}
+.home-results-ticker-track{
+  display:flex!important;
+  width:100%!important;
+  max-width:100%!important;
+  box-sizing:border-box!important;
+}
+.home-results-ticker-card{
+  flex:0 0 100%!important;
+  width:100%!important;
+  min-width:100%!important;
+  max-width:100%!important;
+  box-sizing:border-box!important;
+  overflow:hidden!important;
+}
