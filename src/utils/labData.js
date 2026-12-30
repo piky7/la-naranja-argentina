@@ -26,7 +26,8 @@ async function getPublishedMatchIndex({ force = false } = {}) {
           return {
             matchIds: Array.isArray(index?.matchIds) ? index.matchIds.map(String) : [],
             aliases: index?.aliases && typeof index.aliases === "object" ? index.aliases : {},
-            shardVersions: index?.shardVersions && typeof index.shardVersions === "object" ? index.shardVersions : {}
+            shardVersions: index?.shardVersions && typeof index.shardVersions === "object" ? index.shardVersions : {},
+            shardFiles: index?.shardFiles && typeof index.shardFiles === "object" ? index.shardFiles : {}
           };
         } catch (error) {
           lastError = error;
@@ -58,7 +59,8 @@ async function loadOne(matchId, version = "") {
   }
   if (pendingBoxscores.has(cacheKey)) return pendingBoxscores.get(cacheKey);
 
-  const filename = publicFilename(id);
+  const index = await getPublishedMatchIndex();
+  const filename = index.shardFiles?.[id] || publicFilename(id);
   const versionQuery = version ? "?v=" + encodeURIComponent(String(version)) : "";
   const request = (async () => {
     let lastError;
@@ -69,7 +71,12 @@ async function loadOne(matchId, version = "") {
         const response = await fetch(`${BASE_URL}lab-boxscores/${filename}${versionQuery}`, { cache: "no-store" });
         if (response.status === 404) return null;
         if (!response.ok) throw new Error("No se pudo cargar la planilla LAB " + id + " (HTTP " + response.status + ").");
-        return await response.json();
+        const payload = await response.json();
+        // Esquema agrupado (v2): cada archivo contiene varios partidos.
+        // Esquema legado: cada archivo contiene directamente una planilla.
+        return payload && typeof payload === "object" && !Array.isArray(payload) && Object.prototype.hasOwnProperty.call(payload, id)
+          ? payload[id]
+          : payload;
       } catch (error) {
         lastError = error;
       }
