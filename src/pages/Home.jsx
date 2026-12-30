@@ -794,33 +794,37 @@ const standingsMatches = useMemo(() => {
     })(),
   }), [today, homeSnapshot]);
 
-  // Resultados del día calendario anterior. Se calculan después de inicializar
-  // los helpers de Home para evitar referencias en zona temporal muerta.
+  // Última jornada disputada con boxscores oficiales disponibles.
   const [resultTickerIndex, setResultTickerIndex] = useState(0);
-  const yesterdayResults = useMemo(() => matches
-    .filter(match =>
-      match.date === yesterday &&
+  const latestRoundResults = useMemo(() => {
+    const completed = matches.filter(match =>
+      match.date <= today &&
       (match.status === "finished" || (match.homeScore != null && match.awayScore != null)) &&
       Boolean(getMatchStats(match))
-    )
-    .sort((a, b) => (a.time || "").localeCompare(b.time || ""))
-    .map(match => {
-      const stats = getMatchStats(match);
-      const leaderFor = teamId => (stats?.[teamId] || [])
-        .filter(player => player && Number.isFinite(Number(player.points)))
-        .slice()
-        .sort((a, b) => Number(b.points) - Number(a.points))[0] || null;
-      return { match, homeLeader: leaderFor(match.homeTeam), awayLeader: leaderFor(match.awayTeam) };
-    }), [yesterday]);
+    );
+    const latestDate = completed.reduce((latest, match) =>
+      !latest || match.date > latest ? match.date : latest, null);
+    return completed
+      .filter(match => match.date === latestDate)
+      .sort((a, b) => (a.time || "").localeCompare(b.time || ""))
+      .map(match => {
+        const stats = getMatchStats(match);
+        const leaderFor = teamId => (stats?.[teamId] || [])
+          .filter(player => player && Number.isFinite(Number(player.points)))
+          .slice()
+          .sort((a, b) => Number(b.points) - Number(a.points))[0] || null;
+        return { match, homeLeader: leaderFor(match.homeTeam), awayLeader: leaderFor(match.awayTeam) };
+      });
+  }, [today]);
 
   useEffect(() => {
     setResultTickerIndex(0);
-    if (yesterdayResults.length < 2) return undefined;
+    if (latestRoundResults.length < 2) return undefined;
     const timer = window.setInterval(() => {
-      setResultTickerIndex(index => (index + 1) % yesterdayResults.length);
+      setResultTickerIndex(index => (index + 1) % latestRoundResults.length);
     }, 4500);
     return () => window.clearInterval(timer);
-  }, [yesterdayResults.length, yesterday]);
+  }, [latestRoundResults.length, yesterday]);
 
   return (
     <main className="home-page">
@@ -1041,15 +1045,15 @@ const standingsMatches = useMemo(() => {
 
 
 
-            {yesterdayResults.length > 0 && (
-              <section className="home-panel home-results-ticker" aria-label="Resultados de ayer">
+            {latestRoundResults.length > 0 && (
+              <section className="home-panel home-results-ticker" aria-label="Resultados de la última jornada">
                 <div className="home-results-ticker-heading">
-                  <h2><span>RESULTADOS</span> · AYER</h2>
-                  <small>{yesterdayResults.length} {yesterdayResults.length === 1 ? "PARTIDO" : "PARTIDOS"}</small>
+                  <h2><span>RESULTADOS</span> · ÚLTIMA JORNADA</h2>
+                  <small>{latestRoundResults.length} {latestRoundResults.length === 1 ? "PARTIDO" : "PARTIDOS"}</small>
                 </div>
                 <div className="home-results-ticker-window">
                   <div className="home-results-ticker-track" style={{ transform: `translateX(-${resultTickerIndex * 100}%)` }}>
-                    {yesterdayResults.map(({ match, homeLeader, awayLeader }) => {
+                    {latestRoundResults.map(({ match, homeLeader, awayLeader }) => {
                       const home = getTeam(match.homeTeam);
                       const away = getTeam(match.awayTeam);
                       const renderLeader = leader => (
@@ -1073,7 +1077,7 @@ const standingsMatches = useMemo(() => {
                             </div>
                             <div className="home-results-ticker-score">
                               <small>FINAL</small>
-                              <strong>{match.homeScore} - {match.awayScore}</strong>
+                              <strong><span className={Number(match.homeScore) > Number(match.awayScore) ? "home-results-winner" : ""}>{match.homeScore}</span><span> - </span><span className={Number(match.awayScore) > Number(match.homeScore) ? "home-results-winner" : ""}>{match.awayScore}</span></strong>
                             </div>
                             <div className="home-results-ticker-team">
                               {away?.logo && <img src={away.logo} alt="" />}
@@ -1090,9 +1094,9 @@ const standingsMatches = useMemo(() => {
                     })}
                   </div>
                 </div>
-                {yesterdayResults.length > 1 && (
+                {latestRoundResults.length > 1 && (
                   <div className="home-results-ticker-dots" aria-hidden="true">
-                    {yesterdayResults.map((item, index) => (
+                    {latestRoundResults.map((item, index) => (
                       <span key={item.match.id} className={index === resultTickerIndex ? "active" : ""} />
                     ))}
                   </div>
