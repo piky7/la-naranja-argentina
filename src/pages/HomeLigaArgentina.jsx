@@ -648,7 +648,29 @@ function HomeLigaArgentina() {
             {data.todayGames.length ? data.todayGames.map(match=>Match({match})) :
               <div className="home-no-games"><span>LIGA ARGENTINA</span><h3>No hay partidos para esta fecha</h3><p>Usá las flechas para consultar otros días de la temporada.</p></div>}
           </div>
+        </section>
 
+        <section className="home-panel lab-desktop-results-panel" aria-label="Últimos resultados de Liga Argentina">
+          <div className="lna-desktop-heading">
+            <h2>ÚLTIMOS <span>RESULTADOS</span></h2>
+            <Link to="/liga">Ver todos →</Link>
+          </div>
+          <div className="lab-desktop-results-list">
+            {classified.filter(match => isLabMatchFinished(match) && hasValidLabFinalScore(match.homeScore, match.awayScore))
+              .sort((a,b) => (String(b.date)+" "+String(b.time||"")).localeCompare(String(a.date)+" "+String(a.time||"")))
+              .slice(0,5).map(match => (
+                <button type="button" className="lab-desktop-result-row" key={match.id} onClick={()=>openFinishedMatch(match)}>
+                  <time dateTime={match.date}>{formatDay(match.date)}</time>
+                  <span className="lab-desktop-result-team"><img src={labCrest(match.homeTeam)} alt=""/><strong>{displayName(match.homeTeam.name)}</strong></span>
+                  <strong className="lab-desktop-result-score">
+                    <span className={Number(match.homeScore)>Number(match.awayScore)?"is-winner":"is-loser"}>{match.homeScore}</span>
+                    <i>–</i>
+                    <span className={Number(match.awayScore)>Number(match.homeScore)?"is-winner":"is-loser"}>{match.awayScore}</span>
+                  </strong>
+                  <span className="lab-desktop-result-team"><img src={labCrest(match.awayTeam)} alt=""/><strong>{displayName(match.awayTeam.name)}</strong></span>
+                </button>
+              ))}
+          </div>
         </section>
       </div>
     </div></section>
