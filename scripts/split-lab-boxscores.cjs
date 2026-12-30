@@ -109,6 +109,13 @@ function splitBoxscores(sourceFile, outputDir, publicDir = null, fixtureFile = p
   // Los shards históricos anteriores no se borran automáticamente: una base parcial
   // nunca debe destruir datos publicados. El índice solo referencia la base validada.
   if (publicDir) {
+    // El directorio público contiene solo los shards vigentes. Eliminar JSON individuales u obsoletos evita superar el límite de assets de Workers; el histórico fuente y su almacenamiento no se modifican.
+    for (const name of fs.readdirSync(publicDir)) {
+      const isCurrentShard = /^labBoxscores-\d{4}\.json$/.test(name);
+      if (name.endsWith(".json") && name !== "index.json" && !isCurrentShard) {
+        fs.rmSync(path.join(publicDir, name), { force: true });
+      }
+    }
     fs.writeFileSync(path.join(publicDir, "index.json"), JSON.stringify({
       schemaVersion: 2,
       matchIds: entries.map(([matchId]) => String(matchId)),
