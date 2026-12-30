@@ -126,7 +126,7 @@ function Home() {
   const yesterday = getLocalDateString(new Date(Date.now() - 86400000));
   const [resultTickerIndex, setResultTickerIndex] = useState(0);
   const yesterdayResults = useMemo(() => matches
-    .filter(match => match.date === yesterday && isMatchFinished(match) && getMatchStats(match))
+    .filter(match => match.date === yesterday && (match.status === "finished" || (match.homeScore != null && match.awayScore != null)) && getMatchStats(match))
     .sort((a, b) => (a.time || "").localeCompare(b.time || ""))
     .map(match => {
       const stats = getMatchStats(match);
