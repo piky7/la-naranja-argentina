@@ -792,6 +792,7 @@ onClick={() => {
                           style={{...getMatchColorStyle(match.homeTeam, match.awayTeam), "--match-home-logo": `url("${homeTeam?.logo ?? ""}")`, "--match-away-logo": `url("${awayTeam?.logo ?? ""}")`}}
                         onClick={() => {
                           if (getMatchStats(match)) setSelectedMatch(match);
+                          else setSelectedUpcomingMatch(match);
                         }}
                       >
 
