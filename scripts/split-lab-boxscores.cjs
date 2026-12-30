@@ -87,7 +87,7 @@ function splitBoxscores(sourceFile, outputDir, publicDir = null, fixtureFile = p
     }
     group[matchId] = box;
     groupBytes += entryBytes;
-    const serializedBox = serialized + "\\n";
+    const serializedBox = serialized + "\n";
     shardVersions[String(matchId)] = crypto.createHash("sha256").update(serializedBox).digest("hex").slice(0, 16);
   }
   if (Object.keys(group).length) groups.push(group);
@@ -97,7 +97,7 @@ function splitBoxscores(sourceFile, outputDir, publicDir = null, fixtureFile = p
   let shardBytes = 0;
   groups.forEach((shard, index) => {
     const filename = "labBoxscores-" + String(index + 1).padStart(4, "0") + ".json";
-    const serializedShard = JSON.stringify(shard) + "\\n";
+    const serializedShard = JSON.stringify(shard) + "\n";
     fs.writeFileSync(path.join(outputDir, filename), serializedShard);
     if (publicDir) fs.writeFileSync(path.join(publicDir, filename), serializedShard);
     shardBytes += Buffer.byteLength(serializedShard);
@@ -113,7 +113,7 @@ function splitBoxscores(sourceFile, outputDir, publicDir = null, fixtureFile = p
       shardVersions,
       shardFiles,
       aliases
-    }) + "\\n");
+    }) + "\n");
   }
   const result = {
     matches: entries.length,
