@@ -6,7 +6,7 @@ import LiveLedScore, { LiveLedPeriod } from "../components/LiveLedScore";
 import LiveStaleBadge from "../components/LiveStaleBadge";
 
 
-import { lazy, Suspense, useEffect, useMemo, useState } from "react";
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 
 // Los popups se descargan únicamente cuando el usuario los abre. Sin precarga en inactividad para evitar carreras con la PWA.
 const loadUpcomingModal = () => import("../components/UpcomingMatchModal");
@@ -796,6 +796,22 @@ const standingsMatches = useMemo(() => {
 
   // Última jornada disputada con boxscores oficiales disponibles.
   const [resultTickerIndex, setResultTickerIndex] = useState(0);
+  const tickerTouchStartX = useRef(null);
+  const suppressTickerClick = useRef(false);
+  const handleTickerTouchStart = event => {
+    tickerTouchStartX.current = event.touches[0]?.clientX ?? null;
+    suppressTickerClick.current = false;
+  };
+  const handleTickerTouchEnd = event => {
+    const startX = tickerTouchStartX.current;
+    const endX = event.changedTouches[0]?.clientX;
+    tickerTouchStartX.current = null;
+    if (startX == null || endX == null) return;
+    const delta = endX - startX;
+    if (Math.abs(delta) < 35 || latestRoundResults.length < 2) return;
+    suppressTickerClick.current = true;
+    setResultTickerIndex(index => (index + (delta < 0 ? 1 : -1) + latestRoundResults.length) % latestRoundResults.length);
+  };
   const latestRoundResults = useMemo(() => {
     const completed = matches.filter(match =>
       match.date <= today &&
@@ -1052,7 +1068,7 @@ const standingsMatches = useMemo(() => {
                   <small>{latestRoundResults.length} {latestRoundResults.length === 1 ? "PARTIDO" : "PARTIDOS"}</small>
                 </div>
                 <div className="home-results-ticker-window">
-                  <div className="home-results-ticker-track" style={{ transform: `translateX(-${resultTickerIndex * 100}%)` }}>
+                  <div className="home-results-ticker-track" onTouchStart={handleTickerTouchStart} onTouchEnd={handleTickerTouchEnd} style={{ transform: `translateX(-${resultTickerIndex * 100}%)` }}>
                     {latestRoundResults.map(({ match, homeLeader, awayLeader }) => {
                       const home = getTeam(match.homeTeam);
                       const away = getTeam(match.awayTeam);
@@ -1067,7 +1083,13 @@ const standingsMatches = useMemo(() => {
                           key={match.id}
                           type="button"
                           className="home-results-ticker-card"
-                          onClick={() => setSelectedMatch(match)}
+                          onClick={() => {
+                            if (suppressTickerClick.current) {
+                              suppressTickerClick.current = false;
+                              return;
+                            }
+                            setSelectedMatch(match);
+                          }}
                           aria-label={`Ver boxscore de ${home?.shortName || match.homeTeam} contra ${away?.shortName || match.awayTeam}`}
                         >
                           <div className="home-results-ticker-scoreline">
