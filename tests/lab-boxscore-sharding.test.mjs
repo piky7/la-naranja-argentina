@@ -17,11 +17,12 @@ test("la partición LAB conserva cada boxscore histórico sin alterar su conteni
     "LAB-002": { status: "finished", players: [{ id: 11, points: 17 }], teamComparison: { home: { assists: 14 }, away: { assists: 12 } } }
   };
   fs.writeFileSync(source, JSON.stringify(historical));
-  const result = splitBoxscores(source, output);
+  const publicDir = path.join(root, "public");
+  const result = splitBoxscores(source, output, publicDir);
   assert.equal(result.matches, 2);
-  assert.equal(result.files, 2);
+  assert.equal(result.files, 1);
   for (const [id, expected] of Object.entries(historical)) {
-    const actual = JSON.parse(fs.readFileSync(path.join(output, "labBoxscores-" + encodeURIComponent(id) + ".json"), "utf8"));
+    const actual = JSON.parse(fs.readFileSync(path.join(output, JSON.parse(fs.readFileSync(path.join(root, "public", "index.json"), "utf8")).shardFiles[id]), "utf8"));
     assert.deepEqual(actual, expected);
   }
   fs.rmSync(root, { recursive: true, force: true });
@@ -56,6 +57,6 @@ test("la partición no borra shards históricos aunque no figuren en una base pa
   fs.writeFileSync(path.join(output, "ANTIGUO.json"), "{}");
   fs.writeFileSync(source, JSON.stringify({ "PARTIDO-1": { players: [] } }));
   splitBoxscores(source, output);
-  assert.deepEqual(fs.readdirSync(output).sort(), ["ANTIGUO.json", "labBoxscores-PARTIDO-1.json"]);
+  assert.deepEqual(fs.readdirSync(output).sort(), ["ANTIGUO.json", "labBoxscores-0001.json"]);
   fs.rmSync(root, { recursive: true, force: true });
 });
