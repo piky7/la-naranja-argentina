@@ -833,12 +833,12 @@ const standingsMatches = useMemo(() => {
       });
   }, [today]);
 
-  // Cada cambio manual del índice reinicia la espera completa de 3 segundos.
+  // Cada cambio manual del índice reinicia la espera completa de 5,5 segundos.
   useEffect(() => {
     if (latestRoundResults.length < 2) return undefined;
     const timer = window.setTimeout(() => {
       setResultTickerIndex(index => (index + 1) % latestRoundResults.length);
-    }, 4500);
+    }, 5500);
     return () => window.clearTimeout(timer);
   }, [resultTickerIndex, latestRoundResults.length]);
 
