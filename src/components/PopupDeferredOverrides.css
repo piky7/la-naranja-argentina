@@ -626,3 +626,155 @@
   .match-modal-finished .match-modal-coaches{padding:7px 5px}
   .match-modal-finished .match-modal-coach-item{gap:4px;padding:3px 5px}
 }
+
+
+/* Popup de partido finalizado: aprovechar el ancho de escritorio y normalizar escudos. */
+@media (min-width: 900px) {
+  .match-modal-finished-overlay {
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 22px !important;
+    overflow: auto !important;
+  }
+  .match-modal-finished-scroll {
+    width: min(96vw, 1540px) !important;
+    max-width: 1540px !important;
+    max-height: calc(100dvh - 44px) !important;
+    margin: 0 auto !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    scrollbar-gutter: stable;
+  }
+  .match-modal.match-modal-finished {
+    width: 100% !important;
+    max-width: none !important;
+    max-height: none !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+  }
+  .match-modal-finished .match-modal-header {
+    min-height: 0 !important;
+    padding: 16px 58px 14px !important;
+  }
+  .match-modal-finished .match-modal-teams {
+    display: grid !important;
+    grid-template-columns: minmax(0,1fr) minmax(190px,.72fr) minmax(0,1fr) !important;
+    align-items: center !important;
+    gap: 18px !important;
+    width: 100% !important;
+  }
+  .match-modal-finished .match-modal-team {
+    display: flex !important;
+    align-items: center !important;
+    gap: 14px !important;
+    min-width: 0 !important;
+  }
+  .match-modal-finished .match-modal-team:last-child {
+    justify-content: flex-end !important;
+    text-align: right !important;
+  }
+  .match-modal-finished .home-modal-team-logo-button {
+    display: grid !important;
+    place-items: center !important;
+    flex: 0 0 58px !important;
+    width: 58px !important;
+    height: 58px !important;
+    min-width: 58px !important;
+    min-height: 58px !important;
+    padding: 4px !important;
+    border: 1px solid rgba(132,164,188,.28) !important;
+    border-radius: 14px !important;
+    background: rgba(5,17,28,.52) !important;
+  }
+  .match-modal-finished .home-modal-team-logo-button img {
+    display: block !important;
+    width: 48px !important;
+    height: 48px !important;
+    max-width: 48px !important;
+    max-height: 48px !important;
+    object-fit: contain !important;
+  }
+  .match-modal-finished .match-modal-team > strong {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 4px !important;
+    min-width: 0 !important;
+    font-size: 15px !important;
+    line-height: 1.2 !important;
+  }
+  .match-modal-finished .match-modal-team > strong small {
+    font-size: 10px !important;
+    white-space: nowrap;
+  }
+  .match-modal-finished .match-modal-score strong {
+    font-size: clamp(30px, 3vw, 42px) !important;
+    white-space: nowrap;
+  }
+  .match-modal-finished .match-modal-coaches {
+    padding: 7px 18px !important;
+  }
+  .match-modal-finished .match-quarters-inline {
+    padding: 8px 18px !important;
+  }
+  .match-modal-finished .match-desktop-summary {
+    padding-inline: 14px !important;
+  }
+  .match-modal-finished .match-mvp-card {
+    min-height: 72px !important;
+  }
+  .match-modal-finished .match-modal-content {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0,1fr)) !important;
+    align-items: start !important;
+    gap: 12px !important;
+    padding: 10px 14px 14px !important;
+  }
+  .match-modal-finished .match-stats-team {
+    min-width: 0 !important;
+    overflow: hidden !important;
+  }
+  .match-modal-finished .match-stats-team-header {
+    min-height: 76px !important;
+    padding: 8px 12px !important;
+  }
+  .match-modal-finished .match-stats-team-header > div {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 12px !important;
+    min-width: 0 !important;
+  }
+  .match-modal-finished .match-stats-team-header img {
+    display: block !important;
+    flex: 0 0 58px !important;
+    width: 58px !important;
+    height: 58px !important;
+    max-width: 58px !important;
+    max-height: 58px !important;
+    object-fit: contain !important;
+  }
+  .match-modal-finished .match-stats-team-header h3 {
+    margin: 2px 0 0 !important;
+    font-size: 16px !important;
+    line-height: 1.2 !important;
+  }
+  .match-modal-finished .match-stats-head,
+  .match-modal-finished .match-stat-player {
+    grid-template-columns: minmax(0,1fr) 42px 42px 42px 58px 42px !important;
+    gap: 6px !important;
+    padding-inline: 10px !important;
+  }
+  .match-modal-finished .match-stat-player {
+    min-height: 36px !important;
+  }
+  .match-modal-finished .match-stat-player > strong {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+@media (min-width: 900px) and (max-width: 1100px) {
+  .match-modal-finished .match-modal-content {
+    grid-template-columns: minmax(0,1fr) !important;
+  }
+}
