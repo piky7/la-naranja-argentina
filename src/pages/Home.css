@@ -12238,7 +12238,7 @@
 .home-results-ticker-heading h2 span{color:#ff922e}
 .home-results-ticker-heading small{color:#aeb7c4;font-size:9px;font-weight:800;letter-spacing:.08em}
 .home-results-ticker-window{overflow:hidden}
-.home-results-ticker-track{display:flex;transition:transform .65s cubic-bezier(.22,.7,.2,1);will-change:transform}
+.home-results-ticker-track{display:flex;transition:transform .65s cubic-bezier(.22,.7,.2,1);will-change:transform;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .home-results-ticker-card{flex:0 0 100%;width:100%;min-width:0;border:0;background:transparent;color:inherit;padding:8px 12px 7px;text-align:inherit;cursor:pointer}
 .home-results-ticker-scoreline{display:grid;grid-template-columns:1fr 1.15fr 1fr;align-items:center;gap:5px}
 .home-results-ticker-team{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0}
