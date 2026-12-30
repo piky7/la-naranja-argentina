@@ -794,6 +794,33 @@ const standingsMatches = useMemo(() => {
     })(),
   }), [today, homeSnapshot]);
 
+  // Resultados del día calendario anterior. Se calculan después de inicializar
+  // los helpers de Home para evitar referencias en zona temporal muerta.
+  const [resultTickerIndex, setResultTickerIndex] = useState(0);
+  const yesterdayResults = useMemo(() => matches
+    .filter(match =>
+      match.date === yesterday &&
+      (match.status === "finished" || (match.homeScore != null && match.awayScore != null)) &&
+      Boolean(getMatchStats(match))
+    )
+    .sort((a, b) => (a.time || "").localeCompare(b.time || ""))
+    .map(match => {
+      const stats = getMatchStats(match);
+      const leaderFor = teamId => (stats?.[teamId] || [])
+        .filter(player => player && Number.isFinite(Number(player.points)))
+        .slice()
+        .sort((a, b) => Number(b.points) - Number(a.points))[0] || null;
+      return { match, homeLeader: leaderFor(match.homeTeam), awayLeader: leaderFor(match.awayTeam) };
+    }), [yesterday]);
+
+  useEffect(() => {
+    setResultTickerIndex(0);
+    if (yesterdayResults.length < 2) return undefined;
+    const timer = window.setInterval(() => {
+      setResultTickerIndex(index => (index + 1) % yesterdayResults.length);
+    }, 4500);
+    return () => window.clearInterval(timer);
+  }, [yesterdayResults.length, yesterday]);
 
   return (
     <main className="home-page">
@@ -1013,6 +1040,65 @@ const standingsMatches = useMemo(() => {
             
 
 
+
+            {yesterdayResults.length > 0 && (
+              <section className="home-panel home-results-ticker" aria-label="Resultados de ayer">
+                <div className="home-results-ticker-heading">
+                  <h2><span>RESULTADOS</span> · AYER</h2>
+                  <small>{yesterdayResults.length} {yesterdayResults.length === 1 ? "PARTIDO" : "PARTIDOS"}</small>
+                </div>
+                <div className="home-results-ticker-window">
+                  <div className="home-results-ticker-track" style={{ transform: `translateX(-${resultTickerIndex * 100}%)` }}>
+                    {yesterdayResults.map(({ match, homeLeader, awayLeader }) => {
+                      const home = getTeam(match.homeTeam);
+                      const away = getTeam(match.awayTeam);
+                      const renderLeader = leader => (
+                        <div className="home-results-ticker-player">
+                          <strong>{leader?.name || "Sin datos"}</strong>
+                          <span>{leader ? `${leader.points ?? 0} PTS · ${leader.rebounds ?? 0} REB · ${leader.assists ?? 0} AST` : "Estadísticas no disponibles"}</span>
+                        </div>
+                      );
+                      return (
+                        <button
+                          key={match.id}
+                          type="button"
+                          className="home-results-ticker-card"
+                          onClick={() => setSelectedMatch(match)}
+                          aria-label={`Ver boxscore de ${home?.shortName || match.homeTeam} contra ${away?.shortName || match.awayTeam}`}
+                        >
+                          <div className="home-results-ticker-scoreline">
+                            <div className="home-results-ticker-team">
+                              {home?.logo && <img src={home.logo} alt="" />}
+                              <strong>{home?.shortName || match.homeTeam}</strong>
+                            </div>
+                            <div className="home-results-ticker-score">
+                              <small>FINAL</small>
+                              <strong>{match.homeScore} - {match.awayScore}</strong>
+                            </div>
+                            <div className="home-results-ticker-team">
+                              {away?.logo && <img src={away.logo} alt="" />}
+                              <strong>{away?.shortName || match.awayTeam}</strong>
+                            </div>
+                          </div>
+                          <div className="home-results-ticker-leaders">
+                            {renderLeader(homeLeader)}
+                            <span className="home-results-ticker-divider" />
+                            {renderLeader(awayLeader)}
+                          </div>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+                {yesterdayResults.length > 1 && (
+                  <div className="home-results-ticker-dots" aria-hidden="true">
+                    {yesterdayResults.map((item, index) => (
+                      <span key={item.match.id} className={index === resultTickerIndex ? "active" : ""} />
+                    ))}
+                  </div>
+                )}
+              </section>
+            )}
 
             {/* FIXTURE */}
 
