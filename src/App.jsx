@@ -7,7 +7,6 @@ import { loadHomeSnapshot } from "./utils/homeSnapshot";
 const LigaFederal = lazy(() => import("./pages/LigaFederal"));
 import SeoMeta from "./components/SeoMeta";
 import Footer from "./components/Footer";
-import SwipeNavigation from "./components/SwipeNavigation";
 import Home from "./pages/Home";
 const loadHomeLigaArgentina = () => import("./pages/HomeLigaArgentina");
 const HomeLigaArgentina = lazy(loadHomeLigaArgentina);
@@ -278,7 +277,6 @@ function AppContent() {
       <>
         <PreloadSections />
         <SeoMeta />
-        <SwipeNavigation />
         <Header selectedTournament={selectedTournament} onTournamentChange={changeTournament} />
         {selectedTournament === "federal"
           ? <Suspense fallback={<RouteLoading />}><LigaFederal /></Suspense>
