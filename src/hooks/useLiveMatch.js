@@ -7,8 +7,8 @@ export default function useLiveMatch(match) {
   const item = liveMatches.find(entry =>
     entry.homeTeam === match.homeTeam &&
     entry.awayTeam === match.awayTeam &&
-    entry.status === "live" &&
-    entry.isStale !== true
+    (entry.status === "live" || entry.status === "finished") &&
+    (entry.status === "finished" || entry.isStale !== true)
   );
   return item || null;
 }
