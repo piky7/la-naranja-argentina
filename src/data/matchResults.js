@@ -1858,5 +1858,21 @@ export const matchResults = {
       "type": "official-final-status",
       "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2XAXgiz9iaVXGRu1MtINyurpt0S_5Mjry28LwsQcpVrjuYC2rKuYDqg==/platense-vs-boca"
     }
+  },
+  "2026-12-29-obera-la-union": {
+    "status": "finished",
+    "homeScore": 78,
+    "awayScore": 70,
+    "time": "21:00",
+    "homeTeam": "obera",
+    "awayTeam": "la-union",
+    "venue": null,
+    "tv": [],
+    "source": "Liga Nacional",
+    "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2aWnwFclAYUNU0qTyYNaPWY4OzcRVtR_HwJWC6WqQa3Z3C1zpbn9HeA==/obera-vs-la-union-fsa",
+    "finalEvidence": {
+      "type": "official-final-status",
+      "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2aWnwFclAYUNU0qTyYNaPWY4OzcRVtR_HwJWC6WqQa3Z3C1zpbn9HeA==/obera-vs-la-union-fsa"
+    }
   }
 };
