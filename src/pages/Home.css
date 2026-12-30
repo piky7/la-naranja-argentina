@@ -12259,3 +12259,38 @@
 
 /* Destacar en naranja el tanteador del equipo ganador en el ticker */
 .home-results-ticker-score strong .home-results-winner{color:#ff922e}
+
+
+/* Carrusel LNA — presentación tipo transmisión deportiva con resultados laterales. */
+.home-results-ticker-window{overflow:hidden;padding:12px 0 8px;background:radial-gradient(ellipse at 50% 45%,rgba(255,140,32,.09),transparent 62%)}
+.home-results-ticker-stage{position:relative;display:block;height:154px;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.home-results-ticker-card{position:absolute;top:7px;left:50%;height:138px;box-sizing:border-box;border:1px solid rgba(255,145,48,.48);border-radius:17px;background:linear-gradient(145deg,#10283a 0%,#071522 58%,#0b1c2b 100%);box-shadow:0 8px 24px rgba(0,0,0,.24);transition:left .55s cubic-bezier(.22,.7,.2,1),right .55s cubic-bezier(.22,.7,.2,1),width .55s cubic-bezier(.22,.7,.2,1),opacity .45s ease,transform .55s cubic-bezier(.22,.7,.2,1);padding:12px 10px;display:flex;flex-direction:column;justify-content:center;gap:0}
+.home-results-ticker-card.is-active{width:76%;z-index:2;left:50%;transform:translateX(-50%);opacity:1;border:2px solid #ff922e;box-shadow:0 0 0 1px rgba(255,146,46,.12),0 8px 28px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.06)}
+.home-results-ticker-card.is-side{width:57%;z-index:1;opacity:.72;filter:saturate(.78);cursor:pointer}
+.home-results-ticker-card.is-side:first-child{left:-31%;transform:scale(.91)}
+.home-results-ticker-card.is-side:last-child{left:auto;right:-31%;transform:scale(.91)}
+.home-results-ticker-card.is-side .home-results-ticker-team img{width:clamp(26px,5.8vw,34px);height:clamp(26px,5.8vw,34px)}
+.home-results-ticker-card.is-side .home-results-ticker-team strong{font-size:10px}
+.home-results-ticker-card.is-side .home-results-ticker-score strong{font-size:clamp(20px,5.2vw,25px)}
+.home-results-ticker-card.is-side .home-results-ticker-score small{font-size:8px}
+.home-results-ticker-card.is-active .home-results-ticker-team img{width:clamp(36px,8vw,48px);height:clamp(36px,8vw,48px)}
+.home-results-ticker-card.is-active .home-results-ticker-team strong{font-size:12px}
+.home-results-ticker-card.is-active .home-results-ticker-score strong{font-size:clamp(27px,7vw,35px)}
+.home-results-ticker-card.is-active .home-results-ticker-leaders{margin-top:9px;padding-top:8px}
+.home-results-ticker-card.is-active .home-results-ticker-player strong{font-size:11px}
+.home-results-ticker-card.is-active .home-results-ticker-player span{font-size:9px}
+.home-results-ticker-dots{padding:0 0 10px;gap:8px}
+.home-results-ticker-dots span{width:7px;height:7px}
+.home-results-ticker-dots span.active{width:18px;border-radius:8px}
+@media(max-width:420px){
+ .home-results-ticker-stage{height:146px}
+ .home-results-ticker-card{top:7px;height:130px;padding:10px 7px}
+ .home-results-ticker-card.is-active{width:78%}
+ .home-results-ticker-card.is-side{width:58%}
+ .home-results-ticker-card.is-side:first-child{left:-35%}
+ .home-results-ticker-card.is-side:last-child{right:-35%}
+ .home-results-ticker-card.is-active .home-results-ticker-leaders{gap:5px}
+ .home-results-ticker-card.is-active .home-results-ticker-player strong{font-size:10px}
+ .home-results-ticker-card.is-active .home-results-ticker-player span{font-size:8px}
+}
+@media(prefers-reduced-motion:reduce){.home-results-ticker-card{transition:none}}
