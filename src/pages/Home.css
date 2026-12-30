@@ -12409,3 +12409,8 @@
  .home-results-ticker-player strong{font-size:9px!important}
  .home-results-ticker-player span{font-size:7px!important}
 }
+
+
+/* LNB ticker compacto: mostrar solo escudos, conservar nombres en accesibilidad. */
+.home-results-ticker-team strong{display:none!important}
+.home-results-ticker-team{gap:0!important}
