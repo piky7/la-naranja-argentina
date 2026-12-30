@@ -22,7 +22,8 @@ test("la partición LAB conserva cada boxscore histórico sin alterar su conteni
   assert.equal(result.matches, 2);
   assert.equal(result.files, 1);
   for (const [id, expected] of Object.entries(historical)) {
-    const actual = JSON.parse(fs.readFileSync(path.join(output, JSON.parse(fs.readFileSync(path.join(root, "public", "index.json"), "utf8")).shardFiles[id]), "utf8"));
+    const shard = JSON.parse(fs.readFileSync(path.join(output, JSON.parse(fs.readFileSync(path.join(root, "public", "index.json"), "utf8")).shardFiles[id]), "utf8"));
+    const actual = shard[id];
     assert.deepEqual(actual, expected);
   }
   fs.rmSync(root, { recursive: true, force: true });
