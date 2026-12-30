@@ -134,6 +134,14 @@ function Liga() {
   const [selectedTeam, setSelectedTeam] = useState(null);
   const [selectedMatch, setSelectedMatch] = useState(null);
   const [selectedUpcomingMatch, setSelectedUpcomingMatch] = useState(null);
+
+  // Reemplazar el popup LIVE abierto en cuanto la planilla oficial esté disponible.
+  useEffect(() => {
+    if (!selectedUpcomingMatch || selectedUpcomingMatch.status !== "finished") return;
+    if (!getMatchStats(selectedUpcomingMatch)) return;
+    setSelectedUpcomingMatch(null);
+    setSelectedMatch(selectedUpcomingMatch);
+  }, [selectedUpcomingMatch, matches]);
   const selectedUpcomingHomeTeam = selectedUpcomingMatch ? TEAMS_BY_ID.get(selectedUpcomingMatch.homeTeam) : null;
   const selectedUpcomingAwayTeam = selectedUpcomingMatch ? TEAMS_BY_ID.get(selectedUpcomingMatch.awayTeam) : null;
   const [selectedPlayer, setSelectedPlayer] = useState(null);
