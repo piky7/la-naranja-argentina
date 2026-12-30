@@ -12383,3 +12383,29 @@
   box-sizing:border-box!important;
   overflow:hidden!important;
 }
+
+
+/* LNB ticker: versión extra compacta en altura para dar más protagonismo al fixture. */
+.home-results-ticker-heading{padding:7px 11px!important}
+.home-results-ticker-window{padding:0 8px!important}
+.home-results-ticker-card{min-height:88px!important;padding:3px 1px 2px!important}
+.home-results-ticker-scoreline{gap:3px!important}
+.home-results-ticker-team{gap:1px!important}
+.home-results-ticker-team img{width:30px!important;height:30px!important}
+.home-results-ticker-team strong{font-size:10px!important}
+.home-results-ticker-score{gap:1px!important}
+.home-results-ticker-score small{padding:2px 8px!important;font-size:8px!important}
+.home-results-ticker-score strong{font-size:27px!important}
+.home-results-ticker-leaders{margin-top:4px!important;padding-top:4px!important;gap:5px!important}
+.home-results-ticker-player{gap:1px!important}
+.home-results-ticker-player strong{font-size:9px!important}
+.home-results-ticker-player span{font-size:7px!important}
+.home-results-ticker-divider{height:19px!important}
+.home-results-ticker-dots{padding:0 0 5px!important}
+@media(max-width:420px){
+ .home-results-ticker-card{min-height:84px!important}
+ .home-results-ticker-team img{width:28px!important;height:28px!important}
+ .home-results-ticker-score strong{font-size:25px!important}
+ .home-results-ticker-player strong{font-size:9px!important}
+ .home-results-ticker-player span{font-size:7px!important}
+}
