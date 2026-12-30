@@ -12531,3 +12531,27 @@
   .home-results-ticker-player span{font-size:8px!important}
   .home-results-ticker-divider{height:25px!important}
 }
+
+
+/* Ajuste final de altura del scoreboard premium: conservar el diseño y compactar el cuerpo. */
+.home-results-ticker-window{padding:0 8px!important}
+.home-results-ticker-card{min-height:98px!important;padding:2px 6px 2px!important}
+.home-results-ticker-scoreline{gap:4px!important}
+.home-results-ticker-team img{width:36px!important;height:36px!important}
+.home-results-ticker-score{gap:2px!important}
+.home-results-ticker-score small{padding:2px 11px!important;font-size:8px!important}
+.home-results-ticker-score strong{font-size:32px!important}
+.home-results-ticker-leaders{margin-top:5px!important;padding-top:5px!important;gap:7px!important}
+.home-results-ticker-player strong{font-size:11px!important}
+.home-results-ticker-player span{font-size:8px!important}
+.home-results-ticker-divider{height:23px!important}
+.home-results-ticker-dots{padding:0 0 6px!important}
+@media(max-width:420px){
+  .home-results-ticker-card{min-height:94px!important;padding:2px 4px!important}
+  .home-results-ticker-team img{width:34px!important;height:34px!important}
+  .home-results-ticker-score strong{font-size:30px!important}
+  .home-results-ticker-leaders{margin-top:4px!important;padding-top:4px!important}
+  .home-results-ticker-player strong{font-size:10px!important}
+  .home-results-ticker-player span{font-size:8px!important}
+  .home-results-ticker-divider{height:21px!important}
+}
