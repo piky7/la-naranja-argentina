@@ -1110,11 +1110,13 @@ const finishedMatch = {
 
                     const openMatchStats = () => {
                       if (isFinished) {
-                        if (!hasMatchStats) {
-                          return;
+                        if (hasMatchStats) {
+                          setSelectedMatch(match);
+                        } else {
+                          // Mantener accesible el popup LIVE finalizado mientras
+                          // la planilla oficial todavía no está publicada.
+                          setSelectedUpcomingMatch(finishedMatch);
                         }
-
-                        setSelectedMatch(match);
                         return;
                       }
 
@@ -1124,9 +1126,8 @@ const finishedMatch = {
                     };
 
                     const isClickable =
-                      (isFinished && hasMatchStats) ||
-                      (match.status === "scheduled" &&
-                        !isFinished);
+                      isFinished ||
+                      (match.status === "scheduled" && !isFinished);
 
                     return (
                       <article
