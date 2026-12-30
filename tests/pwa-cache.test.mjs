@@ -10,13 +10,14 @@ const headers = read("public/_headers");
 
 test("Workbox excluye del precache los shards JSON públicos de LAB", () => {
   assert.match(vite, /globIgnores:\s*\["\*\*\/lab-boxscores\/\*\.json"\]/);
-  assert.match(splitter, /const filename = "labBoxscores-" \+ encodeURIComponent\(String\(matchId\)\) \+ "\.json"/);
-  assert.match(splitter, /path\.join\(publicDir, publicFilename\(matchId\)\)/);
+  assert.match(splitter, /const filename = "labBoxscores-" \+ String\(index \+ 1\)\.padStart\(4, "0"\) \+ "\.json"/);
+  assert.match(splitter, /path\.join\(publicDir, filename\)/);
+  assert.match(splitter, /shardFiles\[String\(matchId\)\] = filename/);
   assert.match(loader, /lab-boxscores\/index\.json/);
   assert.match(loader, /lab-boxscores\/\$\{filename\}\$\{versionQuery\}/);
   assert.match(loader, /index\.shardVersions\[sourceId\]/);
-  assert.match(splitter, /createHash\("sha256"\)/);
-  assert.match(splitter, /shardVersions,/);
+  assert.match(splitter, /createHash\("sha256"\)\.update\(serializedShard\)/);
+  assert.match(splitter, /shardVersions\[String\(matchId\)\] = shardVersion/);
 });
 
 test("Workbox consulta el índice LAB siempre en red y conserva caché versionada para shards", () => {
