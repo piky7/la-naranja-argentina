@@ -1068,10 +1068,14 @@ const standingsMatches = useMemo(() => {
                   <small>{latestRoundResults.length} {latestRoundResults.length === 1 ? "PARTIDO" : "PARTIDOS"}</small>
                 </div>
                 <div className="home-results-ticker-window">
-                  <div className="home-results-ticker-track" onTouchStart={handleTickerTouchStart} onTouchEnd={handleTickerTouchEnd} style={{ transform: `translateX(-${resultTickerIndex * 100}%)` }}>
-                    {latestRoundResults.map(({ match, homeLeader, awayLeader }) => {
+                  <div className="home-results-ticker-stage" onTouchStart={handleTickerTouchStart} onTouchEnd={handleTickerTouchEnd}>
+                    {[-1, 0, 1].map(offset => {
+                      if (latestRoundResults.length < 2 && offset !== 0) return null;
+                      const index = (resultTickerIndex + offset + latestRoundResults.length) % latestRoundResults.length;
+                      const { match, homeLeader, awayLeader } = latestRoundResults[index];
                       const home = getTeam(match.homeTeam);
                       const away = getTeam(match.awayTeam);
+                      const isActive = offset === 0;
                       const renderLeader = leader => (
                         <div className="home-results-ticker-player">
                           <strong>{leader?.name || "Sin datos"}</strong>
@@ -1082,15 +1086,21 @@ const standingsMatches = useMemo(() => {
                         <button
                           key={match.id}
                           type="button"
-                          className="home-results-ticker-card"
+                          className={`home-results-ticker-card ${isActive ? "is-active" : "is-side"}`}
                           onClick={() => {
                             if (suppressTickerClick.current) {
                               suppressTickerClick.current = false;
                               return;
                             }
+                            if (!isActive) {
+                              setResultTickerIndex(index);
+                              return;
+                            }
                             setSelectedMatch(match);
                           }}
-                          aria-label={`Ver boxscore de ${home?.shortName || match.homeTeam} contra ${away?.shortName || match.awayTeam}`}
+                          aria-label={isActive
+                            ? `Ver boxscore de ${home?.shortName || match.homeTeam} contra ${away?.shortName || match.awayTeam}`
+                            : `Mostrar resultado de ${home?.shortName || match.homeTeam} contra ${away?.shortName || match.awayTeam}`}
                         >
                           <div className="home-results-ticker-scoreline">
                             <div className="home-results-ticker-team">
@@ -1106,23 +1116,18 @@ const standingsMatches = useMemo(() => {
                               <strong>{away?.shortName || match.awayTeam}</strong>
                             </div>
                           </div>
-                          <div className="home-results-ticker-leaders">
-                            {renderLeader(homeLeader)}
-                            <span className="home-results-ticker-divider" />
-                            {renderLeader(awayLeader)}
-                          </div>
+                          {isActive && (
+                            <div className="home-results-ticker-leaders">
+                              {renderLeader(homeLeader)}
+                              <span className="home-results-ticker-divider" />
+                              {renderLeader(awayLeader)}
+                            </div>
+                          )}
                         </button>
                       );
                     })}
                   </div>
                 </div>
-                {latestRoundResults.length > 1 && (
-                  <div className="home-results-ticker-dots" aria-hidden="true">
-                    {latestRoundResults.map((item, index) => (
-                      <span key={item.match.id} className={index === resultTickerIndex ? "active" : ""} />
-                    ))}
-                  </div>
-                )}
               </section>
             )}
 
