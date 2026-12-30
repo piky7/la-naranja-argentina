@@ -27,7 +27,9 @@ test("una corrección de boxscore genera una versión SHA-256 nueva sin cambiar 
     const firstIndex = JSON.parse(fs.readFileSync(path.join(publicDir, "index.json"), "utf8"));
     const firstVersion = firstIndex.shardVersions["match-123"];
     assert.match(firstVersion, /^[a-f0-9]{16}$/);
-    assert.ok(fs.existsSync(path.join(publicDir, "match-123.json")));
+    const firstFilename = firstIndex.shardFiles["match-123"];
+    assert.ok(firstFilename);
+    assert.equal(JSON.parse(fs.readFileSync(path.join(publicDir, firstFilename), "utf8"))["match-123"].players[0].points, 20);
 
     original["match-123"].players[0].points = 22;
     fs.writeFileSync(source, JSON.stringify(original));
@@ -37,7 +39,8 @@ test("una corrección de boxscore genera una versión SHA-256 nueva sin cambiar 
 
     assert.notEqual(secondVersion, firstVersion, "La corrección debe producir otra URL versionada");
     assert.deepEqual(secondIndex.matchIds, ["match-123"], "El ID estable del partido no debe cambiar");
-    assert.equal(JSON.parse(fs.readFileSync(path.join(publicDir, "match-123.json"), "utf8")).players[0].points, 22);
+    const secondFilename = secondIndex.shardFiles["match-123"];
+    assert.equal(JSON.parse(fs.readFileSync(path.join(publicDir, secondFilename), "utf8"))["match-123"].players[0].points, 22);
   } finally {
     fs.rmSync(root, { recursive: true, force: true });
   }
