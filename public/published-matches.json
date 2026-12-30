@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T03:16:18.990Z",
+  "generatedAt": "2026-12-30T03:25:58.141Z",
   "matches": {
     "2026-10-08-san-lorenzo-gimnasia": {
       "status": "published",
@@ -1007,6 +1007,14 @@
       "awayScore": 71,
       "homeTeam": "instituto",
       "awayTeam": "independiente-oliva",
+      "hasStats": true
+    },
+    "2026-12-29-san-martin-regatas": {
+      "status": "published",
+      "homeScore": 57,
+      "awayScore": 54,
+      "homeTeam": "san-martin",
+      "awayTeam": "regatas",
       "hasStats": true
     }
   }

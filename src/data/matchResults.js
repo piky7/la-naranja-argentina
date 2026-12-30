@@ -1890,5 +1890,21 @@ export const matchResults = {
       "type": "official-final-status",
       "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2_R7yemdEq4W58RmIujpZhwtymVPoMXNXvwayEiJOJcNsYFSlowJniQ==/instituto-vs-independiente-o"
     }
+  },
+  "2026-12-29-san-martin-regatas": {
+    "status": "finished",
+    "homeScore": 57,
+    "awayScore": 54,
+    "time": "22:05",
+    "homeTeam": "san-martin",
+    "awayTeam": "regatas",
+    "venue": null,
+    "tv": [],
+    "source": "Liga Nacional",
+    "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2MyuGaXdb1j-QxfvG0mo81SJd-ZvUL7z4124vDFCrOIvT59JEs8V6oA==/san-martin-c-vs-regatas-c",
+    "finalEvidence": {
+      "type": "official-final-status",
+      "officialUrl": "https://www.laliganacional.com.ar/laliga/partido/v2MyuGaXdb1j-QxfvG0mo81SJd-ZvUL7z4124vDFCrOIvT59JEs8V6oA==/san-martin-c-vs-regatas-c"
+    }
   }
 };
