@@ -43,6 +43,11 @@ const teamLogos = {
   "Cepa": "https://febambastats.com/assets/escudos/209.jpg",
   "Tres de Febrero": "https://febambastats.com/assets/escudos/101.jpg",
   "PAC": "https://febambastats.com/assets/escudos/2440.jpg",
+  "All Boys de Santa Rosa": "https://www.argentina.basketball/themes/ee/site/default/asset/img/competiciones/ALL_BOYS_LA_PAMPA.png",
+  "Hindú Club de Resistencia": "https://www.argentina.basketball/themes/ee/site/default/asset/img/competiciones/Hindu_de_Resistencia.png",
+  "Independiente de Neuquén": "https://www.argentina.basketball/themes/ee/site/default/asset/img/competiciones/Independiente_Neuqu%C3%A9n.png",
+  "Gimnasia y Esgrima de Rosario": "https://www.argentina.basketball/themes/ee/site/default/asset/img/competiciones/LOGO_GIMNASIA_Y_ESGRIMA_ROSARIO.png",
+  "El Tala de Rosario": "https://databasquet.com.ar/wp-content/uploads/2023/01/El-Tala.jpg",
   "Don Bosco de Resistencia": "/federal-team-logos/don-bosco-resistencia.webp",
   "Asociación Italiana de Charata": "/federal-team-logos/italiana-charata.webp",
   "Hércules de Charata": "/federal-team-logos/hercules-charata.webp",
@@ -87,10 +92,11 @@ const teamLogos = {
 };
 
 const pending = [
-  { name: "Corrientes", detail: "San Lorenzo de Monte Caseros confirmó su participación. San Martín de Curuzú Cuatiá mantiene la intención de jugar, pero al 29/12 todavía trabaja para cerrar el presupuesto. Córdoba y Colón, ambos de Corrientes Capital, aún no confirmaron su presencia.", teams: ["San Lorenzo de Monte Caseros · confirmado","San Martín de Curuzú Cuatiá · presupuesto en definición","Córdoba (Corrientes) · pendiente","Colón (Corrientes) · interesado, sin confirmación"] },
+  { name: "Corrientes", detail: "Actualización al 01/01/2027: San Lorenzo de Monte Caseros confirmó su participación. San Martín de Curuzú Cuatiá y Regatas de Corrientes comunicaron que no jugarán por razones presupuestarias. Córdoba de Corrientes conserva su clasificación deportiva y Colón manifestó interés, pero su inscripción todavía no está confirmada.", teams: ["San Lorenzo de Monte Caseros · confirmado","Córdoba (Corrientes) · clasificación deportiva, inscripción pendiente","Colón (Corrientes) · interesado, sin confirmación","San Martín y Regatas · no participarán"] },
+  { name: "Misiones", detail: "Tokio de Posadas confirmó su participación en la Liga Federal 2027. CAPRI continúa evaluando los costos para definir si afrontará el torneo; por eso no corresponde presentarlo todavía como participante confirmado.", teams: ["Tokio de Posadas · confirmado","CAPRI de Posadas · analiza costos, pendiente"] },
   { name: "Chubut", detail: "La CAB asignó tres plazas. En el cuadrangular provincial, Deportivo Madryn y Gimnasia y Esgrima consiguieron los dos primeros boletos. La tercera plaza quedó abierta entre Federación Deportiva y Guillermo Brown; Brown comunicó que no participará, por lo que resta confirmar la resolución federativa.", teams: ["Deportivo Madryn","Gimnasia y Esgrima","Federación Deportiva","Guillermo Brown"] },
   { name: "Neuquén / Río Negro", detail: "Biguá venció 81-59 a Unión Alem Progresista y ganó la final del Ascenso 2-1: clasificó a la Liga Federal. Unión Alem jugará una promoción ante Club Plottier por la última plaza regional todavía en disputa.", teams: ["Unión Alem Progresista","Club Plottier"] },
-  { name: "Santa Fe", detail: "La CAB asignó 18 plazas a Santa Fe. El panorama provincial sigue abierto y no debe leerse como nómina definitiva: varios clasificados evalúan su participación, Cremería desistió y Rosario Central, Regatas de Rosario y Deportivo Atenas aparecen como interesados o con carta de intención. Atlético Sastre accede como campeón de la Copa Centenario y su lugar en la representación del Oeste será ocupado por CECI BBC de Gálvez. La Federación Santafesina debe elevar la nómina definitiva antes del 15 de enero.", teams: ["Rosarina: Temperley, Gimnasia y Esgrima, Sportsmen Unidos, Atalaya, Náutico y El Tala evalúan jugar; Rosario Central tiene interés y Regatas presentó carta de intención.","Santafesina: Sanjustino, Gimnasia y Esgrima, Almagro y Rivadavia Juniors.","Oeste: Atlético María Juana y Atlético Sastre; CECI BBC de Gálvez ocupa el lugar asociativo de Sastre.","Cañadense: Argentino y San Martín de Marcos Juárez, Sportivo Rivadavia y Atlético Carcarañá; Cremería desistió.","Rafaelina: Atlético de Rafaela e Independiente de Rafaela, que ocupa el lugar de Unión de Sunchales.","Noroeste: Atlético Tostado; Reconquista: Platense Porvenir; Venadense: Olimpia BBC. Deportivo Atenas presentó carta de intención."] },
+  { name: "Santa Fe", detail: "Actualización al 01/01/2027: el mapa provincial continúa abierto. Sanjustino, Gimnasia y Esgrima de Santa Fe, Almagro y Rivadavia Juniors jugarán; en el Oeste están Atlético María Juana y Atlético Sastre (con CECI BBC ocupando su lugar asociativo); en Cañada clasificaron Argentino y San Martín de Marcos Juárez, Sportivo Rivadavia y Atlético Carcarañá, aunque Cremería desistió. Atlético e Independiente de Rafaela, Atlético Tostado, Platense Porvenir y Olimpia también aparecen entre los clasificados. En Rosario, varios clubes aún evalúan participación y Rosario Central/Regatas presentaron interés. La Federación debe informar la nómina definitiva antes del 15 de enero.", teams: ["Rosarina: Temperley, Gimnasia y Esgrima, Sportsmen Unidos, Atalaya, Náutico y El Tala evalúan jugar; Rosario Central tiene interés y Regatas presentó carta de intención.","Santafesina: Sanjustino, Gimnasia y Esgrima, Almagro y Rivadavia Juniors.","Oeste: Atlético María Juana y Atlético Sastre; CECI BBC de Gálvez ocupa el lugar asociativo de Sastre.","Cañadense: Argentino y San Martín de Marcos Juárez, Sportivo Rivadavia y Atlético Carcarañá; Cremería desistió.","Rafaelina: Atlético de Rafaela e Independiente de Rafaela, que ocupa el lugar de Unión de Sunchales.","Noroeste: Atlético Tostado; Reconquista: Platense Porvenir; Venadense: Olimpia BBC. Deportivo Atenas presentó carta de intención."] },
 ];
 
 function Shield({ name, color }) {
@@ -119,7 +125,7 @@ export default function LigaFederal() {
       <div className="federal-hero-stats">
         <div><strong>{total}</strong><span>CLUBES CONFIRMADOS POR CAB</span></div>
         <div><strong>{pending.length}</strong><span>REGIONES CON PLAZAS PENDIENTES</span></div>
-        <div><strong>29 DIC</strong><span>ÚLTIMA ACTUALIZACIÓN LNA</span></div>
+        <div><strong>01 ENE</strong><span>ÚLTIMA ACTUALIZACIÓN LNA</span></div>
       </div>
     </section>
 
@@ -197,13 +203,13 @@ export default function LigaFederal() {
           </div>
         </article>
       </div>
-      <p className="federal-calendar-footnote">Información actualizada al 29/12/2026. Se incorporaron las definiciones bonaerenses, el ascenso de Biguá, los cambios de participación de Santa Fe y la confirmación de los cuatro clubes pampeanos.</p>
+      <p className="federal-calendar-footnote">Información actualizada al 01/01/2027. Se incorporaron las confirmaciones de Tokio y San Lorenzo, las bajas de Regatas y San Martín de Corrientes, la situación de CAPRI y la última actualización santafesina.</p>
     </section>
 
     <section className="federal-info">
-      <div><span>FORMATO DE CLASIFICACIÓN</span><h2>EL TORNEO FEDERAL</h2><p>La CAB informó 108 clubes confirmados distribuidos en siete conferencias. La competencia comenzará a fines de febrero de 2027. Cada equipo podrá conformar una plantilla de 12 jugadores: 6 mayores, 3 U21 y 3 juveniles. Los campeones de los Pre-Federales clasificados tendrán bonificada la totalidad de la inscripción.</p></div>
-      <div className="federal-info-note"><strong>ACTUALIZACIÓN LNA · 29/12/2026</strong><p>La cifra de 108 y el reparto regional son datos oficiales de CAB. Los nombres visibles se separan entre representantes identificados y plazas cuya participación o asignación definitiva todavía requiere confirmación. No se completan cupos con nombres no verificados.</p><small>Organismo: Confederación Argentina de Básquet (CAB).</small></div>
+      <div><span>FORMATO DE CLASIFICACIÓN</span><h2>EL TORNEO FEDERAL</h2><p>La CAB proyectó 108 clubes distribuidos en siete conferencias. Las federaciones deben informar los clasificados antes del 15 de enero; la inscripción de equipos vence el 22 de enero y las listas de buena fe se presentan hasta el 5 de febrero. El inicio está previsto para el 27 de febrero de 2027. Cada plantel podrá incluir 12 jugadores: 6 mayores, 3 U21 y 3 juveniles. El arancel informado es de $5,5 millones en un pago o $6 millones en dos cuotas.</p></div>
+      <div className="federal-info-note"><strong>ACTUALIZACIÓN LNA · 01/01/2027</strong><p>La cifra de 108 y el reparto regional son datos oficiales de CAB. Los nombres visibles se separan entre representantes identificados y plazas cuya participación o asignación definitiva todavía requiere confirmación. No se completan cupos con nombres no verificados.</p><small>Organismo: Confederación Argentina de Básquet (CAB).</small></div>
     </section>
-    <footer className="federal-disclaimer">Los escudos oficiales se muestran en los equipos cuyos archivos fueron incorporados; los demás identificadores son provisorios. Datos generales: CAB (02/12/2026). Relevamiento provincial: 29/12/2026.</footer>
+    <footer className="federal-disclaimer">Los escudos oficiales se muestran en los equipos cuyos archivos fueron incorporados; los demás identificadores son provisorios. Datos generales: CAB (02/12/2026). Relevamiento provincial: 01/01/2027.</footer>
   </main>;
 }
