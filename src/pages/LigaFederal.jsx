@@ -48,6 +48,9 @@ const teamLogos = {
   "Independiente de Neuquén": "https://www.argentina.basketball/themes/ee/site/default/asset/img/competiciones/Independiente_Neuqu%C3%A9n.png",
   "Gimnasia y Esgrima de Rosario": "https://www.argentina.basketball/themes/ee/site/default/asset/img/competiciones/LOGO_GIMNASIA_Y_ESGRIMA_ROSARIO.png",
   "El Tala de Rosario": "https://databasquet.com.ar/wp-content/uploads/2023/01/El-Tala.jpg",
+  "Sportsmen Unidos": "https://lh5.ggpht.com/_IfK3q3f8I1s/S6FdAvQ9NKI/AAAAAAAAAB4/6V4VVX1qxKU/escudo%20SPU.jpg",
+  "Gimnasia de Pergamino": "https://pbs.twimg.com/profile_images/1035166665707794433/85ao5Muk.jpg",
+  "CAPRI de Posadas": "https://pbs.twimg.com/profile_images/1907174788226764800/b-AwdMpK.jpg",
   "Don Bosco de Resistencia": "/federal-team-logos/don-bosco-resistencia.webp",
   "Asociación Italiana de Charata": "/federal-team-logos/italiana-charata.webp",
   "Hércules de Charata": "/federal-team-logos/hercules-charata.webp",
@@ -81,7 +84,7 @@ const teamLogos = {
   "Matienzo de Córdoba": "/federal-team-logos/matienzo-cordoba.webp",
   "Unión Central de Villa María": "/federal-team-logos/union-central-villa-maria.webp",
   "Tokio de Posadas": "https://metagoles.net/wp-content/uploads/2025/04/9599-TOK-x-CAP.png",
-  "CAPRI de Posadas": "https://metagoles.net/wp-content/uploads/2025/04/9599-TOK-x-CAP.png",
+  "CAPRI de Posadas": "https://pbs.twimg.com/profile_images/1907174788226764800/b-AwdMpK.jpg",
   "Unión de San Guillermo": "",
   "Social Federación": "/federal-team-logos/social-federacion.svg",
   "El Tala de San Francisco": "/federal-team-logos/el-tala-san-francisco.svg",
@@ -92,8 +95,8 @@ const teamLogos = {
 };
 
 const pending = [
-  { name: "Corrientes", detail: "Actualización al 01/01/2027: San Lorenzo de Monte Caseros confirmó su participación. San Martín de Curuzú Cuatiá y Regatas de Corrientes comunicaron que no jugarán por razones presupuestarias. Córdoba de Corrientes conserva su clasificación deportiva y Colón manifestó interés, pero su inscripción todavía no está confirmada.", teams: ["San Lorenzo de Monte Caseros · confirmado","Córdoba (Corrientes) · clasificación deportiva, inscripción pendiente","Colón (Corrientes) · interesado, sin confirmación","San Martín y Regatas · no participarán"] },
-  { name: "Misiones", detail: "Tokio de Posadas confirmó su participación en la Liga Federal 2027. CAPRI continúa evaluando los costos para definir si afrontará el torneo; por eso no corresponde presentarlo todavía como participante confirmado.", teams: ["Tokio de Posadas · confirmado","CAPRI de Posadas · analiza costos, pendiente"] },
+  { name: "Corrientes", detail: "Actualización al 01/01/2027: San Lorenzo de Monte Caseros confirmó su participación. San Martín de Curuzú Cuatiá y Regatas de Corrientes comunicaron que no jugarán por razones presupuestarias. Córdoba de Corrientes obtuvo clasificación deportiva, pero su participación todavía no está confirmada; Colón manifestó interés sin formalizar su inscripción.", teams: ["San Lorenzo de Monte Caseros · confirmado","Córdoba (Corrientes) · clasificación deportiva, inscripción pendiente","Colón (Corrientes) · interesado, sin confirmación","San Martín y Regatas · no participarán"] },
+  
   { name: "Chubut", detail: "La CAB asignó tres plazas. En el cuadrangular provincial, Deportivo Madryn y Gimnasia y Esgrima consiguieron los dos primeros boletos. La tercera plaza quedó abierta entre Federación Deportiva y Guillermo Brown; Brown comunicó que no participará, por lo que resta confirmar la resolución federativa.", teams: ["Deportivo Madryn","Gimnasia y Esgrima","Federación Deportiva","Guillermo Brown"] },
   { name: "Neuquén / Río Negro", detail: "Biguá venció 81-59 a Unión Alem Progresista y ganó la final del Ascenso 2-1: clasificó a la Liga Federal. Unión Alem jugará una promoción ante Club Plottier por la última plaza regional todavía en disputa.", teams: ["Unión Alem Progresista","Club Plottier"] },
   { name: "Santa Fe", detail: "Actualización al 01/01/2027: el mapa provincial continúa abierto. Sanjustino, Gimnasia y Esgrima de Santa Fe, Almagro y Rivadavia Juniors jugarán; en el Oeste están Atlético María Juana y Atlético Sastre (con CECI BBC ocupando su lugar asociativo); en Cañada clasificaron Argentino y San Martín de Marcos Juárez, Sportivo Rivadavia y Atlético Carcarañá, aunque Cremería desistió. Atlético e Independiente de Rafaela, Atlético Tostado, Platense Porvenir y Olimpia también aparecen entre los clasificados. En Rosario, varios clubes aún evalúan participación y Rosario Central/Regatas presentaron interés. La Federación debe informar la nómina definitiva antes del 15 de enero.", teams: ["Rosarina: Temperley, Gimnasia y Esgrima, Sportsmen Unidos, Atalaya, Náutico y El Tala evalúan jugar; Rosario Central tiene interés y Regatas presentó carta de intención.","Santafesina: Sanjustino, Gimnasia y Esgrima, Almagro y Rivadavia Juniors.","Oeste: Atlético María Juana y Atlético Sastre; CECI BBC de Gálvez ocupa el lugar asociativo de Sastre.","Cañadense: Argentino y San Martín de Marcos Juárez, Sportivo Rivadavia y Atlético Carcarañá; Cremería desistió.","Rafaelina: Atlético de Rafaela e Independiente de Rafaela, que ocupa el lugar de Unión de Sunchales.","Noroeste: Atlético Tostado; Reconquista: Platense Porvenir; Venadense: Olimpia BBC. Deportivo Atenas presentó carta de intención."] },
@@ -101,7 +104,7 @@ const pending = [
 
 function Shield({ name, color }) {
   const logo = teamLogos[name];
-  if (logo && (name === "Tokio de Posadas" || name === "CAPRI de Posadas")) {
+  if (logo && name === "Tokio de Posadas") {
     return <span className={"federal-logo-crop " + (name === "Tokio de Posadas" ? "is-tokio" : "is-capri")}><img className="federal-team-logo" src={logo} alt={"Escudo de " + name} loading="lazy" decoding="async"/></span>;
   }
   if (logo) return <span className="federal-logo-frame"><img className="federal-team-logo" src={logo} alt={"Escudo de " + name} loading="lazy" decoding="async"/></span>;
