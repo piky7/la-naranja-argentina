@@ -446,9 +446,8 @@ export const players = [
 {
   id: "federico-zezular",
   name: "Federico Zezular",
-  teamId: "ferro",
+  teamId: "instituto",
   position: "Alero",
-  number: 8,
   nationality: "Argentina",
 },
 
